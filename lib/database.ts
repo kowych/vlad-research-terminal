@@ -6,8 +6,9 @@ function getPool() {
   if (globalForDatabase.macroPool) return globalForDatabase.macroPool;
   const databaseUrl = process.env.DATABASE_URL;
   if (!databaseUrl) throw new Error("DATABASE_URL is required to read macro data. Copy .env.local.example to .env.local.");
-  const pool = new Pool({ connectionString: databaseUrl });
-  if (process.env.NODE_ENV !== "production") globalForDatabase.macroPool = pool;
+  const pool = new Pool({ connectionString: databaseUrl, connectionTimeoutMillis: 5000 });
+  // Status polling must reuse the pool in production as well as development.
+  globalForDatabase.macroPool = pool;
   return pool;
 }
 

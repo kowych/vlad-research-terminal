@@ -1,13 +1,16 @@
 import PageHeader from "@/components/PageHeader";
-import CoverageDashboard from "@/components/CoverageDashboard";
+import CoverageSummary from "@/components/CoverageSummary";
 import GlobalMacroCalendar from "@/components/GlobalMacroCalendar";
 import MacroGlobe from "@/components/MacroGlobe";
 import GlobalRiskTape from "@/components/GlobalRiskTape";
-import NewsCoverageMatrix from "@/components/NewsCoverageMatrix";
+import { getCoverageDashboard } from "@/lib/coverage.server";
 
 export const metadata = { title: "Macro" };
+export const dynamic = "force-dynamic";
 
-export default function MacroPage() {
+export default async function MacroPage() {
+  const coverage = await getCoverageDashboard();
+
   return <section className="page-shell">
     <PageHeader
       number="04"
@@ -15,10 +18,9 @@ export default function MacroPage() {
       title="Macro"
       description="The initial coverage universe is a deliberately small set of economies that matter to the active macro framework."
     />
-    <MacroGlobe />
+    <MacroGlobe coverage={coverage.countries.map(({ iso2, status, liveMetricCount }) => ({ iso2, status, liveMetricCount }))} />
     <GlobalRiskTape />
     <GlobalMacroCalendar />
-    <NewsCoverageMatrix />
-    <CoverageDashboard />
+    <CoverageSummary dashboard={coverage} />
   </section>;
 }

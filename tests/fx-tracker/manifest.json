@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-10-04",
+  "sourceSnapshotAt": "2026-09-21 15:15",
+  "universe": [
+    "EUR/USD",
+    "GBP/USD",
+    "NZD/USD",
+    "AUD/USD",
+    "USD/CAD",
+    "USD/PLN",
+    "USD/JPY",
+    "USD/CHF",
+    "USOIL",
+    "XAU/USD",
+    "XAG/USD",
+    "BTC/USD",
+    "ETH/USD",
+    "SP500",
+    "NAS100",
+    "GER40",
+    "EU50"
+  ],
+  "extraction": {
+    "constants": [
+      "PAIRS",
+      "YAHOO_SYMBOLS",
+      "YAHOO_NOTES",
+      "GLOBAL_ASSETS",
+      "CRYPTO",
+      "SYNTHETIC",
+      "DXY_K",
+      "DXY_DEPS",
+      "PAIR_CURRENCIES",
+      "CENTRAL_BANK",
+      "DOW",
+      "WARSAW_TZ"
+    ],
+    "functions": [
+      "zonedParts",
+      "warsawStamp",
+      "parsePairValues",
+      "computeSyntheticDXY",
+      "chsBias",
+      "chsBiasSeries",
+      "computeVolatility",
+      "signedPct",
+      "riskBreadth",
+      "rollingCorrelation",
+      "eventsForPair",
+      "computeCurrencyStrength",
+      "scoreFactor",
+      "closeBiasScore",
+      "biasFromScore",
+      "macroPairScore",
+      "structureReason",
+      "closeBiasReason",
+      "narrativeHtml",
+      "narrativePlain",
+      "buildSmartVerdict",
+      "eventType",
+      "parseNum",
+      "evalSurprise",
+      "computeMacroRead",
+      "classifyPair",
+      "calcATR",
+      "identifyPattern"
+    ]
+  },
+  "sources": [
+    {
+      "path": "morning-digest/levels_tracker.html",
+      "sha256": "c6768680b2e3410b0056336db3f23c22a4f1e54e7e01ba69477260bde28e98c5"
+    },
+    {
+      "path": "morning-digest/market_context.py",
+      "sha256": "12cf94e7ff4d4341f4737efe3b93adbd86207ea70d7e359a410046aa9f600d3b"
+    },
+    {
+      "path": "morning-digest/morning_digest.py",
+      "sha256": "42d953a58d7ac79cc2f4930de53af8774f1e2f9e46b71085a8b377cd81ecbc0f"
+    },
+    {
+      "path": "morning-digest/runtime_io.py",
+      "sha256": "94048a9755af4b0faabaf8c0c2ffe790377fc949b863e797c8075b6c7441c0de"
+    },
+    {
+      "path": "morning-digest/td_throttle.py",
+      "sha256": "27959c425a7dadc479122bd0326693562790308e6bb4d17b3f13d47257bace7b"
+    },
+    {
+      "path": "morning-digest/levels_data.js",
+      "sha256": "2db7a3350e17ba31327426d51e487bf98ed29dbeb615e6eef5218a549d1384ce"
+    },
+    {
+      "path": "morning-digest/market_context.js",
+      "sha256": "d3f334168afa65b8a88fabd1c8c45d2650f7cfa65b32fc7a99e99e279eabfaf3"
+    },
+    {
+      "path": "trading/projects/dashboard_data.js",
+      "sha256": "e5056a6eb95659c8447a163732ff20a1e30b8dc5e3e98b2a87a8c859c116bc45"
+    },
+    {
+      "path": "morning-digest/roy.sh",
+      "sha256": "3a67056c38e40e2038c6cf94c81fd447cd1ad68198903393ca135ccd799a8ea4"
+    }
+  ],
+  "oracleSha256": "0d17817628f7a9bece2c4fe9b4d60f8171463dba5f62ae2e1c94805a0db95f74",
+  "fixtureSha256": {
+    "expected.json": "e8d53c33f95593605c3c22c09714080f6def6831186f00318dbb44e309a56bab",
+    "input.json": "e29026a8d8b3dd99b6a94972b14c39e5ee247a9303b0b1a2fc0153429f45bb2d",
+    "scenarios.json": "846f1dbb8610a8b7d4af47539d85b9e689351f3b56c323dddfb5d99df43432b0"
+  }
+}

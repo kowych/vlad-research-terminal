@@ -37,26 +37,3 @@ export const countries: Country[] = [
   { iso2: "KR", name: "South Korea", capital: "Seoul", currency: "KRW", centralBank: "Bank of Korea", economicDrivers: ["Semiconductors", "Autos", "Shipbuilding", "Exports"], wikidataId: "Q884", officialStatisticsUrl: "https://kostat.go.kr/anse/", centralBankUrl: "https://www.bok.or.kr/eng/main/main.do", initialCoverage: "CORE" },
   { iso2: "PL", name: "Poland", capital: "Warsaw", currency: "PLN", centralBank: "Narodowy Bank Polski", economicDrivers: ["Manufacturing", "EU trade", "Services", "Domestic demand"], wikidataId: "Q36", officialStatisticsUrl: "https://stat.gov.pl/en/", centralBankUrl: "https://nbp.pl/en/", initialCoverage: "CORE" },
 ];
-
-// A country becomes live only after every displayed series passes a freshness
-// check against its intended source of truth. Raw exploratory imports alone do
-// not qualify it for publication.
-export type CountryDeskStatus = "live" | "partial" | "planned";
-
-export const countryDeskStatus: Record<string, CountryDeskStatus> = {
-  US: "live",
-  AU: "live",
-  FR: "live",
-  DE: "live",
-  IT: "live",
-  ES: "live",
-  JP: "partial",
-  IR: "partial", GB: "partial", UA: "partial",
-  RU: "partial", CA: "partial", NZ: "partial", CN: "partial",
-  CH: "partial", NO: "partial", SE: "partial", TR: "partial", IN: "partial", KR: "partial",
-  PL: "partial",
-};
-
-export function getCountryDeskStatus(iso2: string): CountryDeskStatus {
-  return countryDeskStatus[iso2] ?? "planned";
-}

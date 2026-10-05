@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { CoverageDashboardResponse, CoverageState, MetricCoverage } from "@/lib/coverage";
 
 const states: CoverageState[] = ["LIVE", "PARTIAL", "DELAYED", "MISSING"];
@@ -18,39 +18,20 @@ function CoverageMetric({ metric }: { metric: MetricCoverage }) {
   </article>;
 }
 
-export default function CoverageDashboard() {
-  const [dashboard, setDashboard] = useState<CoverageDashboardResponse>();
-  const [error, setError] = useState<string>();
+export default function CoverageDashboard({ dashboard }: { dashboard: CoverageDashboardResponse }) {
   const [stateFilter, setStateFilter] = useState<"ALL" | CoverageState>("ALL");
   const [countryFilter, setCountryFilter] = useState("ALL");
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch("/api/coverage", { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("Coverage data is temporarily unavailable.");
-        return response.json() as Promise<CoverageDashboardResponse>;
-      })
-      .then(setDashboard)
-      .catch((reason: unknown) => {
-        if (reason instanceof DOMException && reason.name === "AbortError") return;
-        setError(reason instanceof Error ? reason.message : "Coverage data is temporarily unavailable.");
-      });
-    return () => controller.abort();
-  }, []);
-
-  const visibleCountries = useMemo(() => dashboard?.countries.filter((country) =>
+  const visibleCountries = useMemo(() => dashboard.countries.filter((country) =>
     (countryFilter === "ALL" || country.iso2 === countryFilter)
       && (stateFilter === "ALL" || country.metrics.some((metric) => metric.status === stateFilter)),
-  ) ?? [], [countryFilter, dashboard?.countries, stateFilter]);
-  const counts = useMemo(() => Object.fromEntries(states.map((state) => [state, dashboard?.countries.flatMap((country) => country.metrics).filter((metric) => metric.status === state).length ?? 0])) as Record<CoverageState, number>, [dashboard?.countries]);
+  ), [countryFilter, dashboard.countries, stateFilter]);
+  const counts = useMemo(() => Object.fromEntries(states.map((state) => [state, dashboard.countries.flatMap((country) => country.metrics).filter((metric) => metric.status === state).length])) as Record<CoverageState, number>, [dashboard.countries]);
 
   return <section className="coverage-dashboard" aria-labelledby="coverage-heading">
-    <div className="section-label"><span>03 · DATA QUALITY</span><h2 id="coverage-heading">SIX-METRIC COVERAGE</h2><span>{dashboard ? `${counts.LIVE}/${dashboard.countries.length * 6} LIVE` : "LOADING"}</span></div>
+    <div className="section-label"><span>01 · MACRO DATA QUALITY</span><h2 id="coverage-heading">SIX-METRIC COVERAGE</h2><span>{counts.LIVE}/{dashboard.countries.length * 6} LIVE</span></div>
     <p className="coverage-intro">LIVE means an approved source, a suitable reporting cadence and a current reference period. The dashboard exposes every lower-quality fallback instead of presenting it as current data.</p>
-    {error && <p className="evidence-empty">{error.toUpperCase()}</p>}
-    {!dashboard && !error && <p className="evidence-empty">ASSESSING SOURCE COVERAGE…</p>}
-    {dashboard && <>
+    <>
       <div className="coverage-controls">
         <div className="evidence-filters" aria-label="Filter coverage status">
           <button type="button" className={stateFilter === "ALL" ? "is-active" : ""} onClick={() => setStateFilter("ALL")}>ALL</button>
@@ -73,6 +54,6 @@ export default function CoverageDashboard() {
         })}
       </div>
       {!visibleCountries.length && <p className="evidence-empty">NO COUNTRY MATCHES THIS FILTER.</p>}
-    </>}
+    </>
   </section>;
 }

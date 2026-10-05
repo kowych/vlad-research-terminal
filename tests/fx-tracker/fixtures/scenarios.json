@@ -1,0 +1,37 @@
+[
+  {
+    "id": "saved-live-d1",
+    "now": "2026-09-21T13:15:34Z",
+    "description": "Saved cache evaluated at its generation time; latest D1 is forming."
+  },
+  {
+    "id": "saved-closed-d1",
+    "now": "2026-09-22T10:00:00Z",
+    "description": "Same bars after the daily close; ATR excludes only forming bars."
+  },
+  {
+    "id": "weekend",
+    "now": "2026-09-20T12:00:00Z",
+    "cutoff": "2026-09-20",
+    "description": "FX weekend filtering and crypto weekend candles."
+  },
+  {
+    "id": "missing-usdjpy",
+    "now": "2026-09-21T13:15:34Z",
+    "omit": [
+      "USD/JPY"
+    ],
+    "description": "Missing constituent suppresses synthetic DXY; remaining markets remain available."
+  },
+  {
+    "id": "stale-cache",
+    "now": "2026-10-04T10:00:00Z",
+    "description": "Old cache recalculated using current calendar date; freshness must be shown separately."
+  },
+  {
+    "id": "quiet-with-catalyst",
+    "now": "2026-09-21T13:15:34Z",
+    "synthetic": true,
+    "description": "Deterministic normal-volatility FX bars, EUR high-impact and AUD medium-impact events; all/active filtering."
+  }
+]

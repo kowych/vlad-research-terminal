@@ -1,6 +1,8 @@
-import Link from "next/link";
-import EmptyArchive from "@/components/EmptyArchive";
-import PageHeader from "@/components/PageHeader";
-import { dailyNotes } from "@/lib/content";
-export const metadata = { title: "Daily" };
-export default function DailyPage() { return <section className="page-shell"><PageHeader number="02" eyebrow="MARKET JOURNAL" title="Daily" description="Concise market notes, observations and changes in the active macro narrative." /><div className="mt-10">{dailyNotes.length ? dailyNotes.map((note) => <Link key={note.slug} href={`/daily/${note.slug}`} className="archive-row"><span>{note.publishedAt}</span><div><h2>{note.title}</h2><p>{note.summary}</p></div><span>{note.tags.join(" / ")}</span></Link>) : <EmptyArchive label="NO DAILY NOTES YET" detail="The daily journal is reserved for time-sensitive observations that sit between longer research papers." />}</div></section>; }
+import FxTracker from "@/components/FxTracker";
+import { readTrackerSnapshot } from "@/lib/fx-tracker/repository.server";
+export const metadata = { title: "Daily · FX Tracker" };
+export const dynamic = "force-dynamic";
+export default async function DailyPage() {
+ const snapshot = await readTrackerSnapshot().catch(() => null);
+ return <section className="page-shell"><header className="fx-page-heading"><p className="fx-eyebrow">02 / DAILY</p><h1>FX Tracker</h1><p>Daily structure, volatility and catalysts across the markets.</p></header><FxTracker initialSnapshot={snapshot} refreshEnabled={process.env.FX_TRACKER_REFRESH_ENABLED === "1" && (process.env.NODE_ENV === "development" || process.env.FX_TRACKER_LOCAL_MODE === "1")} /></section>;
+}
