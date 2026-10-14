@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "Codex \u00b7 source review 2026-10-13",
+  "cases": [
+    {
+      "slug": "middle-east-energy-risk",
+      "title": "Middle East energy and shipping risk",
+      "description": "Reported regional attacks, shipping risk and countervailing supply developments. Iran links do not establish Iran as an attacker.",
+      "countries": [
+        "IR",
+        "US"
+      ],
+      "status": "open"
+    },
+    {
+      "slug": "russia-ukraine-energy-infrastructure",
+      "title": "Russia\u2013Ukraine energy infrastructure and diesel",
+      "description": "Diesel market access and attributed energy-ceasefire terms; authorization, implementation and compliance are distinct.",
+      "countries": [
+        "RU",
+        "UA",
+        "US"
+      ],
+      "status": "open"
+    }
+  ],
+  "occurrences": [
+    {
+      "key": "us-russian-diesel-gl135-2026-10-09",
+      "title": "US authorizes Russian diesel transactions under GL135",
+      "summary": "OFAC authorizes specified Russian-origin diesel sales, deliveries and imports until April 7, 2027, excluding debits to certain Russian state accounts at US banks. Authorization changes market access; delivered volume and wider sanction relief are not established.",
+      "actionType": "authorization",
+      "phase": "decision",
+      "date": {
+        "precision": "date",
+        "day": "2026-10-09",
+        "basis": "Date stated in the reviewed document or dated report; exact publisher time unknown."
+      },
+      "channel": "context",
+      "cases": [
+        "russia-ukraine-energy-infrastructure"
+      ],
+      "claims": [
+        {
+          "key": "source-report",
+          "speaker": "OFAC",
+          "text": "OFAC authorizes specified Russian-origin diesel sales, deliveries and imports until April 7, 2027, excluding debits to certain Russian state accounts at US banks. Authorization changes market access; delivered volume and wider sanction relief are not established.",
+          "state": "reported",
+          "articleUrls": [
+            "https://ofac.treasury.gov/media/937216/download?inline="
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "actor",
+          "label": "United States \u00b7 diesel authorization",
+          "country": "US",
+          "claimKey": "source-report"
+        },
+        {
+          "role": "affected",
+          "label": "Russian-origin diesel",
+          "country": "RU",
+          "claimKey": "source-report"
+        }
+      ],
+      "correctionReason": "Shorten display text; preserve source facts, dates and uncertainty."
+    },
+    {
+      "key": "ukraine-energy-truce-terms-2026-10-12",
+      "title": "Ukraine makes refinery restraint conditional on an energy ceasefire",
+      "summary": "Zelenskyy offers refinery/export restraint if Russia stops attacks on Ukraine's energy infrastructure. He alleges continued strikes; acceptance and compliance remain unconfirmed.",
+      "actionType": "ceasefire-terms",
+      "phase": "proposal",
+      "date": {
+        "precision": "date",
+        "day": "2026-10-12",
+        "basis": "Date stated in the reviewed document or dated report; exact publisher time unknown."
+      },
+      "channel": "context",
+      "cases": [
+        "russia-ukraine-energy-infrastructure"
+      ],
+      "claims": [
+        {
+          "key": "source-report",
+          "speaker": "President of Ukraine",
+          "text": "Zelenskyy offers refinery/export restraint if Russia stops attacks on Ukraine's energy infrastructure. He alleges continued strikes; acceptance and compliance remain unconfirmed.",
+          "state": "reported",
+          "articleUrls": [
+            "https://www.president.gov.ua/en/news/zvernennya-prezidenta-ukrayini-do-uchasnikiv-varshavskogo-be-106853"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "claimant",
+          "label": "President of Ukraine",
+          "country": "UA",
+          "claimKey": "source-report"
+        },
+        {
+          "role": "affected",
+          "label": "Russian refinery/export infrastructure",
+          "country": "RU",
+          "claimKey": "source-report"
+        },
+        {
+          "role": "affected",
+          "label": "US-announced energy ceasefire",
+          "country": "US",
+          "claimKey": "source-report"
+        }
+      ],
+      "correctionReason": "Shorten display text; preserve source facts, dates and uncertainty."
+    },
+    {
+      "key": "middle-east-oil-risk-report-2026-10-12",
+      "title": "Saudi attacks outweigh diesel-supply hopes in October 12 oil session",
+      "summary": "Reuters links October 12 supply concerns to Iran-aligned Houthi-claimed Saudi attacks, despite hopes for Russian diesel. WTI settled at $93.74 (+2%); lost production and the next session's direction are not established.",
+      "actionType": "market-report",
+      "phase": "report",
+      "date": {
+        "precision": "date",
+        "day": "2026-10-12",
+        "basis": "Date stated in the reviewed document or dated report; exact publisher time unknown."
+      },
+      "channel": "context",
+      "cases": [
+        "middle-east-energy-risk"
+      ],
+      "claims": [
+        {
+          "key": "source-report",
+          "speaker": "Reuters",
+          "text": "Reuters links October 12 supply concerns to Iran-aligned Houthi-claimed Saudi attacks, despite hopes for Russian diesel. WTI settled at $93.74 (+2%); lost production and the next session's direction are not established.",
+          "state": "reported",
+          "articleUrls": [
+            "https://www.marketscreener.com/news/oil-falls-on-hopes-russia-ukraine-energy-ceasefire-will-boost-supplies-ce785ddcdc8fff21"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "claimant",
+          "label": "Reuters",
+          "claimKey": "source-report"
+        },
+        {
+          "role": "affected",
+          "label": "Iran-linked regional conflict",
+          "country": "IR",
+          "claimKey": "source-report"
+        },
+        {
+          "role": "affected",
+          "label": "WTI supply-risk context",
+          "country": "US",
+          "claimKey": "source-report"
+        }
+      ],
+      "correctionReason": "Shorten display text; preserve source facts, dates and uncertainty."
+    },
+    {
+      "key": "oil-supply-counter-update-2026-10-13",
+      "title": "Diesel-supply hopes counter Gulf risks in October 13 oil update",
+      "summary": "Russian diesel-supply hopes counter Saudi/Yemen attack risks involving Iran-aligned Houthis in Reuters' October 13 update. At 14:20 UTC, Brent was down 0.6% and WTI unchanged at $93.74; Moscow denied a direct link between diesel and peace talks.",
+      "actionType": "market-report",
+      "phase": "report",
+      "date": {
+        "precision": "date",
+        "day": "2026-10-13",
+        "basis": "Date stated in the reviewed document or dated report; exact publisher time unknown."
+      },
+      "channel": "context",
+      "cases": [
+        "middle-east-energy-risk",
+        "russia-ukraine-energy-infrastructure"
+      ],
+      "claims": [
+        {
+          "key": "source-report",
+          "speaker": "Reuters",
+          "text": "Russian diesel-supply hopes counter Saudi/Yemen attack risks involving Iran-aligned Houthis in Reuters' October 13 update. At 14:20 UTC, Brent was down 0.6% and WTI unchanged at $93.74; Moscow denied a direct link between diesel and peace talks.",
+          "state": "reported",
+          "articleUrls": [
+            "https://live.euronext.com/en/financial-news/oil-prices-ease-us-russia-diesel-deal-hopes-offset-middle-east-attacks"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "claimant",
+          "label": "Reuters",
+          "claimKey": "source-report"
+        },
+        {
+          "role": "affected",
+          "label": "Iran-linked regional conflict",
+          "country": "IR",
+          "claimKey": "source-report"
+        },
+        {
+          "role": "affected",
+          "label": "WTI supply-risk context",
+          "country": "US",
+          "claimKey": "source-report"
+        },
+        {
+          "role": "claimant",
+          "label": "Russian statement as reported by Reuters",
+          "country": "RU",
+          "claimKey": "source-report"
+        }
+      ],
+      "correctionReason": "Shorten display text; preserve source facts, dates and uncertainty."
+    }
+  ]
+}

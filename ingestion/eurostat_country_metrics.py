@@ -146,7 +146,7 @@ def write_observations(
                 """
                 insert into observations (source_series_id, period_start, period_end, value, as_of_date, raw_payload)
                 values (%s, %s, %s, %s, %s, %s::jsonb)
-                on conflict (source_series_id, period_start, as_of_date) do nothing
+                on conflict do nothing
                 """,
                 (source_series_id, period_start, period_end, value, vintage, json.dumps(raw_payload)),
             )

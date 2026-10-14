@@ -28,7 +28,7 @@ QUERIES = {
 
 
 def fetch(query: str, hours: int, limit: int) -> list[dict[str, object]]:
-    params = urlencode({"query": query, "mode": "artlist", "format": "json", "maxrecords": limit, "timespan": f"{hours}h"})
+    params = urlencode({"query": query, "mode": "artlist", "format": "json", "maxrecords": limit, "timespan": f"{hours}h", "sort": "datedesc"})
     url = f"https://api.gdeltproject.org/api/v2/doc/doc?{params}"
     try:
         with urlopen(Request(url, headers={"User-Agent": "Muklanovich-Research/0.1 (discovery metadata only)"}), timeout=30) as response:
@@ -40,13 +40,13 @@ def fetch(query: str, hours: int, limit: int) -> list[dict[str, object]]:
     return payload.get("articles", []) if isinstance(payload, dict) else []
 
 
-def occurred_at(value: object) -> datetime:
+def indexed_at(value: object) -> datetime | None:
     if isinstance(value, str):
         try:
             return datetime.strptime(value, "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC)
         except ValueError:
             pass
-    return datetime.now(UTC)
+    return None
 
 
 def run(database_url: str, hours: int, limit: int, theme: str) -> None:
@@ -72,17 +72,18 @@ def run(database_url: str, hours: int, limit: int, theme: str) -> None:
                 if not isinstance(url, str) or not isinstance(title, str):
                     continue
                 external_id = hashlib.sha256(url.encode()).hexdigest()
-                payload = {"theme": theme, "gdelt": article}
+                seen=indexed_at(article.get("seendate"))
+                payload = {"theme": theme, "gdelt": article,"indexed_at":seen.isoformat() if seen else None}
                 with connection.cursor() as cursor:
                     cursor.execute("""
                       insert into raw_documents (source_id, external_id, original_url, canonical_url, title_raw, language_code, source_published_at, content_hash, raw_payload)
                       values (%s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb)
                       on conflict (canonical_url) do nothing returning id
-                    """, (source_id, external_id, url, url, title, article.get("language"), occurred_at(article.get("seendate")), external_id, json.dumps(payload)))
+                    """, (source_id, external_id, url, url, title, article.get("language"), None, external_id, json.dumps(payload)))
                     raw = cursor.fetchone()
                     if not raw:
                         continue
-                    cursor.execute("insert into news_articles (raw_document_id, headline, language_code, published_at) values (%s, %s, %s, %s)", (raw[0], title, article.get("language"), occurred_at(article.get("seendate"))))
+                    cursor.execute("insert into news_articles (raw_document_id, headline, language_code, published_at) values (%s, %s, %s, %s)", (raw[0], title, article.get("language"), None))
                     written += 1
             with connection.cursor() as cursor:
                 cursor.execute("update ingestion_runs set status = 'completed', completed_at = now(), records_read = %s, records_written = %s where id = %s", (read, written, run_id))

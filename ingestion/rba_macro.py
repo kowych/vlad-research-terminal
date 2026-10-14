@@ -52,10 +52,11 @@ def fetch_csv(url: str) -> str:
     public-file request and a failed download is reported in ingestion health.
     """
     result = subprocess.run(
-        ["curl", "--fail", "--silent", "--show-error", "--location", "--connect-timeout", "15", "--max-time", "45", url],
+        ["curl", "--fail", "--silent", "--show-error", "--location", "--connect-timeout", "15", "--max-time", "25", "--max-filesize", "4194304", url],
         capture_output=True,
         check=False,
         text=True,
+        timeout=30,
     )
     if result.returncode:
         raise RuntimeError(f"RBA table download failed: {result.stderr.strip() or result.returncode}")
@@ -191,7 +192,7 @@ def write_observations(
                 """
                 insert into observations (source_series_id, period_start, period_end, value, as_of_date, raw_payload)
                 values (%s, %s, %s, %s, %s, %s::jsonb)
-                on conflict (source_series_id, period_start, as_of_date) do nothing
+                on conflict do nothing
                 """,
                 (source_series_id, period_start, period_end, value, published_on, json.dumps(payload)),
             )

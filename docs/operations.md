@@ -1,0 +1,196 @@
+# Local operation and recovery
+
+Updated: 2026-10-13. No scheduler was installed. These commands do not contact live providers except the explicitly named refresh commands.
+
+## Verify changes
+
+`npm run check` runs lint, Next route-type generation (without a build), types, all Node domain/parity tests, Python worker/calendar tests, PostgreSQL cache/calendar/automatic-CPI/owner/Positions/context/macro/news acceptance, the fixture-based failure/restart lifecycle and a separate production build. It requires `.venv` and a reachable database. `TEST_DATABASE_URL` takes precedence over local `DATABASE_URL`; DB tests create isolated schemas. Builds/test artifacts are retained and do not replace the running development `.next`.
+
+`npm run check:fast` explicitly excludes DB acceptance, lifecycle and production build. Passing it is not full acceptance. Python DB tests are deliberately disabled in this mode.
+
+The GitHub workflow uses a fresh PostgreSQL16 service and fixture credentials, not local secrets or providers. `check:db:init` only initializes an empty local database named `research_test` or `research_test_<suffix>`; it refuses existing tables and working database names. The workflow is configured and its bootstrap/full command passed locally; no GitHub run is claimed before a push.
+
+## Diagnose / restart
+
+1. Run `docker compose up -d postgres` if PostgreSQL is stopped.
+2. Run `npm run doctor`. It reports schema availability, shared market freshness, last FF schedule/result checks last market refresh state and CPI/macro/news publication health. Stale/partial data remain usable and explicit; diagnosis makes no provider request or context write.
+3. Run `npm run dev` (webpack), or `npm run build` then `npm start` for production. Opening a page uses stored last-good data.
+4. Only when acquisition is wanted: `npm run calendar:refresh` for one due FF check. After schedule/results, eligible US CPI events also request the fixed BLS page at most once per six hours (separate lock/backoff). BLS only confirms the reporting period; FF remains the calendar/value source. Existing cooldown/lock/backoff apply. Market Refresh Data retains its separate D1 worker.
+5. `npm run calendar:watch` is a foreground worker. Restarting the app does not restart it or install launchd/cron. Scheduling frequency and notification behaviour remain a separate user choice.
+
+## Backup and verify recovery
+
+```bash
+npm run db:backup
+npm run db:restore-check -- backups/<printed-filename>.dump
+```
+
+Backup exports a single PostgreSQL snapshot and records table row/content digests from that same snapshot. It archives the public operational schema, including Positions attachments and saved contexts. Private dump/manifest files use0600 permissions, the backups directory0700, and are ignored by Git. Test schemas, source repository, vault files and environment secrets are outside this backup's scope; keep the repository in Git and preserve those external files separately. No automatic retention deletion.
+
+The local default uses the configured Docker PostgreSQL container only if its published port matches `DATABASE_URL`. Native/remote clients require explicit `PG_DUMP_BIN` and `PG_RESTORE_BIN` paths; use PostgreSQL clients compatible with the server. Connection secrets go through environment variables, never command arguments/logs.
+
+Verification checks the archive SHA256, creates a uniquely named new database, restores all public objects except the redundant public-schema creation, and compares every table's row/content digest and constraint validation. It cannot overwrite the working database. The restore database and private artifacts are retained. A partial dump without a valid manifest is not accepted as a backup.
+
+After an actual machine/database failure, first verify the selected backup this way. Then point a separately configured preview at the verified database and inspect key user paths before explicitly choosing it as the operational database. No script automatically changes `DATABASE_URL`, replaces an existing database or deletes history.
+
+## Recorded acceptance
+
+- 2026-10-06:74 Node checks,33 Python checks with DB enabled, SQL cache/job invariants, calendar reader, owner/Positions/context,12 process lifecycle checks, lint/types and isolated production build passed.
+- Working backup restored into `research_restore_1791306669609_acb369ed`:52 public tables with identical contents and validated constraints.
+- Empty CI bootstrap/full gate exercised on retained `research_test_1791306506368`; Linux portability uses `os.tmpdir`, not a macOS-only path. Actual GitHub execution remains unverified until push.
+
+
+## Shared macro/news publication
+
+Existing explicit `ingestion/fred_us.py --country US` publishes the US descriptive assessment after a successful ingest. `ingestion/run_news_pipeline.py` publishes shared news after successful classification/threading. They retain their existing provider/environment requirements; running them is acquisition, not an app GET. No new provider/API key is required for publication. Failed source/classification/publication leaves previous retained assessments available and exits visibly. Node must be available to Python workers; optionally set `RESEARCH_NODE_BINARY` to the installed Node executable if their PATH differs from the terminal.
+
+Re-publish already stored evidence without fetching anything:
+
+```bash
+npm run macro:assess
+npm run news:publish
+```
+
+Publication is deduplicated/versioned. Reopening pages does not refresh observations/news sources, install workers or regenerate historical assessments. Macro/news are served from the latest locally available publication; inspect doctor/source coverage when acquisition is delayed. The retained as-of label is deliberate. Other countries do not inherit the US model.
+
+CPI automatic period verification supports only USD CPI m/m, CPI y/y and Core CPI m/m; it must match a known FF release day. The fixed current BLS page may no longer cover an older release. In that case do not guess a period: retain the raw result, withhold arithmetic unless explicit reviewed evidence exists. FF times remain unverified even when a BLS reporting month is confirmed.
+
+Instrument context → Export evidence downloads a retained JSON research packet. It makes no AI request and requires no provider choice. Macro/news labels are descriptive heuristics; the packet does not establish price causality or forecasting validity. FF/article association and intraday measured-reaction coverage remain separate work.
+
+Latest acceptance:83 Node/45 Python checks, SQL/DB/automatic-CPI/macro/news readers,12 failure/restart cases, types/lint/build and light/dark390px browser passed. Additive migrations039–041 are installed. Backup `2026-10-06T21-54-22.248Z-ad1bc0c9.dump` restored56 public tables/contents/validated constraints into retained `research_restore_1791323694024_99f3b856`; later news publications require a newer backup for recovery to that exact point.
+
+## Reliable country-news collection (Stage1, migration042)
+
+Run from the repository with PostgreSQL and the existing Python virtual environment available:
+
+```bash
+npm run news:refresh    # One due curated RSS cycle; no optional APIs/calendars
+npm run news:watch      # Foreground; Ctrl+C stops the loop and active child workers
+npm run doctor         # Stored per-feed health; no provider requests
+```
+
+The current curated catalogue has17 active feeds with persisted per-feed cadence. The watcher wakes every60 seconds; persisted individual cooldown/backoff decides whether to issue HTTP. It uses conditional ETag/Last-Modified checks, with304/valid empty feeds counted as healthy checks. Failed/incompletely normalized feeds remain attention; Retry-After is respected and incomplete-body validators are discarded. One publisher failure does not stop successful feeds. A pipeline advisory lock prevents overlapping command cycles; per-feed locks protect direct collectors. At most25 active endpoints are allowed; requests use20-second timeout,2MB response and500-item bounds. Repeated reads/page polling do not acquire sources. A quiet feed may update its source checkpoint without advancing article/assessment time.
+
+Successful changed metadata is archived as immutable item revisions and classified incrementally before the existing shared publication. Existing raw documents/publications/Positions are retained. Unknown publisher dates stay unknown; index/update/check times have distinct meanings. AI is disabled for these feed policies; no article-page scraping or paid news API is included. The registry scopes are monitored inputs, not a claim of complete national news coverage. Doctor aggregates all sibling feeds instead of trusting one successful source run.
+
+`news:publish` still snapshots stored data without provider calls. The older Python `run_news_pipeline.py` supports optional configured adapters when explicitly used without `--rss-only`; legacy official-calendar steps now require `--with-legacy-calendars`. Those optional adapters are outside the new RSS revision lifecycle. FF remains the common calendar/value owner. A page refresh or restarting Next does not install/restart collection. A foreground watcher runs only while its terminal/process and laptop are awake; no launchd/cron/cloud service was installed.
+
+Migration042 was tested on a verified restore before working deployment. Fresh schema+seed bootstrap was tested separately with13 scoped feeds/thematic Fed/AI off. Latest full acceptance:86 Node/56 Python, SQL/DB/12 existing market failure-restart checks, types/lint/private production build; all21 country/shared Daily HTTP and light/dark390px UI. Post-delivery backup `backups/2026-10-07T07-27-51.832Z-440ee740.dump` and manifest restored58 tables/identical contents/validated constraints into retained `research_restore_1791358138363_822b298c`. Backups/test schemas/builds remain retained and private as described above.
+
+Final worker lifecycle acceptance: the actual news command refused an overlapping pipeline lock, the foreground watcher completed a cooldown-only cycle and exited cleanly on SIGINT, and its lock was released. This ran in retained `research_test_news1791358243132` with future cooldowns: zero provider calls/feed runs. No watcher was left installed or running.
+
+
+## Reviewed Essential/Context evidence — 2026-10-07
+
+Migration 043 adds immutable operator reviews and editorial decisions. Apply it for an existing database after a verified backup; fresh schema bootstrap already includes it. `doctor` checks both new tables. Preserve migration 042 source-health/revision tables.
+
+Import a reviewed JSON batch, classify/thread and publish without contacting providers:
+
+```bash
+npm run news:review -- data/news-review-2026-10-07.json
+```
+
+The checked-in batch is a dated operator review, not an automatically maintained feed. For a new batch preserve the contract: allowlisted HTTPS citation, source identity, original short factual title/brief, reviewer, nullable exact `publishedAt` with timezone, optional explicit `eventDate`, and a validated release currency/kind/period/releaseDate. Exact release periods must come from evidence, not a guessed headline. Same batch is idempotent; corrections append a new review with the actual current knowledge time. Existing RSS metadata/original dates are preserved. Do not backdate `knownAt` or provide credentials in a review/console argument.
+
+`news:refresh` collects only due configured feeds; `news:watch` remains foreground. BLS/BoJ RSS are active; Eurostat/ISM/OPEC/financing review entries are not automatic connectors. EIA enrichment is bounded to allowlisted recent release pages; extraction failures are visible and metadata remains retained. Optional discovery APIs remain separate/opt-in; AI is disabled. Do not infer universal coverage from 16 healthy endpoints.
+
+For a read-only reader rollback, set optional `NEWS_CONTEXT_PIN` to an existing retained publication UUID and restart the app. The selected version must actually exist and be known before the requested cutoff; invalid pins fail. An old publication's stale-source rules still apply. This neither rewrites publications nor rolls back prices, calendar, Positions or schema. Clear the pin to resume the latest publication.
+
+Final delivery acceptance: 91 Node / 66 Python checks, 12 market lifecycle scenarios, lint/types/SQL/DB and isolated production build `research-check-build-MOCnsB`; 21 shared country/Daily APIs without news writes; 390 px/light/dark UI. Publication `1e50ba71-1045-41db-8658-04421ba4ec72`, shared-news-v4 / essential-news-v1.6. Private backup `2026-10-07T10-59-42.122Z-86e2d874.dump`+manifest restores 60 identical public tables and validated constraints into `research_restore_1791370963204_ff2a8a94`. The backup covers its snapshot instant; later newly captured instrument contexts can postdate it. No source file/history deletion or installed background collection.
+
+
+## Retained country/case timelines — migration 044
+
+The existing country pages now render news independently of macro metric availability. Case/event/source links pin the shared publication. The original `/macro/news/<publication>` route and optional `NEWS_CONTEXT_PIN` reader rollback retain old semantics. Pinning a v4 publication gives the legacy country view; it does not add today's cases/claims to historical snapshots.
+
+After a verified backup, apply additive `database/migrations/044_news_case_timelines.sql` through the configured PostgreSQL migration workflow. Fresh `database/schema.sql` includes it; doctor requires its six tables. Import an explicitly inspected bounded retained-metadata batch without fetching providers:
+
+```bash
+npm run news:case-review -- data/news-case-review-2026-10-07.json
+```
+
+This dated batch references stored article IDs. The importer freezes the current item revision or explicit legacy metadata snapshot. Inspect changed inputs and re-review claims before reusing an old batch. An unchanged batch with unchanged inputs is idempotent. Correct/retract by reviewing the same stable key, supplying cited evidence and a nonempty `correctionReason`; the command appends current knowledge and invokes the common publisher. Unknown actors/dates remain unknown. Cases cannot independently promote Essential; shared editorial selection owns admission. Ambiguous existing occurrence merges are rejected; no web merge/split editor is supplied. A rejected review rolls back; a later publication failure leaves the previous shared snapshot readable, and the explicit command can be retried. No source acquisition or credentials are part of the batch.
+
+The country reader polls saved news every 60 seconds while visible; this performs no collection/publication. Macro metrics and news coverage are separate. A recently saved publication may contain delayed source checks; do not label it freshly collected. `news:refresh`/`news:watch` remain separate commands and no scheduler was installed.
+
+Delivery publication: `bf5af82e-fce0-412c-8fd3-f47312e9dd20`, shared-news-v5 / essential-news-v1.6. Full gate:97 Node/71 Python, SQL/DB/12 lifecycle/type/lint/private build; 21 common country APIs, case/event/global/Daily evidence and 390 px/both-theme/missing-macro UI checked. Private final backup `backups/2026-10-07T13-22-09.059Z-42b23f2a.dump` + manifest restored66 identical public tables/validated constraints into retained `research_restore_1791379395027_a60bdd08`. Its snapshot predates later captures. Pre-migration working backup `2026-10-07T13-05-53.289Z-868d3f21.dump` was restore-verified before 044, and the migrated populated shadow was also backed up/restored. All temporary previews stopped; working dev server restarted on3000 during final interactive acceptance.
+
+## Primary case facts and discovery (045)
+
+Install `database/migrations/045_news_primary_case_sources.sql` additively after044; fresh bootstrap includes the same registry. The one new UK sanctions feed uses existing bounds, conditional requests, feed/pipeline locks and cooldowns. `npm run news:refresh` runs one due cycle; `news:watch` is foreground only. UK discovery keeps same-host recent news/speeches by Atom update date, without converting that date into a publication/action instant. Its CURRENT status means the endpoint was checked, not that the case is complete. OFAC RSS is retired; Treasury has no automated feed in this delivery.
+
+The explicit working review sequence is:
+
+```bash
+npm run news:review -- data/news-primary-case-review-2026-10-07.json
+npm run news:case-review -- data/news-case-primary-review-2026-10-07.json
+```
+
+The first batch retains four checked factual syntheses/citations with bounded optional `admission` fields (`disposition`, `channel`, `phase`, `reason`). These are explicit operator decisions, never trusted publisher-supplied classification. It contacts no providers; a reviewer must check source content before changing the batch. The second batch cites working-database article IDs and freezes exact current editorial review and item revision IDs. A restore preserves those IDs; independently bootstrapped databases require resolving/reviewing their own evidence IDs first. Inspect changed retained evidence before replaying a dated batch: no expected-revision precondition is implemented. Essential promotion still belongs to the shared selector, not the case importer.
+
+IAEA HTTPS citations adopt existing official-feed HTTP identities, failing on ambiguity. Identical retained inputs preserve occurrence IDs across classifier-thread changes; changed/ambiguous evidence still needs explicit review. No old publication is rewritten. Source pages show frozen reviewed facts and local review time; unknown publisher instants remain unknown even when a civil action/report date is reviewed.
+
+Final recovery/checkpoint: `backups/2026-10-07T14-26-38.724Z-1b66753f.dump` and its private manifest, restored66 identical-content tables into `research_restore_1791383307788_1c7462a5`. Keep dumps private. No scheduler was installed, no working dev restart was needed, and temporary previews were stopped.
+
+
+## Country macro collection — migration 046,2026-10-10
+
+Migration 046 is applied to the working database. New setups use the same tables in `database/schema.sql`; apply migrations through the existing checked migration workflow after a verified backup. Run from the repository with PostgreSQL available:
+
+```bash
+npm run macro:refresh -- --plan
+npm run macro:refresh
+npm run macro:refresh -- --country US
+```
+
+`--plan` reads the registry without providers or database writes. Refresh runs one bounded cycle over due statistical datasets. Country selects datasets, not exclusive write scope: shared WDI/ECB responses update other supported countries too. Cooldown skips already checked series. Exit 1 reports partial failure; successful series remain updated and failed series retain last-good observations/checks. Repeat after the persistent backoff, not in a tight loop.
+
+The worker uses the configured Python runtime and existing database environment. FRED uses the primary environment key or the existing `ingestion/.env` fallback, without copying credentials. Do not log keys or connection URLs. Checks are daily, annual WDI weekly. Only changed values/status/periods append observations; same-day corrections retain distinct revision ordinals. Source vintage stays unknown when the provider does not supply it.
+
+Cards and Coverage share source/freshness selection. Approximate age windows respect frequency; ECB MRO uses effective dates, and H.10 daily USD points have weekly publication. CURRENT means supported reference age and a recent valid check, not a trading recommendation or complete country coverage. Annual reference and missing connectors remain explicit. Opening a page reads saved data only.
+
+Working acceptance:157 configured statistical series/53 datasets;51 updated,104 unchanged,2 failed,248 observations appended; repeat 157 skipped/0 observations. Old Japanese FRED `IRSTCB01JPM156N` and `JPNCPIALLMINMEI` returned no observations. Their replacement is pending; separately checked BoJ policy data remain usable.
+
+Manual Daily “Refresh Data” runs prices first, then due country series through the same macro coordinator. Final job text reports checked/failed/skipped series; skipped means cooldown, not newly downloaded data. Country-source failures retain values and produce a partial result without undoing prices. Price-provider failures still allow country checks. The UI polls progress; it does not need to remain open for the detached job to finish. Automatic price-gap recovery explicitly requests price-only scope. No country provider is fetched by GET.
+
+Daily market prices, official FX reference collectors and FF calendar are separate owners. Use their existing refresh commands; `macro:refresh` does not update them. No `macro:watch` or installed scheduler exists yet. Full plan, validation and recovery: [overview](project-overview.md#country-data-maintenance--execution-plan-2026-10-10) and [file ledger](fx-tracker-migration.md#country-data-maintenance--2026-10-10).
+
+
+## Trading exposure and World context reads — delivered2026-10-07
+
+Open `/macro` for Trading/Week, inline World context and Day/Week/Month; `/macro/world?country=FR` shows the retained France school-protest topic with three separate sources. Global JSON remains `/api/risk-signals`, with optional `decision` metadata derived from reviewed saved evidence. Country/case/event readers reuse the same pinned publication and stable occurrence IDs. `/api/news/world?country=FR&period=week&q=school` queries saved metadata only; literal search narrows matching reports before grouping. Supported periods: day/week/month/retained (45 days). Country must be in the existing registry, search at most120 characters. Invalid filters return400; database failure returns503, not an empty successful archive. No browser/API GET fetches original publisher pages or invokes AI.
+
+The World query is bounded to300 matching reports and labels truncation, unknown publication instants and mentioned countries. It is not exhaustive global news. Three protest reports share an explicit topic rule; other stories remain separate. Current `decision-news-v2` labels exposure, not buy/sell direction or historically stored classification. Daily's existing exact-time/72h/source-health/two-item limits remain; legacy evidence payloads/Positions remain immutable. The WebGL fallback preserves country links and news if the renderer fails.
+
+Use existing `news:refresh`, foreground `news:watch` and reviewed-evidence commands when collection/review is required. This delivery added no collector, scheduler, migration, model call, credentials or recovery procedure; source/publication data is unchanged. Acceptance and complete file list: project-overview.md and fx-tracker-migration.md.
+
+
+## Macro presentation refinement —2026-10-07
+
+Main news controls are only Trading/World context and Day/Week/Month. World mode reads `/api/news/world?period=<selected>` inline; standalone `/macro/world` keeps country/search archive filters. Asset/verification selectors, All Research, named descriptive headings, main coverage counters and Result coverage footer are removed. Per-item asset tags, provenance, honest stale/error/truncation notices and the dedicated coverage tool remain. Shared calendar controls use Geist Mono and match news button height. Acquisition/recovery commands and saved evidence contracts are unchanged. Latest acceptance/file accounting is in fx-tracker-migration.md.
+
+
+## Macro news button and language — migration 047
+
+Apply additive `database/migrations/047_news_refresh.sql` after a verified backup; fresh schema includes it. Macro and country pages expose Refresh news through the existing local same-origin/refresh-token guard and `FX_TRACKER_REFRESH_ENABLED=1`. The button runs the same `--rss-only` pipeline as `news:refresh`, checks due feeds and refreshes the saved reader on completion. Active jobs, one-minute UI throttle and per-source cooldown disable repeated starts. Source failures show a partial result and preserve saved evidence. CLI and UI share the pipeline advisory lock. Worker expiry, unavailable Python and interruption report failure; no GET starts collection. Prices, country statistics and FF calendar keep separate refresh owners.
+
+`news:watch` remains a foreground loop, not an installed scheduler. Opening/reloading Macro only reads stored reports. Successful checking can leave the same old Trading items visible because publication dates and reviewed asset exposure still govern selection.
+
+ENG/RU beside theme saves a one-year first-party language cookie, plus optional localStorage for cross-tab preference sync. English is the default; invalid cookies fall back to English. Selection works for the current page even when persistence is blocked. Switching does not reload forms. Interface labels/dates/numbers change; original reports, calendar names and user-authored content retain their language. Codes, saved values, APIs, trading rules and evidence are not translated or rewritten. Browser metadata/URLs retain English.
+
+Acceptance on2026-10-13: full gate115 Node/82 Python,19 market/10 news lifecycle cases, lint/types/build; final targeted locale/process/lint/types after refinements. Working button17 checked/0 failed;28 protected table histories unchanged. Final private backup70 public tables restored identically with validated constraints. Exact artifacts/file accounting: [migration ledger](fx-tracker-migration.md#manual-news-refresh-and-engru--2026-10-13).
+
+
+## Reviewed energy news pilot — 2026-10-13
+
+For a reviewed update with case claims, publish both under one pipeline lock:
+
+```bash
+npm run news:review -- data/news-energy-review-2026-10-13.json --cases data/news-energy-cases-2026-10-13.json
+```
+
+This dated batch is already installed; replay is idempotent. For new facts create a reviewed batch with cited original short wording, actual reviewer identity, explicit event date, nullable exact publisher time and supported exposure. Preserve contrary evidence. Case evidence can use canonical HTTPS article URLs instead of database-specific IDs; each URL must resolve to exactly one retained article. It does not fetch the URL. A correction appends history at current knowledge time. The combined command publishes after all stages succeed; failure retains the prior publication, though completed import stages remain stored. Use the same command to retry.
+
+The shared `data/news-energy-contract.json` validates WTI supply risk, products access, energy-truce risk and refining operations. A reviewed report/proposal can qualify only through this explicit contract; ordinary geopolitical mentions do not qualify. Nonofficial reviewed exposure is Reported, never fake corroboration. New records use shared-news-evidence-v6 / decision-news-v2 / essential-news-v1.8. Existing saved contexts stay readable.
+
+Refresh news still collects only the17 configured RSS feeds. Reuters citation and Ukraine source identities added by migration048 are not collectors. All news includes official/international/market reports. Unknown publisher instants withhold these cards from primary-only Daily selection. Source-health warnings remain independent of manual card publication. Next: stable permitted targeted collection, OFAC checks and a measured72-hour shadow; no continuous-coverage claim.

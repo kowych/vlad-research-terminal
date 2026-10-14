@@ -1,0 +1,62 @@
+[
+  {
+    "source": "uk-government-sanctions",
+    "url": "https://www.gov.uk/government/news/new-uk-sanctions-target-kremlin-war-chest-propagandists-and-torturers",
+    "publishedAt": null,
+    "eventDate": "2026-10-01",
+    "title": "UK adopts 31 Russia sanctions measures, including LNG vessels",
+    "brief": "The UK announced 31 measures covering LNG vessels and named individuals. It also extended targeted, time-limited LNG licensing for Japan and South Korea. This changes designated-vessel and licensing scope; it does not establish a total gas export ban, a physical outage or a price move.",
+    "reviewer": "Codex primary-source factual review · 2026-10-07",
+    "admission": {
+      "disposition": "essential",
+      "channel": "trade-policy",
+      "phase": "decision",
+      "reason": "New designated LNG vessels and explicit licensing exceptions change trade access; physical supply disruption and price direction are unestablished."
+    }
+  },
+  {
+    "source": "us-treasury-reviewed",
+    "url": "https://home.treasury.gov/news/press-releases/sb0643/",
+    "publishedAt": null,
+    "eventDate": "2026-10-01",
+    "title": "US adopts Iran automotive and rail sector sanctions determinations",
+    "brief": "OFAC issued determinations covering Iran’s automotive and rail sectors and designated related networks. The determinations authorize sector-based designations; the release describes blocking of designated persons’ US-linked property. This is sanctions authority and designation scope, not evidence that every sector transaction is banned or physical output has stopped.",
+    "reviewer": "Codex primary-source factual review · 2026-10-07",
+    "admission": {
+      "disposition": "essential",
+      "channel": "trade-policy",
+      "phase": "decision",
+      "reason": "Issued sectoral sanctions determinations and designations change authority and access; a universal sector ban or physical shutdown is unestablished."
+    }
+  },
+  {
+    "source": "us-treasury-reviewed",
+    "url": "https://home.treasury.gov/news/press-releases/sb0644/",
+    "publishedAt": null,
+    "eventDate": "2026-10-01",
+    "title": "US sanctions A7 network; FinCEN proposes a separate transfer restriction",
+    "brief": "OFAC designated the A7 network, which Treasury attributes to sanctions evasion involving Russia and Iran. FinCEN separately proposed prohibiting fund transfers involving its sub-agents and issued an alert. The transfer prohibition is proposed, not an effective blanket ban. The designation and proposal share a Treasury announcement, not independent corroboration.",
+    "reviewer": "Codex primary-source factual review · 2026-10-07",
+    "admission": {
+      "disposition": "watch",
+      "channel": "policy",
+      "phase": "decision",
+      "reason": "Network designation is concrete country context; the separate fund-transfer restriction remains proposed, so no effective blanket ban is inferred."
+    }
+  },
+  {
+    "source": "iaea-news",
+    "url": "https://www.iaea.org/newscenter/pressreleases/update-369-iaea-director-general-statement-on-situation-in-ukraine",
+    "publishedAt": null,
+    "eventDate": "2026-10-02",
+    "title": "IAEA reports low Zaporizhzhya diesel reserves and single off-site line",
+    "brief": "IAEA reports low backup-generator diesel reserves after an earlier prolonged loss of external electricity. It says Zaporizhzhya currently depends on one 330 kV off-site line and is considering fewer generators in automatic standby. This is nuclear-safety exposure, not a reported new grid outage or radiation release. Its report does not establish responsibility for the fuel-delivery obstruction.",
+    "reviewer": "Codex primary-source factual review · 2026-10-07",
+    "admission": {
+      "disposition": "watch",
+      "channel": "energy-safety",
+      "phase": "reported-finding",
+      "reason": "Current backup-fuel and single-line exposure warrant monitoring; the earlier off-site power loss is historical, not a new outage."
+    }
+  }
+]

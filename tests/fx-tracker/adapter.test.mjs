@@ -1,17 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import ts from 'typescript';
+import {loadModule} from './module-loader.mjs';
 
-// Native Node tests compile only the pure TypeScript modules, without Next.js/DB.
-function loadModule(relative) {
-  let code = ts.transpileModule(readFileSync(new URL(relative, import.meta.url), 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
-  if (code.includes('from "./types"')) {
-    const dependency = ts.transpileModule(readFileSync(new URL('../../lib/fx-tracker/types.ts', import.meta.url), 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
-    code = code.replaceAll('from "./types"', `from "data:text/javascript;base64,${Buffer.from(dependency).toString('base64')}"`);
-  }
-  return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
-}
 const { parseLegacyAssignment, parseSidecar, normaliseBars, sourceRecords, mergeRecords, buildSnapshot, expectedClosedDate, warsawDate } = await loadModule('../../lib/fx-tracker/core.ts');
 const { refreshAllowed } = await loadModule('../../lib/fx-tracker/refresh-access.ts');
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/input.json', import.meta.url), 'utf8'));

@@ -1,10 +1,15 @@
 "use client";
+import I18nText from "@/components/I18nText";
+
 
 import { useEffect, useState } from "react";
+import {useLanguage} from './LanguageProvider';
 
 const timeZone = "Europe/Warsaw";
 
 export default function LiveClock() {
+ const {t}=useLanguage();
+  const {locale}=useLanguage();
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -20,14 +25,14 @@ export default function LiveClock() {
 
   if (!now) {
     return (
-      <div className="hidden sm:block text-right font-mono text-xs tracking-wider text-zinc-400" aria-label="Local time loading">
-        <div>—</div>
-        <div className="text-zinc-600">—</div>
+      <div className="hidden sm:block text-right font-mono text-xs tracking-wider text-zinc-400" aria-label={t("Local time loading")}>
+        <div><I18nText>{"—"}</I18nText></div>
+        <div className="text-zinc-600"><I18nText>{"—"}</I18nText></div>
       </div>
     );
   }
 
-  const date = now.toLocaleDateString("en-GB", {
+  const date = now.toLocaleDateString(locale==='ru'?'ru-RU':"en-GB", {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -47,8 +52,8 @@ export default function LiveClock() {
 
   return (
     <div className="hidden sm:block text-right font-mono text-xs tracking-wider text-zinc-400">
-      <div>{date}</div>
-      <div className="text-zinc-600">{time} {zone}</div>
+      <div><I18nText>{date}</I18nText></div>
+      <div className="text-zinc-600"><I18nText>{time}</I18nText> <I18nText>{zone}</I18nText></div>
     </div>
   );
 }

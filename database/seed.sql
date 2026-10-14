@@ -58,10 +58,23 @@ insert into sources (slug, name, tier, source_type, base_url, license_note) valu
   ('gdelt', 'GDELT', 4, 'news', 'https://www.gdeltproject.org/', 'Discovery only; preserve original publisher URL')
 on conflict (slug) do update set name = excluded.name, tier = excluded.tier, source_type = excluded.source_type, base_url = excluded.base_url, license_note = excluded.license_note;
 
-insert into news_feeds (source_id, name, feed_url, content_policy)
-select sources.id, feeds.name, feeds.feed_url, 'metadata_only'
+insert into news_feeds (source_id, name, feed_url, content_policy, country_scope, topics, language_code)
+select sources.id, feeds.name, feeds.feed_url, 'metadata_only',
+ case sources.slug
+ when 'federal-reserve-board' then array['US']
+ when 'ecb-communications' then array['DE','FR','IT','ES']
+ when 'bank-of-canada-communications' then array['CA']
+ when 'reserve-bank-australia-communications' then array['AU']
+ when 'iaea-news' then array['IR','RU','UA']
+ when 'eu-council-communications' then array['DE','FR','IT','ES','RU','UA','IR']
+ when 'us-eia-energy' then array['US','IR','RU']
+ when 'bbc-news-local' then array['US','GB','RU','UA','IR','CN','JP','CA','AU']
+ else array[]::text[] end,
+ case when sources.slug in ('federal-reserve-board','ecb-communications','bank-of-canada-communications','reserve-bank-australia-communications') then array['monetary-policy']
+ when sources.slug='iaea-news' then array['nuclear-safety'] when sources.slug='eu-council-communications' then array['policy','sanctions']
+ when sources.slug='us-eia-energy' then array['energy'] else array['editorial-discovery'] end, 'en'
 from sources join (values
-  ('federal-reserve-board', 'Federal Reserve Board · All Press Releases', 'https://www.federalreserve.gov/feeds/press_all.xml'),
+  ('federal-reserve-board', 'Federal Reserve · Monetary Policy', 'https://www.federalreserve.gov/feeds/press_monetary.xml'),
   ('ecb-communications', 'ECB · Press Releases', 'https://www.ecb.europa.eu/rss/press.html'),
   ('ecb-communications', 'ECB · Statistical Press Releases', 'https://www.ecb.europa.eu/rss/statpress.html')
   ,('bank-of-canada-communications', 'Bank of Canada · Press Releases', 'https://www.bankofcanada.ca/content_type/press-releases/feed/')

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import LanguageProvider from '@/components/LanguageProvider';
+import {cookies} from 'next/headers';
+import {LANGUAGE_COOKIE,language} from '@/lib/i18n';
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,10 +22,11 @@ export const metadata: Metadata = {
   description: "Independent macroeconomic, market and quantitative research.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const locale=language((await cookies()).get(LANGUAGE_COOKIE)?.value);
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full bg-[#0a0a0a] text-zinc-100"><Navbar /><main>{children}</main><Footer /></body>
+    <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="min-h-full bg-[#0a0a0a] text-zinc-100"><LanguageProvider initial={locale}><Navbar /><main>{children}</main><Footer /></LanguageProvider></body>
     </html>
   );
 }

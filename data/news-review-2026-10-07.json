@@ -1,0 +1,144 @@
+[
+  {
+    "source": "us-bls-releases",
+    "url": "https://www.bls.gov/news.release/archives/empsit_10022026.htm",
+    "publishedAt": "2026-10-02T12:30:00Z",
+    "title": "US September employment: payrolls +29,000; unemployment 4.2%",
+    "brief": "BLS reports September payroll growth of 29,000 and unemployment of 4.2%, up from 4.1% in August. July and August payrolls were revised down by a combined 60,000.",
+    "reviewer": "Codex · primary-source review 2026-10-07",
+    "release": {
+      "currency": "USD",
+      "kind": "employment",
+      "period": "2026-09",
+      "releaseDate": "2026-10-02"
+    }
+  },
+  {
+    "source": "eurostat-releases",
+    "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-02102026-ap",
+    "publishedAt": null,
+    "title": "Euro-area September flash inflation rises to 3.8%",
+    "brief": "Eurostat estimates September annual HICP at 3.8%, up from 3.2% in August. The measure excluding energy, food, alcohol and tobacco rises to 2.5% from 2.4%. These are flash estimates.",
+    "reviewer": "Codex · primary-source review 2026-10-07",
+    "release": {
+      "currency": "EUR",
+      "kind": "inflation",
+      "period": "2026-09",
+      "releaseDate": "2026-10-02"
+    }
+  },
+  {
+    "source": "ism-releases",
+    "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/september/",
+    "publishedAt": null,
+    "title": "US September ISM manufacturing: PMI 54.5; prices 77.9",
+    "brief": "ISM reports September Manufacturing PMI of 54.5, down from 54.6. The Prices diffusion index rises to 77.9 from 71.1.",
+    "reviewer": "Codex · primary-source review 2026-10-07",
+    "release": {
+      "currency": "USD",
+      "kind": "manufacturing-pmi",
+      "period": "2026-09",
+      "releaseDate": "2026-10-01"
+    }
+  },
+  {
+    "source": "ism-releases",
+    "url": "https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/september/",
+    "publishedAt": null,
+    "title": "US September ISM services: PMI 54.9; prices 74.0",
+    "brief": "ISM reports September Services PMI of 54.9, down from 55.4. The Prices diffusion index rises to 74.0 from 72.6; Business Activity falls to 56.5 from 61.7.",
+    "reviewer": "Codex · primary-source review 2026-10-07",
+    "release": {
+      "currency": "USD",
+      "kind": "services-pmi",
+      "period": "2026-09",
+      "releaseDate": "2026-10-05"
+    }
+  },
+  {
+    "source": "bank-of-japan-communications",
+    "url": "https://www.boj.or.jp/en/statistics/tk/gaiyo/2026/tka2609.pdf",
+    "publishedAt": "2026-09-30T23:50:00Z",
+    "title": "Japan September Tankan: large manufacturers DI 24",
+    "brief": "The Bank of Japan reports large-manufacturer business conditions DI of 24 in September, up from 22 in June. The survey projects a forward DI of 17.",
+    "reviewer": "Codex · primary-source review 2026-10-07",
+    "release": {
+      "currency": "JPY",
+      "kind": "tankan",
+      "period": "2026-Q3",
+      "releaseDate": "2026-10-01"
+    }
+  },
+  {
+    "source": "eu-council-communications",
+    "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/10/02/g7-leaders-statement-on-global-energy-security-and-market-stability/",
+    "publishedAt": null,
+    "title": "G7 agrees release of 100 million barrels of oil and diesel",
+    "brief": "The G7 announces a 100-million-barrel oil and diesel reserve release over four months, with diesel front-loaded, and a mutual commitment to refrain from energy export bans.",
+    "reviewer": "Codex · primary-source review 2026-10-07",
+    "eventDate": "2026-10-02"
+  },
+  {
+    "source": "opec-releases",
+    "url": "https://opec.org/pr-detail/616-4-october-2026.html",
+    "publishedAt": null,
+    "title": "OPEC participants maintain November production baseline",
+    "brief": "Seven OPEC+ participants maintain the September required production level for November. The announced baseline is unchanged.",
+    "reviewer": "Codex · primary-source review 2026-10-07",
+    "eventDate": "2026-10-04"
+  },
+  {
+    "source": "us-eia-energy",
+    "url": "https://www.eia.gov/pressroom/releases/press593.php",
+    "publishedAt": null,
+    "title": "EIA raises Q4 Brent forecast to $105/b",
+    "brief": "EIA raises its fourth-quarter Brent forecast to $105/b, $14/b higher than its previous monthly forecast, alongside projected inventory draws.",
+    "reviewer": "Codex · primary-source review 2026-10-07",
+    "eventDate": "2026-10-06"
+  },
+  {
+    "source": "reviewed-market-report",
+    "url": "https://www.aol.com/articles/bonds-teeter-us-treasuries-worst-060015000.html",
+    "publishedAt": "2026-10-01T16:15:00Z",
+    "title": "Global bond selloff and French financing stress",
+    "brief": "Reuters reports a global bond selloff and French financing pressure. The US 10-year yield reaches 5.34% intraday before retreating to 5.26%.",
+    "reviewer": "Codex · original-report review 2026-10-07"
+  },
+  {
+    "source": "bbc-news-local",
+    "url": "https://www.bbc.co.uk/news/articles/cm2d6gg0642yo?at_medium=RSS&at_campaign=rss",
+    "publishedAt": null,
+    "title": "US jobs market sees sharp slowdown ahead of midterm elections",
+    "brief": "BBC reports a sharp slowdown in the US September jobs report. The same release is retained with primary BLS evidence.",
+    "reviewer": "Codex · BBC/BLS event-identity review 2026-10-07",
+    "release": {
+      "currency": "USD",
+      "kind": "employment",
+      "period": "2026-09",
+      "releaseDate": "2026-10-02"
+    }
+  },
+  {
+    "source": "bbc-news-local",
+    "url": "https://www.bbc.co.uk/news/articles/ck87zg8jnwngo?at_medium=RSS&at_campaign=rss",
+    "publishedAt": null,
+    "title": "G7 to release millions of barrels of oil and diesel after Trump threat",
+    "brief": "BBC reports the G7 oil and diesel reserve-release announcement following export-ban pressure.",
+    "reviewer": "Codex · BBC/G7 event-identity review 2026-10-07",
+    "eventDate": "2026-10-02"
+  },
+  {
+    "source": "bank-of-japan-communications",
+    "url": "https://www.boj.or.jp/en/statistics/tk/tankan09a.htm",
+    "publishedAt": null,
+    "title": "Japan September Tankan: large manufacturers DI 24",
+    "brief": "The Bank of Japan reports large-manufacturer business conditions DI of 24 in September, up from 22 in June. The survey projects a forward DI of 17.",
+    "reviewer": "Codex · BoJ landing/PDF identity review 2026-10-07",
+    "release": {
+      "currency": "JPY",
+      "kind": "tankan",
+      "period": "2026-Q3",
+      "releaseDate": "2026-10-01"
+    }
+  }
+]

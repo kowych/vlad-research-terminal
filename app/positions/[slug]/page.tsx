@@ -1,59 +1,35 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import PageHeader from "@/components/PageHeader";
-import TradeCanvasDisclosure from "@/components/TradeCanvasDisclosure";
-import { positions } from "@/lib/content";
 
-type PositionPageProps = { params: Promise<{ slug: string }> };
-
-export function generateStaticParams() {
-  return positions.map(({ slug }) => ({ slug }));
+import I18nText from "@/components/I18nText";
+import NewsReasons from '@/components/NewsReasons';
+import {MacroAssessmentLinks} from '@/components/MacroAssessment';
+import CalendarReasons from '@/components/CalendarReasons';
+import Image from 'next/image';
+import type {SavedInstrumentContext} from '@/lib/market/context-contract';
+import OwnerAccess from '@/components/OwnerAccess';
+import {isOwner} from '@/lib/positions/owner.server';
+import Link from 'next/link';
+import {notFound} from 'next/navigation';
+import {readDashboard,currentContext} from '@/lib/positions/repository.server';
+import {positionsEnabled} from '@/lib/positions/access.server';
+import PositionEditor from '@/components/PositionEditor';
+import PositionActions from '@/components/PositionActions';
+import TradeCanvasDisclosure from '@/components/TradeCanvasDisclosure';
+import styles from '@/components/Positions.module.css';
+export const dynamic='force-dynamic';export const metadata={title:'Instrument dashboard'};
+const date=(value:string)=>new Date(value).toLocaleString('en-GB',{timeZone:'Europe/Warsaw',dateStyle:'medium',timeStyle:'short'});
+function Context({value}:{value:SavedInstrumentContext}) {
+ return <>{value.contextVersion&&<p><Link href={`/instruments/${value.instrumentId}?context=${value.contextVersion.id}`}><I18nText>{"Open retained context →"}</I18nText></Link></p>}<p><I18nText>{value.contextVersion?'Context as of':'Captured'}</I18nText> <I18nText>{date(value.contextVersion?.asOf??value.capturedAt)}</I18nText><I18nText>{" Warsaw"}</I18nText></p><p><I18nText>{value.card?`${value.card.latest.c} · ${value.card.state} · ${value.card.verdict.split('\n')[0]}`:'Technical assessment unavailable'}</I18nText></p><p><I18nText>{"Data: "}</I18nText><I18nText>{value.market?.status??(value.instrumentId==='dxy'?'derived':'missing')}</I18nText></p><MacroAssessmentLinks versions={value.macroVersions}/><NewsReasons evidence={value.newsReasons} calendarIds={value.calendarReasons?.items.map(e=>e.occurrenceId)}/><CalendarReasons news={value.newsReasons} evidence={value.calendarReasons} asOf={value.contextVersion?.asOf??value.capturedAt}/><details><summary><I18nText>{"Calendar evidence · "}</I18nText><I18nText>{value.calendar.length}</I18nText></summary>{value.calendar.map(e=><p key={e.revisionId}><Link href={`/calendar/${e.occurrenceId}?asOf=${encodeURIComponent(value.contextVersion?.asOf??value.capturedAt)}`}><I18nText>{e.currency}</I18nText><I18nText>{" · "}</I18nText><I18nText>{e.title}</I18nText></Link><I18nText>{" · "}</I18nText><I18nText>{e.actual??'Pending'}</I18nText></p>)}</details><p className={styles.muted}><I18nText>{value.newsReasons?'News evidence is retained; no price direction inferred.':'This older capture has no pinned news assessment.'}</I18nText><I18nText>{value.calendarTruncated?' Calendar coverage is truncated.':''}</I18nText></p></>;
 }
-
-export async function generateMetadata({ params }: PositionPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const position = positions.find((item) => item.slug === slug);
-  return { title: position ? `${position.instrument} · ${position.openedAt}` : "Position" };
-}
-
-export default async function PositionPage({ params }: PositionPageProps) {
-  const { slug } = await params;
-  const position = positions.find((item) => item.slug === slug);
-  if (!position) notFound();
-
-  return <article className="page-shell trade-case-page">
-    <Link href="/positions" className="back-link">← POSITION BOOK</Link>
-    <PageHeader number="03 / 01" eyebrow={`TRADE CASE · ${position.openedAt}`} title={position.instrument} description="A working public record. Performance is intentionally not published." />
-
-    <section className="trade-facts" aria-label="Trade facts">
-      <div><p>OPENED</p><strong>{position.openedAt}</strong></div>
-      <div><p>DIRECTION</p><strong>{position.direction}</strong></div>
-      <div><p>HORIZON</p><strong>{position.horizon}</strong></div>
-      <div><p>RISK</p><strong>{position.risk}</strong></div>
-      <div><p>STATUS</p><strong>{position.status}</strong></div>
-    </section>
-
-    <div className="trade-detail-grid">
-      <section className="trade-detail-section">
-        <p className="article-label">DESCRIPTION</p>
-        <p className="article-copy">{position.description}</p>
-      </section>
-      <section className="trade-detail-section">
-        <p className="article-label">TRADE THESIS</p>
-        <p className="article-copy">{position.thesis}</p>
-      </section>
-      <section className="trade-detail-section">
-        <p className="article-label">INVALIDATION</p>
-        <p className="article-copy">{position.invalidation}</p>
-      </section>
-    </div>
-
-    {position.dashboard && <TradeCanvasDisclosure src={position.dashboard.canvasSrc} width={position.dashboard.width} height={position.dashboard.height} label={position.dashboard.label} />}
-
-    <section className="trade-follow-ups">
-      <div className="section-label"><span>FOLLOW-UPS</span><h2>TRADE JOURNAL</h2></div>
-      {position.followUps.length ? <ol>{position.followUps.map((followUp) => <li key={`${followUp.date}-${followUp.title}`}><p>{followUp.date}</p><div><h3>{followUp.title}</h3><span>{followUp.note}</span></div></li>)}</ol> : <p className="trade-empty">NO FOLLOW-UPS YET.</p>}
-    </section>
-  </article>;
+export default async function Detail({params}:{params:Promise<{slug:string}>}) {
+ const owner=await isOwner(),editable=await positionsEnabled();const {slug}=await params;let data;try{data=await readDashboard(slug);}catch{return <section className="page-shell"><h1><I18nText>{"Dashboard unavailable"}</I18nText></h1><p><I18nText>{"Saved records are retained. Check the connection."}</I18nText></p><Link href="/positions"><I18nText>{"Positions"}</I18nText></Link></section>;}
+ if(!data)notFound();const {dashboard:d}=data;let live=null;try{live=d.instrument_slug?await currentContext(d.instrument_slug):null;}catch{/* Saved analysis remains usable without live feeds. */}
+ return <article className="page-shell"><div className={styles.header}><Link href="/positions"><I18nText>{"← Positions"}</I18nText></Link><OwnerAccess owner={owner} returnTo={`/positions/${slug}`}/></div><p className={styles.muted}><I18nText>{d.instrument_label}</I18nText><I18nText>{" · "}</I18nText><I18nText>{d.status.toUpperCase()}</I18nText></p><h1>{d.content.title}</h1><p className={styles.muted}><I18nText>{d.content.direction||'Direction undecided'}</I18nText><I18nText>{d.content.entryPrice?` · Entry ${d.content.entryPrice}`:''}</I18nText><I18nText>{" · Risk "}</I18nText><I18nText>{d.content.risk||'not specified'}</I18nText></p>
+ {editable&&<PositionEditor instrumentId={d.instrument_slug??''} instrumentLabel={d.instrument_label} initial={d.content} slug={d.slug} version={d.version} status={d.status} enabled={true}/>}
+ {(['description','notes'] as const).map(key=><section key={key} className={styles.section}><h2><I18nText>{key}</I18nText></h2><p className={styles.copy}><I18nText>{d.content[key]||'Not added yet'}</I18nText></p></section>)}
+ {d.content.legacyCanvas&&<TradeCanvasDisclosure {...d.content.legacyCanvas}/>}
+ <section className={styles.section}><h2><I18nText>{"Attachments"}</I18nText></h2>{!data.attachments.length&&<p className={styles.muted}><I18nText>{"No attachments yet."}</I18nText></p>}{data.attachments.map(a=><details key={a.id}><summary><I18nText>{a.filename}</I18nText></summary><a href={`/api/position-files/${a.id}?download=1`}><I18nText>{"Download original"}</I18nText></a>{a.mime_type.startsWith('image/')&&<div><Image unoptimized width={1200} height={800} className={styles.preview} src={`/api/position-files/${a.id}`} alt={a.filename}/></div>}</details>)}</section>
+ <section className={styles.section}><h2><I18nText>{"Follow-ups"}</I18nText></h2>{!data.followUps.length&&<p className={styles.muted}><I18nText>{"No follow-ups yet."}</I18nText></p>}{data.followUps.map(f=><article key={f.id}><p className={styles.muted}><I18nText>{date(f.created_at)}</I18nText><I18nText>{" Warsaw"}</I18nText></p><strong><I18nText>{f.title}</I18nText></strong><p className={styles.copy}><I18nText>{f.note}</I18nText></p></article>)}</section>
+ {live&&data.snapshots[0]&&<section className={styles.section}><h2><I18nText>{"Saved versus current"}</I18nText></h2><p><I18nText>{data.snapshots[0].payload.card?.latest.c??'Unavailable'}</I18nText><I18nText>{" → "}</I18nText><I18nText>{live.card?.latest.c??'Unavailable'}</I18nText><I18nText>{" · "}</I18nText><I18nText>{data.snapshots[0].payload.card?.state??'Unknown'}</I18nText><I18nText>{" → "}</I18nText><I18nText>{live.card?.state??'Unknown'}</I18nText></p><p className={styles.muted}><I18nText>{"Saved position and evidence remain unchanged."}</I18nText></p></section>}<section className={styles.contextGrid}><div className={styles.section}><h2><I18nText>{"Saved context"}</I18nText></h2>{!data.snapshots.length&&<p className={styles.muted}><I18nText>{"No saved market context."}</I18nText></p>}{data.snapshots.map((s,i)=><details className={styles.snapshot} key={s.id} open={i===0}><summary><I18nText>{date(s.captured_at)}</I18nText><I18nText>{" Warsaw"}</I18nText></summary><Context value={s.payload}/></details>)}</div><div className={styles.section}><h2><I18nText>{"Live context"}</I18nText></h2>{live?<Context value={live}/>:<p><I18nText>{d.instrument_slug?'Live data unavailable. Saved snapshots remain intact.':'Automatic market context is not available for this instrument.'}</I18nText></p>}</div></section>
+ {editable&&<PositionActions slug={d.slug} version={d.version} enabled={true} contextAvailable={!!d.instrument_slug}/>}
+ <details className={styles.section}><summary><I18nText>{"Dashboard history · "}</I18nText><I18nText>{data.revisions.length}</I18nText></summary>{data.revisions.map(v=><article key={v.version} className={styles.snapshot}><p><I18nText>{"Version "}</I18nText><I18nText>{v.version}</I18nText><I18nText>{" · "}</I18nText><I18nText>{v.action}</I18nText><I18nText>{" · "}</I18nText><I18nText>{v.status}</I18nText><I18nText>{" · "}</I18nText><I18nText>{date(v.created_at)}</I18nText></p><strong>{v.content.title}</strong><p className={styles.copy}>{v.content.description||'No description at this version'}</p></article>)}</details></article>;
 }

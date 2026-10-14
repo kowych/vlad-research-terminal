@@ -1,0 +1,940 @@
+{
+  "version": "ff-results-major-v2",
+  "reviewedAt": "2026-10-06",
+  "sources": [
+    "https://www.forexfactory.com/calendar?month=last",
+    "https://www.forexfactory.com/calendar?week=this"
+  ],
+  "limitations": [
+    "Exact currency/title matches only; changes require review.",
+    "Single numeric %, K, M or index values only; speeches, votes, auctions, inequalities, ranges and B/T formats remain schedule-only.",
+    "Masked or leaked times and future timestamps cannot establish reported results.",
+    "Comparison also requires a matching saved pre-schedule forecast and reviewed reporting period."
+  ],
+  "entries": [
+    {
+      "currency": "USD",
+      "title": "CPI m/m",
+      "unit": "percent",
+      "measure": "CPI m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "CPI y/y",
+      "unit": "percent",
+      "measure": "CPI y/y",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Core CPI m/m",
+      "unit": "percent",
+      "measure": "Core CPI m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Core CPI y/y",
+      "unit": "percent",
+      "measure": "Core CPI y/y",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Core PCE Price Index m/m",
+      "unit": "percent",
+      "measure": "Core PCE Price Index m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "PCE Price Index m/m",
+      "unit": "percent",
+      "measure": "PCE Price Index m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Average Hourly Earnings m/m",
+      "unit": "percent",
+      "measure": "Average Hourly Earnings m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Unemployment Rate",
+      "unit": "percent",
+      "measure": "Unemployment Rate",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Federal Funds Rate",
+      "unit": "percent",
+      "measure": "Federal Funds Rate",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Advance GDP q/q",
+      "unit": "percent",
+      "measure": "Advance GDP q/q",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Prelim GDP q/q",
+      "unit": "percent",
+      "measure": "Prelim GDP q/q",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Final GDP q/q",
+      "unit": "percent",
+      "measure": "Final GDP q/q",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Retail Sales m/m",
+      "unit": "percent",
+      "measure": "Retail Sales m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Core Retail Sales m/m",
+      "unit": "percent",
+      "measure": "Core Retail Sales m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Personal Income m/m",
+      "unit": "percent",
+      "measure": "Personal Income m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Personal Spending m/m",
+      "unit": "percent",
+      "measure": "Personal Spending m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "PPI m/m",
+      "unit": "percent",
+      "measure": "PPI m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Core PPI m/m",
+      "unit": "percent",
+      "measure": "Core PPI m/m",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Non-Farm Employment Change",
+      "unit": "thousands",
+      "measure": "Non-Farm Employment Change",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "ADP Non-Farm Employment Change",
+      "unit": "thousands",
+      "measure": "ADP Non-Farm Employment Change",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Unemployment Claims",
+      "unit": "thousands",
+      "measure": "Unemployment Claims",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "JOLTS Job Openings",
+      "unit": "millions",
+      "measure": "Job openings level",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "ISM Manufacturing PMI",
+      "unit": "index",
+      "measure": "ISM Manufacturing PMI",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "ISM Services PMI",
+      "unit": "index",
+      "measure": "ISM Services PMI",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Final Manufacturing PMI",
+      "unit": "index",
+      "measure": "Final Manufacturing PMI",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Final Services PMI",
+      "unit": "index",
+      "measure": "Final Services PMI",
+      "region": "United States"
+    },
+    {
+      "currency": "USD",
+      "title": "Prelim UoM Consumer Sentiment",
+      "unit": "index",
+      "measure": "Prelim UoM Consumer Sentiment",
+      "region": "United States"
+    },
+    {
+      "currency": "EUR",
+      "title": "Core CPI Flash Estimate y/y",
+      "unit": "percent",
+      "measure": "Core CPI Flash Estimate y/y",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "CPI Flash Estimate y/y",
+      "unit": "percent",
+      "measure": "CPI Flash Estimate y/y",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "Final Core CPI y/y",
+      "unit": "percent",
+      "measure": "Final Core CPI y/y",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "Final CPI y/y",
+      "unit": "percent",
+      "measure": "Final CPI y/y",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "PPI m/m",
+      "unit": "percent",
+      "measure": "PPI m/m",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "Retail Sales m/m",
+      "unit": "percent",
+      "measure": "Retail Sales m/m",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "Unemployment Rate",
+      "unit": "percent",
+      "measure": "Unemployment Rate",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "Revised GDP q/q",
+      "unit": "percent",
+      "measure": "Revised GDP q/q",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "Final Employment Change q/q",
+      "unit": "percent",
+      "measure": "Final Employment Change q/q",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "Main Refinancing Rate",
+      "unit": "percent",
+      "measure": "Main Refinancing Rate",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "Final Services PMI",
+      "unit": "index",
+      "measure": "Final Services PMI",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "ZEW Economic Sentiment",
+      "unit": "index",
+      "measure": "ZEW Economic Sentiment",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "Consumer Confidence",
+      "unit": "index",
+      "measure": "Consumer Confidence",
+      "region": "Euro area"
+    },
+    {
+      "currency": "EUR",
+      "title": "German Final CPI m/m",
+      "unit": "percent",
+      "measure": "German Final CPI m/m",
+      "region": "Germany"
+    },
+    {
+      "currency": "EUR",
+      "title": "German Prelim CPI m/m",
+      "unit": "percent",
+      "measure": "German Prelim CPI m/m",
+      "region": "Germany"
+    },
+    {
+      "currency": "EUR",
+      "title": "German PPI m/m",
+      "unit": "percent",
+      "measure": "German PPI m/m",
+      "region": "Germany"
+    },
+    {
+      "currency": "EUR",
+      "title": "German Factory Orders m/m",
+      "unit": "percent",
+      "measure": "German Factory Orders m/m",
+      "region": "Germany"
+    },
+    {
+      "currency": "EUR",
+      "title": "German Final Services PMI",
+      "unit": "index",
+      "measure": "German Final Services PMI",
+      "region": "Germany"
+    },
+    {
+      "currency": "EUR",
+      "title": "German ZEW Economic Sentiment",
+      "unit": "index",
+      "measure": "German ZEW Economic Sentiment",
+      "region": "Germany"
+    },
+    {
+      "currency": "EUR",
+      "title": "German ifo Business Climate",
+      "unit": "index",
+      "measure": "German ifo Business Climate",
+      "region": "Germany"
+    },
+    {
+      "currency": "EUR",
+      "title": "German Unemployment Change",
+      "unit": "thousands",
+      "measure": "German Unemployment Change",
+      "region": "Germany"
+    },
+    {
+      "currency": "EUR",
+      "title": "French Final CPI m/m",
+      "unit": "percent",
+      "measure": "French Final CPI m/m",
+      "region": "France"
+    },
+    {
+      "currency": "EUR",
+      "title": "French Prelim CPI m/m",
+      "unit": "percent",
+      "measure": "French Prelim CPI m/m",
+      "region": "France"
+    },
+    {
+      "currency": "EUR",
+      "title": "French Industrial Production m/m",
+      "unit": "percent",
+      "measure": "French Industrial Production m/m",
+      "region": "France"
+    },
+    {
+      "currency": "EUR",
+      "title": "French Consumer Spending m/m",
+      "unit": "percent",
+      "measure": "French Consumer Spending m/m",
+      "region": "France"
+    },
+    {
+      "currency": "EUR",
+      "title": "French Final Services PMI",
+      "unit": "index",
+      "measure": "French Final Services PMI",
+      "region": "France"
+    },
+    {
+      "currency": "EUR",
+      "title": "Italian Prelim CPI m/m",
+      "unit": "percent",
+      "measure": "Italian Prelim CPI m/m",
+      "region": "Italy"
+    },
+    {
+      "currency": "EUR",
+      "title": "Italian Quarterly Unemployment Rate",
+      "unit": "percent",
+      "measure": "Italian Quarterly Unemployment Rate",
+      "region": "Italy"
+    },
+    {
+      "currency": "EUR",
+      "title": "Italian Industrial Production m/m",
+      "unit": "percent",
+      "measure": "Italian Industrial Production m/m",
+      "region": "Italy"
+    },
+    {
+      "currency": "EUR",
+      "title": "Italian Services PMI",
+      "unit": "index",
+      "measure": "Italian Services PMI",
+      "region": "Italy"
+    },
+    {
+      "currency": "EUR",
+      "title": "Spanish Services PMI",
+      "unit": "index",
+      "measure": "Spanish Services PMI",
+      "region": "Spain"
+    },
+    {
+      "currency": "EUR",
+      "title": "Spanish Unemployment Change",
+      "unit": "thousands",
+      "measure": "Spanish Unemployment Change",
+      "region": "Spain"
+    },
+    {
+      "currency": "GBP",
+      "title": "CPI y/y",
+      "unit": "percent",
+      "measure": "CPI y/y",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "GBP",
+      "title": "Core CPI y/y",
+      "unit": "percent",
+      "measure": "Core CPI y/y",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "GBP",
+      "title": "PPI Input m/m",
+      "unit": "percent",
+      "measure": "PPI Input m/m",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "GBP",
+      "title": "GDP m/m",
+      "unit": "percent",
+      "measure": "GDP m/m",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "GBP",
+      "title": "Official Bank Rate",
+      "unit": "percent",
+      "measure": "Official Bank Rate",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "GBP",
+      "title": "RICS House Price Balance",
+      "unit": "percent",
+      "measure": "RICS House Price Balance",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "GBP",
+      "title": "Consumer Inflation Expectations",
+      "unit": "percent",
+      "measure": "Consumer Inflation Expectations",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "GBP",
+      "title": "BRC Retail Sales Monitor y/y",
+      "unit": "percent",
+      "measure": "BRC Retail Sales Monitor y/y",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "GBP",
+      "title": "Final Services PMI",
+      "unit": "index",
+      "measure": "Final Services PMI",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "GBP",
+      "title": "Construction PMI",
+      "unit": "index",
+      "measure": "Construction PMI",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "GBP",
+      "title": "CBI Industrial Order Expectations",
+      "unit": "index",
+      "measure": "CBI Industrial Order Expectations",
+      "region": "United Kingdom"
+    },
+    {
+      "currency": "JPY",
+      "title": "National Core CPI y/y",
+      "unit": "percent",
+      "measure": "National Core CPI y/y",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "Average Cash Earnings y/y",
+      "unit": "percent",
+      "measure": "Average Cash Earnings y/y",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "Household Spending y/y",
+      "unit": "percent",
+      "measure": "Household Spending y/y",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "PPI y/y",
+      "unit": "percent",
+      "measure": "PPI y/y",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "Revised Industrial Production m/m",
+      "unit": "percent",
+      "measure": "Revised Industrial Production m/m",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "Bank Lending y/y",
+      "unit": "percent",
+      "measure": "Bank Lending y/y",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "M2 Money Stock y/y",
+      "unit": "percent",
+      "measure": "M2 Money Stock y/y",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "Leading Indicators",
+      "unit": "percent",
+      "measure": "Leading Indicators",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "Consumer Confidence",
+      "unit": "index",
+      "measure": "Consumer Confidence",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "Economy Watchers Sentiment",
+      "unit": "index",
+      "measure": "Economy Watchers Sentiment",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "BSI Manufacturing Index",
+      "unit": "index",
+      "measure": "BSI Manufacturing Index",
+      "region": "Japan"
+    },
+    {
+      "currency": "JPY",
+      "title": "Flash Manufacturing PMI",
+      "unit": "index",
+      "measure": "Flash Manufacturing PMI",
+      "region": "Japan"
+    },
+    {
+      "currency": "CHF",
+      "title": "CPI m/m",
+      "unit": "percent",
+      "measure": "CPI m/m",
+      "region": "Switzerland"
+    },
+    {
+      "currency": "CHF",
+      "title": "PPI m/m",
+      "unit": "percent",
+      "measure": "PPI m/m",
+      "region": "Switzerland"
+    },
+    {
+      "currency": "CHF",
+      "title": "Unemployment Rate",
+      "unit": "percent",
+      "measure": "Unemployment Rate",
+      "region": "Switzerland"
+    },
+    {
+      "currency": "CHF",
+      "title": "GDP q/q",
+      "unit": "percent",
+      "measure": "GDP q/q",
+      "region": "Switzerland"
+    },
+    {
+      "currency": "CHF",
+      "title": "SNB Policy Rate",
+      "unit": "percent",
+      "measure": "SNB Policy Rate",
+      "region": "Switzerland"
+    },
+    {
+      "currency": "CHF",
+      "title": "SECO Consumer Climate",
+      "unit": "index",
+      "measure": "SECO Consumer Climate",
+      "region": "Switzerland"
+    },
+    {
+      "currency": "CHF",
+      "title": "KOF Economic Barometer",
+      "unit": "index",
+      "measure": "KOF Economic Barometer",
+      "region": "Switzerland"
+    },
+    {
+      "currency": "CHF",
+      "title": "UBS Economic Expectations",
+      "unit": "index",
+      "measure": "UBS Economic Expectations",
+      "region": "Switzerland"
+    },
+    {
+      "currency": "CAD",
+      "title": "CPI m/m",
+      "unit": "percent",
+      "measure": "CPI m/m",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Core CPI m/m",
+      "unit": "percent",
+      "measure": "Core CPI m/m",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Median CPI y/y",
+      "unit": "percent",
+      "measure": "Median CPI y/y",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Trimmed CPI y/y",
+      "unit": "percent",
+      "measure": "Trimmed CPI y/y",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Common CPI y/y",
+      "unit": "percent",
+      "measure": "Common CPI y/y",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Unemployment Rate",
+      "unit": "percent",
+      "measure": "Unemployment Rate",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Overnight Rate",
+      "unit": "percent",
+      "measure": "Overnight Rate",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Manufacturing Sales m/m",
+      "unit": "percent",
+      "measure": "Manufacturing Sales m/m",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Wholesale Sales m/m",
+      "unit": "percent",
+      "measure": "Wholesale Sales m/m",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Labor Productivity q/q",
+      "unit": "percent",
+      "measure": "Labor Productivity q/q",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "IPPI m/m",
+      "unit": "percent",
+      "measure": "IPPI m/m",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "NHPI m/m",
+      "unit": "percent",
+      "measure": "NHPI m/m",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "RMPI m/m",
+      "unit": "percent",
+      "measure": "RMPI m/m",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Employment Change",
+      "unit": "thousands",
+      "measure": "Employment Change",
+      "region": "Canada"
+    },
+    {
+      "currency": "CAD",
+      "title": "Ivey PMI",
+      "unit": "index",
+      "measure": "Ivey PMI",
+      "region": "Canada"
+    },
+    {
+      "currency": "AUD",
+      "title": "CPI m/m",
+      "unit": "percent",
+      "measure": "CPI m/m",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "CPI y/y",
+      "unit": "percent",
+      "measure": "CPI y/y",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "Trimmed Mean CPI m/m",
+      "unit": "percent",
+      "measure": "Trimmed Mean CPI m/m",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "GDP q/q",
+      "unit": "percent",
+      "measure": "GDP q/q",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "Cash Rate",
+      "unit": "percent",
+      "measure": "Cash Rate",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "Unemployment Rate",
+      "unit": "percent",
+      "measure": "Unemployment Rate",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "MI Inflation Gauge m/m",
+      "unit": "percent",
+      "measure": "MI Inflation Gauge m/m",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "MI Inflation Expectations",
+      "unit": "percent",
+      "measure": "MI Inflation Expectations",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "Westpac Consumer Sentiment",
+      "unit": "percent",
+      "measure": "Westpac Consumer Sentiment",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "ANZ Job Advertisements m/m",
+      "unit": "percent",
+      "measure": "ANZ Job Advertisements m/m",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "Building Approvals m/m",
+      "unit": "percent",
+      "measure": "Building Approvals m/m",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "Private Sector Credit m/m",
+      "unit": "percent",
+      "measure": "Private Sector Credit m/m",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "Household Spending m/m",
+      "unit": "percent",
+      "measure": "Household Spending m/m",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "MI Leading Index m/m",
+      "unit": "percent",
+      "measure": "MI Leading Index m/m",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "Employment Change",
+      "unit": "thousands",
+      "measure": "Employment Change",
+      "region": "Australia"
+    },
+    {
+      "currency": "AUD",
+      "title": "NAB Quarterly Business Confidence",
+      "unit": "index",
+      "measure": "NAB Quarterly Business Confidence",
+      "region": "Australia"
+    },
+    {
+      "currency": "NZD",
+      "title": "Official Cash Rate",
+      "unit": "percent",
+      "measure": "Official Cash Rate",
+      "region": "New Zealand"
+    },
+    {
+      "currency": "NZD",
+      "title": "GDP q/q",
+      "unit": "percent",
+      "measure": "GDP q/q",
+      "region": "New Zealand"
+    },
+    {
+      "currency": "NZD",
+      "title": "FPI m/m",
+      "unit": "percent",
+      "measure": "FPI m/m",
+      "region": "New Zealand"
+    },
+    {
+      "currency": "NZD",
+      "title": "ANZ Commodity Prices m/m",
+      "unit": "percent",
+      "measure": "ANZ Commodity Prices m/m",
+      "region": "New Zealand"
+    },
+    {
+      "currency": "NZD",
+      "title": "GDT Price Index",
+      "unit": "percent",
+      "measure": "GDT Price Index",
+      "region": "New Zealand"
+    },
+    {
+      "currency": "NZD",
+      "title": "Manufacturing Sales q/q",
+      "unit": "percent",
+      "measure": "Manufacturing Sales q/q",
+      "region": "New Zealand"
+    },
+    {
+      "currency": "NZD",
+      "title": "Visitor Arrivals m/m",
+      "unit": "percent",
+      "measure": "Visitor Arrivals m/m",
+      "region": "New Zealand"
+    },
+    {
+      "currency": "NZD",
+      "title": "NZIER Business Confidence",
+      "unit": "index",
+      "measure": "NZIER Business Confidence",
+      "region": "New Zealand"
+    },
+    {
+      "currency": "NZD",
+      "title": "BusinessNZ Manufacturing Index",
+      "unit": "index",
+      "measure": "BusinessNZ Manufacturing Index",
+      "region": "New Zealand"
+    },
+    {
+      "currency": "NZD",
+      "title": "BusinessNZ Services Index",
+      "unit": "index",
+      "measure": "BusinessNZ Services Index",
+      "region": "New Zealand"
+    },
+    {
+      "currency": "NZD",
+      "title": "Trade Balance",
+      "unit": "millions",
+      "measure": "Trade Balance",
+      "region": "New Zealand"
+    }
+  ]
+}

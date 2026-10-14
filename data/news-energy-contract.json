@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "mechanisms": [
+    {"id":"supply-risk","channels":["energy-supply","shipping"],"phases":["report","reported-finding","proposal"],"scopes":["indirect"],"basis":"oil-risk","label":"SUPPLY RISK","review":"Review the supply scenario. Reported attacks do not establish lost production or a closed route."},
+    {"id":"products-access","channels":["trade-policy"],"phases":["decision","implementation"],"scopes":["indirect"],"basis":"products-access","label":"PRODUCTS ACCESS","review":"Review product availability and implementation. Diesel access is indirect WTI context; authorization is not delivered volume."},
+    {"id":"energy-truce","channels":["energy-supply"],"phases":["proposal","report","reported-finding"],"scopes":["indirect"],"basis":"oil-risk","label":"CEASEFIRE RISK","review":"Review the energy-infrastructure scenario and contrary claims. Announced terms do not establish a lasting ceasefire."},
+    {"id":"refining-operations","channels":["energy-supply"],"phases":["implementation","report","reported-finding"],"scopes":["direct","indirect"],"basis":"oil-supply","label":"REFINING","review":"Review crude demand and product supply separately. Refinery disruption does not establish a rise in WTI."}
+  ]
+}

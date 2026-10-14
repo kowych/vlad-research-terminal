@@ -1,7 +1,11 @@
 "use client";
+import I18nText from "@/components/I18nText";
+import {useLanguage} from "@/components/LanguageProvider";
+
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { feature } from "topojson-client";
 import { MeshPhongMaterial } from "three";
@@ -12,6 +16,20 @@ import type { CoverageState } from "@/lib/coverage";
 
 const Globe = dynamic(() => import("react-globe.gl"), { ssr: false });
 const GLOBE_INTRO_DURATION_MS = 1_200;
+
+class GlobeBoundary extends Component<{ children: ReactNode;t:(value:string)=>string|undefined }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    if (this.state.failed) return <div className="globe-unavailable">
+      <p><I18nText>{"The interactive globe is unavailable in this browser. Open a country desk below."}</I18nText></p>
+      <nav aria-label={this.props.t("Country desks")}>
+        {countries.map(country => <Link key={country.iso2} href={`/macro/${country.iso2.toLowerCase()}`}><I18nText>{country.name}</I18nText></Link>)}
+      </nav>
+    </div>;
+    return this.props.children;
+  }
+}
 
 const numericIsoToIso2: Record<string, string> = {
   "036": "AU", "124": "CA", "156": "CN", "250": "FR", "276": "DE", "364": "IR",
@@ -38,6 +56,7 @@ type Theme = "light" | "dark";
 export type GlobeCoverage = { iso2: string; status: CoverageState; liveMetricCount: number };
 
 export default function MacroGlobe({ coverage }: { coverage: GlobeCoverage[] }) {
+ const {t}=useLanguage();
   const router = useRouter();
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -90,9 +109,9 @@ export default function MacroGlobe({ coverage }: { coverage: GlobeCoverage[] }) 
     window.setTimeout(() => globeRef.current?.pointOfView(INITIAL_GLOBE_VIEW, 0), GLOBE_INTRO_DURATION_MS);
   }, []);
   return <section className="macro-globe-section">
-    <div className="macro-globe-intro"><div><p className="globe-kicker">01 · INTERACTIVE MACRO MAP</p><h2>Macro globe</h2></div><p>Drag to rotate.</p></div>
+    <div className="macro-globe-intro"><div><p className="globe-kicker"><I18nText>{"01 · INTERACTIVE MACRO MAP"}</I18nText></p><h2><I18nText>{"Macro globe"}</I18nText></h2></div><p><I18nText>{"Drag to rotate."}</I18nText></p></div>
     <div className="macro-globe-frame" ref={frameRef}>
-      {frameSize.width > 0 && <Globe
+      <GlobeBoundary t={t}>{frameSize.width > 0 && <Globe
         ref={globeRef}
         width={frameSize.width}
         height={frameSize.height}
@@ -110,7 +129,7 @@ export default function MacroGlobe({ coverage }: { coverage: GlobeCoverage[] }) 
         polygonSideColor={() => theme === "light" ? "rgba(161, 161, 170, 0.18)" : "rgba(24, 24, 27, 0.22)"}
         polygonStrokeColor={() => theme === "light" ? "rgba(82, 82, 91, 0.30)" : "rgba(161, 161, 170, 0.26)"}
         polygonAltitude={(polygon) => (countryByIso2.has((polygon as GlobePolygon).properties?.iso2 ?? "") ? 0.014 : 0.003)}
-        polygonLabel={(polygon) => { const iso2 = (polygon as GlobePolygon).properties?.iso2; const country = iso2 ? countryByIso2.get(iso2) : undefined; const deskCoverage = iso2 ? coverageByIso2.get(iso2) : undefined; return country ? `${country.name} · ${deskCoverage?.liveMetricCount ?? 0}/6 LIVE · ${deskCoverage?.status ?? "MISSING"}` : ""; }}
+        polygonLabel={(polygon) => { const iso2 = (polygon as GlobePolygon).properties?.iso2; const country = iso2 ? countryByIso2.get(iso2) : undefined; const deskCoverage = iso2 ? coverageByIso2.get(iso2) : undefined; return country ? `${t(country.name)} · ${deskCoverage?.liveMetricCount ?? 0}/6 ${t('LIVE')} · ${t(deskCoverage?.status ?? "MISSING")}` : ""; }}
         onPolygonHover={(polygon) => setHoveredIso2((polygon as GlobePolygon | null)?.properties?.iso2 ?? null)}
         onPolygonClick={(polygon) => openCountry((polygon as GlobePolygon).properties?.iso2)}
         labelsData={labels}
@@ -122,8 +141,8 @@ export default function MacroGlobe({ coverage }: { coverage: GlobeCoverage[] }) 
         labelDotRadius={0.12}
         labelAltitude={0.018}
         onLabelClick={(label) => openCountry((label as { iso2?: string }).iso2)}
-      />}
-      <div className="globe-overlay" aria-hidden="true"><span>FULL COVERAGE</span><span>GAPS</span><span>{liveMetricCount}/{countries.length * 6} METRICS LIVE</span></div>
+      />}</GlobeBoundary>
+      <div className="globe-overlay" aria-hidden="true"><span><I18nText>{"FULL COVERAGE"}</I18nText></span><span><I18nText>{"GAPS"}</I18nText></span><span><I18nText>{liveMetricCount}</I18nText><I18nText>{"/"}</I18nText><I18nText>{countries.length * 6}</I18nText><I18nText>{" METRICS LIVE"}</I18nText></span></div>
     </div>
   </section>;
 }

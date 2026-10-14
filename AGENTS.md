@@ -7,3 +7,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+
+## Living project memory
+
+Read `docs/project-overview.md` before starting project work. Vlad has designated it as the primary project memory and working document: current implementation, verified outcomes, decisions, future ideas, open questions and next steps. Update relevant sections and the checkpoint after each meaningful task. Distinguish confirmed decisions, implemented facts and proposals; do not mark work complete without its required verification. Keep detailed migration history in `docs/fx-tracker-migration.md`. Preserve unrelated edits and existing historical records.

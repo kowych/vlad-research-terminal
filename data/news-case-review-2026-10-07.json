@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "Codex retained-metadata review · 2026-10-07",
+  "cases": [
+    {
+      "slug": "russia-ukraine",
+      "title": "Russia–Ukraine",
+      "description": "Selected retained reports on military actions and related policy decisions. Case membership does not mean every action is bilateral. Reporting is incomplete.",
+      "countries": [
+        "RU",
+        "UA"
+      ],
+      "status": "open"
+    },
+    {
+      "slug": "iran-united-states",
+      "title": "Iran–United States",
+      "description": "Selected retained evidence on security, supply and disputed accounts involving Iran and the United States. No complete or continuous coverage is established.",
+      "countries": [
+        "IR",
+        "US"
+      ],
+      "status": "open"
+    }
+  ],
+  "occurrences": [
+    {
+      "key": "eu-child-deportation-sanctions-2026-09",
+      "title": "EU Council lists 10 individuals and 17 entities over Ukrainian child deportations",
+      "summary": "The Council announces targeted restrictive measures. This record concerns the listing decision; it does not establish a new broad trade restriction or a price effect.",
+      "actionType": "sanctions",
+      "phase": "decision",
+      "date": {
+        "precision": "unknown",
+        "day": null,
+        "basis": "Retained metadata does not establish the action date; the source report date is shown separately."
+      },
+      "channel": "context",
+      "cases": [
+        "russia-ukraine"
+      ],
+      "claims": [
+        {
+          "key": "council-decision",
+          "speaker": "Council of the European Union",
+          "text": "The Council says it adopted restrictive measures against 10 individuals and 17 entities over unlawful deportation and forcible transfer of Ukrainian children.",
+          "state": "reported",
+          "articleIds": [
+            "cacaf9ee-3738-4f79-9cff-53fef7a7c427"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "actor",
+          "label": "Council of the European Union",
+          "claimKey": "council-decision"
+        },
+        {
+          "role": "target",
+          "label": "The 10 individuals and 17 entities named in the listing",
+          "claimKey": "council-decision"
+        },
+        {
+          "role": "affected",
+          "label": "Ukraine: the children described in the Council statement",
+          "claimKey": "council-decision",
+          "country": "UA"
+        },
+        {
+          "role": "affected",
+          "label": "Russia: the deportation destination described by the Council",
+          "claimKey": "council-decision",
+          "country": "RU"
+        }
+      ]
+    },
+    {
+      "key": "kyiv-northern-bridge-report-2026-10-04",
+      "title": "BBC reports a Russian drone strike on Kyiv’s Northern Bridge",
+      "summary": "Two BBC reports describe the Northern (Pivnichyi) Bridge episode. They share one reporting origin; the second link is additional evidence, not independent corroboration.",
+      "actionType": "military-action",
+      "phase": "reported-action",
+      "date": {
+        "precision": "unknown",
+        "day": null,
+        "basis": "Retained metadata does not establish the action date; the source report date is shown separately."
+      },
+      "channel": "context",
+      "cases": [
+        "russia-ukraine"
+      ],
+      "claims": [
+        {
+          "key": "bridge-hit",
+          "speaker": "BBC reporting",
+          "text": "BBC footage and reporting describe a drone striking Kyiv’s Northern Bridge.",
+          "state": "reported",
+          "articleIds": [
+            "24f45382-0050-4a8a-933c-59e9cfea19dc",
+            "be58cad7-3e0d-4740-81c2-e8758fd55717"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "actor",
+          "label": "Russian forces, as attributed in BBC reporting",
+          "claimKey": "bridge-hit",
+          "country": "RU"
+        },
+        {
+          "role": "target",
+          "label": "Kyiv’s Northern Bridge",
+          "claimKey": "bridge-hit",
+          "country": "UA"
+        },
+        {
+          "role": "location",
+          "label": "Kyiv, Ukraine",
+          "claimKey": "bridge-hit",
+          "country": "UA"
+        }
+      ]
+    },
+    {
+      "key": "us-munitions-report-2026-09-15",
+      "title": "BBC reports Pentagon inspector findings on US munitions shortfalls",
+      "summary": "The retained report describes supply shortfalls and a resupply bottleneck linked to the Iran war. This is an attributed finding, not a new attack or a verified price catalyst.",
+      "actionType": "supply-report",
+      "phase": "reported-finding",
+      "date": {
+        "precision": "unknown",
+        "day": null,
+        "basis": "Retained metadata does not establish the action date; the source report date is shown separately."
+      },
+      "channel": "context",
+      "cases": [
+        "iran-united-states"
+      ],
+      "claims": [
+        {
+          "key": "munitions-finding",
+          "speaker": "Pentagon inspector, as reported by BBC",
+          "text": "BBC reports that a Pentagon inspector found US munitions shortfalls and a resupply bottleneck associated with the Iran war.",
+          "state": "reported",
+          "articleIds": [
+            "925eddf7-9117-4db8-bb58-b2eb5a1da70a"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "affected",
+          "label": "United States: the munitions supply described in the report",
+          "claimKey": "munitions-finding",
+          "country": "US"
+        },
+        {
+          "role": "policy-area",
+          "label": "Iran-related conflict context in the report",
+          "claimKey": "munitions-finding",
+          "country": "IR"
+        }
+      ]
+    },
+    {
+      "key": "el-gaia-disputed-accounts-2026-09-15",
+      "title": "El Gaia tanker incident: Iranian and US accounts differ",
+      "summary": "The retained BBC report gives conflicting explanations for the tanker fire in the Strait of Hormuz. It does not establish the attacker. Both accounts remain attributed.",
+      "actionType": "shipping-incident",
+      "phase": "disputed-report",
+      "date": {
+        "precision": "unknown",
+        "day": null,
+        "basis": "Retained metadata does not establish the action date; the source report date is shown separately."
+      },
+      "channel": "context",
+      "cases": [
+        "iran-united-states"
+      ],
+      "claims": [
+        {
+          "key": "iran-account",
+          "speaker": "Iranian account, as reported by BBC",
+          "text": "Iran says El Gaia caught fire after hitting mines.",
+          "state": "contested",
+          "articleIds": [
+            "159d33de-0e22-4549-bc39-ca27a2d87f53"
+          ],
+          "contradicts": "us-account"
+        },
+        {
+          "key": "us-account",
+          "speaker": "US account, as reported by BBC",
+          "text": "The US says the tanker was struck by a missile and then a drone.",
+          "state": "contested",
+          "articleIds": [
+            "159d33de-0e22-4549-bc39-ca27a2d87f53"
+          ],
+          "contradicts": "iran-account"
+        },
+        {
+          "key": "missing-sailors",
+          "speaker": "Omani account, as reported by BBC",
+          "text": "Oman reports that two sailors are missing after the tanker incident.",
+          "state": "reported",
+          "articleIds": [
+            "159d33de-0e22-4549-bc39-ca27a2d87f53"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "claimant",
+          "label": "Iran: source of one account, not an established attacker",
+          "claimKey": "iran-account",
+          "country": "IR"
+        },
+        {
+          "role": "claimant",
+          "label": "United States: source of the contrary account",
+          "claimKey": "us-account",
+          "country": "US"
+        },
+        {
+          "role": "location",
+          "label": "Strait of Hormuz; national location attribution not established",
+          "claimKey": "missing-sailors"
+        }
+      ]
+    }
+  ]
+}

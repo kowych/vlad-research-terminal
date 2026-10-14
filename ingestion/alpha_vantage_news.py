@@ -21,14 +21,14 @@ import psycopg
 TOPICS = "economy_macro,economy_monetary,economy_fiscal,energy_transportation,technology"
 
 
-def parse_time(value: object) -> datetime:
+def parse_time(value: object) -> datetime | None:
     if isinstance(value, str):
         for pattern in ("%Y%m%dT%H%M%S", "%Y%m%dT%H%M"):
             try:
                 return datetime.strptime(value, pattern).replace(tzinfo=UTC)
             except ValueError:
                 pass
-    return datetime.now(UTC)
+    return None
 
 
 def fetch(api_key: str, limit: int, hours: int) -> list[dict[str, object]]:

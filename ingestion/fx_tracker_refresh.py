@@ -1,4 +1,4 @@
-"""Local persistent D1 refresh worker; no ingest/AI/full digest is executed.
+"""Local Daily refresh: shared prices, then due statistical country data.
 
 Called with a server-created job UUID. Provider keys remain in the vault config.
 The source's td_throttle file lock is shared with digest/market_context.
@@ -10,6 +10,7 @@ import importlib
 import json
 import math
 import os
+import signal
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -18,7 +19,13 @@ from uuid import UUID
 import psycopg
 from psycopg.types.json import Jsonb
 
-UNIVERSE = ["EUR/USD", "GBP/USD", "NZD/USD", "AUD/USD", "USD/CAD", "USD/PLN", "USD/JPY", "USD/CHF", "USOIL", "XAU/USD", "XAG/USD", "BTC/USD", "ETH/USD", "SP500", "NAS100", "GER40", "EU50"]
+CATALOG = json.loads((Path(__file__).resolve().parents[1] / "data/market-catalog.json").read_text())
+SERIES = {row["id"]: row for row in CATALOG["series"]}
+INSTRUMENTS = {row["id"]: row for row in CATALOG["instruments"]}
+SELECTED = [SERIES[key] for key in CATALOG["trackerSeriesIds"]]
+PAIR_SERIES = {INSTRUMENTS[row["instrumentId"]]["label"]: row for row in SELECTED}
+UNIVERSE = list(PAIR_SERIES)
+YAHOO_SYMBOLS = {pair: row["providerSymbol"] for pair, row in PAIR_SERIES.items() if row["providerId"] == "yahoo"}
 
 
 def valid_bars(rows):
@@ -36,6 +43,10 @@ def valid_bars(rows):
 
 
 def save_record(conn, key, generated, provider, payload):
+    if key.startswith("market:"):
+        definition = PAIR_SERIES[key.removeprefix("market:")]
+        payload = {**payload, "instrumentId": definition["instrumentId"], "seriesId": definition["id"],
+                   "acquiredAt": generated.isoformat(), "lastSuccessfulCheckAt": generated.isoformat()}
     conn.execute("""insert into fx_tracker_cache (key, generated_at, provider, transport, payload)
         values (%s, %s, %s, 'manual-refresh', %s)
         on conflict (key) do update set generated_at = excluded.generated_at,
@@ -43,13 +54,48 @@ def save_record(conn, key, generated, provider, payload):
         where excluded.generated_at > fx_tracker_cache.generated_at""", (key, generated, provider, Jsonb(payload)))
 
 
-def progress(conn, job_id, phase, completed, failed):
+def progress(conn, job_id, phase, completed, failed, total=None):
     conn.execute("""update fx_tracker_refresh_jobs set phase = %s, completed = %s,
-        failed_instruments = %s, updated_at = now() where id = %s and status = 'running'""",
-                 (phase, completed, Jsonb(failed), job_id))
+        failed_instruments = %s, total = coalesce(%s,total), updated_at = now() where id = %s and status = 'running'""",
+                 (phase, completed, Jsonb(failed), total, job_id))
 
 
-def run(conn, job_id, mc):
+def refresh_countries(conn, job_id, completed, failed):
+    state = {'completed':0,'total':0}
+    previous_signals = {}
+    try:
+        import macro_refresh as macro
+        macro.STOPPED = False
+        for sig in (signal.SIGINT,signal.SIGTERM):
+            previous_signals[sig] = signal.signal(sig,macro.stop)
+        def heartbeat(totals,total):
+            state.update(completed=sum(totals[k] for k in ('updated','unchanged','failed','skipped')),total=total)
+            progress(conn,job_id,'Checking country data',completed+state['completed'],failed,len(UNIVERSE)+total)
+        with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=5) as db:
+            db.execute("set statement_timeout='30s'")
+            db.commit()
+            result = macro.cycle(db,on_progress=heartbeat)
+        return {**result,**state,'interrupted':macro.STOPPED}
+    except Exception:
+        # Source errors and credential-bearing request URLs never enter the job row.
+        return {**state,'unavailable':True}
+    finally:
+        for sig,handler in previous_signals.items():
+            signal.signal(sig,handler)
+
+
+def country_summary(result):
+    if result.get('unavailable'):return 'Country check unavailable'
+    if result.get('interrupted'):return 'Country check interrupted'
+    if result.get('locked'):return 'Country check running separately'
+    counts=[f"{result.get('updated',0)+result.get('unchanged',0)} checked"]
+    if result.get('failed'):counts.append(f"{result['failed']} failed")
+    if result.get('skipped'):counts.append(f"{result['skipped']} skipped")
+    if result.get('publicationFailed'):counts.append('assessment unavailable')
+    return 'Country series: '+', '.join(counts)
+
+
+def run(conn, job_id, mc, prices_only=False):
     # The connection-level advisory lock survives individual autocommit statements.
     # A worker declared abandoned cannot overlap a still-running old worker.
     locked = conn.execute("select pg_try_advisory_lock(87203941)").fetchone()[0]
@@ -61,7 +107,7 @@ def run(conn, job_id, mc):
         if not row:
             return
         failed, completed, successes = [], 0, 0
-        td_pairs = [pair for pair in UNIVERSE if pair not in mc.YAHOO_SYMBOLS]
+        td_pairs = [pair for pair in UNIVERSE if pair not in YAHOO_SYMBOLS]
         for offset in range(0, len(td_pairs), 8):
             batch = td_pairs[offset:offset + 8]
             progress(conn, job_id, "Twelve Data batch / shared credit budget", completed, failed)
@@ -81,38 +127,31 @@ def run(conn, job_id, mc):
                 completed += 1
             progress(conn, job_id, "Twelve Data batch complete", completed, failed)
         for pair in UNIVERSE:
-            if pair not in mc.YAHOO_SYMBOLS:
+            if pair not in YAHOO_SYMBOLS:
                 continue
             progress(conn, job_id, "Yahoo daily market", completed, failed)
             try:
-                bars = valid_bars(mc.fetch_yahoo(mc.YAHOO_SYMBOLS[pair], "1d", "3mo"))
+                bars = valid_bars(mc.fetch_yahoo(YAHOO_SYMBOLS[pair], "1d", "3mo"))
             except Exception:
                 bars = []
             if bars:
-                save_record(conn, f"market:{pair}", datetime.now(mc.WARSAW), mc.YAHOO_NOTE[pair], {"bars": bars})
+                save_record(conn, f"market:{pair}", datetime.now(mc.WARSAW), PAIR_SERIES[pair]["providerLabel"], {"bars": bars})
                 successes += 1
             else:
                 failed.append(pair)
             completed += 1
             progress(conn, job_id, "Yahoo market complete", completed, failed)
-        progress(conn, job_id, "calendar refresh", completed, failed)
-        calendar_ok = False
-        try:
-            now = datetime.now(mc.WARSAW)
-            raw, status = mc._calendar_raw()
-            if raw is None:
-                raise ValueError("Calendar unavailable")
-            week = mc.tracker_calendar_rows(raw, now)
-            today = [event for event in week if event["date"] == now.date().isoformat()]
-            cache = json.loads((Path(mc.BASE) / ".ff_calendar_cache.json").read_text())
-            fetched_at = datetime.fromtimestamp(cache["fetched"], mc.WARSAW)
-            # Preserve the actual source acquisition time even when using stale fallback.
-            save_record(conn, "calendar", fetched_at, "Forex Factory via manual refresh", {"todayEvents": today, "weekEvents": week, "sourceStatus": status})
-            calendar_ok = status in ("live", "cache")
-        except Exception:
-            pass
-        final = "succeeded" if not failed and calendar_ok else "partial" if successes else "failed"
-        phase = "complete" if final == "succeeded" else ("markets updated; calendar unavailable/stale" if not calendar_ok else "some markets unavailable; retained previous data") if final == "partial" else "providers unavailable; retained previous data"
+        final = "succeeded" if not failed else "partial" if successes else "failed"
+        phase = 'Prices updated' if final=='succeeded' else 'Some prices unavailable' if final=='partial' else 'Prices unavailable'
+        if not prices_only:
+            progress(conn,job_id,'Checking country data',completed,failed)
+            countries = refresh_countries(conn,job_id,completed,failed)
+            completed += countries.get('completed',0)
+            phase += ' · '+country_summary(countries)
+            if any(countries.get(k) for k in ('failed','unavailable','interrupted','locked','publicationFailed')) and final=='succeeded':
+                final='partial'
+            elif final=='failed' and countries.get('updated',0)+countries.get('unchanged',0)>0:
+                final='partial'
         conn.execute("""update fx_tracker_refresh_jobs set status=%s, phase=%s, completed=%s,
             failed_instruments=%s, finished_at=now(), updated_at=now() where id=%s and status='running'""",
                      (final, phase, completed, Jsonb(failed), job_id))
@@ -123,6 +162,7 @@ def run(conn, job_id, mc):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--job-id", required=True, type=UUID)
+    parser.add_argument("--prices-only", action='store_true')
     args = parser.parse_args()
     with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as conn:
         try:
@@ -131,7 +171,7 @@ def main():
                 raise ValueError("Absolute vault path required")
             sys.path.insert(0, str(vault / "morning-digest"))
             mc = importlib.import_module("market_context")
-            run(conn, args.job_id, mc)
+            run(conn, args.job_id, mc, args.prices_only)
         except Exception:
             # Never persist exception URLs/messages that may contain provider credentials.
             conn.execute("""update fx_tracker_refresh_jobs set status='failed', phase='worker configuration or execution failed',

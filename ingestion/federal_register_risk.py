@@ -27,10 +27,13 @@ QUERIES: tuple[tuple[str, dict[str, str]], ...] = (
 REQUEST_HEADERS = {"User-Agent": "Muklanovich-Research/0.1 (local evidence ingestion)"}
 
 
-def published_at(value: str | None) -> datetime:
+def published_at(value: str | None) -> datetime | None:
     if not value:
-        return datetime.now(timezone.utc)
-    return datetime.fromisoformat(f"{value}T00:00:00+00:00")
+        return None
+    try:
+        return datetime.fromisoformat(f"{value}T00:00:00+00:00")
+    except ValueError:
+        return None
 
 
 def fetch_documents(parameters: dict[str, str]) -> list[dict[str, object]]:

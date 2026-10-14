@@ -1,0 +1,31 @@
+import "server-only";
+import {randomUUID} from 'node:crypto';
+import {spawn} from 'node:child_process';
+import path from 'node:path';
+import {query} from '@/lib/database';
+export async function calendarRefreshState() {
+ const {rows}=await query<{status:string;job_id:string|null;next_allowed_at:Date;last_successful_check_at:Date|null;error_code:string|null;results_error_code:string|null}>(`select case when status in ('queued','running') and updated_at<now()-interval '2 minutes' then 'failed' else status end status,
+ job_id,next_allowed_at,last_successful_check_at,case when status in ('queued','running') and updated_at<now()-interval '2 minutes' then 'worker-expired' else error_code end error_code,results_error_code
+ from calendar_refresh_state where source_slug='forex-factory'`);
+ const row=rows[0];
+ return {status:row?.status??'idle',jobId:row?.job_id??null,nextAllowedAt:row?.next_allowed_at.toISOString()??null,
+  lastSuccessfulCheckAt:row?.last_successful_check_at?.toISOString()??null,errorCode:row?.error_code??null,resultsErrorCode:row?.results_error_code??null,
+  cooling:!!row&&row.next_allowed_at.getTime()>Date.now(),enabled:process.env.FX_TRACKER_REFRESH_ENABLED==='1'};
+}
+export async function startCalendarRefresh() {
+ const id=randomUUID();
+ const {rows}=await query(`update calendar_refresh_state set job_id=$1,status='queued',attempted_at=clock_timestamp(),updated_at=clock_timestamp(),
+ next_allowed_at=clock_timestamp()+interval '1 hour',error_code=null where source_slug='forex-factory'
+ and next_allowed_at<=clock_timestamp() and (status not in ('queued','running') or updated_at<clock_timestamp()-interval '2 minutes') returning job_id`,[id]);
+ if(!rows.length)return {created:false,...await calendarRefreshState()};
+ try {
+  const child=spawn(process.env.FX_TRACKER_PYTHON||path.join(process.cwd(),'.venv/bin/python'),
+   [path.join(process.cwd(),'ingestion/ff_calendar_refresh.py'),'--job-id',id],
+   {cwd:process.cwd(),env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'},detached:true,stdio:'ignore'});
+  await new Promise<void>((resolve,reject)=>{child.once('error',reject);child.once('spawn',resolve);});child.unref();
+ }catch{
+  await query(`update calendar_refresh_state set status='failed',error_code='worker-start-failed',updated_at=clock_timestamp()
+   where source_slug='forex-factory' and job_id=$1 and status='queued'`,[id]);
+ }
+ return {created:true,...await calendarRefreshState()};
+}

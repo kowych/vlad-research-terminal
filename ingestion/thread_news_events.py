@@ -30,6 +30,7 @@ class Cluster:
     materiality: int
     countries: frozenset[str]
     tokens: frozenset[str]
+    occurrence_key: str | None = None
 
 
 def tokens(title: str) -> frozenset[str]:
@@ -37,12 +38,11 @@ def tokens(title: str) -> frozenset[str]:
 
 
 def similar(left: Cluster, right: Cluster) -> bool:
-    if left.event_type != right.event_type or not left.countries.intersection(right.countries):
-        return False
-    if abs((left.occurred_at - right.occurred_at).total_seconds()) > WINDOW_SECONDS:
-        return False
-    union = left.tokens | right.tokens
-    return bool(union) and len(left.tokens & right.tokens) / len(union) >= SIMILARITY_THRESHOLD
+    if left.occurrence_key or right.occurrence_key:
+        return bool(left.occurrence_key and left.occurrence_key == right.occurrence_key)
+    # Similar headlines can describe different actions; uncertain events stay
+    # separate. URL/GUID corrections already share one source identity.
+    return False
 
 
 def run(database_url: str) -> None:
@@ -51,15 +51,16 @@ def run(database_url: str) -> None:
             cursor.execute("""
               select clusters.id::text, clusters.title, clusters.event_type,
                 clusters.occurred_at, clusters.materiality,
-                coalesce(array_agg(countries.iso2) filter (where countries.iso2 is not null), '{}')
+                coalesce(array_agg(countries.iso2) filter (where countries.iso2 is not null), '{}'), ed.payload->>'occurrenceKey'
               from news_event_clusters clusters
+              left join news_editorial_assessments ed on ed.event_id=clusters.id
               left join news_event_countries links on links.event_id = clusters.id
               left join countries on countries.id = links.country_id
               where clusters.status = 'open' and clusters.occurred_at is not null
-              group by clusters.id
+              group by clusters.id,ed.payload
               order by clusters.occurred_at asc, clusters.id asc
             """)
-            clusters = [Cluster(row[0], row[1], row[2], row[3], row[4], frozenset(row[5]), tokens(row[1])) for row in cursor.fetchall()]
+            clusters = [Cluster(row[0], row[1], row[2], row[3], row[4], frozenset(row[5]), tokens(row[1]),row[6]) for row in cursor.fetchall()]
 
         groups: list[list[Cluster]] = []
         for cluster in clusters:
@@ -73,8 +74,8 @@ def run(database_url: str) -> None:
         with connection.cursor() as cursor:
             for group in groups:
                 leader = group[0]
-                key = "automatic-v1:" + hashlib.sha256(leader.id.encode()).hexdigest()
-                latest = max(item.occurred_at for item in group)
+                key = "essential-v1:" + hashlib.sha256((leader.occurrence_key or leader.id).encode()).hexdigest()
+                latest = min(item.occurred_at for item in group)
                 materiality = max(item.materiality for item in group)
                 cursor.execute("""
                   insert into news_event_threads (thread_key, title, event_type, occurred_at, last_occurred_at, materiality, method)
@@ -83,9 +84,15 @@ def run(database_url: str) -> None:
                     title = excluded.title, event_type = excluded.event_type,
                     occurred_at = excluded.occurred_at, last_occurred_at = excluded.last_occurred_at,
                     materiality = excluded.materiality, updated_at = now()
+                  where (news_event_threads.title,news_event_threads.event_type,news_event_threads.occurred_at,news_event_threads.last_occurred_at,news_event_threads.materiality)
+                    is distinct from (excluded.title,excluded.event_type,excluded.occurred_at,excluded.last_occurred_at,excluded.materiality)
                   returning id::text
                 """, (key, leader.title, leader.event_type, leader.occurred_at, latest, materiality))
-                thread_id = cursor.fetchone()[0]
+                result=cursor.fetchone()
+                if result is None:
+                    cursor.execute('select id::text from news_event_threads where thread_key=%s',(key,))
+                    result=cursor.fetchone()
+                thread_id = result[0]
                 for cluster in group:
                     cursor.execute("""
                       insert into news_event_thread_clusters (thread_id, cluster_id)

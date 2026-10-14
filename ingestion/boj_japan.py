@@ -67,7 +67,7 @@ def run(database_url: str, start_month: str, end_month: str) -> None:
                     cursor.execute("""
                       insert into observations (source_series_id, period_start, value, as_of_date, raw_payload)
                       values (%s, %s, %s, %s, %s::jsonb)
-                      on conflict (source_series_id, period_start, as_of_date) do nothing
+                      on conflict do nothing
                     """, (source_series_id, period_start, Decimal(str(value)), as_of_date, json.dumps(raw_observation)))
                     inserted += cursor.rowcount
                 cursor.execute("update ingestion_runs set status = 'completed', completed_at = now(), records_read = %s, records_written = %s where id = %s", (len(observations), inserted, run_id))

@@ -1,25 +1,30 @@
 "use client";
+import I18nText from "@/components/I18nText";
+import {useLanguage} from "@/components/LanguageProvider";
+
 
 import { TransformComponent, TransformWrapper, useControls, useTransformComponent } from "react-zoom-pan-pinch";
 
 type TradeCanvasProps = { src: string; width: number; height: number; label: string; onClose?: () => void };
 
 function CanvasToolbar({ onClose }: { onClose?: () => void }) {
+ const {t}=useLanguage();
   const { fitToView, zoomIn, zoomOut } = useControls();
   const scale = useTransformComponent((context) => context.state.scale);
 
   return <div className="trade-canvas-toolbar">
-    <p>SCROLL OR PINCH TO ZOOM · DRAG TO PAN · ARROWS / + − / 0 · {Math.round(scale * 100)}%</p>
+    <p><I18nText>{"SCROLL OR PINCH TO ZOOM · DRAG TO PAN · ARROWS / + − / 0 · "}</I18nText><I18nText>{Math.round(scale * 100)}</I18nText><I18nText>{"%"}</I18nText></p>
     <div>
-      <button type="button" onClick={() => zoomOut(0.08)} aria-label="Zoom out">−</button>
-      <button type="button" onClick={() => fitToView({ animationTime: 160 })}>FIT</button>
-      <button type="button" onClick={() => zoomIn(0.08)} aria-label="Zoom in">+</button>
-      {onClose && <button className="trade-canvas-close" type="button" onClick={onClose}>CLOSE CANVAS ×</button>}
+      <button type="button" onClick={() => zoomOut(0.08)} aria-label={t("Zoom out")}><I18nText>{"−"}</I18nText></button>
+      <button type="button" onClick={() => fitToView({ animationTime: 160 })}><I18nText>{"FIT"}</I18nText></button>
+      <button type="button" onClick={() => zoomIn(0.08)} aria-label={t("Zoom in")}><I18nText>{"+"}</I18nText></button>
+      {onClose && <button className="trade-canvas-close" type="button" onClick={onClose}><I18nText>{"CLOSE CANVAS ×"}</I18nText></button>}
     </div>
   </div>;
 }
 
 function CanvasViewport({ src, width, height, label }: Omit<TradeCanvasProps, "onClose">) {
+ const {t}=useLanguage();
   const { fitToView } = useControls();
 
   return <TransformComponent
@@ -38,12 +43,13 @@ function CanvasViewport({ src, width, height, label }: Omit<TradeCanvasProps, "o
       },
     }}
   >
-    <object className="trade-canvas-object" data={src} type="image/svg+xml" aria-label={label} tabIndex={-1} />
+    <object className="trade-canvas-object" data={src} type="image/svg+xml" aria-label={t(label)} tabIndex={-1} />
   </TransformComponent>;
 }
 
 export default function TradeCanvas({ src, width, height, label, onClose }: TradeCanvasProps) {
-  return <section className="trade-canvas" aria-label={label}>
+ const {t}=useLanguage();
+  return <section className="trade-canvas" aria-label={t(label)}>
     <TransformWrapper
       minScale={0.04}
       maxScale={1.2}

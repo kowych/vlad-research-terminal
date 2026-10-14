@@ -11,6 +11,8 @@ import argparse
 import os
 import re
 import sys
+import json
+from news_selection import assess, RULES as SELECTION_RULES
 from collections.abc import Iterable
 from dataclasses import dataclass
 
@@ -37,12 +39,12 @@ COUNTRY_TERMS: dict[str, tuple[str, ...]] = {
 TOPIC_RULES: tuple[tuple[str, tuple[str, ...], str], ...] = (
     ("policy-rate", ("interest rate", "monetary policy", "deposit facility", "refinancing operations", "fomc"), "macro_release"),
     ("core-cpi", ("core inflation", "underlying inflation"), "macro_release"),
-    ("cpi", ("inflation", "consumer price", "hicp", "cpi"), "macro_release"),
-    ("unemployment-rate", ("unemployment", "labour market", "labor market", "employment"), "macro_release"),
+    ("cpi", ("inflation", "consumer price", "consumer prices", "hicp", "cpi"), "macro_release"),
+    ("unemployment-rate", ("unemployment", "labour market", "labor market", "employment", "jobs market", "payroll", "hiring"), "macro_release"),
     ("real-gdp-growth", ("gross domestic product", "gdp", "economic growth"), "macro_release"),
     ("sovereign-10y", ("government bond", "sovereign yield", "yield curve", "bond yield"), "market_reaction"),
 )
-CONFLICT_TERMS = ("war", "conflict", "attack", "strike", "military", "missile", "sanction", "blockade", "hormuz", "nuclear", "drone", "seizure")
+CONFLICT_TERMS = ("war", "conflict", "attack", "attacks", "strike", "strikes", "military", "missile", "sanction", "blockade", "hormuz", "nuclear", "drone", "seizure")
 CHINA_TECH_TERMS = ("semiconductor", "chip", "artificial intelligence", "ai", "export control", "technology")
 POLICY_ACTION_TERMS = ("executive order", "tariff", "sanction", "export control", "export controls", "export restriction", "import duty", "trade agreement", "trade deal", "entity list", "section 232", "section 301", "national emergency", "policy decision", "restriction", "ban")
 TECHNOLOGY_MARKET_TERMS = ("semiconductor", "chip", "export control", "export controls", "entity list", "restriction", "ban", "tariff", "supply chain", "launch", "release", "developed", "breakthrough")
@@ -55,6 +57,12 @@ RESEARCH_SIGNAL_TERMS = ("oil", "crude", "gas", "lng", "energy", "shipping", "ho
 RESEARCH_SIGNAL_SOURCES = frozenset({"federal-reserve-board", "ecb-communications", "bank-of-canada-communications", "reserve-bank-australia-communications", "eu-council-communications", "us-eia-energy", "federal-register-risk"})
 RESEARCH_MACRO_SOURCES = OFFICIAL_MACRO_RELEASE_SOURCES | frozenset({"bbc-news-local"})
 SOURCE_COUNTRIES = {
+    "us-treasury-reviewed": ("US",),
+    "uk-government-sanctions": ("GB",),
+    "us-bls-releases": ("US",),
+    "bank-of-japan-communications": ("JP",),
+    "eurostat-releases": ("DE", "FR", "IT", "ES"),
+    "ism-releases": ("US",),
     "federal-reserve-board": ("US",),
     "ecb-communications": ("DE", "FR", "IT", "ES"),
     "bank-of-canada-communications": ("CA",),
@@ -96,11 +104,18 @@ def matches(text: str, terms: Iterable[str]) -> bool:
 
 
 def classify(article: dict[str, str]) -> tuple[list[CountryImpact], list[str], str, int, list[Entity], list[MarketImpact]]:
-    text = f"{article['headline']} {article.get('summary') or ''}".lower()
+    evidence_text = f"{article['headline']} {article.get('summary') or ''} {(article.get('review') or {}).get('brief', '')}"
+    text = evidence_text.lower()
     direct = [iso2 for iso2, terms in COUNTRY_TERMS.items() if matches(text, terms)]
+    if re.search(r'(?<!\w)US(?!\w)', evidence_text):
+        direct.append('US')
     source_slug = article["source_slug"]
-    direct = list(dict.fromkeys([*direct, *SOURCE_COUNTRIES.get(source_slug, ())]))
-
+    # A G7 statement hosted by the Council is not a national Spanish/Polish
+    # action. Explicit mentions remain, with the actual G7 participants.
+    source_countries = SOURCE_COUNTRIES.get(source_slug, ())
+    if matches(text, ('g7','g-7')):
+        source_countries = ('US','GB','CA','JP','DE','FR','IT')
+    direct = list(dict.fromkeys([*direct, *source_countries]))
     countries = [CountryImpact(iso2) for iso2 in direct]
     topics = [(slug, event_type) for slug, terms, event_type in TOPIC_RULES if matches(text, terms)]
     indicators = [slug for slug, _ in topics]
@@ -139,6 +154,32 @@ def classify(article: dict[str, str]) -> tuple[list[CountryImpact], list[str], s
         countries.extend((CountryImpact("US", "spillover", "medium", "Supply-chain and export-control transmission."), CountryImpact("JP", "spillover", "medium", "Semiconductor equipment exposure."), CountryImpact("KR", "spillover", "medium", "Semiconductor supply-chain exposure.")))
         impacts.extend((MarketImpact("semiconductor-index", "spillover", "ambiguous", "medium", "Technology-policy and supply-chain transmission."), MarketImpact("msci-china", "direct", "ambiguous", "medium", "Domestic technology-sector sensitivity."), MarketImpact("usd-cny", "direct", "ambiguous", "low", "Policy and risk-sentiment channel.")))
 
+    admission = assess(article)
+    # Entity mentions establish country context, not a directional oil/gas bet.
+    impacts = []
+    if admission.get('assetExposure'):
+        impacts = [MarketImpact('wti-crude','spillover','ambiguous','medium',admission['assetExposure']['reason'])]
+    elif admission['channel'] in ('energy-supply', 'shipping'):
+        impacts = [MarketImpact('brent-crude','spillover','ambiguous','medium',admission['reason']), MarketImpact('wti-crude','spillover','ambiguous','medium',admission['reason'])]
+    elif admission['channel'] == 'financing' and 'US' in direct:
+        impacts = [MarketImpact('us-10y','direct','ambiguous','medium',admission['reason'])]
+    elif admission['channel'] == 'trade-policy' and china_tech:
+        impacts = [MarketImpact('semiconductor-index','spillover','ambiguous','medium',admission['reason'])]
+    if admission['channel'] == 'monetary-policy':
+        event_type = 'macro_release'
+    elif admission['channel'] in ('energy-supply','shipping'):
+        event_type = 'energy_supply'
+    elif admission['channel'] == 'financing':
+        event_type = 'market_reaction'
+        indicators = list(dict.fromkeys([*indicators,'sovereign-10y']))
+    release = admission.get('release')
+    if release:
+        indicator = {'employment':'unemployment-rate','inflation':'cpi','services-pmi':None,'manufacturing-pmi':None,'tankan':None}.get(release['kind'])
+        if indicator: indicators = [indicator]
+        elif release['kind'] in ('services-pmi','manufacturing-pmi','tankan'): indicators = []
+    if admission['disposition'] == 'background':
+        countries = [CountryImpact(iso2) for iso2 in direct]
+        impacts = []
     scope_rank = {"direct": 3, "regional": 2, "spillover": 1}
     unique_countries: dict[str, CountryImpact] = {}
     for country in countries:
@@ -223,30 +264,49 @@ def enrich_event(cursor: psycopg.Cursor, event_id: str, article: dict[str, str],
     policy_decision = matches(text, ("monetary policy decision", "interest rate decision", "rate decision", "fomc statement"))
     systemic = 5 if event_type == "geopolitics_conflict" else 4 if policy_decision or len(countries) >= 3 else 3
     total = round((materiality * 0.60) + (systemic * 0.30) + (quality * 0.10), 2)
-    market_moving, market_moving_reason = market_moving_decision(article, event_type)
-    research_relevant, research_relevance_reason = research_signal_decision(article, event_type, market_moving)
-    cursor.execute("""insert into news_event_scores (event_id, source_quality, event_significance, systemic_reach, freshness, total_score, market_moving, market_moving_reason, research_relevant, research_relevance_reason, rationale) values (%s, %s, %s, %s, 5, %s, %s, %s, %s, %s, %s) on conflict (event_id) do update set source_quality = excluded.source_quality, event_significance = excluded.event_significance, systemic_reach = excluded.systemic_reach, freshness = excluded.freshness, total_score = excluded.total_score, market_moving = excluded.market_moving, market_moving_reason = excluded.market_moving_reason, research_relevant = excluded.research_relevant, research_relevance_reason = excluded.research_relevance_reason, rationale = excluded.rationale, calculated_at = now()""", (event_id, quality, materiality, systemic, total, market_moving, market_moving_reason, research_relevant, research_relevance_reason, "Impact-weighted provisional score: a strict market-moving tier is separated from broader scenario-relevant signals. Routine statements and unrelated headlines remain outside both working feeds; observed reaction is intentionally not yet included."))
+    admission = assess(article)
+    if article['source_slug']=='us-eia-energy' and article.get('primary_facts'):
+        admission['brief']=article['primary_facts'].get('brief')
+    admission['policyAreas'] = ['EA'] if article['source_slug'] in ('ecb-communications','eurostat-releases') else []
+    admission['affectedCountries'] = [c.iso2 for c in countries]
+    market_moving = admission['disposition'] == 'essential'
+    market_moving_reason = admission['reason'] if market_moving else None
+    research_relevant = admission['disposition'] in ('essential','watch')
+    research_relevance_reason = admission['reason'] if research_relevant else None
+    cursor.execute("insert into news_editorial_assessments(event_id,rule_version,review_id,payload) values(%s,%s,%s,%s::jsonb)",(event_id,SELECTION_RULES,article.get('review_id'),json.dumps(admission)))
+    cursor.execute("""insert into news_event_scores (event_id, source_quality, event_significance, systemic_reach, freshness, total_score, market_moving, market_moving_reason, research_relevant, research_relevance_reason, rationale) values (%s, %s, %s, %s, 5, %s, %s, %s, %s, %s, %s) on conflict (event_id) do update set source_quality = excluded.source_quality, event_significance = excluded.event_significance, systemic_reach = excluded.systemic_reach, freshness = excluded.freshness, total_score = excluded.total_score, market_moving = excluded.market_moving, market_moving_reason = excluded.market_moving_reason, research_relevant = excluded.research_relevant, research_relevance_reason = excluded.research_relevance_reason, rationale = excluded.rationale, calculated_at = now()""", (event_id, quality, materiality, systemic, total, market_moving, market_moving_reason, research_relevant, research_relevance_reason, "Versioned Essential/Context admission is based on an evidenced change and a defined financial channel. Source reliability is separate; no realised price reaction or causal direction is inferred."))
 
+
+CLASSIFICATION_RULES = SELECTION_RULES
 
 def run(database_url: str) -> None:
     with psycopg.connect(database_url) as connection:
         with connection.cursor() as cursor:
-            cursor.execute("""select distinct on (articles.id) articles.id, articles.headline, articles.summary, articles.published_at, sources.slug, clusters.id::text from news_articles articles join raw_documents raw on raw.id = articles.raw_document_id join sources on sources.id = raw.source_id left join news_event_articles links on links.article_id = articles.id left join news_event_clusters clusters on clusters.id = links.event_id order by articles.id, clusters.created_at asc nulls first""")
+            cursor.execute("""select a.id,a.headline,a.summary,coalesce(a.published_at,a.normalized_at),s.slug,a.current_revision_id,r.id,r.payload,a.published_at,rv.raw_payload->'primary_facts'
+              from news_articles a join raw_documents raw on raw.id=a.raw_document_id join sources s on s.id=raw.source_id
+              left join news_item_revisions rv on rv.id=a.current_revision_id
+              left join news_classification_state p on p.article_id=a.id
+              left join lateral(select id,payload from news_editorial_reviews where article_id=a.id order by checked_at desc,id desc limit 1) r on true
+              where p.article_id is null or p.revision_id is distinct from a.current_revision_id or p.rule_version<>%s or p.review_id is distinct from r.id
+              order by a.normalized_at,a.id""",(CLASSIFICATION_RULES,))
             rows = cursor.fetchall()
             cursor.execute("select iso2, id::text from countries"); country_ids = dict(cursor.fetchall())
             cursor.execute("select slug, id::text from indicators"); indicator_ids = dict(cursor.fetchall())
             cursor.execute("select slug, id::text from market_instruments"); instrument_ids = dict(cursor.fetchall())
         created = 0
         with connection.cursor() as cursor:
-            for article_id, headline, summary, published_at, source_slug, event_id in rows:
-                article = {"headline": headline, "summary": summary, "source_slug": source_slug}
-                if event_id is None:
-                    _, _, event_type, materiality, _, _ = classify(article)
-                    cursor.execute("insert into news_event_clusters (title, event_type, occurred_at, materiality) values (%s, %s, %s, %s) returning id::text", (headline, event_type, published_at, materiality))
-                    event_id = cursor.fetchone()[0]
-                    cursor.execute("insert into news_event_articles (event_id, article_id) values (%s, %s)", (event_id, article_id))
-                    created += 1
+            for article_id, headline, summary, published_at, source_slug, revision_id, review_id, review, publisher_date, primary_facts in rows:
+                article = {"headline": headline, "summary": summary, "source_slug": source_slug, "published_at":publisher_date.isoformat() if publisher_date else None, "primary_facts":primary_facts, "review_id":review_id, "review":review}
+                # Retain previous classification and pinned publications; retire
+                # its current projection rather than mixing stale associations.
+                cursor.execute("update news_event_clusters set status='resolved',updated_at=clock_timestamp() where status='open' and id in(select event_id from news_event_articles where article_id=%s)",(article_id,))
+                _, _, event_type, materiality, _, _ = classify(article)
+                cursor.execute("insert into news_event_clusters(title,event_type,occurred_at,materiality) values(%s,%s,%s,%s) returning id::text",(headline,event_type,published_at,materiality))
+                event_id=cursor.fetchone()[0]
+                cursor.execute("insert into news_event_articles(event_id,article_id) values(%s,%s)",(event_id,article_id))
                 enrich_event(cursor, event_id, article, country_ids, indicator_ids, instrument_ids)
+                cursor.execute("insert into news_classification_state(article_id,revision_id,rule_version,review_id) values(%s,%s,%s,%s) on conflict(article_id) do update set revision_id=excluded.revision_id,rule_version=excluded.rule_version,review_id=excluded.review_id,classified_at=clock_timestamp()",(article_id,revision_id,CLASSIFICATION_RULES,review_id))
+                created += 1
         connection.commit()
     print(f"Created {created} event clusters and enriched {len(rows)} evidence events")
 

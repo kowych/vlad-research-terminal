@@ -1,0 +1,86 @@
+[
+  {
+    "source": "us-treasury-reviewed",
+    "url": "https://ofac.treasury.gov/media/937216/download?inline=",
+    "publishedAt": null,
+    "eventDate": "2026-10-09",
+    "title": "US authorizes Russian diesel transactions under GL135",
+    "brief": "OFAC authorizes specified Russian-origin diesel sales, deliveries and imports until April 7, 2027, excluding debits to certain Russian state accounts at US banks. Authorization changes market access; delivered volume and wider sanction relief are not established.",
+    "reviewer": "Codex \u00b7 source review 2026-10-13",
+    "admission": {
+      "disposition": "essential",
+      "channel": "trade-policy",
+      "phase": "decision",
+      "reason": "Enacted diesel authorization changes product market access; WTI exposure is indirect."
+    },
+    "assetExposure": {
+      "instrument": "wti-crude",
+      "mechanism": "products-access",
+      "scope": "indirect",
+      "reason": "Russian diesel availability can change product-market tightness and refinery demand. This is indirect WTI context, not confirmed crude supply."
+    }
+  },
+  {
+    "source": "ukraine-presidency",
+    "url": "https://www.president.gov.ua/en/news/zvernennya-prezidenta-ukrayini-do-uchasnikiv-varshavskogo-be-106853",
+    "publishedAt": null,
+    "eventDate": "2026-10-12",
+    "title": "Ukraine makes refinery restraint conditional on an energy ceasefire",
+    "brief": "Zelenskyy offers refinery/export restraint if Russia stops attacks on Ukraine's energy infrastructure. He alleges continued strikes; acceptance and compliance remain unconfirmed.",
+    "reviewer": "Codex \u00b7 source review 2026-10-13",
+    "admission": {
+      "disposition": "essential",
+      "channel": "energy-supply",
+      "phase": "proposal",
+      "reason": "Specific reciprocal energy-infrastructure terms change the refinery-risk scenario; acceptance and compliance remain disputed."
+    },
+    "assetExposure": {
+      "instrument": "wti-crude",
+      "mechanism": "energy-truce",
+      "scope": "indirect",
+      "reason": "Restraint or renewed attacks on refining and export infrastructure can alter product availability and the oil risk premium; compliance is not established."
+    }
+  },
+  {
+    "source": "reuters-reviewed-energy",
+    "url": "https://www.marketscreener.com/news/oil-falls-on-hopes-russia-ukraine-energy-ceasefire-will-boost-supplies-ce785ddcdc8fff21",
+    "publishedAt": null,
+    "eventDate": "2026-10-12",
+    "title": "Saudi attacks outweigh diesel-supply hopes in October 12 oil session",
+    "brief": "Reuters links October 12 supply concerns to Iran-aligned Houthi-claimed Saudi attacks, despite hopes for Russian diesel. WTI settled at $93.74 (+2%); lost production and the next session's direction are not established.",
+    "reviewer": "Codex \u00b7 source review 2026-10-13",
+    "admission": {
+      "disposition": "essential",
+      "channel": "energy-supply",
+      "phase": "report",
+      "reason": "A concrete regional escalation changes the supply-risk scenario; the report retains the opposing diesel-supply expectation."
+    },
+    "assetExposure": {
+      "instrument": "wti-crude",
+      "mechanism": "supply-risk",
+      "scope": "indirect",
+      "reason": "Attacks can raise regional infrastructure and shipping risk before lost barrels are quantified. Reported oil gains do not prove one exclusive cause."
+    }
+  },
+  {
+    "source": "reuters-reviewed-energy",
+    "url": "https://live.euronext.com/en/financial-news/oil-prices-ease-us-russia-diesel-deal-hopes-offset-middle-east-attacks",
+    "publishedAt": null,
+    "eventDate": "2026-10-13",
+    "title": "Diesel-supply hopes counter Gulf risks in October 13 oil update",
+    "brief": "Russian diesel-supply hopes counter Saudi/Yemen attack risks involving Iran-aligned Houthis in Reuters' October 13 update. At 14:20 UTC, Brent was down 0.6% and WTI unchanged at $93.74; Moscow denied a direct link between diesel and peace talks.",
+    "reviewer": "Codex \u00b7 source review 2026-10-13",
+    "admission": {
+      "disposition": "essential",
+      "channel": "energy-supply",
+      "phase": "report",
+      "reason": "A dated update introduces contrary supply evidence while regional attack risks remain; no permanent price direction is inferred."
+    },
+    "assetExposure": {
+      "instrument": "wti-crude",
+      "mechanism": "supply-risk",
+      "scope": "indirect",
+      "reason": "Assess the balance between possible product availability and Gulf infrastructure risk. Today's reported easing is a timestamped observation, not a causal model."
+    }
+  }
+]

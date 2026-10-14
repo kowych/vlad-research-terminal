@@ -412,3 +412,1493 @@ Refresh Data now shares the Volatility & Catalyst header. Desktop alignment veri
 Review includes the current target changes: Daily UI/API/cache/worker/tests, shared Macro coverage queries/pages, trade canvas/catalogue assets, theme handling and webpack launch configuration. No provider credentials, local configuration or generated caches are included in the project commit. The vault is a separate repository with unrelated ongoing research edits; source acceptance changes are preserved locally, not swept into the terminal commit.
 
 Files touched during acceptance: target components/FxTracker.tsx and FxTracker.module.css (header alignment); tests/fx-tracker/lifecycle.integration.mjs (isolated failure/restart verification); this document (results/limitations). Vault morning-digest/roy.sh and test_roy_contract.py (fail-fast wrapper/routing and tests), trading/projects/Trading Desk — Terminal Migration.md (acceptance status), log.md (append-only record). Real digest/publication also updated levels_data.js/json, market_context.js/json, market_context_history.js, .td_credits.json, trading/projects/dashboard_data.js/json and daily/2026/10/2026-10-05.md. Temporary verification logs/screenshots and isolated test copies are outside both repositories; nothing was deleted, moved or renamed by cleanup.
+
+
+## Step 2 — shared instrument/series identity and freshness contract (2026-10-05)
+
+Implemented an additive identity layer in the existing PostgreSQL database. Public instrument IDs are the existing `market_instruments.slug` identities; internal UUIDs remain unchanged. All 17 Tracker instruments plus derived DXY now have IDs, aliases, currency/policy-area/country/channel exposures and selected D1 series. Existing ten instruments and their news/reaction links were preserved. WTI remains `wti-crude`, linked to `wti-crude.yahoo.d1.v1`, with CL=F explicitly a futures proxy; silver SI=F is also a futures proxy. Equity feeds remain cash indices. DXY is a distinct derived series with five dependency IDs and a versioned legacy formula, explicitly omitting SEK.
+
+`data/market-catalog.json` is the versioned deployment manifest shared by TypeScript and Python, not a second operational data store. `ingestion/market_catalog.py` deploys definitions transactionally into the common instrument, alias, exposure, price-series and dependency tables. Definition changes require a new series ID/version; existing definitions cannot silently change on deploy. Provider symbols resolve to series within provider/timeframe scope, not directly to economic instruments. Migration 030 and the manifest were deployed locally; repeat deployment passed. A private consistent pg_dump is retained at `/private/tmp/market-contracts/before-030.sql`. No production restore was attempted. During initial draft validation, session metadata was corrected to actual fetcher code before finalizing this step; only newly created catalog definitions were updated with exact-definition guards.
+
+The legacy cache remains a transitional boundary keyed by display label. Old untagged rows resolve through the explicit legacy adapter; new imports and worker market writes carry instrument/series IDs. Tagged rows with contradictory IDs cannot be fed into calculations. Daily API markets and calculated cards expose instrumentId/seriesId; derivedSeries describes DXY dependencies and their quality. Existing Positions gold entry now references `xau-usd`. Shared identity is available for Macro's existing instrument UUID links; this step does not expand news-classification heuristics or implement durable Positions creation.
+
+Freshness contract v1 separates reference timestamp/age, source publication, actual acquisition, last successful check, local availability, latest expected closed D1, closed-history sufficiency and eligibility/reasons. Unknown times remain null. Provider acquisition is not fabricated from repeated reads or a newer calendar. Existing cache imported_at supplies conservative local availability of the current cached revision; assessment occurs after import to avoid marking newly imported data as future. It does not reconstruct immutable historical vintages. `tracker-d1-v1` and `tracker-feed-v1` preserve the existing 18-hour threshold; closed-history sufficiency requires 21 bars for the full Tracker feature set. Completeness checks the latest expected closed bar, not every missing interior date. Unknown/future timestamps and failed/stale fallback cannot claim usable fresh data. A fresh reference can still have insufficient history; eligibility distinguishes these facts. The common shape accepts explicit cadence-specific policies; existing Macro observation coverage rules are not replaced with a D1 timeout.
+
+Sessions are explicit but provisional. Twelve Data is requested with Europe/Warsaw, including crypto; continuous crypto differs from weekday markets. Yahoo timestamps are projected to Warsaw dates by the current fetcher, not retained as exact UTC interval bounds. The manifest preserves these facts; timezone settings do not certify provider settlement boundaries. Existing Warsaw weekday expectations are labelled `legacy-warsaw-weekday-v1`, holidayAware=false. Exchange holidays, source-native session boundaries, contiguous-history validation and immutable canonical bar revisions remain subsequent work. Raw bars, source selection and legacy calculation rules remain unchanged.
+
+Validation: 41 Node tests (including existing parity), five worker tests, twelve isolated process lifecycle checks, lint, TypeScript and production build passed. Actual local API returned 17 market identities, WTI futures-proxy metadata and DXY derived-series identity. Database deployment was repeated, with all original ten UUIDs preserved and five dependency foreign keys verified. Test coverage includes aliases/provider scope, series mismatch, old-cache adaptation, DXY missing dependency/nonaligned dates, unknown/old/future clocks, fresh acquisition with missing bar, short history, availability cutoff, cadence-specific policy and weekend/DST behaviour. Final session-metadata refinements were followed by Node/lint/build checks; provider updates were not triggered.
+
+Files touched:
+- `data/market-catalog.json`, `lib/market/catalog.ts`: shared versioned definitions and resolution.
+- `database/migrations/030_market_identity_contract.sql`, `database/schema.sql`, `ingestion/market_catalog.py`: additive persistence/deployment preserving UUIDs and enforcing relationships.
+- `lib/market/freshness.ts`: shared time/quality contract and explicit versioned policies.
+- `lib/fx-tracker/types.ts`, `core.ts`, `repository.server.ts`, `analysis.ts`: shared universe, snapshot/card identities, conservative availability and contract-driven statuses.
+- `ingestion/fx_tracker_refresh.py`: shared manifest selection and acquisition/identity metadata.
+- `lib/content.ts`: Positions gold instrument ID.
+- `tests/fx-tracker/module-loader.mjs`, `contracts.test.mjs`, `adapter.test.mjs`, `parity.test.mjs`, `worker.test.py`: domain loading and contract/regression checks.
+- This document: implementation, deployment and remaining boundaries.
+- Vault `trading/projects/Trading Desk — Terminal Migration.md`, `log.md`: progress and append-only task record.
+
+Next: common calendar occurrence/provider identities, shared time/impact/coverage/provenance contracts and one server calendar query for Macro/Daily. News in Reasons and removal of Data details remain deferred. No new directional news policy was introduced.
+
+## Shared economic calendar — reviewed implementation plan (2026-10-05)
+
+### Decision and scope
+
+Use the existing PostgreSQL database, Python ingestion and Next server modules. One calendar repository supplies Global Macro, country Macro, Daily and, later, Positions. Different views may select different events, but the same occurrence and revision must have the same identity, schedule and values everywhere. No paid API is required for the initial implementation. No new microservice, queue, Redis, AI matching or browser-side provider fetch is needed.
+
+This is a planning audit, not an implementation. Existing Step 2 changes remain intact. The current working Tracker calendar remains available during comparison. Data details removal and relevant calendar/news items in card Reasons remain deferred by the user's instruction. Calendar infrastructure must support those later changes without introducing directional scoring now.
+
+### Facts established by inspection
+
+Inspected the System 2.0 shell and its actual dependencies: levels_tracker.html, market_context.py, morning_digest.py and runtime_io.py; target calendar/global/country APIs, both Macro components, Tracker adapters/calculations/worker, database schema, calendar connectors and pipeline runner. Read the existing PostgreSQL calendar/source records without running ingestion. Checked provider documentation and official schedules online.
+
+| Area | Existing behaviour | Consequence |
+|---|---|---|
+| System 2.0 | Shell embeds Tracker; calendar comes from Forex Factory weekly JSON, six-hour Python cache, dashboard publication and best-effort browser fetch | Reuse last-good retention and explicit Warsaw presentation; move acquisition to one server owner |
+| Legacy coverage | Weekly feed contains currency, impact, title, offset date, forecast and previous; inspected export has no actual values or stable event IDs | It cannot provide confirmed release status or reliable actual-versus-consensus scoring by itself |
+| Legacy timing | Web calendar has Tentative/All Day events that the JSON represents with timestamps | A syntactically valid ISO timestamp is not sufficient evidence of an exact release time |
+| Legacy actual enrichment | FRED latest observations are matched by event-name substrings without proving reference period/vintage | Do not port this as an authoritative release-actual adapter |
+| Daily | Reads legacy calendar through fx_tracker_cache; badges use relevant medium/high events and bias thresholds | Shared service needs a compatibility adapter before switching calculations |
+| Macro | Reads economic_calendar_events; global route selects future scheduled rows and caps at 250; country route repeats selection | Already-released events today disappear; a busy source can crowd out other currencies |
+| Macro time/freshness | UTC presentation; rolling horizons; generatedAt is response time | Align local day/week boundaries; return source checks and coverage independently |
+| Sources | Official Fed, BoE, ECB, BoJ, RBA schedules; RBNZ uses a hardcoded published schedule; BusinessQuant requires a key; Trading Economics requires licensed access | Keep useful official connectors; distinguish a static schedule snapshot from a newly checked website |
+| Existing ingestion | Some official connectors remove absent rows; date-dependent external IDs change on rescheduling; calendar jobs follow news in the pipeline | Preserve history, introduce stable occurrence identity and run calendar updates independently |
+
+Local database audit: 496 rows, including 373 BusinessQuant rows, 72 ECB rows and 51 other central-bank rows. Timing: 486 date_only, ten estimated, zero exact. The 72 ECB records represent 18 dates duplicated across France, Germany, Italy and Spain. There are no current CAD, CHF or PLN calendar records. Some elapsed BusinessQuant records remain scheduled. These are observations of this database, not guarantees of connector completeness. The earlier capped API observation was not a full source inventory.
+
+### Free source strategy and boundaries
+
+1. **Official schedules form the baseline.** Reuse existing central-bank connectors, then add Bank of Canada, SNB and NBP schedules. For economic releases, start with BLS/BEA US publications and expand through a bounded list of market-relevant release families. Maintain small explicit adapters rather than ingesting every statistical-series update as a trading catalyst.
+2. **BusinessQuant remains optional.** Its documentation explicitly offers a free economic-calendar API with a required key. It supplies release dates and latest/prior observations, not a full intraday FX calendar or consensus feed. Treat it as supplementary US date coverage. A key being absent must not prevent official sources from working. Verify applicable usage terms before exposing a new public dataset; a free price is not itself a redistribution license.
+3. **Forex Factory is a compatibility source, not the unconditional public default.** Its Notices explicitly restrict copying/republication/redistribution of calendar schedules and the assembled database. The existing export path does not establish permission to republish it. Preserve existing files during migration, but gate source visibility by deployment policy; do not silently expose its records through a new public API or saved public Position. Any retained ingestion/use must have an applicable permitted basis. No new scraping or permission assumption is part of this plan.
+4. **Trading Economics is outside the free baseline.** Keep the existing optional connector; do not require it or remove it during this work.
+5. **Actuals and consensus are separate capabilities.** First deliver trustworthy schedules and coverage. Later add a few official release-actual adapters with exact reference-period and unit matching. Consensus remains null when no permitted reliable source provides it. Full nine-currency real-time actual/consensus coverage is not promised by the free MVP.
+
+Source references: [Forex Factory export](https://nfs.faireconomy.media/ff_calendar_thisweek.json), [calendar presentation](https://www.forexfactory.com/calendar), [usage notices](https://www.forexfactory.com/notices), [BusinessQuant free calendar documentation](https://businessquant.com/docs/api/economic-calendar). Official schedules checked: [Fed](https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm), [ECB](https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html), [BoE](https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates), [BoJ](https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm), [RBA](https://www.rba.gov.au/schedules-events/board-meeting-schedules.html), [Bank of Canada](https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/), [SNB](https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy/decisions), [BLS](https://www.bls.gov/schedule/news_release/), [BEA](https://www.bea.gov/news/schedule), [Statistics Canada](https://www.statcan.gc.ca/o1/en/calendar), [Statistics Poland](https://stat.gov.pl/en/release-calendar/). NBP and additional statistical adapters need their own endpoint/format verification during implementation. [FRED observation/vintage contract](https://fred.stlouisfed.org/docs/api/fred/series_observations.html) informs later actuals work.
+
+### Small shared model
+
+Keep economic_calendar_events as provider records. Add canonical occurrences and link existing provider UUIDs to them; preserve existing source/country IDs. Add an append-only revision history and per-source fetch/coverage state, reusing ingestion_runs where appropriate. These are additive migrations, not a replacement database.
+
+**Occurrence contract:** stable occurrenceId; release-family/type; jurisdiction or policy area; affected currencies; reference period when known; component/release-group relationships; source links; selected revisionId. Schedule includes nullable scheduledAt UTC, local scheduledDate, source timezone and precision (exact, estimated, date_only, tentative, all_day). Do not invent noon/midnight timestamps for new date-only events. Compatibility conversion may retain the old timestamp internally while authoritative queries use the explicit date/precision.
+
+**Values:** forecast/previous/actual each retain original text, nullable number, unit and evidence. Zero is a valid value. Actual additionally needs its reference period, publication/availability time and revision identity. A previous observation is not a forecast, latest series data is not automatically this event's actual, and missing actual does not mean zero.
+
+**Lifecycle:** scheduled/released/revised/cancelled require source evidence; elapsed is a separate computed fact. An elapsed unknown-time event does not become a confirmed release. A record omitted from a weekly/future-only feed is not automatically cancelled or deleted. Schedule changes retain occurrenceId and add a revision.
+
+**Identity/deduplication:** prefer stable provider IDs and explicit release-family mappings. Without IDs, use conservative provider-specific matching on jurisdiction, release type, reference period and variant. Reschedule matching must be unambiguous within a bounded window; ambiguous candidates remain flagged instead of being merged by fuzzy title similarity. ECB monetary-policy decisions are one euro-area occurrence visible in all relevant country views, with the four existing rows linked to it. Decision and press conference are distinct occurrences when identified. Headline/core and preliminary/final values remain distinct components; a publication bundle can group them without multiplying catalyst counts.
+
+**Selection:** source priority is explicit per field/capability. Verified official schedules take precedence for their covered releases; a provider forecast may be retained separately. Conflicts remain inspectable with provenance, rather than silently selecting the last writer. Preserve the source impact value; publish a normalized impact with a versioned mapping. BusinessQuant series-name heuristics must not make every daily price-series update a high-impact event.
+
+### Freshness and honest coverage
+
+Extend the Step 2 contract with calendar-specific policies. Track sourceCheckedAt, fetchedAt, publishedAt when known, availableAt, last attempt/error and nextAllowedFetchAt. Request generatedAt never refreshes source age. Importing a hardcoded RBNZ schedule does not establish that its official page was checked today.
+
+Coverage is recorded by source, currency/jurisdiction, release family, date interval and capability: schedule, intraday timing, consensus, actuals. Responses report fresh/stale/missing/partial, covered intervals, unsupported categories and any truncation. A healthy empty result differs from a failed source or unimplemented currency. A 2027 central-bank schedule has a different checking cadence from this week's statistical releases; do not reuse the Tracker's 18-hour price timeout globally.
+
+Do not treat absence of events as proof of a quiet market when coverage is incomplete. A known scheduled relevant event can still support a catalyst warning under the existing rule contract; missing calendar coverage must not silently supply a clean-risk conclusion. Before enabling new scoring, specify the permitted evidence, maximum age and pre/post-release window in a new rule version.
+
+### One ingestion path and one query path
+
+Proposed runner: ingestion/refresh_calendar.py, with isolated provider adapters and transactional publication into the common database. Each source has a cross-process lock, bounded timeout, persisted cooldown and last-good records. On 429 respect Retry-After when supplied; other retries use bounded backoff. Parse/schema/range failures retain the last successful snapshot and record a failed attempt. One failed provider must not stop the others. Empty responses need range/schema validation before being accepted as successful coverage.
+
+Suggested initial policy: official schedules checked daily; supplementary feeds use their verified quotas and explicit cadence. Any hourly export cadence is our proposed policy, not a documented provider SLA. Manual refresh reuses recent successful data and respects cooldown. Browser page opens and GET endpoints only query PostgreSQL. Starting the application can request a stale-source refresh, and a local scheduler can run while the host is awake; no 24/7 freshness claim for a sleeping laptop. Hosting later changes job ownership, not the data contract. Do not create an automation in this planning task.
+
+Extract a server-only calendar repository used by /api/calendar, country Macro and the Tracker snapshot repository. Query parameters: from/to, timezone, currency, country/policy area, instrumentId, release families, impact and lifecycle; bounded cursor pagination. Apply filters before limits. Return events, coverage, source health, asOf and hasMore. Components do not duplicate SQL or call each other's public APIs.
+
+Use Europe/Warsaw as the default presentation timezone. Today means the full local calendar day, including already elapsed events; week means Monday through Sunday, rather than seven rolling days. Convert boundaries to UTC with DST handling. Date-only events stay in a separate unknown-time position. A weekly provider's actual horizon must be checked against the requested Warsaw week; missing edge days remain partial, rather than inventing a next-week endpoint.
+
+### Instrument relevance and later news integration
+
+Use the shared instrument registry from Step 2. FX pairs inherit their two currency exposures. Euro-area events are not four separate national catalysts. For gold, oil, indices and crypto, add explicit transmission-channel rules; a country mention or USD label alone does not prove relevance or direction. OPEC/all-currency events need an oil/channel mapping, not a wildcard affecting every pair. Bank holidays are calendar context, not a complete exchange-session calendar.
+
+Later, news developments may link to occurrenceId; articles remain separately identified evidence. An article about an already-linked release must not add a second catalyst point automatically. Reasons can cite the actual contributing occurrence/article and source. Positions can pin occurrence/revision IDs with a saved analysis and separately request current values. News scoring, card Reasons and Positions persistence are outside this implementation slice.
+
+### Rollout and next actions
+
+| Phase | Deliverable | Acceptance gate |
+|---|---|---|
+| 1 — common storage and contract | Add occurrence/source/revision/coverage model; read-only backfill existing rows; server repository; source capability manifest | Preserve existing UUIDs/links and all rows; ECB deduplicates; incomplete currencies remain explicit; no provider or scoring changes |
+| 2 — reliable ingestion | Independent calendar runner; adapt current official sources; preserve revisions/history; source locks/cooldowns; correct static-snapshot checks | Repeated runs idempotent; reschedules keep IDs; missing rows retained; one source failure does not erase/stop other calendars |
+| 3 — both views | Global/country Macro and Daily consume common query; Warsaw day/week; pagination; stale-last-good rendering; legacy comparison flag | Same occurrence/revision across views; released-today retained; no 250-row currency starvation; known-time and unknown-time honest |
+| 4 — coverage expansion | US BLS/BEA release whitelist; CAD/CHF/PLN policy gaps; then prioritized EUR/GBP/CAD/CHF/PLN/AUD/NZD/JPY statistical families | Publish a per-currency/category coverage matrix; missing families visibly partial; endpoint/parser fixtures and source-policy checks per adapter |
+| 5 — values and assessment, later | A small official actuals set, matching period/unit/vintage; separately versioned catalyst rules and news links | No future actuals/hindsight, no wrong-month FRED values, no duplicate calendar/news contribution; Reasons remain a separately authorized UI step |
+
+The next concrete implementation should be **Phase 1**, using current database records only. It is independently reviewable and avoids changing working market-provider refresh or legacy badge arithmetic. Back up the database before migration, test restore in a separate database before relying on new historical guarantees, and keep the existing calendar read switch available during comparison. Legacy digest/Roy exports can later become compatibility projections of the shared data; do not switch their source commands prematurely or delete their files.
+
+Planning estimate, not a delivery promise: roughly 2–4 working days for Phase 1; another 3–6 for reliable existing-source ingestion and both-view integration. Broad statistical coverage is the largest variable and should ship in small currency/family batches. Actuals and consensus are separate work, not hidden inside those estimates.
+
+### Required verification during implementation
+
+- Same IDs/selected revisions in Global Macro, country Macro and Daily; one ECB event appears once globally and in every appropriate country view.
+- Full today includes past releases; date-only/tentative events do not acquire false precision/status; Warsaw/UTC boundaries include DST 23/25-hour days.
+- Stable identity on reschedule; explicit cancellation; absence from future-only feeds preserves history; grouped components do not inflate event counts.
+- Fresh response time cannot mask stale source checks; static schedules cannot claim live acquisition; CAD/CHF/PLN gaps and weekly-edge gaps remain visible.
+- Concurrent manual/scheduled refresh fetches once; malformed HTML/JSON, empty responses, offline, 429, interrupted worker and restart preserve last-good values and health metadata.
+- Filter-before-pagination covers all currencies; source visibility policy applies to every API/export and future saved Position.
+- Actual null versus zero, reference-period/units, initial versus revised release and availability cutoffs are tested before values affect assessments.
+- Legacy comparison uses pinned snapshots; deliberate new semantics receive a new rule version. Runtime API, lint, TypeScript/build and focused database/provider-fixture tests run when code is implemented.
+
+### Audit boundary and files touched
+
+No calendar/provider refresh, migration, code change, cleanup, deletion, move, rename, commit or automation was performed for this request. Existing database state was read only. Documentation-only validation uses diff/whitespace checks; previous application test results are not claimed as rerun here.
+
+Files touched: docs/fx-tracker-migration.md (this reviewed plan); vault trading/projects/Trading Desk — Terminal Migration.md (decision/next-step link); vault log.md (append-only audit record).
+
+### User refinement — FF-sized curated calendar (2026-10-05)
+
+This supersedes the broad coverage-expansion product goal above. The user prefers Forex Factory's own event selection, naming, impact and simple presentation; less data is better. Existing official/statistical connectors must not automatically populate the visible trading calendar with every available release or series update. Shared occurrence/coverage infrastructure remains useful, but its visible universe must be curated.
+
+Preferred option: the FF export as the primary event universe, subject to an applicable permitted usage basis and explicit capability limits. Published Notices restrict copying as well as republication/redistribution; a local/private deployment is not an explicitly documented blanket exemption. Do not equate public export availability with unrestricted integration permission. Confirm that basis before claiming an FF-powered deployment is authorized. Technical constraints include current-week scope, absent actuals/stable IDs, unknown export update SLA/request quota, synthetic timestamps for tentative/all-day events, and no availability guarantee. Preserve last-good data and source-age labels; do not claim live full-site parity from the weekly JSON.
+
+Alternative: a small independently maintained release-family allowlist served by official connectors, with FF-like density and layout. It must be described as a curated approximation rather than guaranteed one-for-one FF replication: event selection, impact ratings, speeches, ad hoc announcements and consensus are not automatically available from those connectors. Replicating FF's compiled dataset/ratings through a different transport does not itself settle source-use restrictions. Add a release family only when it matches the user's desired trading-calendar universe; broad statistical ingestion may remain in Macro data storage without appearing in the trading calendar.
+
+Next decision is source-use/capability feasibility for the preferred FF option, then the common calendar contract; broad connector coverage is no longer the default next step. No new connector or provider fetch was run for this refinement; only documentation was updated.
+
+### Final source/product decision — Forex Factory (2026-10-05)
+
+User selects Forex Factory as the primary visible economic-calendar source. This supersedes the official-source-baseline recommendation and conditional product alternatives above. Keep the source-use limitations already documented as factual constraints; do not claim that this product choice supplies a provider license. Do not broaden the visible event universe with statistical connector updates.
+
+The calendar is a durable research dataset, not just a schedule widget. Prioritize USD, then EUR, GBP, JPY, CHF, CAD, AUD and NZD. Persist every ingested FF event with stable local occurrence identity, its source payload and acquisition time. Preserve versions of scheduled time, impact, forecast and previous; retain the pre-release forecast separately from later changes. Store actual and revised actual with evidence, units, reference period and publication/first-observed time. Unknown values stay null. A moved event keeps its occurrence ID. Display filters must not delete historical events.
+
+One common database serves Macro, Daily and future Positions. Future AI analysis reads this evidence and references occurrence/revision IDs; its explanations are stored separately from source facts. The research goal is expected-versus-released comparisons and links to price behaviour/monetary regimes. Calendar announcements alone do not establish causal attribution or predictive accuracy. D1 prices support daily reaction studies; intraday response windows require separately acquired finer price data. Historical forecasts/results cannot be reconstructed reliably from current snapshots, so prospective archival starts with implementation and any backfill needs independently verified provenance.
+
+Implementation order: (1) shared occurrence/revision storage plus an FF import adapter using existing cache, (2) one independent FF refresh path with last-good retention and honest freshness, (3) common Macro/Daily reads, (4) a dedicated release-result acquisition adapter, first for selected US events, (5) period/unit-aware surprise calculations and later AI/monetary-regime research. The weekly FF JSON does not contain Actual: do not declare step 4 complete by importing that export. Select and verify the actual-results acquisition method in that slice; official releases may enrich the same FF-selected occurrence without adding unrelated visible events. Preserve simplicity in the UI while retaining sufficient provenance/history in storage. No code or provider refresh performed for this decision.
+
+### Technical stage 1 implemented — FF archive and common read boundary (2026-10-05)
+
+Deployed additive migration 031 locally. Three new tables store source snapshots, provisional local occurrences and event revisions. Existing economic_calendar_events, source registry, Tracker cache and consumers are untouched. Imported the existing vault FF cache without fetching the provider or modifying source files: one snapshot, 79 occurrences, 79 revisions. Reimport wrote zero revisions. The 496 existing Macro calendar rows and 25 instrument rows were preserved.
+
+The offline CLI ingestion/ff_calendar_import.py requires an explicit cache path and server DATABASE_URL. It validates source acquisition time, offsets, currencies, impacts, horizon and payload bounds before writing; a transaction/advisory lock publishes a batch together. Empty/malformed input is rejected. Source acquisition time comes from cache.fetched; archival does not claim a new provider check. Unchanged snapshots/events do not create history duplicates; A→B→A creates three distinct revisions. New Actual data is rejected until a dedicated result adapter exists, rather than silently discarded. Forecast/previous retain original text and zero; absent text remains null.
+
+Identity ff-local-day-v1 is provisional because FF supplies no stable IDs. Unique currency/title/provider-local-day events retain their ID across same-day time/forecast changes. Cross-day moves and renaming are not auto-merged. The reader exposes nearby same-family IDs as possible related occurrences, not proven reschedules. Repeated same-family/day rows use the provider timestamp as an ambiguity discriminator; timing changes for those ambiguous rows may produce a new identity. The real export contains two ADP Weekly Employment Change rows with different timestamps/previous values. Both are retained with identity_quality=ambiguous-source. Indistinguishable duplicate rows still stop import atomically. Initial real-cache validation correctly stopped before writes; ambiguity preservation was then added and tested. Automatic cross-day reconciliation remains later work.
+
+The server-only lib/calendar/repository.server.ts exposes one filtered, paginated read boundary. It selects versions by source observation and local availability cutoff; filters currency/impact/range before pagination, retains elapsed events and separates elapsed from confirmed release. Page traversal pins asOf. Every result carries occurrence/revision IDs, provenance and source age; actual is null and release status unknown. Provider timestamps have unverified precision because the export cannot reliably distinguish Tentative/All Day. Coverage is explicitly partial/missing, with no fabricated full-range completeness or lastSuccessfulCheckAt. Available_at records archival insertion time within the publishing transaction, not an exact historical commit-time reconstruction. This is prospective version preservation, not recovered historical forecast vintages or a proven full point-in-time replay system.
+
+No public route or UI was switched. No provider fetching, refresh scheduler, actual acquisition, AI analysis, new badge policy or source redistribution was added. The next stage is the independent FF refresh owner with persisted health/cooldown and snapshot membership, then Macro/Daily comparison and common reads. Do not substitute local archival time for successful provider acquisition.
+
+Verification: eight Python normalization/database tests passed, including isolated rollback-only schema acceptance; the Node PostgreSQL reader integration passed pagination, filter-before-limit, elapsed-today visibility, acquisition/availability as-of selection and forecast revision history. All 41 existing Tracker Node tests passed. Lint, TypeScript and whitespace checks passed; no production build was needed for this unconnected server/data slice. Schema migration repeat-application and actual-cache duplicate import passed. Database backup /private/tmp/calendar-foundation/before-031.dump was successfully restored into separate database calendar_restore_20261005_031 before deployment. Restore counts matched existing calendar/instrument counts; this is a restoration test, not historical semantic validation. The backup and restore database were retained, not cleaned up.
+
+Files touched in this stage:
+
+| File | Purpose |
+|---|---|
+| database/migrations/031_shared_ff_calendar.sql | Additive snapshots, provisional occurrences, revision tables and indexes |
+| database/schema.sql | Same definitions for fresh database initialization; preserve prior Step 2 edits |
+| ingestion/ff_calendar_import.py | Offline FF cache validation, transactional archival and idempotent revision preservation |
+| lib/calendar/repository.server.ts | Common as-of filtered/paginated server read boundary, honest coverage and ambiguity metadata |
+| tests/calendar/test_ff_import.py | Normalization, ambiguous rows, history and rollback-only database acceptance |
+| tests/calendar/repository.integration.mjs | Real PostgreSQL query/filter/pagination/as-of/elapsed-event contract verification |
+| docs/fx-tracker-migration.md | Implementation results, limits and next-stage accounting |
+| Vault trading/projects/Trading Desk — Terminal Migration.md | Record implementation status |
+| Vault log.md | Append-only task record |
+
+Generated effects: local PostgreSQL new calendar tables/rows, retained isolated restore database, private backup, normal test/compiler caches. No source files deleted/moved/renamed, credentials printed, commit or push performed. Previous uncommitted Step 2 work was preserved.
+
+### Common Macro/Daily calendar and visual integration — 2026-10-05
+
+Connected /api/calendar, country Macro calendar API and Daily's catalyst projection to the shared PostgreSQL FF archive. Global Macro, country desks and Daily render the same EconomicCalendar component/CSS module; no visible calendar reads BusinessQuant/official schedule rows. Those existing rows and connectors remain intact for other research and future permitted enrichment. Country views select their currency (EUR for euro-area desks); unsupported countries explicitly have no matching saved events. No country inference from a generic USD label.
+
+Presentation follows the user's two references: collapsible weekday/date groups, three impact dots (High=3, Medium=2, Low=1, Holiday=0), a separate bold currency column, Warsaw time, event title and Actual/Forecast/Previous. Medium/high is the default; All, Day/Week/Month and currency filters remain available. Today/week/month use civil Warsaw boundaries with DST; elapsed events are retained and labelled Elapsed, not falsely Released. Timing is marked EST. because weekly JSON precision is unverified. Actual remains null. Daily calendar side borders were removed; shared rows use horizontal separators and theme variables. Failed UI polling retains previously loaded events.
+
+The common window reader follows pagination with a pinned asOf, bounded to ten 500-row pages with an explicit hasMore warning; it reads an archive window +/-35 days, not a promise of provider coverage for that interval. Empty month/currency filters explain weekly-export coverage. GET reads do not fetch FF. Existing manual Tracker refresh now archives the actual FF cache transactionally before reporting calendar success; an archive error yields partial job status and preserves prior shared data. The legacy calendar cache record remains a transitional output, but neither visible UI nor live Daily catalyst projection selects it. Daily projection uses the shared medium/high Warsaw week and source acquisition time; data older than the source cache's six-hour policy or truncated data is excluded from catalyst scoring. Other price/news/regime algorithms remain unchanged. Independent calendar-only refresh/cooldown/health and actual-results acquisition are still separate next stages; standalone Roy/digest publication does not yet automatically publish into the common archive.
+
+Verified: live /api/calendar is FF; US country API occurrence IDs match shared USD events; Tracker feed source acquisition matches the common archive. Browser Macro and Daily displayed the same nine default-week events with identical occurrence AND revision IDs. Wide layout inspected at 1280px; mobile 390px had page width 390px and no overflow; viewport override reset. Passed 43 Node checks (41 Tracker + two Warsaw/DST/impact tests), five worker tests, eight calendar Python tests, PostgreSQL reader integration, twelve isolated process lifecycle checks, lint, TypeScript and whitespace. Production webpack build passed in a private isolated source copy, without replacing the running dev build. Lifecycle fixtures use isolated calendar tables and synthetic provider input, with no real provider traffic. No live manual provider refresh was triggered by this task.
+
+Files touched in this integration:
+
+| File | Purpose |
+|---|---|
+| app/api/calendar/route.ts | Serve common FF read contract and explicit failure status |
+| app/api/macro/[country]/route.ts | Replace duplicate official-provider calendar selection with shared FF currency projection |
+| lib/calendar/service.server.ts | Shared bounded paginated archive window |
+| lib/calendar/view.ts | Warsaw civil boundaries, country/currency mapping and impact scale |
+| lib/fx-tracker/repository.server.ts | Feed Daily catalysts from the common archive, preserve acquisition time |
+| ingestion/fx_tracker_refresh.py | Archive FF cache inside the existing manual refresh transaction boundary |
+| components/EconomicCalendar.tsx | One interactive grouped calendar for all views, last-loaded retention |
+| components/EconomicCalendar.module.css | One theme-aware responsive design with dots/currency columns |
+| components/GlobalMacroCalendar.tsx | Shared component wrapper |
+| components/CountryMacroDesk.tsx | Reuse common calendar with currency selection |
+| components/FxTracker.tsx | Reuse common calendar and refresh its read after job completion |
+| components/FxTracker.module.css | Calendar disclosure horizontal borders |
+| tests/calendar/view.test.mjs | Civil day/week/month and DST/impact checks |
+| tests/fx-tracker/worker.test.py | Verify shared archival call in the refresh worker |
+| tests/fx-tracker/lifecycle.integration.mjs | Isolated calendar tables/importer and nonempty synthetic FF payload for process tests |
+| docs/fx-tracker-migration.md | Integration results, limits and file accounting |
+| Vault trading/projects/Trading Desk — Terminal Migration.md | Updated completion status |
+| Vault log.md | Append-only task record |
+
+No files deleted/moved/renamed, no commit/push, no source cleanup. Prior Step 2 and archive work preserved. Temporary builds/process logs are retained under /private/tmp; production/source database history was not rewritten.
+
+### Daily design cleanup and controls — 2026-10-05
+
+Reviewed the full Daily page, Tracker/card markup and CSS, shared calendar and site theme conventions. Replaced Tracker-specific colored/boxed chrome with site foreground/background/line variables and neutral, legible secondary text. Removed emoji from rendered state labels/strength/Watchlist, Data details, misleading fixed percentage display, bordered metric chips, colored bias blocks, redundant page/card dividers, the permanent explanatory footer and repeated refresh timestamps. Pattern names remain; methodology retains their heuristic limitation. Ten-day bias is represented with monochrome direction arrows and forming-day indication. The duplicated D1-close-bias reason is omitted from display because the card already shows it; underlying calculation/verdict is unchanged. Forming versus closed D1 remains visible, with bar date in the title rather than repeated date text.
+
+Added Market state selection for All markets, Watchlist, High volatility, Elevated uncertainty, Ready to move, Compression and Quiet. Search combines with the selected state. The existing ranking/Watchlist membership is preserved by a small pure presentation module. Individual cards use native keyboard-accessible details. One Collapse all / Expand all toggle controls every instrument, including temporarily filtered-out cards; an individual card can be opened after collapsing all. Collapse state survives normal data polling within the mounted view; it is not a new persisted cross-session preference.
+
+Calendar, Macro Watch and Methodology use matching horizontal disclosure styling without rectangular frames. Daily uses the shared calendar's embedded mode to avoid repeating its heading; Macro retains the standalone heading and same row design. Removed routine calendar acquisition timestamps and repeated export-capability prose from visible UI; source/timezone, EST. timing marks and actionable stale/error/incomplete-data notices remain. One market-data status/update line remains. The extra Daily subtitle and heading border were removed. Neutral secondary text is theme-derived for legibility. Filter/search/card controls have visible keyboard focus styles.
+
+Verification: all 50 Node checks passed (41 existing Tracker, two calendar-view checks, seven new fixture-based presentation checks). New checks verify unchanged ranked order/legacy Watchlist and state selection across all six replay scenarios; calculation parity fixtures were not edited. Lint, TypeScript and whitespace passed. Production webpack build succeeded in a separate private source copy without touching the running dev build. Browser tests verified 18→0→18 expanded-card counts, individual expansion after Collapse all, combined EUR/USD search/high-volatility filtering, actual hot/elev/quiet state membership and empty ready/coil results. No React/browser error logs. Light/dark layouts inspected at 1280px and 390px; both mobile theme checks had scrollWidth=viewportWidth=390. Original light theme restored and temporary viewport override reset. No real provider refresh or backend/scoring/schema change was requested or performed for this visual task.
+
+Files touched:
+
+| File | Purpose |
+|---|---|
+| components/FxTracker.tsx | Plain state labels, state/search filters, collective/individual collapse, remove Data details and repeated prose |
+| components/FxTracker.module.css | Neutral responsive cards/controls, horizontal disclosures, focus and legible theme text |
+| components/EconomicCalendar.tsx | Embedded heading mode and concise shared calendar metadata |
+| components/EconomicCalendar.module.css | Embedded count heading styling |
+| app/daily/page.tsx | Remove redundant Daily subtitle |
+| app/globals.css | Remove extra Daily page-heading divider/padding |
+| lib/fx-tracker/presentation.ts | Shared presentation labels and filter semantics |
+| tests/fx-tracker/presentation.test.mjs | Fixture-based order/Watchlist/state/label regression checks |
+| docs/fx-tracker-migration.md | Results, scope and file accounting |
+| Vault trading/projects/Trading Desk — Terminal Migration.md | Record Daily refinement and deferred news Reasons |
+| Vault log.md | Append-only task record |
+
+No files deleted/moved/renamed, commit or push. Data details removal is now complete; news/calendar evidence in Reasons remains deferred. Earlier identity/calendar work and current data are preserved.
+
+### 2026-10-05 — Collapsed defaults and populated state buttons
+
+All instruments start collapsed on each Daily mount, including when the initial snapshot is empty. Expansion is tracked by instrument ID in component memory; newly arriving instruments remain collapsed. Individual and collective controls remain available. Market states are rectangular toggle buttons with counts, derived from the full loaded snapshot independently of search/current selection. Only populated states (and populated Watchlist) appear; All markets always remains available. If a selected state disappears, the view falls back to All markets.
+
+Verification: 51 Node checks passed, including a new populated-state/count test; lint, TypeScript and diff whitespace passed. Browser verified 0 initial open cards, 18 after Expand all, 0 after Collapse all, one after individual expansion and 0 after reload; High volatility selected seven hot instruments. Light/dark desktop and 390px mobile layouts inspected, no horizontal mobile overflow or browser errors. Theme restored to light and viewport override reset.
+
+Files touched: components/FxTracker.tsx (defaults/buttons), components/FxTracker.module.css (rectangular toggle styling), lib/fx-tracker/presentation.ts (populated filters/counts), tests/fx-tracker/presentation.test.mjs (counts/absence regression), docs/fx-tracker-migration.md (implementation record), vault trading/projects/Trading Desk — Terminal Migration.md (decision record), vault log.md (task accounting). No files deleted, moved or renamed.
+
+### 2026-10-05 — Remove Watchlist option
+
+Removed Watchlist from Daily's filter definitions and simplified matching to All markets or individual states. Updated existing presentation tests to assert the option is absent and preserve counts/order checks. Files touched: lib/fx-tracker/presentation.ts (filter removal), tests/fx-tracker/presentation.test.mjs (updated assertions), docs/fx-tracker-migration.md (record), vault log.md (file accounting).
+
+### 2026-10-05 — Independent FF calendar refresh (Step 1 complete)
+
+Macro and Daily share an independent calendar refresh control/API and a fixed-endpoint Python worker. Refresh Data now updates prices only: it does not fetch/archive calendar data or depend on the old vault calendar cache for job success. Calendar reads remain free of provider requests. No vault path, API key, price provider or AI workflow is required by the new calendar worker.
+
+The persisted singleton source state reserves a job/cooldown with an atomic UPDATE. Every launch path uses the same state: browser POST, CLI once and CLI watch. A PostgreSQL session advisory lock prevents overlapping provider calls, including still-running expired workers. The normal interval is one hour (a conservative application policy, not a claimed FF service guarantee). Failures retain the published archive, keep the successful-check time unchanged, and apply exponential backoff up to 24h plus any longer provider Retry-After. Queued/running jobs older than two minutes appear failed; retry remains gated by persisted cooldown. A lost worker/Next restart does not erase events or reset the source budget. Network requests have a 25-second socket timeout and a 2 MB response bound; invalid/empty/unsupported schema is rejected before successful publication. Error codes are allowlisted; exception strings and credentials are not returned or stored.
+
+Migration 032 adds source refresh state and snapshot membership/week metadata. Each accepted weekly export records its complete membership even when event values are unchanged. Current reads use the latest membership for each provider-local Sunday week, suppressing withdrawn rows while retaining occurrences/revisions and historical as-of access. Existing saved snapshots were backfilled without network calls or new acquisition times. Complete membership means the contents of that accepted export, not verified completeness of FF coverage. Cross-day identity reconciliation, Actual acquisition and precise provider timing remain unchanged/deferred.
+
+Deployment: apply 031 then 032 (or use the updated fresh schema), then run `ingestion/ff_calendar_import.py --backfill-membership` with server DATABASE_URL loaded. No source cache file is modified. Before local deployment, the full database was backed up to /private/tmp/calendar-independent-20261005/before-032.dump and restored successfully into retained database calendar_restore_20261005_032; counts matched one snapshot/79 revisions. 032 was then applied, and the existing snapshot gained 79 memberships. Subsequent backfill reported zero pending snapshots.
+
+Usage from the project root:
+
+- Existing `npm run dev` starts the application as before; Refresh calendar is available in Macro/Daily and uses the existing explicit local write gate. Cross-origin writes are rejected.
+- `npm run calendar:refresh` performs one due source check. A cooldown returns a skip without fetching FF.
+- `npm run calendar:watch` keeps a separate local worker running, checking whether a refresh is due every minute and contacting FF at most once per permitted interval. It reads the same .env.local via Next's env loader; Ctrl+C stops it. This process must remain running for periodic updates. No OS autostart/daemon or app automation was installed; the watcher was not left running by this task. CLI once exits nonzero for a failed attempted refresh. Watch mode suppresses routine cooldown logs.
+
+Verification: 51 Node Tracker/calendar-view checks, 16 Python calendar checks (including real isolated PostgreSQL worker acceptance), five price-worker checks and PostgreSQL reader integration passed. Worker acceptance exercises one-job reservation, persisted cooldown, unchanged-value acquisitions, 429/Retry-After, malformed payload rollback, offline retention/backoff, session-lock contention, abandoned jobs and membership history. Transport mocks cover oversize/invalid JSON and HTTP/timeout errors. Existing 12 isolated price lifecycle checks passed after the final separation; test schemas/artifacts were retained instead of deleting files/data. Lint, TypeScript, whitespace and an isolated production webpack build passed.
+
+One live Refresh calendar from Daily succeeded at 09:44 UTC / 11:44 Warsaw; a second source snapshot was saved and source health recorded the successful acquisition. All 17 price-cache hashes AND acquisition times remained unchanged. Four simultaneous subsequent POSTs and CLI once reused the cooldown/job without another provider check. Cross-origin POST returned 403. Browser Macro/Daily displayed identical nine default-week occurrence/revision pairs. Desktop light/dark and mobile light/dark layouts inspected; 390px width had no horizontal overflow and no browser error logs. Original light theme and normal viewport restored. Local dev server was started because none was running.
+
+Files touched in this step:
+
+| File | Purpose |
+|---|---|
+| database/migrations/032_ff_calendar_refresh.sql | Add persistent source state and snapshot membership/week metadata |
+| database/schema.sql | Include additive definitions for fresh databases |
+| ingestion/ff_calendar_import.py | Archive membership and provide repeatable offline backfill |
+| ingestion/ff_calendar_refresh.py | Fixed FF fetch, independent worker, locking, cooldown, backoff and CLI modes |
+| lib/calendar/refresh.server.ts | Persist/retrieve refresh state and launch the fixed worker |
+| app/api/calendar/refresh/route.ts | Independent authorised POST and read-only status |
+| lib/calendar/repository.server.ts | Membership-aware current/history reads and honest successful-check metadata |
+| components/EconomicCalendar.tsx | Shared refresh button, status polling and saved-data retention |
+| components/EconomicCalendar.module.css | Theme-aware responsive refresh control |
+| ingestion/fx_tracker_refresh.py | Make price refresh independent of calendar source/cache |
+| scripts/calendar-worker.mjs | Load server environment and launch CLI worker without printing secrets |
+| package.json | Add calendar:refresh and calendar:watch commands |
+| .env.local.example | Explain the shared existing configuration and calendar commands |
+| tests/calendar/test_ff_refresh.py | Transport and persisted worker failure/concurrency/history acceptance |
+| tests/calendar/test_ff_import.py | Include additive schema in isolated archival tests |
+| tests/calendar/repository.integration.mjs | Verify withdrawn membership/history and successful-check metadata |
+| tests/fx-tracker/worker.test.py | Assert price refresh does not call calendar and saves only markets |
+| tests/fx-tracker/lifecycle.integration.mjs | Isolate new tables and retain test schemas/artifacts |
+| docs/fx-tracker-migration.md | Record implementation, operation, verification and file accounting |
+| Vault trading/projects/Trading Desk — Terminal Migration.md | Record completed step and remaining product work |
+| Vault log.md | Append-only task/file accounting |
+
+No files deleted, moved or renamed; no commit/push. Existing vault digest/Roy processes are not rerouted by this step and may still fetch their own legacy FF cache outside the terminal. Shared terminal Actual values remain null; Positions dashboards and evidence in Reasons remain later work. Temporary backups, restoration/test schemas, source-copy build and normal compiler artifacts were retained.
+
+
+### 2026-10-05 — Actual results (Step 2 complete; recovered after interruption)
+
+The interrupted run had already saved the implementation, deployed migration 033 after a backup/restore check, and passed calendar/Tracker/worker integration checks. Laptop closure did not lose those changes or the archived data. Remaining work was the populated Actual UI branch, final verification and this implementation record. Recovery completed that work and corrected the result link's typography to inherit the surrounding numeric line's font size.
+
+Result acquisition uses the fixed public Forex Factory current-week calendar page, in addition to the existing weekly JSON schedule. The page contains plain JSON event records with provider IDs, Actual, Forecast, Previous and revised Previous; the parser decodes only that JSON and never executes scripts. No paid API, key or additional calendar universe is introduced. The initial result allowlist covers 27 selected USD release titles, prioritising inflation, labour, activity and policy; other currencies/titles remain unsupported for Actual in this step. The weekly schedule still contains all existing FF currencies/events. Result coverage is explicitly partial.
+
+Migration 033 stores result source snapshots, stable provider-event links and append-only result revisions. Results enrich an existing unique FF occurrence by exact currency/title/scheduled timestamp; they do not create events. Future, masked, leaked, ambiguous, conflicting-ID and unsupported-unit rows cannot become confirmed numeric results. Actuals retain raw reported values, unit/measure, source acquisition and local availability. Reference period and precise publication time remain unverified. Repeated values create no result revision; A-to-B-to-A changes preserve the sequence.
+
+The first result pins a Forecast revision only when both source observation and local availability precede the scheduled release. Later results keep that baseline. A post-release import never becomes a fabricated pre-release expectation: its FF-reported Forecast is labelled as such. Original Previous and revised Previous remain separate. Shared as-of reads require both observation and availability, and exclude results linked to a different scheduled timestamp. Macro and Daily use the same reader/component and display Actual, Forecast, revised Previous and Reported consistently. Elapsed without Actual remains unconfirmed. Numeric surprise, directional interpretation, AI analysis and result-driven FX Reasons/scoring are not implemented here.
+
+The existing worker fetches schedule and results under the same persisted source budget/session lock. A result-source failure preserves the published schedule and saved Actuals; separate result health reports the failure and extends the common cooldown using backoff/provider Retry-After. Existing commands are unchanged (`npm run calendar:refresh` / `npm run calendar:watch`). No watcher or autostart was installed or left running.
+
+Deployment evidence: backup /private/tmp/calendar-results-20261005/before-033.dump restored into retained database calendar_restore_20261005_033, with two schedule snapshots/158 memberships matching before migration. Migration 033 is applied to the local working database. The recovered live CLI check succeeded: 79 events, zero new schedule revisions, successful result acquisition and zero Actual rows. Supported current-week US releases had not occurred at check time, so this is an expected empty result set, not a provider error. A retained last-week FF page also verified that the source carries populated Actual values; it was not backdated/imported into production.
+
+Verification: 25 Python calendar tests passed, including exact matching, immutable baseline, history, no hindsight, source failure retention and shared Retry-After gating; PostgreSQL reader integration passed for Actual/revised Previous/forecast quality and historical availability. The interrupted run had also passed 51 Node Tracker/calendar checks, five price-worker checks and twelve isolated process lifecycle checks. Final lint, TypeScript, whitespace and isolated production webpack build passed. A separate retained test schema staged a synthetic NFP release (Actual 29K, pre-release Forecast 50K, post-release reported Forecast 99K, original Previous 40K/revised 35K). Browser verification displayed 29K / 50K / 35K (revised) in both Macro and Daily, in light/dark desktop/mobile layouts; 390px had no horizontal overflow and browser error logs were empty. No synthetic result was written to the working schema. Theme and viewport were restored; the owned isolated server was stopped. Existing user dev servers were preserved.
+
+Files touched in Step 2 and its recovery:
+
+| File | Purpose |
+|---|---|
+| database/migrations/033_ff_calendar_results.sql | Add result source snapshots, provider links, immutable revisions and result health |
+| database/schema.sql | Include additive migration definitions for fresh databases |
+| ingestion/ff_calendar_results.py | Decode FF result JSON, validate units and bind/archive existing occurrences |
+| ingestion/ff_calendar_refresh.py | Acquire results within the common worker budget and preserve data on partial failure |
+| lib/calendar/repository.server.ts | Shared Actual/baseline/revised Previous and as-of availability reads |
+| lib/calendar/refresh.server.ts | Expose allowlisted result-source health |
+| components/EconomicCalendar.tsx | Shared Actual source link, forecast quality, revision and confirmation presentation |
+| components/EconomicCalendar.module.css | Keep Actual link typography consistent with the values line |
+| tests/calendar/test_ff_results.py | Parser, archive/vintage/history/retention and result Retry-After acceptance |
+| tests/calendar/test_ff_import.py | Include result schema in isolated calendar tests |
+| tests/calendar/test_ff_refresh.py | Include result schema in isolated worker tests |
+| tests/calendar/repository.integration.mjs | Check shared result/baseline/history DTO |
+| tests/fx-tracker/lifecycle.integration.mjs | Isolate added result tables and worker dependency |
+| docs/fx-tracker-migration.md | Record recovered completion, scope, operations and file accounting |
+| Vault trading/projects/Trading Desk — Terminal Migration.md | Record completion and deferred interpretation/coverage |
+| Vault log.md | Append-only task and file accounting |
+
+No files deleted, moved or renamed; no commit/push. Backups, restored/test schemas, synthetic UI fixture and isolated build were retained. Normal generated compiler/cache files are build artifacts. Earlier uncommitted project work remains intact.
+
+
+### 2026-10-05 — Roadmap Stage 1: release archive, history and conservative comparison
+
+Implemented archive/detail routes and one shared server reader used by release pages reached from Macro/Daily. Historical views enforce source observation AND local availability. Invalid occurrence IDs produce 404; unavailable DB/invalid filters show recoverable messages. Schedule changes and mismatched baseline identities cannot produce current comparisons. Results/history remain archived independently of current weekly membership. Archive is bounded to 100 elapsed records with explicit truncation notice and earlier/as-of timestamp control; this is not full cursor pagination or a full source universe completeness claim.
+
+Migration 034 and a local reviewed-period importer complete the evidence path. Periods are never inferred from titles/dates. Import requires an existing matching occurrence/revision/title/currency, reviewed=true, HTTPS source URL, bounded excerpt/label, period dates and a timezone-aware observedAt not in the future. Local availability uses clock_timestamp at insertion, avoiding transaction-start time preceding source observation. Identical evidence re-import is idempotent. The operator is responsible for checking the source excerpt; importer validates identity/format/timing, not external factual truth. No public write API or new paid provider.
+
+Local evidence JSON shape (values must come from a checked source, not copied from this example):
+
+```json
+{
+  "occurrenceId": "existing-occurrence-uuid",
+  "revisionId": "existing-schedule-revision-uuid",
+  "title": "exact saved title",
+  "currency": "USD",
+  "label": "verified reporting period",
+  "periodStart": "2026-09-01",
+  "periodEnd": "2026-09-30",
+  "sourceUrl": "https://verified-primary-source/release",
+  "sourceExcerpt": "checked supporting text",
+  "observedAt": "2026-10-05T12:00:00Z",
+  "reviewed": true
+}
+```
+
+With server DATABASE_URL loaded privately, run `.venv/bin/python ingestion/ff_calendar_period.py /absolute/path/to/reviewed-evidence.json`. There is no automatic period acquisition in this release; working events lacking evidence display raw data and withhold numeric comparison. Existing result reference_period remains null; this additive table preserves separate provenance. Supported measure/unit mapping covers the existing 27 selected USD titles. Numeric differences are descriptive and do not change Tracker scoring/direction.
+
+Before deployment, full dump `/private/tmp/release-stage1/before-034.dump` restored successfully to `release_restore_20261005_034` (79 schedule revisions). Migration 034 then applied locally. Verified 54 Node checks (3 new comparison tests), 26 Python calendar checks (review/idempotence/identity/date acceptance added), shared PostgreSQL reader tests including period availability, schedule mismatch, future schedule and historical result exclusion; lint/TypeScript/whitespace and isolated webpack build passed. Browser isolated fixture verified detail navigation from Macro/Daily, archive, Actual29K vs saved50K => -21K despite later reported99K, original40K/revised35K and comparison absent before period evidence availability. Light/dark desktop/mobile inspected, no overflow/errors. Synthetic values/evidence remain solely in retained test schema. No live provider request or fake production period was added.
+
+Files touched:
+
+| File | Purpose |
+|---|---|
+| database/migrations/034_calendar_release_periods.sql | Add identity-bound period evidence/history |
+| database/schema.sql | Include fresh-schema definitions |
+| ingestion/ff_calendar_period.py | Explicit reviewed local evidence import with idempotence and honest availability |
+| lib/calendar/comparison.ts | Supported numeric units and comparison eligibility |
+| lib/calendar/release.server.ts | Shared detail/history/archive and historical availability queries |
+| app/calendar/page.tsx | Saved elapsed-release archive and filters |
+| app/calendar/[occurrenceId]/page.tsx | Shared release detail, result/schedule history and as-of view |
+| app/calendar/release.module.css | Neutral responsive light/dark presentation |
+| components/EconomicCalendar.tsx | Internal event/detail links and archive entry from Macro/Daily |
+| tests/calendar/comparison.test.mjs | Signed difference/unit/eligibility regressions |
+| tests/calendar/repository.integration.mjs | Detail/archive/as-of/period/schedule acceptance |
+| tests/calendar/test_ff_results.py | Period importer acceptance and isolated migration setup |
+| docs/project-overview.md | Completed feature, limitations and next checkpoint |
+| docs/fx-tracker-migration.md | Operation, verification and complete accounting |
+| Vault trading/projects/Trading Desk — Terminal Migration.md | Milestone summary |
+| Vault log.md | Append-only task accounting |
+
+No files deleted/moved/renamed, commit/push, provider-source refresh or scheduler installation. Backups, restored database, isolated fixture/build and generated artifacts retained. Existing working dev server restarted on3000 during final interactive acceptance; isolated verification server stopped after checks.
+
+
+## Roadmap Stage 2 — persistent Positions (2026-10-05)
+
+
+Implemented Save to Positions from Daily, instrument selection/new dashboard, thesis/description/invalidation/risk/horizon/direction/notes editing, user-controlled waiting/active/completed filters, chronological follow-ups, revision history, PNG/JPEG/SVG previews and draw.io/XML original downloads (8 MB per file). Multiple instrument theses are supported. Legacy Gold URL/canvas is preserved; its old analysis is not assigned a fabricated historical context.
+
+Migration 035 stores content, revisions, snapshots, commands and file bytes in PostgreSQL. Creation/commands are idempotent; stale writes return conflict and retain the editor draft. Saved snapshots copy all technical input cache records and feed metadata plus available shared-calendar evidence/revision identities at capture time. Live context is separate. Calendar scope is ±7 days, bounded at 100 with explicit truncation; technical assessment retains Daily's common current-week feed semantics. Missing inputs and unpinned news are explicit. This is transitional reproducibility, not full canonical historical price/assessment storage.
+
+Writes are same-origin and restricted to the configured local app; POSITIONS_WRITES_ENABLED=0 disables editing. Production requires FX_TRACKER_LOCAL_MODE=1. Public hosting needs a separate authentication/access design. Attachments remain stored originals; SVG is rendered as an image with sandboxed response headers, never inline injected markup. No deletion endpoint.
+
+Verified isolated PostgreSQL acceptance (concurrent/idempotent creation, stale versions, status filters, follow-up retries, immutable snapshots, duplicate attachments, invalid files, legacy Gold), 54 tracker/calendar Node checks, shared-calendar PostgreSQL reader acceptance, lint, TypeScript and isolated production build. Browser tested Daily save → waiting → active → follow-up → new capture → retained stale draft → SVG attachment → restart → completed/status filters; saved thesis/follow-up/attachments/snapshots survived app restart. Light/dark and 390px mobile had no horizontal overflow or recorded console errors. Database backup restored into an isolated database before applying 035 to the working database. Synthetic dashboards are restricted to retained isolated schemas.
+
+Limits: in-app canvas editing, news input pinning and canonical historical assessments remain later stages; attachment format checks do not deeply validate arbitrary raster/source documents. Test artifacts/backups are retained. No commit/push or source deletion/move/rename.
+
+### Files touched in this stage
+
+| File | Purpose |
+|---|---|
+| `database/migrations/035_positions_dashboards.sql` | dashboard/revision/snapshot/follow-up/command/attachment tables and legacy Gold seed |
+| `database/schema.sql` | append migration 035 schema |
+| `lib/database.ts` | transaction helper |
+| `lib/positions/contracts.ts` | validated dashboard/status/error contract |
+| `lib/positions/repository.server.ts` | persistent workflow, idempotence, version conflicts, context copies and attachments |
+| `lib/positions/access.server.ts` | local write guard and bounded request parsing |
+| `lib/calendar/repository.server.ts` | optional transaction query runner |
+| `lib/calendar/service.server.ts` | pass common query runner through calendar pagination |
+| `app/api/positions/route.ts` | create API |
+| `app/api/positions/[slug]/route.ts` | edit/capture/follow-up API |
+| `app/api/positions/[slug]/attachments/route.ts` | bounded original upload API |
+| `app/api/position-files/[id]/route.ts` | sandboxed image response/original download |
+| `components/PositionEditor.tsx` | create/edit form with retained conflict drafts |
+| `components/PositionActions.tsx` | capture, follow-ups and file upload controls |
+| `components/Positions.module.css` | shared neutral theme/adaptive dashboard styles |
+| `app/positions/page.tsx` | persistent list and status filters |
+| `app/positions/new/page.tsx` | instrument selection/new dashboard |
+| `app/positions/[slug]/page.tsx` | saved/live context, history and legacy viewer |
+| `components/FxTracker.tsx` | Save to Positions link |
+| `.env.local.example` | read-only/write configuration flag |
+| `tests/positions/integration.mjs` | isolated workflow acceptance |
+| `docs/project-overview.md` | living status/checkpoint and delivery limits |
+| `docs/fx-tracker-migration.md` | this detailed evidence/file accounting |
+
+Operations evidence: backup `/private/tmp/positions-stage2/before-035.dump`; restored database `positions_restore_20261005_035` retained with 79 calendar revisions. Working migration creates only legacy Gold, no synthetic dashboard. Latest acceptance schema `positions_accept_c7eac59759f3405fbe9e3e0f2f20aab6` retained; preview used it on port 3120 with refresh disabled and copied market cache. Own preview restarted successfully, then stopped; user server untouched. POST /api/positions creates; PATCH /api/positions/[slug] edits/captures/adds follow-up; POST attachments uploads; GET /api/position-files/[id] previews/downloads. Request JSON bounded at 64 KB, files at 8 MB. No new packages or provider refresh.
+
+
+## Owner editing / public viewing — 2026-10-05
+
+
+Confirmed: Vlad edits from the dashboard page; other visitors can only view. Implemented Owner login on the Positions list and each dashboard, returning to the selected dashboard after login. Anonymous users see no editor/create/upload/capture/follow-up controls. Direct create, edit/status, capture, follow-up and attachment API writes require the owner session regardless of UI. Public reads include the existing dashboard/history/context/attachment content; no private-dashboard feature is implied.
+
+Migration 036 stores hashed 256-bit random session tokens, credential fingerprints, 12-hour expiry and revocation in PostgreSQL. Logout revokes the session; password rotation invalidates old sessions. Password uses salted scrypt (N=65536, r=8, p=2); HttpOnly/SameSite=Strict cookies are Secure on HTTPS. OWNER_ORIGIN must match the browser's exact origin; external HTTP origins are refused. Persistent global budget: 20 login attempts per 15 minutes; this intentionally also delays the owner when that shared budget is exhausted. Writes fail closed when credentials/session storage is missing. The previous loopback/local-mode bypass is removed for Positions. Other refresh endpoints keep their existing independent guards.
+
+Personal activation (not completed by the agent): run `npm run owner:setup` in the repository terminal. Enter and confirm a password of at least 14 characters; enter the exact application origin (local default http://localhost:3000, HTTPS for published site). The command preserves other .env.local settings, stores only the escaped hash/origin and sets file permissions 0600. Restart the app, open Positions, choose Owner login. Never paste the password in chat. Production hosts must receive those values via their private environment settings. No credentials were created for Vlad or published; until setup the working project is view-only.
+
+Verified isolated DB and HTTP acceptance: all anonymous mutation endpoints denied, wrong/forged/expired/revoked/rotated sessions denied, cross-origin denied, owner create/edit succeeds, global throttle persists. Browser guest view → login → same Gold dashboard with editor → logout → guest view; light/dark and 390px mobile without overflow/errors. Hidden-input setup was exercised only in a temporary directory with a fixture password; Next dotenv round-trip and 0600 permissions passed. 54 tracker/calendar checks, Positions acceptance, lint/types/diff and isolated production build passed. Working migration036 applied after backup restoration (one legacy dashboard restored). No commit/push, provider refresh, file deletion/move/rename or public deployment. Next step remains Stage 3 after personal credential activation.
+
+### Files touched
+
+| File | Purpose |
+|---|---|
+| `database/migrations/036_owner_sessions.sql` | session/revocation and durable login attempt storage |
+| `database/schema.sql` | append owner auth schema |
+| `lib/positions/owner.server.ts` | password verification, origin validation, sessions, rate budget and cookies |
+| `lib/positions/access.server.ts` | replace loopback bypass with owner session requirement |
+| `app/api/owner/login/route.ts` | bounded same-origin login |
+| `app/api/owner/logout/route.ts` | server-side revocation and cookie expiry |
+| `app/owner/page.tsx` | owner login page and validated return path |
+| `components/OwnerAccess.tsx` | login/logout controls and return to dashboard |
+| `app/api/positions/route.ts` | await owner authorization before create |
+| `app/api/positions/[slug]/route.ts` | await owner authorization before edit/capture/follow-up |
+| `app/api/positions/[slug]/attachments/route.ts` | await owner authorization before upload |
+| `app/positions/page.tsx` | guest list and owner-only creation |
+| `app/positions/new/page.tsx` | owner-only form access |
+| `app/positions/[slug]/page.tsx` | owner-only edit/actions and page login entry |
+| `scripts/owner-setup.mjs` | hidden terminal setup with dotenv escaping and 0600 mode |
+| `package.json` | owner:setup command; no new dependency |
+| `.env.local.example` | owner hash/origin configuration |
+| `tests/positions/integration.mjs` | session/origin/rotation/logout/expiry/throttle tests alongside workflow |
+| `tests/positions/owner-http.mjs` | isolated real HTTP authorization/read tests |
+| `docs/project-overview.md` | current access contract and setup checkpoint |
+| `docs/fx-tracker-migration.md` | milestone and complete file accounting |
+
+Backup `/private/tmp/positions-stage2/before-036.dump`; restored database `owner_restore_20261005_036` retained. Browser/HTTP preview used `positions_accept_36c439a33805410e94c757f1705a7633` with fixture-only credential supplied in process environment. No password/hash written to the working .env.local. Own preview stopped after verification; user server preserved. API scope is Positions writes only, not a claim that all application mutation endpoints share owner auth.
+
+Security reference used: [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
+
+### Owner password minimum — 2026-10-05
+
+Vlad changed the minimum from 14 to 8 characters. Files touched: scripts/owner-setup.mjs (validation/prompt/error), docs/project-overview.md (current setup requirement and decision), docs/fx-tracker-migration.md (this record), vault log.md (file accounting). Syntax and boundary checks passed; no password/environment/database change or commit/push. This supersedes the earlier 14-character setup note.
+
+
+### Roadmap Stage 3 — shared reproducible instrument context (2026-10-05)
+
+Delivered one server D1 technical engine across Daily and Positions, public current/retained instrument view/API and currency instrument links from Macro. Legacy technical rules/parity remain frozen. Macro assessments retain their separate horizon; canvas editing and news assessment pinning are deferred by Vlad.
+
+Migration 037 archives raw input revisions, canonical OHLC by exact series/input revision and immutable SHA256-identified assessment manifests/payloads. A cache publisher trigger archives inside its transaction; mismatched identities cannot produce eligible canonical bars. Bootstrap recorded current local availability: 20 inputs, 713 bars, zero invalid identities. Saved old bars are not a claim of old knowledge. As-of excludes generated/available timestamps after the cutoff; quality/day/catalyst changes affect semantic version identity, volatile age counters do not. Persisted exact input/rules support replay. Selected DXY dependency revisions, aliases/proxies and incomplete last-good publication are explicit. Remote session/commit-time reconstruction is not implemented.
+
+GET reads are database-only. Existing sidecars can be imported explicitly with `npm run tracker:import`; provider refresh continues through the existing worker. Legacy vault/configuration paths still exist for that bridge and provider flow. This is not a full independence claim. No source files removed.
+
+Daily save pins its context ID, including through owner login. Positions keeps immutable earlier evidence and a separate live view; legacy schema-1 copied snapshots remain supported. Instrument page uses PageHeader and shared calendar day/impact/currency styles, with selected bar/input inspection collapsed away from Daily. Calendar evidence is medium/high, instrument currency scope, ±7 days, capped at100 with truncation explicit; full selection is retained in the manifest. Version as-of binds release detail links; capture is a separately recorded event.
+
+Verification passed: isolated PostgreSQL Positions/context/owner acceptance (latest schema positions_accept_b25cc48dbc7643598ac847f978b62adc), stable/concurrent semantic IDs, replay/parity, price revisions with immutable old version, old availability cutoff, invalid identity/missing DXY dependency, future cutoff rejection and selected initial capture. 54 Node checks, five Python worker checks and12 lifecycle checks passed; lifecycle artifacts /private/tmp/fx-lifecycle-65tKO6 retained. Shared HTTP acceptance passed on isolated3120 origin; browser saved selected version through guest/login path in positions_accept_aa9d109f36bb4a82a9c4397e08e57cc2. Light/dark desktop/mobile390px and expanded input disclosure had no horizontal overflow or recorded console errors. Retained context survived repeated isolated server restarts. Lint/types/whitespace and final isolated production build passed; final assessment-time label/link correction additionally passed TypeScript, lint and a fresh isolated production build.
+
+Working backup /private/tmp/instrument-stage3/before-037.dump (0600) restored to context_restore_20261005_037 before applying037; restored20 caches and1 dashboard retained. No production fixtures/provider calls/personal credential handling, new dependency, deletion/move/rename, commit/push or public deployment.
+
+### Files touched — Stage 3
+
+| File | Purpose |
+|---|---|
+| `database/migrations/037_instrument_context.sql` | immutable input/OHLC/context archives, identity validation, publisher trigger and honest bootstrap |
+| `database/schema.sql` | append migration 037 |
+| `lib/market/context-contract.ts` | shared typed version/manifest contract and backward-compatible saved context |
+| `lib/market/context.server.ts` | as-of input selection, one technical assessment, persistence/replay/history and instrument projection |
+| `lib/fx-tracker/core.ts` | reject archived identity-invalid inputs |
+| `lib/fx-tracker/repository.server.ts` | shared server reader; remove file import during GET; retain refresh helpers |
+| `lib/fx-tracker/import.server.ts` | explicit validated legacy bridge ingestion |
+| `components/FxTracker.tsx` | consume server assessment; retained context and pinned Save links |
+| `lib/positions/repository.server.ts` | common live context, pinned initial save, legacy snapshot support |
+| `components/PositionEditor.tsx` | carry selected context ID into creation |
+| `app/positions/new/page.tsx` | selected instrument/context and login return preservation |
+| `app/owner/page.tsx` | validated internal return URL preserving selection query |
+| `app/positions/[slug]/page.tsx` | retained context links, saved/current comparison and assessment-time evidence links |
+| `app/instruments/[instrument]/page.tsx` | instrument/version/evidence/history/input view using project header and calendar styles |
+| `app/api/instruments/[instrument]/route.ts` | public current/retained shared context API with explicit failures |
+| `app/macro/[country]/page.tsx` | currency instrument navigation with explicit D1 horizon |
+| `scripts/server-module-loader.mjs` | existing TypeScript runtime/alias and pg CJS bridge for explicit importer |
+| `scripts/tracker-import.mjs` | no-provider explicit sidecar ingestion CLI |
+| `package.json` | tracker:import command; no dependency change |
+| `tests/positions/integration.mjs` | isolated context replay, stable/concurrent IDs, revisions, availability, mismatches and pinned-save acceptance |
+| `tests/fx-tracker/lifecycle.integration.mjs` | explicit ingestion and archival-trigger refresh lifecycle checks |
+| `tests/market/context-http.mjs` | isolated Daily/instrument/Positions/Macro HTTP contract acceptance |
+| `docs/project-overview.md` | current implemented state, operation command, limitations and next checkpoint |
+| `docs/fx-tracker-migration.md` | this milestone and file accounting |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | vault milestone |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | append-only task/file accounting |
+
+
+### Stage 4 calendar portion — linked/pinned Reasons (2026-10-06)
+
+Delivered the authorized calendar portion; broader Macro-news mapping/pinning and built-in canvas editing stay deferred. Shared server selection uses catalog currency exposures (DXY USD primary driver), medium/high impact, ±24h, unique occurrence and top3 ordered high/closest/identity. Reasons show linked title/currency/impact/estimated Warsaw schedule and scheduled risk, missing result or Actual/Forecast. Post-release-reported Forecast and ambiguous reschedule are explicit. Missing/stale (>6h)/truncated coverage is never described as no risk.
+
+Context rule version becomes tracker-legacy-v1/context-v2 with separately versioned ff-calendar-reasons-v1. Selected schedule/result/baseline identities and facts are stored in the immutable context payload/fingerprint; Positions captures that payload and all views link the release as-of. Old versions remain byte-stable and do not fabricate new Reasons. Legacy technical scoring is unchanged; no direction/surprise/news causation is inferred. No database migration or new dependency.
+
+Passed58 Node checks, isolated PostgreSQL owner/context/Positions acceptance, HTTP shared Reason identity/pinned save/release links, lint/types/whitespace and private production build. Tests cover input relevance negatives, duplicates/caps/window boundaries, availability cutoffs, statuses, forecast quality and coverage; DB test adds Actual after saving and checks new live version plus unchanged old/historical Reasons. Preview schema positions_accept_21951fe4f52447d7977811a6c0e49938; fixtures retained. HTTP initially encountered the intentional20-attempt throttle from auth tests; aged only fixture attempts and reran. HTTP heading assertion corrected to existing D1-TECHNICAL uppercase. Browser checked light desktop Daily, dark/mobile390px, historical release navigation and saved evidence; no overflow/errors recorded. No provider calls/working fixtures, personal credential handling, source deletion/move/rename, commit/push or deployment.
+
+### Files touched — Calendar Reasons
+
+| File | Purpose |
+|---|---|
+| `lib/market/calendar-reasons.ts` | shared versioned selection/fact formatting, exposure/window/cap/coverage and forecast quality |
+| `lib/market/context-contract.ts` | context-v2 and backward-compatible Reason contract |
+| `lib/market/context.server.ts` | server selection, semantic fingerprint and persisted evidence payload |
+| `lib/positions/repository.server.ts` | pin selected Reason payload with the initial saved version |
+| `components/CalendarReasons.tsx` | common concise linked evidence rendering |
+| `components/FxTracker.tsx` | calendar Reasons inside expanded Daily cards |
+| `app/instruments/[instrument]/page.tsx` | render retained Reasons from the stored payload |
+| `app/api/instruments/[instrument]/route.ts` | retained API includes the stored Reason contract |
+| `app/positions/[slug]/page.tsx` | same Reasons for saved and live context with historical links |
+| `tests/market/calendar-reasons.test.mjs` | selection/exposure/window/availability/status/baseline/coverage regressions |
+| `tests/positions/integration.mjs` | isolated schedule/result publication and immutable saved/historical evidence |
+| `tests/market/context-http.mjs` | HTTP Reason equality/pinned links and existing uppercase horizon assertion |
+| `docs/project-overview.md` | working memory, policy, limits, verification and remaining roadmap |
+| `docs/fx-tracker-migration.md` | delivery and file accounting |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | vault milestone/current overview |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | append-only accounting |
+
+
+### Free instrument entry and simplified Positions form — 2026-10-06
+
+Vlad requested unrestricted typed pair entry, removal of Horizon/Thesis/Invalidation and a coherent creation UI. Implemented one New position form without instrument dropdown/Continue. Required Instrument; optional Title defaults to label; Status/Direction/Risk/Description/Notes remain. Uses shared PageHeader/Geist fonts, mono labels, rectangular controls, responsive grids and Create position/Cancel. Existing hidden JSON fields and history are preserved. Instrument identity is fixed on subsequent edits; creation may freely change the prefill, discarding carried context when changed.
+
+Additive038 stores instrument_label (1–80 characters) alongside nullable canonical instrument_slug. Known aliases/EURUSD link to the shared catalog/context; custom symbols save without inventing provider/series support. Unknown instruments show no automatic context and no capture action; direct capture rejects400. Status/content/follow-up/attachment workflow stays available. Server rejects blank/control/overlong labels and validates content; repeated requests remain idempotent.
+
+Verified final isolated PostgreSQL acceptance: owner restrictions and existing replay/pinned evidence/workflow plus custom create/read/edit/idempotence, empty/control input rejection, unsupported capture and typed known alias linking; hidden legacy thesis retained. Latest schema positions_accept_e929225101a941f5b53db535815a71fc. Lint/types/diff and final private production build passed. Browser preview positions_accept_b01bba4105ba43a493dd7fdbe068d735 verified desktop light/390px dark form, EUR/SEK successful save with default title and description, no overflow/errors; final subtitle/list duplicate corrections additionally compiled/built.
+
+Backup /private/tmp/position-form-20261006/before-038.dump (0600), restored to position_form_restore_20261006_038 with1 working dashboard and migration038 tested there before working application. No data/content erasure, file deletion/move/rename, new dependency, credential/provider change, commit/push or deployment. Own preview stopped; fixtures/backups retained.
+
+### Files touched — Positions form simplification
+
+| File | Purpose |
+|---|---|
+| `database/migrations/038_position_instrument_labels.sql` | add manual instrument label and allow an absent canonical link |
+| `database/schema.sql` | append038 storage contract |
+| `lib/positions/contracts.ts` | bounded free-label validation/normalization |
+| `lib/positions/repository.server.ts` | known alias mapping/custom creation/default title/read labels/unsupported capture guard |
+| `components/PositionEditor.tsx` | one free-input form; remove unwanted fields; keep hidden existing data |
+| `components/Positions.module.css` | shared fonts, aligned responsive grids, labels/focus/action styling |
+| `components/PositionActions.tsx` | hide unavailable automatic capture for custom instruments |
+| `app/positions/new/page.tsx` | single New position page, shared header and prefilled Daily entry support |
+| `app/positions/page.tsx` | New position action, manual labels and description summaries without duplicates |
+| `app/positions/[slug]/page.tsx` | manual label, removed Horizon/Thesis/Invalidation UI and honest custom context state |
+| `tests/positions/integration.mjs` | migration038/custom entry/known alias/invalid labels/edit/idempotence/history compatibility |
+| `docs/project-overview.md` | current requirements/operating behaviour/verification checkpoint |
+| `docs/fx-tracker-migration.md` | delivery/file accounting |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | vault milestone |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | append-only accounting |
+
+
+### Positions entry price / running return and Instrument context design — 2026-10-06
+
+Vlad requested Price adjacent to Instrument, signed active returns from shared Daily, green/red sign colors, a narrower Positions table and refined Instrument context. Optional entryPrice is normalized positive finite decimal text in existing JSON/revision storage; no migration. Instrument/Price split the former Instrument width; create/edit/detail support it. Known active instruments use exact Daily assessment latest close; Long/Short signed movement divided by entry produces percent, with price movement also visible. No size/leverage/broker P/L or separate provider request. Missing entry/direction/quote suppresses return. Source identity checks, D1/provider attribution and stale/cached/check-error states remain explicit. Waiting/completed returns are not shown. Shared-cache polling immediate/60sec updates open list without reload.
+
+Bounded64rem Positions shell, aligned responsive columns with mobile labels and sign colors; bounded62rem Instrument context header/actions, summary price/state/bias/ATR, quality/as-of line, Reasons and collapsed calendar/version/input evidence. All retained navigation/save contracts preserved.
+
+Passed62 Node tests, isolated PostgreSQL owner/context/Positions acceptance (entry normalization/edit persistence), shared-context HTTP acceptance and active signed-return SSR checks, lint/types/whitespace and final private production build. HTTP assertions updated for previously removed thesis UI and new D1 header wording. Browser verified light/dark green/red computed colors,390px no overflow, compact context, split Instrument/Price and Short creation/edit with normalized comma decimal. Simulated Daily quote1.1483→1.16 in isolated schema; already-open list automatically changed+5.26/−4.76% to+6.34/−3.79% without reload. Preview positions_accept_af50f59c668b491c8dfb6653e69ba47d retained; no working synthetic positions/prices/provider calls. No browser errors. No migration/credentials/files removed/moved/renamed, commit/push or deployment.
+
+### Files touched — entry price / active return / context UI
+
+| File | Purpose |
+|---|---|
+| `lib/positions/contracts.ts` | optional entry-price validation and normalized decimal storage |
+| `lib/positions/performance.ts` | exact Daily quote projection and direction-aware signed price return/formatting |
+| `components/PositionEditor.tsx` | adjacent Instrument/Price fields with editable stored entry |
+| `components/PositionsTable.tsx` | responsive active returns, green/red rendering, shared-cache polling and freshness/missing states |
+| `components/Positions.module.css` | bounded list/context widths, price split, sign colors and context/disclosure layout |
+| `app/positions/page.tsx` | one shared quote read and compact client table projection |
+| `app/positions/[slug]/page.tsx` | entry-price detail display |
+| `app/instruments/[instrument]/page.tsx` | summary metrics/actions/Reasons and collapsed retained evidence |
+| `tests/positions/performance.test.mjs` | Long/Short/zero/missing/invalid entry and exact quote regressions |
+| `tests/positions/integration.mjs` | entry normalization/persistence across custom entry edits |
+| `tests/market/context-http.mjs` | update superseded thesis/header UI assertions while retaining evidence contracts |
+| `docs/project-overview.md` | current checkpoint, calculation/source/limits and verified UI behaviour |
+| `docs/fx-tracker-migration.md` | this record and full file purposes |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | vault milestone |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | append-only task accounting |
+
+
+### Stage 5 — Reviewed major-currency outcomes — 2026-10-06
+
+Implemented the approved next delivery: numeric Forex Factory outcomes now extend beyond USD to EUR, GBP, JPY, CHF, CAD, AUD and NZD. One versioned `data/calendar-result-contracts.json` is consumed by Python acquisition and TypeScript comparison/UI. Exact currency/title/unit contracts prevent generic-title cross-currency matching. Reviewed against FF current-week and September 2026 calendars on 2026-10-06; entries are the enumerated supported universe, not a promise of all events in a family. No paid API, new provider, dependency or database migration.
+
+| Currency | Exact titles | Reviewed scope |
+|---|---:|---|
+| USD | 27 | Existing inflation, labour, policy and activity contract retained |
+| EUR | 32 | Euro-area inflation/rate/activity; Germany, France, Italy and Spain kept distinct |
+| GBP | 11 | Inflation, bank rate, GDP, services/construction and confidence |
+| JPY | 12 | National core CPI, earnings/activity and sentiment; BOJ inequality rate excluded |
+| CHF | 8 | CPI/PPI, SNB rate, labour, GDP and sentiment |
+| CAD | 15 | Inflation, overnight rate, employment/unemployment and activity |
+| AUD | 16 | Inflation, cash rate, labour/GDP and confidence |
+| NZD | 11 | Cash rate, GDP, food/commodity prices, activity and trade in M |
+
+Total 132 exact title/currency contracts (27 retained USD, 105 new). Full title/unit/region matrix: shared JSON and collapsed Result coverage in Macro/Daily, respecting currency filters. Euro-area series and national EUR series retain separate titles/regions. JPY Leading Indicators is percent according to FF, despite its name. Strict single values only: %, K, M, bare index. Speeches, minutes, votes, auctions, inequalities (including BOJ Policy Rate `<…%`), ranges, B/T balances and unreviewed titles remain schedule-only. Named gaps include NZD quarterly CPI/employment (not reviewed in this batch) and unsupported monetary/auction formats; do not claim universal inflation/labour coverage.
+
+The existing guarded worker still fetches one weekly export and one bounded page for all currencies, under one cooldown/Retry-After budget. It enriches only a unique already-known schedule, never creates result-only occurrences, binds provider IDs, rejects future/masked/leaked/ambiguous matches and appends actual/revision history. It preserves local availability and pre-schedule Forecast; a later reported Forecast cannot become a saved expectation. Shared calendar capabilities now declare reviewed-major-events/v2 and partial coverage. Unsupported rows show Schedule only; supported elapsed rows without results show Not reported. Release detail identifies reviewed region/unit or schedule-only support. Existing shared Reasons and context snapshots reuse these result IDs; no separate scoring or direction rule added.
+
+Comparison uses the same contract for all 8 currencies but still requires a matching pre-schedule baseline, compatible formats and identity-bound reviewed period evidence known as-of. Automatic period extraction remains unimplemented; no period inferred from a weekly title/date. Working unreviewed outcomes therefore show raw results/history and withhold arithmetic comparison. Current software contract describes support; source observation/availability and saved evidence govern historical results, and previously frozen contexts remain unchanged.
+
+Verification: 63 Node checks; 28 Python calendar tests against isolated PostgreSQL schemas including parser/storage of every 132 contract, wrong formats, identity collisions and A/B/A revisions; PostgreSQL reader acceptance now exercises all 7 non-US release detail/archive/shared-calendar reads, pre-result cutoff, verified comparison and pre-period withholding. Existing DST 23/25-hour tests, source429/offline/last-good safeguards pass. Lint/types/whitespace and isolated production webpack build pass. Browser verified real EUR detail (Germany), original/revised Previous and baseline versus reported Forecast, shared Macro UI, CHF coverage/filtering, light/dark and 390px with no horizontal overflow or recorded browser errors. Live read-only HTTP validates shared result/detail identity and period withholding.
+
+One authorized normal worker refresh processed 82 schedule events, appended 12 schedule revisions and 20 result revisions with zero unmatched: EUR 9, AUD 3, GBP 2, NZD 2, USD 2, CHF 1, JPY 1. CAD selected current-week releases are upcoming, not fabricated. All7 supported non-US currencies were verified with synthetic period evidence in isolated DB acceptance; no synthetic results/periods entered working data. New observations are available only from the actual local refresh time (~12:50 Warsaw), even when provider dates are earlier.
+
+Next proposed delivery: bounded automatic reporting-period evidence for a small explicit US release family, then reviewed major extensions; keep arithmetic unavailable until evidence passes identity/availability checks. Monetary-regime design and Macro-news/canvas/pinned-news assessments remain future work. No credential changes, deletions/moves/renames, commit/push, watcher activation or public deployment. Private build retained at /private/tmp/calendar-majors-20261006/build; preview stopped after verification. Full file accounting in fx-tracker-migration.md.
+
+Files touched in this delivery (previous uncommitted work preserved):
+
+| File | Purpose |
+|---|---|
+| `data/calendar-result-contracts.json` | single132-entry reviewed currency/title/unit/region contract with source/review/version/limitations |
+| `ingestion/ff_calendar_results.py` | consume shared contracts; exact currency-aware matching, preserving archive/budget guards |
+| `lib/calendar/result-contracts.ts` | pure shared lookup and currency coverage projection |
+| `lib/calendar/comparison.ts` | contract-based all-major comparison with baseline/period/unit gates retained |
+| `lib/calendar/repository.server.ts` | truthful partial major coverage and result contract version |
+| `lib/calendar/release.server.ts` | expose exact result support/region on release detail |
+| `app/calendar/[occurrenceId]/page.tsx` | reviewed-result region/unit or schedule-only explanation |
+| `components/EconomicCalendar.tsx` | shared filtered/collapsed result matrix and supported/missing/unsupported row statuses |
+| `components/EconomicCalendar.module.css` | theme-aware responsive coverage disclosure |
+| `tests/calendar/comparison.test.mjs` | all132 contract comparisons, period/baseline gates and national/unsupported checks |
+| `tests/calendar/test_ff_results.py` | all-contract parser/DB acceptance, currency binding collision and non-US revision history |
+| `tests/calendar/repository.integration.mjs` | shared module loader and all 7 non-US detail/history/archive/as-of comparisons |
+| `docs/project-overview.md` | current implementation, support matrix, verification, live refresh and next proposal |
+| `docs/fx-tracker-migration.md` | this delivery and full file accounting |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | vault milestone |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | append-only task accounting |
+
+
+### Macro country FX shares Daily quotes / design pass — 2026-10-06
+
+Per Vlad, country FX prices now reuse the exact existing Daily market archive. `lib/market/macro-fx.ts` resolves country currency to a canonical USD pair: EUR (including national euro-area desks), GBP, AUD, NZD, CAD, CHF, JPY and PLN. No new provider or separate fetch. Macro API projects the same Daily assessment latest price/date and raw D1 bar history, retaining source/identity/freshness. Open country desks poll the shared reader every60 seconds with no overlapping requests, abort on unmount and retain the last shown desk on refresh errors. It becomes current when Daily refresh publishes; this is a D1 cached market quote, not a streaming tick.
+
+USD-base pairs display local currency per USD; EUR/GBP/AUD/NZD display USD per local currency. The client does not invert the projected series twice. Older compatible official observations are converted into the same quote direction and retained only before the first Daily date; overlap is removed. The chart starts a separate path at the source boundary and labels historical source/Daily start date. Invalid/nonpositive/nonfinite history and inversion overflow are excluded. The same SVG size/style and20Y/5Y/1Y controls remain; short windows use readable date ticks (including years when crossing a year) and controls expose pressed state. Current D1 date and Daily provider/quality replace inappropriate Official vintage metadata for market quotes.
+
+A newer official latest date is never displaced by an older Daily cache. Missing/invalid identity, unavailable shared archive or unsupported currency keeps the prior official series. US official broad USD index remains intact: it is not the synthetic Daily DXY basket. Non-Daily countries keep their existing source coverage; this task does not create their missing market feeds. Official connector coverage notices are explicitly labelled separately from Daily FX market quotes; the official-source coverage dashboard/rating is retained.
+
+Country regime/cards/chart separators, axes and pending connectors now share `--line`, `--foreground`, `--muted` and project Geist/Geist Mono tokens in both themes. Preserved card/grid geometry; calendar text uses project Geist instead of Arial so the shared calendar follows the same type system. No extra Data details or update timestamps added.
+
+Verified66 Node domain checks including three new country mapping/direction/history/invalid/stale tests. Local built HTTP acceptance confirms nine country desks (DE/FR/GB/AU/NZ/CA/CH/JP/PL) match exact Daily latest price/date with compatible official history preserved and US broad index unchanged. Lint/types/whitespace and private webpack production builds passed; final tiny invalid-history/accessibility guards reran targeted tests/types/lint and final build. Browser checked real USD/CAD and EUR/USD charts,1Y controls, shared line colors/Geist typography, desktop and 390px light/dark with no overflow or recorded browser errors. No provider refresh, database migration, working price/credential edits, deletion/move/rename, commit/push or deployment. Preview stopped, build retained at /private/tmp/macro-fx-20261006/build. Existing context reader may append its normal immutable context version on read; source prices/observations remain unchanged.
+
+Files touched in this task (unrelated earlier edits preserved):
+
+| File | Purpose |
+|---|---|
+| `lib/market/macro-fx.ts` | canonical country/pair projection, native quote direction, compatible historical join and source/quality guards |
+| `lib/macro.ts` | optional FX provenance and chart source segment contract |
+| `app/api/macro/[country]/route.ts` | reuse Daily archive for FX while retaining official series/failure fallback |
+| `components/CountryMacroDesk.tsx` | direction-safe quote display, source metadata, split chart path/date ticks, accessible controls and60sec resilient polling |
+| `app/macro/[country]/page.tsx` | clarify official connector coverage versus shared Daily market quote |
+| `app/globals.css` | consistent country/card/chart line, type and theme tokens |
+| `components/EconomicCalendar.module.css` | shared calendar project Geist font |
+| `tests/market/macro-fx.test.mjs` | mapping, conversion/history, unsupported/invalid/stale and future-official safeguards |
+| `tests/market/macro-fx-http.mjs` | local preview acceptance: exact shared Daily values/dates and historical sources |
+| `docs/project-overview.md` | current checkpoint/source/coverage/UI/tests and limitations |
+| `docs/fx-tracker-migration.md` | delivery record/full file purposes |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | vault milestone |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | append-only accounting |
+
+### Architecture hardening 1–2 — 2026-10-06
+
+Shared quote reads separated from context calculation/persistence; reliability gate/CI/doctor/private backup-and-restore feature delivered.74 Node/33 Python, SQL/DB/12 lifecycle/types/lint/private build, price/country HTTP and light/dark390px browser passed;52-table restore contents/constraints verified. No provider call/migration/scheduling/commit/push/deletion. See project-overview and operations for current limits.
+
+Files touched and purpose:
+- lib/market/archive.server.ts — shared as-of archived-input reader extracted without writes.
+- lib/market/context.server.ts — explicit compute/persist separation; compatibility re-export.
+- lib/fx-tracker/calculations.js — shared unchanged synthetic DXY bar formula.
+- lib/market/prices.ts, prices.server.ts — full/internal and compact/public quote contracts, freshness/lineage, concurrent-read deduplication.
+- app/api/market/prices/route.ts — no-store read-only quote endpoint/503.
+- app/api/macro/[country]/route.ts, lib/market/macro-fx.ts — FX reads shared prices without Daily assessment work.
+- app/positions/page.tsx, components/PositionsTable.tsx, lib/positions/performance.ts — SSR/polling/projected quotes use lightweight contract.
+- tests/market/prices.test.mjs, prices-http.mjs — legacy parity, invalid identities/numbers/stale state, DXY lineage, compact/concurrent/no-write acceptance.
+- tests/market/macro-fx.test.mjs, tests/positions/performance.test.mjs — equivalent tests updated for shared quote contract.
+- tests/positions/integration.mjs — no-write historical quote/pure context checks; wait for microsecond DB availability before millisecond as-of assertion.
+- tests/calendar/test_ff_results.py — fixture observation timestamp avoids host/DB clock race; production date gates unchanged.
+- tests/fx-tracker/lifecycle.integration.mjs — portable temporary directory for Linux CI.
+- scripts/check.mjs, check-db-init.mjs — full/fast gate, isolated production build and guarded empty test bootstrap.
+- scripts/doctor.mjs — read-only source/job/schema diagnosis without private values.
+- scripts/database-backup.mjs — private consistent snapshot/digests and new-database-only verified restore.
+- .github/workflows/check.yml — SHA-pinned Node/Python/PostgreSQL fixture CI, no local secrets/providers.
+- package.json, .gitignore — new commands and exclusion of private backups.
+- docs/operations.md — restart/verification/recovery runbook and scope.
+- docs/project-overview.md, this file — current checkpoint/authorization/verification/file purposes.
+- Vault Trading Desk — Terminal Migration.md and log.md — persistent cross-project record.
+Private generated files: backups/2026-10-06T17-08-13.305Z-d68d1809.dump and matching .json — consistent working backup/manifest, Git-ignored. Retained isolated databases/test schemas/build/restore TOC artifacts are verification outputs, not source edits.
+
+
+### Architecture hardening3–5 / interrupted-work recovery — 2026-10-06–07
+
+Delivered the bounded CPI period, US descriptive macro, common news/pinning and retained export features. See the current overview/operations for exact rules, verified scope and remaining FF/article association, forecasting/AI/scheduler limitations.83 Node/45 Python + SQL/DB/12 lifecycle/types/lint/private build and built HTTP/browser light/dark390px acceptance passed.56-table restore passed; all historical/working/fixture artifacts retained, no cleanup/commit/push/deployment.
+
+Every source/document file touched in these stages and its purpose (all paths relative to the terminal unless absolute):
+
+- `database/migrations/039_cpi_period_evidence.sql` — immutable BLS raw period evidence, schedule binding and independent refresh health.
+- `database/migrations/040_macro_context_versions.sql` — immutable descriptive macro versions/history.
+- `database/migrations/041_news_context_versions.sql` — immutable common news evidence/publication history.
+- `database/schema.sql` — canonical bootstrap includes all three additive migrations.
+- `ingestion/ff_calendar_cpi_period.py` — bounded strict BLS parsing/fetch/archive/linking/locks/cooldown/backoff.
+- `ingestion/ff_calendar_refresh.py` — optional period step after shared FF refresh; separate failure state.
+- `lib/calendar/release.server.ts` — automatic evidence source/rule identities selected with as-of cutoffs.
+- `app/calendar/[occurrenceId]/page.tsx` — automatic-period attribution/source in release comparison.
+- `lib/market/macro-regime.ts` — pure US units/period/vintage/freshness/descriptive rules and evidence contracts.
+- `lib/market/macro-regime.server.ts` — read-only compute; explicit deduplicated publication/version/history reads.
+- `lib/market/macro-series.ts` — exact annual chart bases; missing months never shift the comparison.
+- `lib/news/context.ts` — shared news types/coverage, conservative instrument relevance, safe URLs and two-item selection.
+- `lib/news/context.server.ts` — common canonical news projection/source health, repeatable-view publication, immutable as-of reads.
+- `lib/market/context-contract.ts` — optional macro/news contracts, versioned rule identity and older-capture compatibility.
+- `lib/market/context.server.ts` — select shared evidence at one cutoff; fingerprint/version/pin reasons and assessment IDs.
+- `lib/market/evidence.ts` — immutable data-only export contract with provenance/coverage and explicit inference limits.
+- `lib/fx-tracker/presentation.ts` — distinguish old risk heuristics and suppress empty regime prose; calculation parity preserved.
+- `lib/macro.ts` — shared API macro/news publication/coverage contracts.
+- `app/api/macro/[country]/route.ts` — common macro/news versions, one known vintage per date, exact YoY; legacy independent labels/news SQL removed.
+- `app/api/risk-signals/route.ts` — common archived news projection instead of duplicated live classification SQL.
+- `app/api/instruments/[instrument]/evidence/route.ts` — no-store retained JSON attachment, explicit context ID/404, no private trade export.
+- `app/macro/[country]/assessments/[id]/page.tsx` — retained macro rules/observations/history evidence.
+- `app/macro/news/[id]/page.tsx` — retained classified thread/article/source/measured-reaction evidence.
+- `components/MacroAssessment.tsx`, `components/MacroAssessment.module.css` — neutral shared macro summary/links and responsive project tokens.
+- `components/NewsReasons.tsx` — concise linked news reasons and saved headline excerpt/evidence navigation.
+- `components/CountryMacroDesk.tsx` — shared macro summary and news-coverage notice.
+- `components/GlobalRiskTape.tsx` — common news publication coverage notice.
+- `components/FxTracker.tsx` — shared Macro Watch/news Reasons; client directive retained first; no repeated independent headline feed.
+- `app/instruments/[instrument]/page.tsx` — distinct Macro/Calendar sections, common news Reasons, retained evidence export and clarified old heuristics.
+- `app/positions/[slug]/page.tsx` — pinned/current common macro/news evidence with honest older-capture scope.
+- `scripts/macro-assess.mjs`, `scripts/news-publish.mjs`, `package.json` — explicit publication commands, no provider/AI calls.
+- `ingestion/publish_context.py` — bounded fixed-script publication after explicit ingestion, failure preserves prior evidence.
+- `ingestion/fred_us.py` — publish only after successful US ingest.
+- `ingestion/run_news_pipeline.py` — publish only after successful news classification/threading.
+- `scripts/doctor.mjs` — required schema and CPI/macro/news publication diagnosis, no source refresh/secrets.
+- `scripts/check.mjs` — includes CPI/post-ingestion/macro/news acceptance in full verification.
+- `tests/calendar/test_cpi_period.py` — strict parser, input bounds, exact identity, raw archive, immutability and failure/cooldown/lock acceptance.
+- `tests/calendar/repository.integration.mjs` — migration039 columns in the isolated release reader fixture.
+- `tests/calendar/cpi-release.integration.mjs` — full automatic period→comparison→historical-withholding acceptance, network-free.
+- `tests/market/macro-regime.test.mjs`, `tests/market/macro-regime.integration.mjs` — deterministic mixed dimensions, exact bases/units, missing/future/stale/revisions and retained publication/replay.
+- `tests/market/macro-series.test.mjs` — exact chart dates and unavailable/invalid annual bases.
+- `tests/market/news-context.test.mjs`, `tests/market/news-context.integration.mjs` — scope/channel/age/coverage/verification gates, canonical identities, exact retention and upstream revision isolation.
+- `tests/market/publication.test.py` — successful publication ordering, source/classification failure, fixed commands and no secret arguments; no live calls.
+- `tests/market/context-http.mjs` — common macro/news IDs and exported/pinned evidence on isolated saved Positions.
+- `tests/market/evidence-http.mjs` — built common country/Daily/news/instrument IDs, exact chart parity and no-store immutable export.
+- `tests/positions/integration.mjs` — fixture-owned version tables, shared macro/news pins, historical isolation and unchanged saved captures.
+- `tests/fx-tracker/lifecycle.integration.mjs` — isolated macro/news tables for existing failure/restart checks.
+- `docs/project-overview.md`, `docs/operations.md`, this file — current implementation, tests, operational commands, limitations, next choices and full file accounting.
+- `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` — vault current milestone/next-feature boundaries.
+- `/Users/vladmuklanovich/Documents/Brain/log.md` — append-only ingest/query/work record.
+
+Private generated artifacts: `backups/2026-10-06T21-54-22.248Z-ad1bc0c9.dump` and `.dump.json` — consistent56-table operational snapshot/manifest, Git-ignored and0600; retained restore database `research_restore_1791323694024_99f3b856`. Temporary build/test/restore artifacts are preserved. Later news publication versions postdate this backup. Previously uncommitted changes outside this stage were not reverted or claimed as newly authored here.
+
+Final resumed acceptance (2026-10-07): build `research-check-build-zKUOuf`, context-v5/news-v2 built HTTP, freshly isolated saved Position and retained news evidence/mobile themes passed. Browser settings restored and own temporary tab closed.
+
+## Country-news Stage1 delivery — 2026-10-07
+
+Reliable curated acquisition is implemented; the old event/country semantic model remains for country-news Stage2. See project-overview for scope/observed counts and operations for commands. Verification passed86 Node/56 Python, isolated SQL/DB/news/owner/Positions/calendar/macro acceptance,12 existing market lifecycle checks, fresh schema/seed bootstrap,21-country/shared-news HTTP and desktop/mobile/light/dark UI. Migration042 applied after56-table restore verification. Latest58-table dump/manifest restored unchanged into `research_restore_1791358138363_822b298c`. Immediate cooldown rerun caused no upstream calls/new classifications/publication; actual due source checks recovered Council/RBA/EIA and supported304. No prior raw/context/Positions deletion or unrelated-work rollback.
+
+Every source/document file touched in this delivery and its purpose:
+
+| File | Purpose |
+|---|---|
+| `database/migrations/042_news_feed_reliability.sql` | Additive immutable item revisions, classification checkpoints and per-feed health/policy; narrow Fed input. |
+| `database/schema.sql` | Include042 in fresh database structure. |
+| `database/seed.sql` | Fresh installs get the same13 scoped thematic feeds; no broad active Fed feed. |
+| `ingestion/rss_news.py` | Bounded conditional RSS/RDF/Atom, unknown dates/language, stable identity/corrections, relative URLs, locks/backoff/partial normalization. |
+| `ingestion/classify_news.py` | Incremental changed-revision processing, retained earlier classifications and ordinary US/strike forms. |
+| `ingestion/thread_news_events.py` | Advance assessment timestamp only on substantive changes. |
+| `ingestion/run_news_pipeline.py` | RSS-only cycle, visible worker progress, explicit legacy-calendar opt-in. |
+| `ingestion/alpha_vantage_news.py` | Missing dates stay unknown in the optional adapter. |
+| `ingestion/federal_register_risk.py` | Missing/invalid publication date is no longer invented. |
+| `ingestion/gdelt_discovery.py` | Index time remains distinct from unknown publisher date. |
+| `lib/news/feed-health.server.ts` | Individual feed states and configured-country checked counts. |
+| `lib/news/context.ts` | Sharednews-v3 contract; source-age/unknown-time gates for bounded Daily Reasons. |
+| `lib/news/context.server.ts` | Freeze feed checkpoints/item revision evidence in the common retained publication. |
+| `lib/newsCoverage.server.ts` | Aggregate all sibling feed states into the existing coverage matrix. |
+| `lib/macro.ts` | Additive feed coverage/date-quality API types. |
+| `app/api/macro/[country]/route.ts` | Read common news and current per-feed/country coverage without acquisition. |
+| `app/macro/news/[id]/page.tsx` | Retained revision identity and explicit unknown publisher time. |
+| `components/CountryMacroDesk.tsx` | Compact monitored-source coverage and unknown-date display; remove generic repeated indicator label. |
+| `components/GlobalRiskTape.tsx` | Unknown-date display in the shared global view. |
+| `scripts/news-worker.mjs` | Locked one-cycle/foreground lifecycle with due feed checks and child-group termination. |
+| `scripts/doctor.mjs` | Required new schema and stored feed-state diagnosis. |
+| `scripts/check.mjs` | Include parser/revision/recovery acceptance in the normal quality gate. |
+| `package.json` | `news:refresh` and `news:watch` commands; existing startup unchanged. |
+| `tests/market/rss-news.test.py` | Parser/date/identity/correction/immutability/304/cooldown/failure isolation and optional-adapter date contracts. |
+| `tests/market/news-feed-health.test.mjs` | Country gap/failed sibling, source freshness and unknown-date Reasons exclusion. |
+| `tests/market/news-context.integration.mjs` | Isolated new revision table and precise millisecond publication observer boundary. |
+| `tests/market/publication.test.py` | New explicit news/calendar pipeline ordering contract. |
+| `docs/project-overview.md` | Current memory/checkpoint, delivered scope, limits and nextStage2. |
+| `docs/news-system-rebuild-plan.md` | MarkStage1 delivered; retain dated research baseline and later-stage proposals. |
+| `docs/operations.md` | Foreground source cadence/stop/diagnosis/recovery runbook. |
+| `docs/fx-tracker-migration.md` | This delivery/verification and complete file accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Existing vault milestone and current-state handoff. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task/file accounting. |
+
+Generated/private artifacts retained: pre042 backup `2026-10-07T06-47-13.732Z-9689d387.dump`+manifest (verified56 tables); post042 backup `2026-10-07T07-27-51.832Z-440ee740.dump`+manifest (verified58 tables). Isolated databases `research_restore_1791355735196_933c0d90`, `research_restore_1791358138363_822b298c`, `research_test_news1791358243132`; uniquely named test schemas; temporary acceptance/preview builds and `/private/tmp/news-stage1-20261007` scripts/baseline snapshots/screenshots. These artifacts are excluded from source-file accounting; no environment credentials were changed. No installed scheduler, new account/subscription, paid call, commit/push or deployment. Synthetic fixtures stayed isolated; authorized live writes are RSS metadata/revisions/checks/classification/publication and additive042.
+
+Final worker lifecycle acceptance: the actual news command refused an overlapping pipeline lock, the foreground watcher completed a cooldown-only cycle and exited cleanly on SIGINT, and its lock was released. This ran in retained `research_test_news1791358243132` with future cooldowns: zero provider calls/feed runs. No watcher was left installed or running.
+
+
+## Shared Essential/Context quality delivery — completed 2026-10-07
+
+Authorized continuation after the weekly audit and laptop interruption. Migration 043, primary RSS/review inputs, versioned admission, conservative occurrence joining, retained editorial/source evidence, shared FF association and a compact Essential-first UI are implemented. This completes a bounded quality feature; general attributed claims, case timelines and directed country/globe relations remain future work.
+
+Working acceptance: publication `1e50ba71-1045-41db-8658-04421ba4ec72`, shared-news-v4 / essential-news-v1.6; 922 lifetime articles, 38 retained visible events / 15 Essential across 45 days, weekly 10 Essential / 7 Context. BLS/BBC NFP, BoJ PDF/landing Tankan and G7 statement/BBC each join two inputs. All ten major-market audit topics are represented; the selected set is not global recall. Medical/crime/civil nuclear training/retrospective noise is removed from admission, without deleting raw records. Original facts and revised classification knowledge are separate.
+
+All 21 country APIs/global/Daily read the same publication. GETs made zero upstream news runs/revisions/publications. Six pre-delivery publication content hashes are unchanged; old saved Positions remain readable. Repeat reviewed import produced zero new clusters and the identical publication UUID. 16 actual feed checks succeeded with 200/304. Eurostat/ISM/OPEC/financing remain operator-reviewed facts; EIA's bounded enrichment was tested offline because its actual feed returned 304. No claim of automatic universal release coverage or measured causal price impact.
+
+Final full gate: 91 Node / 66 Python tests, SQL/cache/DB/calendar/macro/news/owner/Positions, 12 existing market failure/restart scenarios, lint/types and isolated production webpack build `research-check-build-MOCnsB`. Explicit date tests cover a late republished G7 decision, Tankan across UTC/Warsaw midnight and date-only events before noon. Browser checks covered global/US/Daily, an empty CH desk, desktop/390 px, both themes, shared EIA evidence and no overflow/recorded console errors. Theme/disclosure/viewport preferences restored. Source collection remains a separate foreground worker; no watcher installed/left running.
+
+Every source/document file touched in this delivery and its purpose:
+
+| File | Purpose |
+|---|---|
+| `.env.local.example` | Document optional retained-publication reader pin. |
+| `database/migrations/043_news_quality.sql` | Add immutable editorial reviews/assessments, review checkpoint and bounded primary source/feed registry. |
+| `database/schema.sql` | Include 043 for a fresh installation. |
+| `ingestion/news_selection.py` | Version Essential/Context/background admission, financial channels and conservative occurrence/phase identity. |
+| `ingestion/news_primary.py` | Bound EIA same-host fact extraction; retain explicit failure and avoid unrestricted crawling. |
+| `ingestion/news_review.py` | Validate/import idempotent attributed operator reviews, preserve original identities and append actual knowledge time. |
+| `ingestion/classify_news.py` | Use current reviewed facts/identities, separate priority from provenance, remove automatic directional conflict bets and correct G7/US financing/PMI routing. |
+| `ingestion/thread_news_events.py` | Merge only supported occurrence identities, preserve ambiguous/distinct actions and earliest occurrence time. |
+| `ingestion/rss_news.py` | Integrate bounded enrichment and maintain normalized revision-hash compatibility without rewriting old raw metadata. |
+| `lib/news/editorial.ts` | Shared FF association, current case selection, conservative date/period semantics and editorial contract. |
+| `lib/news/context.ts` | Shared-news-v4 selection, fresh-primary Reasons, known-time/health checks and two-item bound. |
+| `lib/news/context.server.ts` | Freeze editorial/source/review provenance and unique FF associations in the shared retained publication; add read-only pin. |
+| `lib/macro.ts` | Add editorial fields to existing common news API types. |
+| `components/GlobalRiskTape.tsx` | Default Essential/current-case selection, concise briefs and common reviewed dates/period filter. |
+| `components/CountryMacroDesk.tsx` | Use the same editorial view, factual briefs and occurrence dates on country pages. |
+| `components/NewsReasons.tsx` | Shared Essential headlines and suppression of a calendar-linked duplicate. |
+| `components/CalendarReasons.tsx` | Attach the associated factual news brief/evidence to one calendar reason. |
+| `components/FxTracker.tsx` | Wire one shared news/calendar Reasons path. |
+| `app/instruments/[instrument]/page.tsx` | Reuse linked calendar/news Reasons in current and retained instrument context. |
+| `app/positions/[slug]/page.tsx` | Reuse the same linked Reasons while preserving historical saved contexts. |
+| `app/macro/news/[id]/page.tsx` | Expose retained editorial/source/review/schedule evidence. |
+| `app/globals.css` | Factual-brief typography and theme-specific neutral news badges matching project tokens. |
+| `scripts/news-review.mjs` | Locked explicit review → classification → threading → publication command; no provider access. |
+| `scripts/news-publish.mjs` | Include current 041–043 schema guidance on publication failure. |
+| `scripts/doctor.mjs` | Diagnose the two new required editorial tables. |
+| `scripts/check.mjs` | Include offline/editorial retained-evidence acceptance in the normal gate. |
+| `package.json` | Add news:review; preserve existing launch and news collection commands. |
+| `data/news-review-2026-10-07.json` | Twelve attributed, dated review inputs with own concise synthesis and verified occurrence identity. |
+| `tests/market/news-quality.test.py` | 46 labelled examples plus bounds/identity/append-only/idempotency/reclassification acceptance. |
+| `tests/market/fixtures/news-quality.json` | Retained priority and adverse selection examples, including real Context noise found in QA. |
+| `tests/market/news-editorial.test.mjs` | Shared schedule identity, case updates, primary-input/EA scope and date/period boundary tests. |
+| `tests/market/news-context.integration.mjs` | Isolated new tables and retained editorial/publication/source-time semantics. |
+| `tests/market/rss-news.test.py` | Protect normalized revision compatibility and retained raw correction semantics. |
+| `docs/project-overview.md` | Replace current checkpoint and record delivered feature, verified results, limits and next complete stage. |
+| `docs/news-system-rebuild-plan.md` | Preserve dated audit and record bounded quality delivery separately from future claims/cases. |
+| `docs/operations.md` | Document reviewed-fact command, source boundaries, reader pin, tests and verified recovery. |
+| `docs/fx-tracker-migration.md` | Record this stage, complete source-file accounting and retained artifacts. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Update the existing vault project with facts, interpretations and next actions. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append task and file accounting; preserve earlier records. |
+
+Private retained artifacts: before migration043 backup `2026-10-07T08-26-07.095Z-d7754084.dump`+manifest, verified58 tables into `research_restore_1791361634209_f4ed5b9f`; intermediate post043 backup `2026-10-07T10-56-03.616Z-5abf910a.dump`+manifest; final backup `2026-10-07T10-59-42.122Z-86e2d874.dump`+manifest, verified60 identical public-table contents/constraints into `research_restore_1791370963204_ff2a8a94`. Dump/manifest use private permissions and are Git-ignored. New instrument captures can postdate a backup snapshot; no synthetic working Position/news fixture was inserted.
+
+Retained temporary artifacts under `/private/tmp/news-quality-20261007/`: staged source/deployment/check helpers, public shadow/working acceptance snapshots, old-publication hashes, private test/shadow connection files (0600), and `news-light.jpg` / `news-dark.jpg` browser screenshots. New final helper `stage/verify-working.mjs` proves real shared identity, required topics, conservative duplicates and no news GET writes. Fresh test database `research_test_quality1791362896505`, shadow copy `research_test_shadow1791363026564`, uniquely named acceptance schemas and separate build directories remain retained. No file/history deletion, move, rename, unrelated edit rollback, private credential change, paid provider, AI, installed scheduler, commit/push or deployment.
+
+
+## Remaining country-news Stage 2 — implementation plan prepared 2026-10-07
+
+Documentation-only continuation of the existing project. Read AGENTS, current overview/checkpoint, rebuild plan, operations and latest migration history; inspected source/schema/tests and the linked vault project/log. Confirmed visible commit `352cf29` and retained the modified/untracked worktree. The 043 quality layer is implemented; attributed claim revisions, true case timelines and reviewed semantic commands are still future work.
+
+The existing rebuild plan now specifies a complete country → case → event → evidence delivery: approximately 200 labelled examples with a distinct holdout; additive stable objects/revisions/exact evidence links; explicit country/entity roles and separate financial exposure; owner correction/merge/split with CAS/idempotency and lineage; one versioned retained publication; new timeline readers/UI independent of macro metric availability; full isolated/schema/HTTP/UI/recovery acceptance before controlled adoption. Existing current-headline case suppression and publication-UUID evidence routes are explicitly preserved rather than repurposed as history.
+
+**Validation in this task:** source/document reconciliation, anchors/local links, no trailing whitespace in additions, append-only log/history prefixes, expected file accounting, exact original document hashes before edits and hashes/status of unrelated dirty files after edits. No database query/migration/write, source refresh, app test/build/browser rerun, credentials, scheduler, deployment, commit or push. Prior check counts/backups are historical evidence and have not been reported as newly verified. No file deleted, moved or renamed.
+
+Every durable file touched:
+
+| File | Purpose |
+|---|---|
+| `docs/news-system-rebuild-plan.md` | Add section 12 with user outcome, code findings, additive data contract, six dependency steps, exact compatibility/quality gates and file responsibilities; mark section 9 as a historical Stage 1 checkpoint. |
+| `docs/project-overview.md` | Link the detailed remaining-Stage-2 plan from the current checkpoint and record what was inspected, what remains proposed, and the next concrete action. |
+| `docs/fx-tracker-migration.md` | Append this detailed planning/validation/file-accounting record while retaining earlier milestones. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Add the current plan with facts/interpretation/actions and clarify stale introductory pending-work statements. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append this task and all file purposes without altering prior entries. |
+
+Retained temporary artifacts in `/private/tmp/news-case-plan-20261007/`: `update-docs.py` applies only these documentation edits with before-hash guards; `verification.json` records document before/after hashes and unrelated dirty-worktree status/content hashes (no credentials or private Positions content). No copy of environment files or private database payloads is made. Exact acceptance conditions are proposed gates, not completed tests.
+
+
+## Priority country/case timeline delivery — 2026-10-07
+
+Vlad authorized implementation of the priorities and asked for common sense/usability. Delivered country → case → occurrence → attributed claims/source evidence rather than the full broader section-12 proposal. Additive 044/common v5 retain stable identities and historical snapshots. Cases contain four real retained Context developments; source gaps, old IR reports and unknown action dates are explicit. Two BBC bridge reports consolidate without independent-corroboration claims; contrary tanker accounts do not establish an attacker. All ten existing major-market audit topics remain represented. Country news survives missing macro observations.
+
+Working publication: `bf5af82e-fce0-412c-8fd3-f47312e9dd20`; shared-news-v5/essential-news-v1.6;922 articles,38 global events/15 Essential;two cases/four reviewed occurrences. Repeat working import returns the same ID and adds zero source/semantic/publication rows. All15 earlier news hashes and pre-existing instrument/Positions row hashes match; no private content printed. News GETs create no runs/reviews/revisions/publications. Daily/pinned instrument/global use the same version and existing two-item cap.
+
+Full quality gate:97 Node/71 Python, including19 adversarial review subcases and existing46 editorial labels; SQL/PostgreSQL/calendar/macro/news/owner/Positions,12 lifecycle scenarios, lint/types and isolated webpack build `research-check-build-KF06Nn`. Meaningful new DB controls cover adopted stable IDs with replacement evidence, distinct actions, duplicate reports from one origin, contested claims, corrections/reasons, old cutoffs, immutable tables, retry and rollback/last-good. An initial existing macro fixture exposed host/DB sub-ms skew; only its fixture cutoff was stabilized. Publisher microsecond cutoffs were preserved after the new test exposed JS millisecond truncation. The final missing-macro message was additionally type/lint/browser checked. Desktop/390px/light/dark/emptyCH and real shadow-only empty-observation IR state passed, with no overflow or recorded warnings/errors.
+
+Pre-migration working backup `backups/2026-10-07T13-05-53.289Z-868d3f21.dump`+manifest restored60 identical tables into `research_restore_1791378417620_01f66227`;044 applied there before working adoption. Populated migrated shadow backup `/private/tmp/news-timelines-20261007/work/backups/2026-10-07T13-20-13.983Z-83509552.dump`+manifest restored66 identical tables/validated constraints into `research_restore_1791379267220_f49a69aa`. Final working backup `backups/2026-10-07T13-22-09.059Z-42b23f2a.dump`+manifest restored66 tables/identical contents/validated constraints into `research_restore_1791379395027_a60bdd08`. Backups include private database attachments; they are not public artifacts. Later context captures can postdate them.
+
+Scope limits: selected45-day/500-occurrence projection and explicit undated reports, not a complete case archive. No original-page/provider refresh or comprehensive holdout accuracy/recall measurement. Current metadata reviews, roles and claims are bounded by permitted retained evidence. No general claim graph, automatic case assignment, origin/syndication model, owner web merge/split UI, affiliation inference, directed globe arcs, always-on scheduler, AI or price causality. Next useful work is substantive missing primary-source coverage and evidence evaluation.
+
+### Every source/document file touched in this delivery — 34 files
+
+| File | Purpose |
+|---|---|
+| `app/api/news/events/[id]/route.ts` | Read-only pinned occurrence API and identifier/error handling. |
+| `app/api/news/countries/[country]/route.ts` | News-only country projection independent of macro observations; registry validation. |
+| `app/api/news/cases/[slug]/route.ts` | Pinned continuing-case snapshot and chronological occurrences. |
+| `app/macro/[country]/page.tsx` | Render country developments before macro coverage gate; useful missing-macro explanation. |
+| `app/macro/events/[id]/page.tsx` | Attributed claims/contrary links, supported roles, source dates, correction/version history. |
+| `app/macro/cases/[slug]/page.tsx` | Continuing case scope, country links and retained timeline. |
+| `components/NewsTimeline.tsx` | Compact chronological channel/period filters, empty-state action and bounded show-more. |
+| `components/CountryDevelopments.tsx` | Case cards, shared initial news projection, visible-page saved-data polling and source-health label. |
+| `components/CountryMacroDesk.tsx` | Remove duplicate legacy news panel while preserving metric/calendar behavior. |
+| `components/NewsTimeline.module.css` | Project theme tokens, readable compact timeline/details and responsive/focus styles. |
+| `data/news-case-review-2026-10-07.json` | Dated bounded real retained-metadata review of two cases/four occurrences. |
+| `database/schema.sql` | Include additive 044 in fresh bootstrap. |
+| `database/migrations/044_news_case_timelines.sql` | Six append-only case/occurrence/review/revision/mapping tables, indexes/FKs/immutability. |
+| `ingestion/news_cases.py` | Validate/import bounded attributed reviews, explicit roles, exact retained snapshots and stable correction keys. |
+| `lib/news/developments.ts` | Timeline/case/evidence contracts, Warsaw/date semantics, country projection and old-publication fallback. |
+| `lib/news/context.server.ts` | Atomic common v5 projection/publication, precise DB cutoffs and preserved old reader contracts. |
+| `lib/news/context.ts` | Optional stable occurrence/developments payload fields and v5 admission/fresh-evidence compatibility. |
+| `lib/news/read.server.ts` | One shared current/pinned read helper with validated errors. |
+| `lib/news/developments.server.ts` | Persist/read immutable semantic snapshots, retain old exact threading and deduplicate explicit reviewed occurrences. |
+| `scripts/check.mjs` | Include case review contracts and isolated timeline DB acceptance in full gate. |
+| `scripts/doctor.mjs` | Require six new operational tables without acquisition. |
+| `scripts/news-case-review.mjs` | Operator review plus common publisher; bounded safe errors and no provider fetching. |
+| `package.json` | Expose news:case-review without adding dependencies. |
+| `tests/market/news-timelines.test.mjs` | Six meaningful date/period/chronology/country/claimant/legacy-route contracts. |
+| `tests/market/news-context.integration.mjs` | Include 044 in isolated existing-news fixture bootstrap. |
+| `tests/market/macro-regime.integration.mjs` | Stabilize pre-existing test-only host/DB sub-millisecond clock skew using a DB-derived cutoff; no production macro change. |
+| `tests/market/news-timelines.integration.mjs` | Full isolated bootstrap, exact evidence, explicit deduplication, adoption/correction replacement IDs, frozen cutoffs, retry/failure/read-only invariants. |
+| `tests/market/news-cases.test.py` | Five bounded review tests including 19 adversarial subcases and real-batch semantic controls. |
+| `docs/project-overview.md` | Current implementation/checkpoint, actual acceptance/recovery, scope limits and useful next priority. |
+| `docs/news-system-rebuild-plan.md` | Preserve broader proposal; record narrowed delivered priority scope and truthful acceptance. |
+| `docs/operations.md` | Executable review/correction command, source/date/rollback limits and recovery. |
+| `docs/fx-tracker-migration.md` | Detailed delivery record and exhaustive file-purpose ledger. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Update current vault state and append facts/interpretation/next action with terminal links. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task, verification and complete accounting pointer. |
+
+Private operational artifacts: two working dump+manifest pairs listed above, plus the shadow dump+manifest, restore databases, isolated semantic/test schemas, retained builds and `/private/tmp/news-timelines-20261007/` staging/audit/hash/check/UI helpers/logs. Only hashes of private saved contexts/Positions were inspected. The screenshots contain public news UI. No files were deleted/moved/renamed; original dirty files were guarded by SHA256 and unrelated changes preserved. No credentials/dependencies, synthetic working facts, provider subscriptions, commit/push/deployment. Own temporary preview processes stopped; working dev server restarted on3000 for final interactive acceptance.
+
+Final UI-only notice passed an additional webpack production build in the retained staging directory. The long-running working dev process was gracefully restarted on its existing port3000 during interactive acceptance. Final native-browser clicks verified Essential→empty and All→two occurrences with the initialized clock/theme. Working page screenshot: `/private/tmp/news-timelines-20261007/working-case.png`; user-facing localhost tab retained. No data/history changes resulted from the restart.
+
+## Primary case coverage delivery — 2026-10-07
+
+**Outcome:** existing cases now retain four selected developments each, with four original primary-source reviews: UK LNG listings/licensing, US industrial determinations, A7 designation/proposed FinCEN restriction, and IAEA backup-fuel/single-line status. Two Essential / two Context additions; original bridge/EU/munitions/tanker claims, roles and stable IDs remain unchanged. Exact fact reviews are frozen; classifier rule upgrades rebind identical evidence rather than producing unreviewed duplicate country events. No fuzzy merger or automatic affiliation/attacker is invented.
+
+**Acquisition:** additive045, one GOV.UK topical Atom feed (actual200/four recent entries), manual Treasury identity and allowed HTTPS/HTTP IAEA adoption. OFAC RSS retirement checked from official notice; no retired endpoint installed. One due cycle checked16 existing feeds with200/304, UK correctly skipped its active cooldown:17CURRENT/zero errors at14:25UTC. EIA press304 did not exercise page enrichment. Primary facts remain operator reviews, not claims of continuous extraction.
+
+**Verified:** full97Node/74Python,46 existing editorial labels, PostgreSQL/calendar/macro/news/owner/Positions,12 worker lifecycle scenarios and isolated webpack build `research-check-build-WCacUB`. Final timestamp wording additionally passed lint/types and working rendering. Fourteen implementation files were staged and guarded against concurrent edits. Real shadow/working semantic checks cover eight reviewed occurrences, exact review snapshots, original stable claims/roles, no invented nuclear attacker and one global event per reviewed occurrence. All21 country APIs, cases/event routes, global/Daily/pinned instrument readers share publication `50f84267-a80a-4669-b40d-5687afea3c98`,44events/17Essential,937articles/933item revisions. News GETs have zero writes; review retry returns the same publication.16 pre-delivery news hashes and pre-existing instrument/Positions hashes are unchanged privately. Working initialized controls/source navigation and 390px wrapping passed; theme unchanged, viewport reset. No approximately200-example holdout or complete case recall is claimed.
+
+**Recovery:** pre-change private backup `backups/2026-10-07T14-02-42.651Z-ef45d6a2.dump` + `.json` restored66 identical-content tables into `research_restore_1791381811879_a374db40`; a second fresh restore `research_restore_1791382282704_46b07432` was used for final shadow adoption. Intermediate backup pairs `backups/2026-10-07T14-23-26.755Z-93c489a2.dump` and the final `backups/2026-10-07T14-26-38.724Z-1b66753f.dump` retain the working changes; final restore `research_restore_1791383307788_1c7462a5` proves66 identical row/content tables and valid constraints after the actual source refresh. Backups contain private database attachments, are ignored by Git and must not be shared. They exclude source/vault/env/test schemas; later captures can postdate them.
+
+### Every changed source/document file and purpose (20)
+
+| File | Purpose |
+|---|---|
+| `database/migrations/045_news_primary_case_sources.sql` | Add permitted UK discovery and manual Treasury identities without replacing history. |
+| `database/schema.sql` | Include045 source registry in fresh bootstrap. |
+| `ingestion/rss_news.py` | Bound UK discovery by exact endpoint, host/path and recent Atom updates, without invented publication dates. |
+| `ingestion/news_review.py` | Allow bounded factual reviews from new official hosts, validate explicit admission and adopt IAEA's existing HTTP identity. |
+| `ingestion/news_selection.py` | Admission v1.7 preserves reviewed decisions/proposals/safety channels, avoiding historical/negated outage false positives. |
+| `ingestion/classify_news.py` | Route new national official sources to supported US/GB policy context. |
+| `ingestion/news_cases.py` | Freeze exact immutable editorial fact-review IDs/briefs alongside item revisions. |
+| `lib/news/developments.server.ts` | Preserve reviewed occurrence identity across classifier-thread changes using identical, unambiguous evidence and append new mapping revisions. |
+| `app/macro/events/[id]/page.tsx` | Display frozen reviewed facts/local review time and distinguish unknown publication instants. |
+| `scripts/check.mjs` | Generate Next route types before TypeScript, so fresh checks need no preliminary build/dev run. |
+| `tests/market/news-quality.test.py` | Verify new reviewed channels, no invented energy impacts, bounded discovery/date semantics and IAEA identity adoption. |
+| `tests/market/news-timelines.integration.mjs` | Prove exact reviewed fact freezing, immutable older review/cutoff and stable occurrence lineage across classifier changes. |
+| `data/news-primary-case-review-2026-10-07.json` | Four original primary factual syntheses/citations and explicit admission reasons; actual operator review, not live acquisition. |
+| `data/news-case-primary-review-2026-10-07.json` | Working-evidence IDs, supported attributed claims/roles and explicit civil dates for four new case occurrences. |
+| `docs/project-overview.md` | Current checkpoint, verified source/recovery state, product limitations and next useful work. |
+| `docs/news-system-rebuild-plan.md` | Actual source decisions, citations, reviewed facts, semantic acceptance and remaining coverage gaps. |
+| `docs/operations.md` | Reproducible discovery/review/check/recovery commands and knowledge/identity limits. |
+| `docs/fx-tracker-migration.md` | Delivery history, verified recovery and this exhaustive file-purpose ledger. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Reconcile current vault status and append facts/interpretation/next action. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task/verification/accounting record. |
+
+**Retained operational artifacts:** the three working dump+manifest pairs above, isolated restore/acceptance schemas, build/lifecycle outputs and `/private/tmp/news-coverage-20261007/` source stage, guard hashes, public-news audits, review-ID resolver, HTTP/semantic helpers, logs and working screenshot. Fourteen implementation files plus six docs/vault files constitute this delivery; private operational outputs are listed separately. Temporary previews3018/3019 and their tabs were stopped/closed; existing dev server3000 remains running. No unrelated dirty-file edits, deletion/move/rename, dependencies/credentials, subscription, installed scheduler, synthetic working facts, commit/push/deployment. Broader sources, independently corroborated claims, holdout, full archive, owner merge/split/globe/AI remain open.
+
+
+## Country economic-data freshness design — 2026-10-07
+
+User asked to leave news as-is and think through practical country metric maintenance. Read-only working audit:21 active countries/193 observed series/295482 observations; last observation ingestion2026-09-16. Non-annual metric availability:core7/labour8/policy8/yield8/FX20; GDP/current USD annual in21. Shared market D1 FX remains a separate existing input and was not audited for freshness here. A later completed provider run does not prove new data or all-series freshness. Confirmed existing source adapters, differing API/coverage thresholds, vintage/check-time ambiguity, expensive full-history reimports and hard-coded2026 WDI end year.
+
+Recorded a proposal for one due-only coordinator reusing current adapters/market/calendar ownership, per-series checkpoints, separate acquisition health and release freshness, bounded retries/revision capture, last-good preservation, visible period/check/expected-release details and real GDP growth distinct from structural nominal GDP. Implementation order:existing acquisition/freshness → growth presentation → named official country/metric gap closure → unattended runtime after restart/failure acceptance. Laptop sleep cannot provide24/7 collection. Official Eurostat/FRED/World Bank documentation verified; source capability is not a live publication guarantee. Proposed acceptance is not completed testing.
+
+### Every document changed and why (5)
+
+| File | Purpose |
+|---|---|
+| `docs/project-overview.md` | Replace current next-news priority with the user's hold/focus; append audited facts, practical acquisition/freshness proposal, data semantics, delivery order, source references and unexecuted acceptance gates. |
+| `docs/operations.md` | Clarify current commands and absence of a macro refresh/watch/scheduler; link the proposal without inventing executable commands. |
+| `docs/fx-tracker-migration.md` | Append task scope, verification limits and complete file accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Preserve the current user decision and facts/interpretation/proposed actions in the existing project page. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task record and accounting link. |
+
+Retained temporary files in `/private/tmp/macro-freshness-20261007/`: `audit.mjs` (repeatable-read read-only public-macro queries, connection details withheld), `audit.json` (public periods/source run times/counts), `update-docs.py` (guarded edits of the five documents), `verification.json` (before/after document hashes and unrelated repo-file preservation result). No app/schema/working DB/source acquisition/news/source deletion/move/rename or credential change. No tests/build/backups rerun, installed scheduler, commit/push/deployment. Existing dirty worktree and running application preserved.
+
+
+## Trading-decision news scope audit — 2026-10-07
+
+Confirmed exclusive user preference: news that can affect open/hold/close/avoid decisions. Read-only working public-news audit retained50f84267-a80a-4669-b40d-5687afea3c98,44 events/17 Essential. Reviewed active System3.0/Daily Decision Card and shared Reasons; original BLS/ISM/Eurostat/G7/EIA evidence verified. Distinguished relevant labour/inflation/energy evidence from automatically promoted country sanctions/unchanged baselines and unknown transmission. Recorded hypotheses, missing verified surprise/repricing/intraday evidence and72h/unknown-publisher-time Daily exclusions. No current private positions read and no entry/close call. Corrected early ISM title-only inference: body/table confirms Sept2026; EIA press fetch failed but official October STEO supports the retained figures.
+
+### Every document changed and why (5)
+
+| File | Purpose |
+|---|---|
+| `docs/project-overview.md` | Current exclusive trading-utility requirement; verified examples, active-rule constraints, proposed selection/decision contract and actual app gaps. |
+| `docs/news-system-rebuild-plan.md` | Section15 narrows default news admission to instrument-specific decision usefulness; retain earlier case/history and note no implementation. |
+| `docs/fx-tracker-migration.md` | This audit record, scope/verification limits and exhaustive accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | User requirement, facts/interpretation/actions and link to the existing living terminal memory. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task/verification/file record. |
+
+Retained temporary files in `/private/tmp/trading-news-relevance-20261007/`: `audit.mjs` (repeatable-read public-news-only SQL), `audit.json` (saved event/source/time/exposure metadata), `update-docs.py` (guarded five-document editor), `verification.json` (document hashes/unrelated repo content guard). No source acquisition into the app, app/schema/working-data/owner/private position/rulebook edit, file deletion/move/rename, tests/build, backup, scheduler, commit/push/deployment. Existing working application preserved.
+
+
+## Asset-labelled Trading and retained World context — delivered2026-10-07
+
+**User requirement:** default news must help assess decisions for followed assets. Each admitted trading item needs an asset label and supported transmission channel. General world reporting remains accessible for future geopolitical/news briefings; France school protests belong there unless a financial channel is separately established.
+
+**Delivered facts:** `decision-news-v1` derives conservative display exposure from the existing reviewed publication; it does not reclassify or republish historical evidence. Global and country defaults are Trading/Week, with USD, Gold, EUR, JPY and WTI tags on the actual retained examples, an asset selector on the global feed, and conditional explanations on pinned occurrence evidence. Geography alone cannot assign a currency. Case All/Retained and original publication archives preserve all prior evidence. Daily and new current instrument selection apply the same exposure contract, preserving the known-time/72-hour/primary-source/two-item gates and immutable saved Positions.
+
+The working publication `50f84267-a80a-4669-b40d-5687afea3c98` still contains44 events/17 original Essential classifications. The stricter display admits7 reviewed developments: US ISM Services, US ISM Manufacturing, US employment/revisions (USD/Gold), euro-area flash inflation (EUR), Japan Tankan (JPY), G7 reserve release and EIA revised outlook (WTI). Named sanctions, unchanged OPEC baseline and unquantified geopolitical statements are not automatically trading alerts. EIA's Brent outlook is explicitly cross-market WTI context, not a fabricated Brent instrument. Prior-period change is not consensus surprise; announced barrels are not demonstrated supply delivery; a forecast is not an observed outcome.
+
+**World reader:** `/macro/world` and `/api/news/world` expose existing retained report metadata, publisher links and honest publication/knowledge times, with country, literal search and day/week/month/45-day filters. Limit300 matching reports; truncation is explicit. Country tags mean mentions, not exposure. Three existing BBC France school-protest reports are one navigable topic with all three original reports retained separately. Grouping is an explicit topic rule, not general semantic deduplication or proof of one event. No source acquisition, full-text archive, model call or AI briefing was added.
+
+**Usability and acceptance:**105 Node/74 Python tests, existing46 editorial labels, isolated PostgreSQL/calendar/news/macro/owner/Positions checks, new World provenance/revision/read-only acceptance,12 worker lifecycle scenarios, lint/types and isolated production build `research-check-build-r3Zs2B` passed. Actual working APIs return7 tagged developments and the3-report France topic; invalid filters return400. All937 article/266 acquisition-run counts and all19 news publication payload hashes are unchanged. Hash-guarded adoption changed25 implementation/test files and preserved287 other tracked/untracked files. Browser checks verified asset selection (WTI2, Gold3), country→pinned occurrence explanations, World filtering/source expansion, and wrapping at the existing431px working viewport and1280px preview, without horizontal overflow.
+
+A real browser WebGL failure previously replaced the entire Macro page with its error screen. A local globe boundary now provides country links and keeps the news controls usable. The browser can still log the caught renderer error; this is graceful fallback, not restored WebGL support. Public screenshots: `/private/tmp/news-assets-20261007/working-trading.png`, `working-world.png`. Existing theme/viewport and working port3000 server are preserved; owned preview3021 is stopped after acceptance.
+
+**Limits and next useful action:** this is a small deterministic, review-dependent exposure filter, not validated market-impact prediction or a complete useful-news recall benchmark. Newly collected stories require substantive review before strict admission. World context covers saved curated sources within a bounded window, not all events worldwide; country aliases and the single explicit protest topic rule are limited. Historical tags are labelled current display interpretation, never stored as original historical classifications. Daily may suppress useful unknown-time/older context and has no guaranteed nonempty news Reasons. Actual-versus-consensus, market repricing, holding-horizon personalization and broader editorial evaluation remain future work. AI briefings and automatic asset extraction remain deferred. Country economic-data maintenance remains the earlier proposal. No migration, production data write, new dependency/credentials, installed scheduler, commit/push or deployment.
+
+### Every source/document file touched and why (31)
+
+| File | Purpose |
+|---|---|
+| `lib/news/decision.ts` | Conservative reviewed asset-exposure interpretation and instrument matching; no direction forecast. |
+| `components/NewsAssetTags.tsx` | Reusable asset tags, conditional channel explanation and explicit unconfirmed context label. |
+| `lib/news/world.ts` | Read model and explicit France school-protest topic grouping; source reports remain distinct. |
+| `lib/news/world.server.ts` | Bounded read-only retained-report query with revision/time/source provenance and validated filters. |
+| `app/api/news/world/route.ts` | World-context JSON reader with invalid-input and unavailable-service responses. |
+| `app/macro/world/page.tsx` | Accessible world-report country/period/search view and grouped original sources. |
+| `components/GlobalRiskTape.tsx` | Trading default, asset filter, tags and separate World context navigation; initial server data. |
+| `components/NewsTimeline.tsx` | Trading default and shared tags in country timelines; All/Retained case history retained. |
+| `components/CountryDevelopments.tsx` | Separate contextual continuing cases and link to country world reporting. |
+| `lib/news/developments.ts` | Decorate existing stable occurrences from the exact retained publication without rewriting payloads. |
+| `app/macro/cases/[slug]/page.tsx` | Shared exposure interpretation in retained case occurrences. |
+| `app/macro/events/[id]/page.tsx` | Expose asset channels and conditional review alongside pinned claims and sources. |
+| `app/macro/news/[id]/page.tsx` | Asset labels in original publication archive with current-interpretation wording. |
+| `components/NewsReasons.tsx` | Shared tags in news Reasons and stricter current shared headline display. |
+| `lib/news/context.ts` | Strict current instrument eligibility while preserving original saved payloads and legacy selector behavior. |
+| `lib/macro.ts` | Optional decision display contract on risk events. |
+| `components/NewsTimeline.module.css` | Wrapping asset tags, context labels and shared presentation. |
+| `tests/market/news-decision.test.mjs` | Adversarial asset admission/exclusion, geography, unchanged oil and mixed labour regressions. |
+| `tests/market/world-news.test.mjs` | Topic grouping, separate source reports and no invented asset association. |
+| `tests/market/world-news.integration.mjs` | Isolated DB acceptance for provenance, revisions, unknown/future dates, country/search and read-only behavior. |
+| `scripts/check.mjs` | Include isolated World reader acceptance in the full gate. |
+| `app/api/risk-signals/route.ts` | Decorate the existing public risk response with shared asset interpretation. |
+| `app/macro/page.tsx` | Initial saved risk data delivered with server rendering for usable initial news display. |
+| `tests/market/news-editorial.test.mjs` | Use substantive reviewed facts in existing selector compatibility scenarios. |
+| `components/MacroGlobe.tsx` | Contain WebGL rendering failure; country navigation and the trading feed remain available. |
+| `docs/project-overview.md` | Current product checkpoint, actual delivery, acceptance and limits. |
+| `docs/news-system-rebuild-plan.md` | Separate delivered asset/context scope from earlier wider proposals. |
+| `docs/operations.md` | Actual read routes, bounded coverage and unchanged acquisition/recovery commands. |
+| `docs/fx-tracker-migration.md` | Delivery evidence and exhaustive file accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Existing vault project facts, interpretation and remaining actions. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only implementation/verification record. |
+
+Temporary work is retained under `/private/tmp/news-assets-20261007/`: `stage/` isolated source copy (node_modules/.venv links, unchanged database fixtures); `guard.json`, `adopt.py`, `adoption.json` for guarded adoption; `audit.mjs`, `before.json`, `semantic.mjs`, `semantic.json`, `accept.mjs`, `working-acceptance.json` for public-news/hash/read acceptance; `document.py` and `document-verification.json` for documentation accounting; `check.log`, `check-final.log`, `check-accepted.log`, `check-complete.log`, `check-final-pass.log`, `check-globe.log` for iterative isolated checks; `working-trading.png` and `working-world.png` for UI proof. The existing `/private/tmp/news-coverage-20261007/run.mjs` helper loaded server environment privately without exposing it; it was reused, not edited. Full checks also retain their isolated build/schema/lifecycle artifacts identified by the final log; generated development caches are routine effects. No source file was deleted, moved or renamed, and no private payload was printed.
+
+
+### Macro UI simplification — owner refinement delivered2026-10-07
+
+**Facts:** main Macro news now has exactly five controls: Trading/World context and Day/Week/Month. Removed Assets, All Research and verification filter groups; individual asset tags and provenance badges remain. World context loads the retained World reader inline for the selected period, including the France school-protest topic with three separate original reports. Pending period changes withhold older-period rows, aborted requests cannot replace newer results, and failed updates retain last-good data. The standalone country/search archive remains available.
+
+Removed Macro Country Registry and its introduction, the geopolitical/news headings and explanatory intro, repeated generic review text in main cards (still available in pinned evidence), main CoverageSummary and the shared calendar Result coverage footer. The dedicated coverage tool and calendar currency/impact controls remain. World single-report headlines appear once. No selection/acquisition/database contract changed.
+
+News and calendar align on the same outer grid. Geist Sans is used for prose/headlines, Geist Mono for controls/metadata; calendar generic monospace was replaced. News/calendar buttons share size, padding and line height (33.14px measured). Narrow controls/metadata wrap; unavailable-globe navigation aligns with the page and sizes to its content. Calendar spacing is scoped to Macro, while shared typography/footer changes apply wherever EconomicCalendar is reused.
+
+**Verification:** final fast gate passed lint, route types, TypeScript,105 Node and52 executed Python tests (22 DB-dependent Python cases skipped by fast mode); separate isolated webpack production build passed. DB/lifecycle checks were not rerun for this presentation change. Working and production checks verified five controls, removed requested text/blocks, Trading Day1/Week7, World Day41/Week115/Month233 at initial acceptance, and expansion of all three France sources. These are dated saved-data counts, not world completeness or live refresh. Desktop 1280px and narrow390/431px had no horizontal overflow. At431px, news/calendar shared26.40px left edge/378.20px width; at1280px,26.40px/1227.20px. Buttons both33.14px and Geist Mono. Stale notices remain visible. Existing WebGL fallback catches renderer failure; no unrelated browser errors were recorded.
+
+Hash-guarded adoption changed10 source files and preserved303 other tracked/untracked files. Resume verified all10 source hashes unchanged; final UI proof is `/private/tmp/macro-cleanup-20261007/preview-macro.png`, with earlier working proof `working-macro.png`. Existing theme/viewport were preserved and the temporary390px override reset. Owned3023 preview/tab are stopped/closed after acceptance. No DB mutation/migration, new provider/model/dependency/credential/scheduler/test files, raw edit, file deletion/move/rename, commit/push or deployment. The owner refinement supersedes the earlier global asset-selector UI. Conditional asset interpretation, bounded World coverage, future AI and proposed country-data maintenance remain.
+
+### Every source/document file touched and why (16)
+
+| File | Purpose |
+|---|---|
+| `components/GlobalRiskTape.tsx` | Only five news controls; inline World period reads, concise trading cards and last-good update behavior. |
+| `components/WorldNewsTopics.tsx` | Shared report cards, separate grouped sources and one single-report headline. |
+| `app/macro/world/page.tsx` | Reuse shared report rendering without changing archive query/filters. |
+| `app/macro/page.tsx` | Remove named headings/descriptions and CoverageSummary; scoped Macro layout. |
+| `components/PageHeader.tsx` | Optional eyebrow avoids an empty label row and preserves other callers. |
+| `components/MacroGlobe.tsx` | Class-based fallback aligned to the grid instead of inline padding. |
+| `components/EconomicCalendar.tsx` | Remove Result coverage footer and unused imports; data/control behavior preserved. |
+| `components/EconomicCalendar.module.css` | Use Geist Mono and match news control size/padding/line height. |
+| `components/NewsTimeline.module.css` | Consistent control fonts and shared compact World cards. |
+| `app/globals.css` | Scoped spacing, aligned news columns, narrow wrapping and content-sized globe fallback. |
+| `docs/project-overview.md` | Current owner preference, delivered facts and actual acceptance. |
+| `docs/news-system-rebuild-plan.md` | Superseding presentation scope and inline World behavior. |
+| `docs/operations.md` | Correct current controls and unchanged read/collection routes. |
+| `docs/fx-tracker-migration.md` | Detailed acceptance and exhaustive16-file accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Existing vault project facts/interpretation/actions. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only implementation and verification record. |
+
+Temporary artifacts retained in `/private/tmp/macro-cleanup-20261007/`: `stage/` isolated source/build/dependency links; `edit.py`, `guard.json`, `adopt.py`, `adoption.json`, `document.py`, `document-verification.json`, `check-fast.log`, `check-final.log`, `build.log`, `build-final.log`, `build-accepted.log`, `working-macro.png`, `preview-macro.png` and `final-verification.json`. The existing environment runner was reused without editing; no environment or personal Positions payload was printed. The documentation step was interrupted before execution by an approval-review usage-limit failure; resumed after the limit reset, with no approval bypass or source drift.
+
+
+### Country-page section order — owner refinement2026-10-07
+
+**Implemented:** the shared country page now renders profile/linked instruments and macro metrics, then the country economic calendar, then the entire news block (retained-evidence notices, World context link, continuing cases and development timeline). EconomicCalendar moved from CountryMacroDesk to the page so it renders independently of macro loading/errors or the missing-data branch. The old missing-data notice now says news is below. Existing currency filtering/unsupported-calendar empty states, news selection/IDs, sources and chart behavior are preserved.
+
+**Verified:** targeted ESLint for both changed source files and TypeScript passed; shared-template check confirms one page-owned calendar preceding CountryDevelopments, with no duplicate calendar in CountryMacroDesk. Actual working US and limited-coverage/unsupported-calendar IR each showed one calendar and all news below it, without1280px horizontal overflow. US had six archived weekly USD calendar events followed by its news section at acceptance. This presentation-only change added no tests or full build/DB/lifecycle rerun. Existing source/history limits remain. Working US tab retained; public proof `/private/tmp/country-order-20261007/us-calendar-news.png`. No data contract, acquisition, database mutation/migration, credentials/dependency/scheduler, raw edit, file deletion/move/rename, commit/push/deployment or unrelated source edit.
+
+### Every file touched — country section order (6)
+
+| File | Purpose |
+|---|---|
+| `app/macro/[country]/page.tsx` | Render country calendar before the entire news block in every availability state; correct below/above notice. |
+| `components/CountryMacroDesk.tsx` | Leave macro assessment/metric charts in the desk; calendar is now owned by the country page. |
+| `docs/project-overview.md` | Current owner layout preference and implemented/verified facts. |
+| `docs/fx-tracker-migration.md` | Delivery record and exhaustive file accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Existing project facts, interpretation and next-action context. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only change/verification record. |
+
+Temporary artifacts retained under `/private/tmp/country-order-20261007/`: two original source copies in `before/`, `edit.py`, `adoption.json`, `types.log`, `document.py`, `final-verification.json` and `us-calendar-news.png`. No private data copied.
+
+
+## Country-data maintenance — 2026-10-10
+
+Steps 1–6 delivered: one manual statistical coordinator, additive migration 046, preserved revisions/checkpoints, shared country/Coverage source and freshness rules, concise source/period/status cards.157 configured series/53 datasets/21 countries; working 51 updated/104 unchanged/2 failed/248 appended; repeat 157 skipped/0 appended. Two old JP FRED series need replacement; unsupported cells remain gaps. GDP growth, new coverage and automation remain steps 7–9. FX market/FF owners remain separate. Exact releases and deeper reconciliation are not implemented. Full plan and evidence are in project-overview.md.
+
+Validation:111 Node/79 Python full gate,12 existing market lifecycle cases, database/calendar/macro/news/owner/Positions acceptance, lint/types and isolated build `research-check-build-QAubWo`. Final H.10 branch:7 freshness tests, lint/types,21 working country/Coverage parity with zero writes. Eight original-source comparisons matched. Working US/IR and preview FR/AU, desktop/narrow, source details and both themes checked. Public proof: `/private/tmp/macro-maintenance-20261010/working-us.png`.
+
+Recovery: private 0600 pre-change `backups/2026-10-10T18-45-08.923Z-0b70cb27.dump` plus `.json` restored 66 identical tables into `research_restore_1791657959422_0a8b7119`; final `backups/2026-10-10T19-08-38.481Z-f5617e85.dump` plus `.json` restored 69 identical tables into `research_restore_1791659443355_0f0b8022`. All constraints validated. These four ignored artifacts preserve database recovery; they contain private data and must not be published. Original 295,482 observations and all 32 protected news/context/Positions tables retained prior hashes. New observations/checkpoints and one current US assessment are additive.
+
+Guarded adoption changed 28 implementation/test files, preserved 287 other baseline files, and then updated these three existing repository documents. Generated staging `next-env.d.ts` was not adopted. No credentials/new dependencies, installed scheduler, raw edit, file deletion/move/rename, commit/push or hosted deployment. Temporary preview 3025/tab stopped/closed; existing working 3000 server and user tab preserved.
+
+Every 33 source/document file touched (repository-relative unless absolute):
+
+| File | Purpose |
+|---|---|
+| `app/globals.css` | Compact source details; shared Geist Mono. |
+| `app/api/macro/[country]/route.ts` | Shared source selection/freshness; expose actual period/health. |
+| `app/macro/[country]/page.tsx` | Short coverage notices; distinguish annual reference from gaps. |
+| `components/CountryMacroDesk.tsx` | Period/source/status cards, expandable definitions/checks, honest missing values. |
+| `lib/macro.ts` | Typed frequency, reference basis and collection health. |
+| `lib/coverage.server.ts` | Reuse country selection and Daily FX override. |
+| `data/metrics.ts` | Remove conflicting unused age thresholds. |
+| `database/schema.sql` | Revision ordinal and refresh tables for fresh setup. |
+| `ingestion/ecb_euro_area.py` | Legacy writer compatibility with revision uniqueness. |
+| `ingestion/fred_us.py` | Legacy writer compatibility with revision uniqueness. |
+| `ingestion/boj_japan.py` | Legacy writer compatibility with revision uniqueness. |
+| `ingestion/rba_macro.py` | Bound existing public-file adapter; compatible inserts. |
+| `ingestion/eurostat_country_metrics.py` | Legacy writer compatibility with revision uniqueness. |
+| `ingestion/world_bank_core.py` | Legacy writer compatibility with revision uniqueness. |
+| `ingestion/fx_rates.py` | Legacy writer compatibility with revision uniqueness. |
+| `ingestion/bank_of_england_uk.py` | Legacy writer compatibility with revision uniqueness. |
+| `scripts/check.mjs` | Include macro parser/freshness/database/reader acceptance. |
+| `scripts/doctor.mjs` | Require refresh tables; report per-series state. |
+| `package.json` | Expose manual macro refresh command. |
+| `database/migrations/046_macro_refresh.sql` | Additive migration retaining original observations. |
+| `ingestion/macro_adapters.py` | Bound and validate existing provider formats and definitions. |
+| `ingestion/macro_refresh.py` | Due coordinator, locks, backoff, checkpoints and retained revisions. |
+| `scripts/macro-worker.mjs` | Configured-runtime entry point; existing credential fallback. |
+| `lib/market/macro-freshness.ts` | Shared frequency/source-aware freshness evaluator. |
+| `lib/market/macro-rows.server.ts` | Shared saved-data selection for country and Coverage. |
+| `tests/market/macro-freshness.test.mjs` | Reference/check/error windows and source exceptions. |
+| `tests/market/macro-refresh.test.py` | Parser, duplicate, revision, cooldown, lock and failure acceptance. |
+| `tests/market/macro-reader.integration.mjs` | All 21 reader parity and read-only acceptance. |
+| `docs/project-overview.md` | Detailed nine-step plan and current delivery/checkpoint. |
+| `docs/operations.md` | Actual commands, scope, failures and recovery references. |
+| `docs/fx-tracker-migration.md` | Outcome, limits and exhaustive source/document accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Vault facts, interpretation and next actions. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task record. |
+
+Temporary artifacts retained under `/private/tmp/macro-maintenance-20261010/`: staged source copies/original-file copies and hash ledgers (guarded development/adoption); plan/document scripts (this delivery); sanitized public metadata/source comparisons (verification); runner/migration/protection helpers (isolated and working acceptance); logs and UI proof (evidence). Existing dependencies/runtime are symlinked; environment files were excluded. Isolated build directories and acceptance/restore databases remain retained for reproducibility, not deleted. Test fixtures stayed isolated; private payloads and credentials were not printed.
+
+
+## Daily refresh with country data — 2026-10-10
+
+Manual Daily refresh now includes due statistical series after prices. One existing durable job controls progress; the shared coordinator retains locks, cadence, cooldown, backoff and revisions. Final country result remains visible. Source failures preserve successful prices/last-good country values. Automatic price-gap recovery stays price-only; FF/news collection stays separate. No new schema/dependency/provider/scheduler was required.
+
+Full gate 112 Node/82 Python,17 initial process checks, DB/read/owner/Positions/lint/types and isolated build `research-check-build-nP1Iud` passed. A final missing-runtime/interruption refinement passed targeted lint and 19 final process checks. Process fixtures use the real macro coordinator/storage, including duplicate prevention, source failure, price-only scope, invalid scope, immediate interruption, heartbeat recovery, retry, app restart, DB outage and missing Python. The standalone final error handler was not followed by another production build.
+
+Working UI click: job `016910ed-d5d1-4ce3-99e8-8be110947ee9`, status partial; phase “Prices updated · Country series: 0 checked, 2 failed, 155 skipped”. Country result: 0 updated, 0 unchanged, 2 failed, 155 skipped; 0 observations and 1 macro run(s) added. All 33 protected pre-click observation/news/context/Positions table hashes remain unchanged.
+
+Hash-guarded source adoption changed 10 implementation/test files and preserved 306 other baseline files before updating the three repository documents. Original source copies and manifests remain in `/private/tmp/daily-macro-20261010/`; staged source excludes environment files. Private environment/key values and Positions bodies were not printed. Existing working3000 server/user World tab retained; agent Daily tab closed after proof. No migration, new credentials/dependencies, installed scheduler, raw edit, file deletion/move/rename, commit/push or hosted deployment.
+
+Every 15 source/document file touched (repository-relative unless absolute):
+
+| File | Purpose |
+|---|---|
+| `scripts/macro-worker-env.mjs` | Share existing environment/key setup between explicit workers. |
+| `scripts/daily-worker.mjs` | Launch combined job; preserve configured runtime; reconcile startup/interruption failure. |
+| `scripts/macro-worker.mjs` | Reuse shared environment setup for standalone refresh. |
+| `lib/fx-tracker/repository.server.ts` | Queue combined worker; support price-only recovery. |
+| `app/api/fx-tracker/refresh/route.ts` | Manual default includes countries; validate price-only scope. |
+| `components/FxTracker.tsx` | Show completed country result; keep automatic gap recovery price-only. |
+| `ingestion/macro_refresh.py` | Expose progress callback without changing locks, cadence or revision rules. |
+| `ingestion/fx_tracker_refresh.py` | Prices first, then existing country coordinator; progress and independent failures. |
+| `tests/fx-tracker/worker.test.py` | Country failure, price failure, unavailable coordinator and price-only contracts. |
+| `tests/fx-tracker/lifecycle.integration.mjs` | Real queue/worker/coordinator storage with fixture sources; cooldown, failure, scope and runtime. |
+| `docs/project-overview.md` | Current architecture judgment, combined-refresh behavior and verification. |
+| `docs/operations.md` | Clarify Daily versus standalone scope and result meaning. |
+| `docs/fx-tracker-migration.md` | Delivery record and complete file accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Vault facts, interpretation and next actions. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task record. |
+
+Temporary artifacts: staged source/before copies and baseline/adoption/documentation manifests (guarded editing); runner/check logs (isolated acceptance); working-state helper and hash/count summaries (protected-history acceptance); UI screenshot (public proof). Isolated test schemas, fixture-app copies and build directories remain retained. No private backup was needed for this schema-free operator-refresh refinement; earlier restore-verified backups remain available.
+
+
+## Country-page cleanup — 2026-10-10
+
+Removed owner-named linked-instrument, aggregate coverage and descriptive assessment blocks from all country pages; removed header status/description repetition and unused whole-dashboard query. Cards retain source/period/status/details. Profile → metrics → calendar → news; Coverage/Daily/assessment readers and saved data remain available.
+
+Targeted lint/types passed. Working US/IR: six cards, removed text absent, calendar before news. Iran still shows four missing metrics. 1280px desktop and 390px US have no horizontal overflow; viewport reset. Public proof `/private/tmp/country-cleanup-20261010/working-us.png`. No tests/full build/DB/lifecycle rerun for this UI-only change; no provider/schema/data/credential/dependency/scheduler change, raw edit, file deletion/move/rename, commit/push/deployment. Agent tab closed; working3000 server/user tab retained.
+
+Every six file touched (repository-relative unless absolute):
+
+| File | Purpose |
+|---|---|
+| `app/macro/[country]/page.tsx` | Remove linked instruments, coverage notice, aggregate header status and unused Coverage query; shorten back link. |
+| `components/CountryMacroDesk.tsx` | Remove descriptive assessment from country desks; retain card provenance/status and honest missing-data error. |
+| `docs/project-overview.md` | Record current country-page layout and acceptance. |
+| `docs/fx-tracker-migration.md` | Record delivery and all six changed files. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Update existing vault project. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append task/file record. |
+
+Temporary baseline/original copies, adoption/documentation manifests, documentation helper and screenshot retained under `/private/tmp/country-cleanup-20261010/`. Existing isolated staging copy was used for lint/types; no environment file was copied. Earlier test/build results remain dated history.
+
+
+## First content draft — 2026-10-13
+
+Confirmed topic: personal research-to-trade process. Added one unpublished English draft from active System 3.0/Decision Card; no private account data, invented trades or performance claims. Vlad will enter current Positions himself. Research array/pages, Positions database and runtime remain unchanged. Supplied verified Docker/Postgres/dev commands. Inspected content/editor contracts; no tests/build required for draft/document-only work. No server/provider/write credential change, file deletion/move/rename, commit/push or publication.
+
+Every five file touched (repository-relative unless absolute):
+
+| File | Purpose |
+|---|---|
+| `content/research/from-research-to-a-trade-plan.md` | Unpublished first process-post draft. |
+| `docs/project-overview.md` | Content priority, current scope and next steps. |
+| `docs/fx-tracker-migration.md` | Task/file accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Existing project content milestone. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task record. |
+
+Temporary draft/helper/baseline manifests retained under `/private/tmp/research-content-20261013/`. Source rules and raw material were read only. No trading entry/return was fabricated or saved.
+
+
+## Manual news refresh and ENG/RU — 2026-10-13
+
+Macro/country Refresh news reuses the due RSS pipeline, shared lock/cooldown and retained publication. Durable migration047 job state prevents overlapping UI jobs and reports partial/runtime/expiry failures. ENG/RU beside theme persists without reloading forms; Russian interface uses the same source data and trading rules. Original reports/calendar names/user content stay original. Country calendar-before-news order remains.
+
+Full gate115 Node/82 Python, DB/domain/owner/Positions acceptance,19 market/10 news process cases, lint/types and isolated build `research-check-build-UTg5Zv` passed. Final worker/request/label refinements passed targeted lint/types,3 locale and10 news cases; full build not repeated after refinements. Working click17 checked/0 failed/0 skipped. All28 protected position/market/calendar/old-observation/context hashes unchanged. Browser persistence/input/theme checks and390px/1280px layouts passed. Working source hashes match guarded stage;262 unrelated baseline files preserved.
+
+Recovery: pre-change `2026-10-13T15-33-08.596Z-27a2cc41.dump`+manifest restored69 identical public tables into `research_restore_1791905698978_d78cdbd3`. Final `2026-10-13T16-38-55.490Z-bec2c5ad.dump`+manifest restored70 identical tables with valid constraints into `research_restore_1791909588891_e2567517`. Four private0600 backup artifacts retained in repository `backups/`; databases/test schemas retained. No working DB replacement.
+
+Every71 source/test/document file touched (repository-relative unless absolute):
+
+| File | Purpose |
+|---|---|
+| `app/about/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/api/news/refresh/route.ts` | Read-only status and guarded explicit news refresh endpoint. |
+| `app/calendar/[occurrenceId]/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/calendar/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/daily/[slug]/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/daily/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/error.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/globals.css` | News button sizing, header language controls and Cyrillic mono fallback. |
+| `app/instruments/[instrument]/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/layout.tsx` | Validated cookie language, initial html.lang and shared provider. |
+| `app/macro/[country]/assessments/[id]/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/macro/[country]/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/macro/cases/[slug]/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/macro/coverage/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/macro/events/[id]/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/macro/news/[id]/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/macro/world/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/not-found.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/owner/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/positions/[slug]/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/positions/new/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/positions/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/research/[slug]/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `app/research/page.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/CalendarReasons.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/CountryDevelopments.tsx` | Country news refresh after calendar; translate controls/status. |
+| `components/CountryMacroDesk.tsx` | Translate country cards/profile; format displayed numbers by locale. |
+| `components/CoverageDashboard.tsx` | Translate coverage labels with separate statistical cadence terms. |
+| `components/CoverageSummary.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/EconomicCalendar.tsx` | Translate controls/status/dates; pluralise grouped event counts. |
+| `components/EmptyArchive.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/Footer.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/FxTracker.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/GlobalRiskTape.tsx` | Main Macro refresh button and saved-reader reload; translate controls. |
+| `components/I18nText.tsx` | Translate interface scalar text without adding DOM wrappers. |
+| `components/LanguageProvider.tsx` | Client language state, cookie persistence and cross-tab sync without reload. |
+| `components/LanguageToggle.tsx` | Accessible ENG/RU header selection. |
+| `components/LiveClock.tsx` | Locale date formatting; keep Warsaw timezone. |
+| `components/MacroAssessment.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/MacroGlobe.tsx` | Translate country/coverage/error labels; preserve ISO identities. |
+| `components/Navbar.tsx` | Place ENG/RU beside theme; translate navigation. |
+| `components/NewsAssetTags.tsx` | Translate asset-label interface/accessibility text; retain evidence. |
+| `components/NewsCoverageMatrix.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/NewsReasons.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/NewsRefresh.tsx` | Durable job polling, explicit failure/partial states and guarded button. |
+| `components/NewsTimeline.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/OwnerAccess.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/PageHeader.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/PositionActions.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/PositionEditor.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/PositionsTable.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/ThemeToggle.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/TradeCanvas.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/TradeCanvasDisclosure.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `components/WorldNewsTopics.tsx` | Translate interface labels; preserve source/user text and existing behaviour. |
+| `database/migrations/047_news_refresh.sql` | Add durable singleton news refresh state; preserve existing data. |
+| `database/schema.sql` | Include additive migration047 in fresh schema. |
+| `lib/i18n-ru.ts` | Russian interface/profile/status/technical display dictionary. |
+| `lib/i18n.ts` | Language validation, fallback, dates, plural counts and cadence display. |
+| `lib/news/refresh.server.ts` | Atomic due-only job queue, worker launch, cooldown and saved status. |
+| `scripts/check.mjs` | Include news refresh process acceptance in full gate. |
+| `scripts/doctor.mjs` | Require news refresh state table. |
+| `scripts/news-worker.mjs` | Reuse RSS pipeline; job lock/status/heartbeat/timeout/failure handling. |
+| `tests/market/i18n.test.mjs` | Language fallback, semantics, original content and canonical form checks. |
+| `tests/market/news-refresh.integration.mjs` | Ten isolated real-worker refresh, security, concurrency and failure cases. |
+| `docs/project-overview.md` | Current delivery, operation, limits and acceptance. |
+| `docs/fx-tracker-migration.md` | Exhaustive task/file ledger. |
+| `docs/operations.md` | News button/migration/language operation and recovery. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Existing project facts, interpretation and next actions. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task/file record. |
+
+Temporary stage/original copies, baseline/adoption/protection manifests, localization/adoption/documentation helpers, fixture/process logs and public `working-macro-ru.png` retained under `/private/tmp/macro-language-20261013/`. Build/lifecycle artifacts remain in macOS temporary directories recorded in logs. Environment files were not copied. Own preview/tabs stopped/closed and viewport reset; user server3000/theme/language preserved. No new source/provider/dependency/AI/credential/scheduler, content publication, Position edit, raw edit, deletion/move/rename, commit/push or deployment. Fresh source checking is not evidence of new reports, complete recall or an entry/exit signal.
+
+
+## Matching news/calendar controls — 2026-10-13
+
+Shared toolbar aligns both sections: title/Refresh → period/secondary filters → metadata. Added World news/Мировые новости. Stable calendar class fixes language-dependent section spacing. Default days through tomorrow fold in Warsaw, exactly including Thursday on Wednesday; later days stay open. Manual choices persist across filtering/polling. Counts include folded events; source/history/refresh contracts remain.
+
+Targeted ESLint/TypeScript and 8 calendar/locale checks passed. Working1280px/390px, ENG/RU, light/dark and US calendar-before-news verified. Period x26.40px and button height36.52px match; desktop Refresh right edges1253.60px, narrow edge matches its section. Wednesday manually opened and remained open after Month→Week. Proof `/private/tmp/macro-toolbar-20261013/working-panels-ru.png`. No full build/DB/lifecycle rerun, provider acquisition, schema/history rewrite, dependency/credential/scheduler change, raw edit, deletion/move/rename, commit/push or deployment. User server3000/preferences retained; owned tab closed and viewport reset.
+
+Every13 file touched (repository-relative unless absolute):
+
+| File | Purpose |
+|---|---|
+| `components/SectionToolbar.tsx` | Shared heading, Refresh, filters and metadata structure. |
+| `components/SectionToolbar.module.css` | Equal button sizing, spacing, alignment, themes and responsive wrapping. |
+| `components/GlobalRiskTape.tsx` | World news heading and shared toolbar; periods first. |
+| `components/EconomicCalendar.tsx` | Shared toolbar; through-tomorrow defaults and retained manual day choices. |
+| `components/EconomicCalendar.module.css` | Inline currency filter aligned with other controls. |
+| `app/globals.css` | Language-independent main calendar section spacing. |
+| `lib/i18n-ru.ts` | World news title and accessible calendar group labels. |
+| `lib/calendar/view.ts` | Warsaw civil-day collapse rule with explicit override. |
+| `tests/calendar/view.test.mjs` | Wednesday cutoff, midnight/DST/month boundary and override regressions. |
+| `docs/project-overview.md` | Current layout/default behavior and verified delivery. |
+| `docs/fx-tracker-migration.md` | Complete task/file accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Existing project facts, interpretation and next actions. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task record. |
+
+Original copies, baseline/adoption manifests, adoption/documentation helpers and public proof retained under `/private/tmp/macro-toolbar-20261013/`. Existing isolated stage `/private/tmp/macro-language-20261013/stage/` reused for checks; no environment file copied or working build replaced.
+
+
+## News labels and today-only calendar — 2026-10-13
+
+All news precedes Market moving; translated in RU. Saved readers/default market-moving selection remain. Calendar defaults now fold all dates except today in Warsaw, superseding through-tomorrow; explicit overrides win. Targeted lint/types and8 calendar/locale tests passed. Working ENG/RU button order/modes and four folded future date groups verified. No acquisition, schema/history rewrite, full build/DB rerun, scheduler/dependency/credential change, deletion/move/rename or commit/deployment. Owned tab closed; user preferences/server preserved.
+
+Every8 file touched (repository-relative unless absolute):
+
+| File | Purpose |
+|---|---|
+| `components/GlobalRiskTape.tsx` | Rename/reorder news modes; preserve reader selection. |
+| `lib/i18n-ru.ts` | Add Russian All news label. |
+| `lib/calendar/view.ts` | Default only today open in Warsaw; manual choices win. |
+| `tests/calendar/view.test.mjs` | Update date-boundary and manual-override regressions. |
+| `docs/project-overview.md` | Current rule, superseded default and verified refinement. |
+| `docs/fx-tracker-migration.md` | Complete file accounting. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Existing project refinement. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only task record. |
+
+Baseline/original copies, adoption manifest, documentation helper and `working-controls-ru.png` retained under `/private/tmp/macro-control-refinement-20261013/`. Existing isolated source stage reused; working build unchanged.
+
+
+## Energy/geopolitical news coverage plan — 2026-10-13
+
+Read-only audit found saved BBC diesel/ceasefire items absent from Market moving and no dedicated energy-news acquisition. Researched OFAC GL135, October12/13 oil updates, attributed ceasefire terms and targeted sources. Probed advertised Investing RSS/official indexes/GDELT; four RSS feeds returned200, date samples lack timezone, GDELT sample delayed, S&P direct request and Ukrainian direct index failed. UKMTO extraction remains unverified. Prepared six-step plan with manual pilot, source/access checks, material risk/access admission, cases, shared readers and measured shadow. Preserve All news and old evidence; no operational source/classifier/publication change.
+
+Verification: code/public-source review, read-only PostgreSQL transaction and bounded public endpoint probes. No app tests/build/backup or live collection into the operational store, subscription/account/model/scheduler, raw edit, deletion/move/rename, commit/push or deployment. Previous app acceptance is historical. Existing server/user UI unchanged.
+
+Every five document touched (repository-relative unless absolute):
+
+| File | Purpose |
+|---|---|
+| `docs/news-system-rebuild-plan.md` | Detailed six-step plan, dated cases, source/access matrix, selection contract and acceptance. |
+| `docs/project-overview.md` | Current requested news priority, audit findings and planned scope. |
+| `docs/fx-tracker-migration.md` | Exhaustive task/file ledger. |
+| `/Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md` | Existing project facts, interpretation and next actions. |
+| `/Users/vladmuklanovich/Documents/Brain/log.md` | Append-only research/task record. |
+
+Temporary artifacts in `/private/tmp/news-coverage-plan-20261013/`: `audit.mjs`/`audit.json` (read-only source/public-news baseline), `probe.py`/`probes.json` (advertised RSS/official/discovery availability), `probe-specialist.py`/`specialist-probes.json` (specialist access failure), `plan-addon.md` (reviewable plan text), original document copies, guard/adoption manifests and `document.py` (guarded documentation update). No environment file or private Position body copied.
+
+
+## Reviewed energy news pilot — 2026-10-13
+
+Four sourced updates now appear in Macro Market moving and relevant country/case views: October9 OFAC diesel authorization, October12 conditional Ukrainian energy-truce terms, October12 Saudi/Houthi oil-risk reporting and October13 opposing diesel-supply expectations. Each has WTI exposure and a short mechanism label. Crude supply risk, product access and a proposed truce remain distinct; none establishes lost barrels, delivered diesel or lasting peace. Two focused cases retain four stable occurrences. Reuters mirrors share one reviewed source identity; its reports are labelled Reported, not independent corroboration. Iran is affected/spillover, not inferred as the attacker.
+
+Admission uses a shared typed energy contract, explicit reviewed exposure and new rule versions: shared-news-evidence-v6, decision-news-v2 and essential-news-v1.8. Unreviewed conflict headlines remain excluded. Casualty counts cannot satisfy quantified oil-supply evidence. All news now includes retained official, international and market reports as well as general news; existing reports and historical publications remain intact. Newer action dates sort before older official stories.
+
+The combined review command imports facts and case claims under one pipeline lock, then publishes one coherent version. Repeating the same batch creates no new event clusters and retains the occurrence identities. A failed stage retains the previous published view; acquisition/review stages are not one database transaction. Corrections append history and use current knowledge time.
+
+Acceptance: 122 Node/86 Python checks, SQL/DB,19 market/10 news lifecycle scenarios, lint/types and isolated production build passed. Final RU labels then passed targeted lint/types. Shadow and working projections passed source/date/WTI/case/All-news checks; repeated combined shadow import created0 clusters. Working ENG/RU,390px/desktop Macro and case views passed, with no horizontal overflow. Hashes of40 original table histories were unchanged. Before and final backups restored70 identical public tables with valid constraints. File accounting and artifacts follow.
+
+Limits and next work: these four entries are curated facts, not a new live wire connector. Refresh still checks the existing17 RSS endpoints. Exact publisher instants remain unknown; these entries are withheld from primary-only Daily news. No intraday causal validation or price-direction signal is supplied. Add stable, permitted targeted source collection and bounded OFAC checks next, then measure misses and lag over72 hours. The proposed12-positive-event benchmark and90%/85% targets are not yet established. Positions and the unpublished process draft were untouched.
+
+
+All31 source/test/document files touched, including the two vault records (last rows):
+
+| File | Purpose |
+|---|---|
+| `components/GlobalRiskTape.tsx` | Add Reported status and chronological action-date ordering. |
+| `components/NewsAssetTags.tsx` | Show the compact energy mechanism beside supported WTI exposure. |
+| `lib/macro.ts` | Add the reviewed Reported verification type. |
+| `lib/i18n-ru.ts` | Translate energy labels, unknown-time marker and review guidance. |
+| `lib/news/context.server.ts` | Project explicit reviewed wire evidence as Reported; preserve v5/v6 time precision. |
+| `lib/news/editorial.ts` | Carry optional validated energy exposure through editorial data. |
+| `lib/news/context.ts` | Version shared news rules while retaining primary-only Daily limits. |
+| `lib/news/energy.ts` | Validate exact typed energy exposure against the shared contract. |
+| `lib/news/world.server.ts` | Include official/international/market reports in All news. |
+| `lib/news/decision.ts` | Admit reviewed risk/access/truce exposure; reject arbitrary digits and malformed contracts. |
+| `data/news-energy-contract.json` | Define shared mechanisms, compatible phases, scope, labels and review guidance. |
+| `data/news-energy-review-2026-10-13.json` | Retain four cited factual reviews, dates, uncertainty and WTI exposure. |
+| `data/news-energy-cases-2026-10-13.json` | Define two cases and four URL-bound stable occurrences with attributed roles. |
+| `ingestion/news_cases.py` | Resolve bounded retained article URLs; cooperate with the combined pipeline lock. |
+| `ingestion/classify_news.py` | Carry explicitly reviewed WTI exposure without invented direction or extra assets. |
+| `ingestion/news_selection.py` | Version and validate explicit reviewed energy admission. |
+| `ingestion/news_review.py` | Validate the shared contract and allowlisted citation/source identities. |
+| `scripts/news-review.mjs` | Import reviews and optional case claims before one coherent publication. |
+| `scripts/check.mjs` | Run the new Python energy-contract acceptance checks. |
+| `tests/market/news-editorial.test.mjs` | Preserve primary-only Daily eligibility under v5/v6. |
+| `tests/market/world-news.integration.mjs` | Verify official/international reports plus existing World boundaries. |
+| `tests/market/news-energy.test.py` | Verify pilot attribution, invalid contracts, noise and bounded URL resolution. |
+| `tests/market/news-decision.test.mjs` | Verify supported WTI exposure, malformed variants and casualty-count rejection. |
+| `database/schema.sql` | Include reviewed-source migration in fresh bootstrap. |
+| `database/migrations/048_reviewed_energy_sources.sql` | Add two reviewed source identities without automatic feeds or existing-row rewrites. |
+| `docs/project-overview.md` | Record current delivery, acceptance, limits and next useful work. |
+| `docs/news-system-rebuild-plan.md` | Distinguish delivered pilot/admission/cases from remaining collection and benchmark. |
+| `docs/operations.md` | Document the combined update/retry command and actual source/Daily limits. |
+| `docs/fx-tracker-migration.md` | List every changed file, recovery artifact and acceptance result. |
+| `trading/projects/Trading Desk — Terminal Migration.md` | Retain vault facts, interpretation and next actions. |
+| `log.md` | Append this implementation and verification record. |
+
+Recovery artifacts retained, private0600, in repository `backups/`: before `2026-10-13T17-42-00.863Z-35b7280f.dump` and manifest; intermediate `2026-10-13T18-03-32.262Z-af788569.dump` and manifest; final `2026-10-13T18-15-30.395Z-5d2cbe8b.dump` and manifest. Before/final restores verified70 identical public tables and valid constraints; the intermediate was retained, not separately restore-verified. Final restore database: `research_restore_1791915376558_6acdab9a`. Working database was not replaced.
+
+Temporary artifacts: `/private/tmp/news-energy-delivery-20261013/` holds the isolated stage, protected-history/source hashes, originals, prepared docs, adoption manifest, guarded scripts, shadow/working import results, idempotency logs, build/check/recovery logs and desktop/mobile UI proofs. The isolated build is `research-check-build-MYpivq`. Node/Python checks use synthetic fixtures separately from the four real reviewed updates; they are not a measured12-event reference or72-hour source benchmark. Generated caches/build/test schemas remain retained. Existing user server3000 and browser preferences are preserved; the owned3029 preview and temporary tabs are closed after acceptance.
+
+No original news/Position/calendar/source-history rewrite, All-news deletion, raw edit, file deletion/move/rename, paid account, new dependency/credential, scheduler, AI generation, trade, content-post publication, commit or deployment. All original40 protected histories match their pre-change digests. Publication `aeffb4d0-01b3-4d59-ba45-b30fe5a9fdee` holds the final reviewed briefs/cases; later reads do not collect providers.

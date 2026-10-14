@@ -1,0 +1,10 @@
+// Explicit statistical collection. Page reads do not invoke this command.
+import {spawn} from 'node:child_process';
+import path from 'node:path';
+import './macro-worker-env.mjs';
+const args=process.argv.slice(2);
+if(args.some((a,i)=>a!=='--plan'&&a!=='--country'&&!(i>0&&args[i-1]==='--country'&&/^[a-z]{2}$/i.test(a)))||args.at(-1)==='--country')throw Error('Usage: macro:refresh [-- --country US] [-- --plan]');
+const child=spawn(process.env.FX_TRACKER_PYTHON||path.resolve('.venv/bin/python'),['-B','ingestion/macro_refresh.py',...args],{env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'},stdio:'inherit',detached:process.platform!=='win32'});
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>{try{if(process.platform==='win32')child.kill(signal);else process.kill(-child.pid,signal);}catch{/* Child already exited. */}});
+child.once('error',()=>{console.error('Macro runtime unavailable; saved data retained.');process.exitCode=1;});
+child.once('exit',code=>{process.exitCode=code??1;});

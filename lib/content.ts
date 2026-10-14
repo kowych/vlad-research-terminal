@@ -3,6 +3,7 @@ export type DailyNote = { slug: string; title: string; summary: string; publishe
 export type PositionFollowUp = { date: string; title: string; note: string; };
 export type Position = {
   slug: string;
+  instrumentId: string;
   openedAt: string;
   instrument: string;
   direction: "LONG" | "SHORT" | "TBC";
@@ -21,6 +22,7 @@ export const dailyNotes: DailyNote[] = [];
 export const positions: Position[] = [
   {
     slug: "gold-17-sep-2026",
+    instrumentId: "xau-usd",
     openedAt: "17 SEP 2026",
     instrument: "XAU / USD",
     direction: "TBC",

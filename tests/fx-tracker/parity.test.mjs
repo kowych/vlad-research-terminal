@@ -13,10 +13,8 @@ for(const scenario of readFixture('scenarios.json')) {
   assert.deepEqual(JSON.parse(JSON.stringify(calculateTracker(scenarioInput(scenario),scenario.now))),expected[scenario.id]);
  });
 }
-import ts from 'typescript';
-let typed=ts.transpileModule(readFileSync(new URL('../../lib/fx-tracker/analysis.ts',import.meta.url),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
-typed=typed.replace('from "./calculations"',`from "data:text/javascript;base64,${Buffer.from(code).toString('base64')}"`);
-const {snapshotInput}=await import(`data:text/javascript;base64,${Buffer.from(typed).toString('base64')}`);
+import {loadModule} from './module-loader.mjs';
+const {snapshotInput}=await loadModule('../../lib/fx-tracker/analysis.ts');
 test('stale context/calendar remain displayable but cannot score current catalysts',()=>{
  const calendar={todayEvents:[{currency:'USD',impact:'high',title:'Rate decision'}],weekEvents:[]};
  const context={regime:{risk:'OFF',usd:'BULL'}};

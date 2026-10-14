@@ -51,7 +51,7 @@ def run(database_url: str) -> None:
                           on conflict (source_id, country_id, external_id) do update set display_name = excluded.display_name, unit = excluded.unit returning id""", (external_id, display_name, unit, indicator_slug, country_iso2))
                         source_series_id = cursor.fetchone()[0]
                         cursor.execute("""insert into observations (source_series_id, period_start, value, as_of_date, raw_payload)
-                          values (%s, %s, %s, %s, %s::jsonb) on conflict (source_series_id, period_start, as_of_date) do nothing""", (source_series_id, f"{row['date']}-01-01", Decimal(str(row["value"])), vintage, json.dumps(row)))
+                          values (%s, %s, %s, %s, %s::jsonb) on conflict do nothing""", (source_series_id, f"{row['date']}-01-01", Decimal(str(row["value"])), vintage, json.dumps(row)))
                         written += cursor.rowcount
                     cursor.execute("update ingestion_runs set status = 'completed', completed_at = now(), records_read = %s, records_written = %s where id = %s", (len(rows), written, run_id))
                 connection.commit(); print(f"{external_id}: {written} new observations; official vintage {vintage}")

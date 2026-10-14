@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "Codex primary-source case review · 2026-10-07",
+  "cases": [
+    {
+      "slug": "russia-ukraine",
+      "title": "Russia–Ukraine",
+      "description": "Selected retained reports on military actions and related policy decisions. Case membership does not mean every action is bilateral. Reporting is incomplete.",
+      "countries": [
+        "RU",
+        "UA"
+      ],
+      "status": "open"
+    },
+    {
+      "slug": "iran-united-states",
+      "title": "Iran–United States",
+      "description": "Selected retained evidence on security, supply and disputed accounts involving Iran and the United States. No complete or continuous coverage is established.",
+      "countries": [
+        "IR",
+        "US"
+      ],
+      "status": "open"
+    }
+  ],
+  "occurrences": [
+    {
+      "key": "uk-russia-lng-sanctions-2026-10-01",
+      "title": "UK adopts 31 Russia sanctions measures, including LNG vessels",
+      "summary": "The UK announced 31 measures covering LNG vessels and named individuals. It also extended targeted, time-limited LNG licensing for Japan and South Korea. This changes designated-vessel and licensing scope; it does not establish a total gas export ban, a physical outage or a price move.",
+      "actionType": "sanctions",
+      "phase": "decision",
+      "date": {
+        "precision": "date",
+        "day": "2026-10-01",
+        "basis": "The primary release states that this decision was announced on this civil date; local knowledge is the current review time."
+      },
+      "channel": "context",
+      "cases": [
+        "russia-ukraine"
+      ],
+      "claims": [
+        {
+          "key": "listings",
+          "speaker": "UK Government",
+          "text": "The UK announced 31 measures, including listings of LNG vessels and named individuals associated with Russia.",
+          "state": "reported",
+          "articleIds": [
+            "f2ea4e7a-ed8a-4cf7-8c7f-c8f2d576121c"
+          ]
+        },
+        {
+          "key": "licensing",
+          "speaker": "UK Government",
+          "text": "Targeted, time-limited LNG licensing arrangements were extended for Japan and South Korea. This is an exception scope, not an unlimited exemption.",
+          "state": "reported",
+          "articleIds": [
+            "f2ea4e7a-ed8a-4cf7-8c7f-c8f2d576121c"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "actor",
+          "label": "UK Government",
+          "claimKey": "listings",
+          "country": "GB"
+        },
+        {
+          "role": "target",
+          "label": "The Russian LNG vessels and individuals covered by the package",
+          "claimKey": "listings",
+          "country": "RU"
+        },
+        {
+          "role": "policy-area",
+          "label": "Ukraine-related sanctions policy",
+          "claimKey": "listings",
+          "country": "UA"
+        },
+        {
+          "role": "policy-area",
+          "label": "Japan: targeted LNG licensing arrangements",
+          "claimKey": "licensing",
+          "country": "JP"
+        },
+        {
+          "role": "policy-area",
+          "label": "South Korea: targeted LNG licensing arrangements",
+          "claimKey": "licensing",
+          "country": "KR"
+        }
+      ]
+    },
+    {
+      "key": "us-iran-sector-determinations-2026-10-01",
+      "title": "US adopts Iran automotive and rail sector sanctions determinations",
+      "summary": "OFAC issued determinations covering Iran’s automotive and rail sectors and designated related networks. The determinations authorize sector-based designations; the release describes blocking of designated persons’ US-linked property. This is sanctions authority and designation scope, not evidence that every sector transaction is banned or physical output has stopped.",
+      "actionType": "sanctions",
+      "phase": "decision",
+      "date": {
+        "precision": "date",
+        "day": "2026-10-01",
+        "basis": "The primary release states that this decision was announced on this civil date; local knowledge is the current review time."
+      },
+      "channel": "context",
+      "cases": [
+        "iran-united-states"
+      ],
+      "claims": [
+        {
+          "key": "determinations",
+          "speaker": "US Treasury / OFAC",
+          "text": "OFAC issued automotive and rail sector determinations and designated related networks. The new determinations authorize designations for operating in these sectors; they do not themselves demonstrate a universal transaction ban.",
+          "state": "reported",
+          "articleIds": [
+            "bc2cbf03-b62a-4dd6-aceb-caae498c02c4"
+          ]
+        },
+        {
+          "key": "blocking",
+          "speaker": "US Treasury / OFAC",
+          "text": "The release states that designated persons’ US-linked property is blocked, subject to applicable licences or exemptions. It does not establish a physical production shutdown.",
+          "state": "reported",
+          "articleIds": [
+            "bc2cbf03-b62a-4dd6-aceb-caae498c02c4"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "actor",
+          "label": "US Treasury / OFAC",
+          "claimKey": "determinations",
+          "country": "US"
+        },
+        {
+          "role": "target",
+          "label": "Iran’s automotive and rail sectors under the determinations",
+          "claimKey": "determinations",
+          "country": "IR"
+        }
+      ]
+    },
+    {
+      "key": "us-a7-designation-and-proposal-2026-10-01",
+      "title": "US sanctions A7 network; FinCEN proposes a separate transfer restriction",
+      "summary": "OFAC designated the A7 network, which Treasury attributes to sanctions evasion involving Russia and Iran. FinCEN separately proposed prohibiting fund transfers involving its sub-agents and issued an alert. The transfer prohibition is proposed, not an effective blanket ban. The designation and proposal share a Treasury announcement, not independent corroboration.",
+      "actionType": "sanctions",
+      "phase": "decision-with-separate-proposal",
+      "date": {
+        "precision": "date",
+        "day": "2026-10-01",
+        "basis": "The primary release states that this decision was announced on this civil date; local knowledge is the current review time."
+      },
+      "channel": "context",
+      "cases": [
+        "iran-united-states"
+      ],
+      "claims": [
+        {
+          "key": "designation",
+          "speaker": "US Treasury / OFAC",
+          "text": "OFAC sanctioned the A7 network, which Treasury links to Russian and Iranian sanctions evasion. These links are Treasury’s attribution.",
+          "state": "reported",
+          "articleIds": [
+            "1de46200-a616-403c-9d03-866eb3efae83"
+          ]
+        },
+        {
+          "key": "proposal",
+          "speaker": "US Treasury / FinCEN",
+          "text": "FinCEN proposed a rule prohibiting fund transfers involving A7 sub-agents and issued an alert. The release does not say the proposed transfer prohibition is already effective.",
+          "state": "reported",
+          "articleIds": [
+            "1de46200-a616-403c-9d03-866eb3efae83"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "actor",
+          "label": "US Treasury / OFAC",
+          "claimKey": "designation",
+          "country": "US"
+        },
+        {
+          "role": "target",
+          "label": "A7 network; national affiliation is not an established actor role",
+          "claimKey": "designation"
+        },
+        {
+          "role": "policy-area",
+          "label": "Iran-related sanctions evasion described by Treasury",
+          "claimKey": "designation",
+          "country": "IR"
+        },
+        {
+          "role": "policy-area",
+          "label": "Russia-related sanctions evasion described by Treasury",
+          "claimKey": "designation",
+          "country": "RU"
+        }
+      ]
+    },
+    {
+      "key": "iaea-zaporizhzhya-backup-fuel-report-2026-10-02",
+      "title": "IAEA reports low Zaporizhzhya diesel reserves and single off-site line",
+      "summary": "IAEA reports low backup-generator diesel reserves after an earlier prolonged loss of external electricity. It says Zaporizhzhya currently depends on one 330 kV off-site line and is considering fewer generators in automatic standby. This is nuclear-safety exposure, not a reported new grid outage or radiation release. Its report does not establish responsibility for the fuel-delivery obstruction.",
+      "actionType": "nuclear-safety-report",
+      "phase": "reported-finding",
+      "date": {
+        "precision": "date",
+        "day": "2026-10-02",
+        "basis": "Date of the IAEA status report; the earlier outage and proposed standby reduction are not dated new actions."
+      },
+      "channel": "context",
+      "cases": [
+        "russia-ukraine"
+      ],
+      "claims": [
+        {
+          "key": "safety",
+          "speaker": "IAEA Director General",
+          "text": "IAEA reports low diesel reserves and dependence on a single 330 kV off-site power line at Zaporizhzhya. It reports consideration of fewer generators in automatic standby, not an implemented reduction. No new outage or attacker is established by this statement.",
+          "state": "reported",
+          "articleIds": [
+            "6d6f9170-f409-49fe-9ff8-69778e7f5905"
+          ]
+        }
+      ],
+      "roles": [
+        {
+          "role": "affected",
+          "label": "Zaporizhzhya Nuclear Power Plant backup-power safety",
+          "claimKey": "safety",
+          "country": "UA"
+        },
+        {
+          "role": "location",
+          "label": "Zaporizhzhya Nuclear Power Plant, Ukraine",
+          "claimKey": "safety",
+          "country": "UA"
+        }
+      ]
+    }
+  ]
+}

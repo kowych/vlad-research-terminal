@@ -1,3 +1,5 @@
+
+import I18nText from "@/components/I18nText";
 import Link from "next/link";
 import CoverageDashboard from "@/components/CoverageDashboard";
 import NewsCoverageMatrix from "@/components/NewsCoverageMatrix";
@@ -12,7 +14,7 @@ export default async function MacroCoveragePage() {
   const [coverage, newsCoverage] = await Promise.all([getCoverageDashboard(), getNewsCoverage()]);
 
   return <section className="page-shell coverage-page">
-    <Link href="/macro" className="back-link">← MACRO</Link>
+    <Link href="/macro" className="back-link"><I18nText>{"← MACRO"}</I18nText></Link>
     <PageHeader
       number="04 / DATA"
       eyebrow="SOURCE · CADENCE · FRESHNESS"

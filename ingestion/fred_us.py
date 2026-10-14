@@ -105,7 +105,7 @@ def write_observations(connection: psycopg.Connection, source_series_id: object,
                 insert into observations (
                     source_series_id, period_start, value, as_of_date, raw_payload
                 ) values (%s, %s, %s, %s, %s::jsonb)
-                on conflict (source_series_id, period_start, as_of_date) do nothing
+                on conflict do nothing
             """, (
                 source_series_id,
                 observation["date"],
@@ -142,6 +142,7 @@ def run(database_url: str, api_key: str, observation_start: str, country_iso2: s
 
 
 def main() -> None:
+    from publish_context import publish_context
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start", default="1990-01-01", help="Earliest observation date (YYYY-MM-DD)")
     parser.add_argument("--country", choices=COUNTRY_SERIES.keys(), default="US", help="Country ISO-2 code")
@@ -151,6 +152,8 @@ def main() -> None:
     if not database_url or not api_key:
         sys.exit("DATABASE_URL and FRED_API_KEY must be set. See ingestion/.env.example.")
     run(database_url, api_key, args.start, args.country)
+    if args.country == "US":
+        publish_context("macro")
 
 
 if __name__ == "__main__":

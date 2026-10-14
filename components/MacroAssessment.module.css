@@ -1,0 +1,14 @@
+.summary { margin-bottom:2rem; border-bottom:1px solid var(--line); padding-bottom:1.5rem; }
+.summary h2 { font-size:1.25rem; line-height:1.5; font-weight:500; }
+.eyebrow, .meta { font-family:var(--font-geist-mono); font-size:.65rem; color:var(--muted); line-height:1.6; }
+.eyebrow { margin-bottom:.75rem; letter-spacing:.08em; }
+.dimensions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; margin:1.5rem 0; }
+.dimensions h3 { font-size:.8rem; font-weight:400; color:var(--muted); margin-bottom:.5rem; }
+.dimensions strong { font-size:1rem; font-weight:500; }
+.dimensions p { font-size:.78rem; color:var(--muted); line-height:1.7; margin-top:.5rem; }
+.link { display:inline-block; font-family:var(--font-geist-mono); font-size:.65rem; margin-top:.75rem; text-decoration:underline; text-underline-offset:3px; }
+.links { font-size:.8rem; line-height:1.6; margin:.75rem 0; }
+.links a { text-decoration:underline; text-underline-offset:3px; }
+.evidence { margin:2rem 0; }
+.evidence article { padding:1rem 0; border-bottom:1px solid var(--line); font-size:.82rem; line-height:1.7; overflow-wrap:anywhere; }
+@media(max-width:640px){.dimensions{grid-template-columns:1fr;gap:1rem}.summary h2{font-size:1.1rem}}

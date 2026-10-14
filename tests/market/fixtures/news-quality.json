@@ -1,0 +1,331 @@
+[
+  {
+    "headline": "White House defends Trump comment to let Iran 'take out' LA and San Diego",
+    "summary": "Gavin Newsom called the remarks \"deranged\", but the White House said Trump was warning of the risk of a nuclear Iran.",
+    "source_slug": "bbc-news-local",
+    "published_at": "2026-10-06 20:15:31+00",
+    "expected": "background",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "EIA expects a mixed picture for winter fuel costs this year",
+    "summary": "In the 2026-27 Winter Fuels Outlook, released alongside the October Short-Term Energy Outlook (STEO), the U.S. Energy Information Administration (EIA) expects U.S. households that primarily heat with natural gas or propane - about half of households - will spend less on energy expenses this winter than last winter. By contrast, households that primarily use electricity or heating oil for space heating are expected to spend more.",
+    "source_slug": "us-eia-energy",
+    "published_at": "2026-10-06 17:00:00+00",
+    "expected": "background",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "Fear and disruption for Ukraine's rail passengers as Russia escalates drone attacks",
+    "summary": "Ukrainians travelling by train are increasingly caught in the crosshairs of Russia's attacks.",
+    "source_slug": "bbc-news-local",
+    "published_at": "2026-10-06 09:48:37+00",
+    "expected": "background",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "Crude oil prices and refinery margins generally increased throughout the third quarter",
+    "summary": "Petroleum markets in the third quarter of 2026 (3Q26) were characterized by increasing prices for crude oil and petroleum products amid persistent conflict in the Middle East.",
+    "source_slug": "us-eia-energy",
+    "published_at": "2026-10-05 14:00:00+00",
+    "expected": "background",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "Kyiv bridge hit in further Russian drone attack as German chancellor makes surprise visit",
+    "summary": "Footage shows a drone hitting the Pivnichyi (Northern) Bridge as vehicles move across it, creating a large fireball.",
+    "source_slug": "bbc-news-local",
+    "published_at": "2026-10-04 12:09:04+00",
+    "expected": "watch",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "G7 to release millions of barrels of oil and diesel after Trump threat",
+    "summary": "The co-ordinated release is aimed at heading off further price spikes and avoiding a ban on US diesel exports.",
+    "source_slug": "bbc-news-local",
+    "published_at": "2026-10-03 04:38:31+00",
+    "expected": "essential",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "U.S. natural gas production reached a record high in July 2026",
+    "summary": "U.S. natural gas production hit an all-time high in July 2026, driven primarily by increased output in the Permian Basin, according to our latest Natural Gas Monthly.",
+    "source_slug": "us-eia-energy",
+    "published_at": "2026-10-02 14:00:00+00",
+    "expected": "background",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "US pressures Europe to release diesel reserves as Trump threatens export ban",
+    "summary": "President Donald Trump has threatened to ban diesel exports in a bid to ease prices in the US ahead of the November elections.",
+    "source_slug": "bbc-news-local",
+    "published_at": "2026-10-02 08:54:00+00",
+    "expected": "watch",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "IAEA Medical Assistance Supports Ukraine’s Nuclear Workers",
+    "summary": null,
+    "source_slug": "iaea-news",
+    "published_at": "2026-10-02 06:00:00+00",
+    "expected": "background",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "U.S. exports of propane reached records in the first half of 2026",
+    "summary": "U.S. propane exports increased to 2 million barrels per day (b/d) in the first half of 2026, 11% more than during the same period in 2025. Increased U.S. propane production and changing trade flows, particularly increased exports to India and other countries in South Asia, drove propane exports to a record high of 2.1 million (b/d) in April 2026. Since then, total propane exports, including exports to India, have continued at levels well above the five-year average.",
+    "source_slug": "us-eia-energy",
+    "published_at": "2026-10-01 14:00:00+00",
+    "expected": "background",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "Euro area bank interest rate statistics: August 2026",
+    "summary": null,
+    "source_slug": "ecb-communications",
+    "published_at": "2026-10-01 08:00:00+00",
+    "expected": "background",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "U.S. electricity use for electric vehicles increasing at a slower pace in 2026",
+    "summary": "We estimate light-duty electric vehicles in the United States consumed 8% more electricity during the first six months of 2026 than in the last half of 2025 (2H25) in our Monthly Energy Review, down from the 13-24% growth seen in six-month periods in recent years. The slowing electric vehicle electricity consumption growth followed a decline in sales after U.S. federal tax credits expired in September 2025. Overall, U.S. light-duty electric vehicle electricity use has more than doubled since 1H23, totaling nearly 14 billion kilowatthours in 1H26.",
+    "source_slug": "us-eia-energy",
+    "published_at": "2026-09-30 14:00:00+00",
+    "expected": "background",
+    "reference": "2026-10-07 weekly metadata audit"
+  },
+  {
+    "headline": "US jobs market sees sharp slowdown ahead of midterm elections",
+    "source_slug": "bbc-news-local",
+    "summary": "Unemployment rose slightly as American employers paused hiring.",
+    "expected": "essential",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Yemen's government announces all-out war to reclaim land from Houthis",
+    "source_slug": "bbc-news-local",
+    "summary": "Saudi-led coalition exchanges strikes.",
+    "expected": "essential",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "IAEA update on Ukraine",
+    "source_slug": "iaea-news",
+    "summary": "External power lost; backup diesel generators remain available.",
+    "expected": "watch",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Federal Reserve monetary policy decision",
+    "source_slug": "federal-reserve-board",
+    "summary": "",
+    "expected": "essential",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "ECB monetary policy decision preview",
+    "source_slug": "ecb-communications",
+    "summary": "Rates may be cut.",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Federal Reserve Chair remarks",
+    "source_slug": "federal-reserve-board",
+    "summary": "",
+    "expected": "watch",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Bank of Japan Summary of Opinions",
+    "source_slug": "bank-of-japan-communications",
+    "summary": "",
+    "expected": "watch",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Euro area annual inflation rises",
+    "source_slug": "eurostat-releases",
+    "summary": "Flash estimate 3.8%.",
+    "expected": "essential",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "China launches artificial intelligence breakthrough",
+    "source_slug": "bbc-news-local",
+    "summary": "",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "US adopts semiconductor export controls",
+    "source_slug": "federal-register-risk",
+    "summary": "",
+    "expected": "essential",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Request for public comments on proposed export controls",
+    "source_slug": "federal-register-risk",
+    "summary": "",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Iran nuclear medical programme",
+    "source_slug": "iaea-news",
+    "summary": "Medical equipment delivered.",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Russian pipeline shuts down",
+    "source_slug": "bbc-news-local",
+    "summary": "Gas pipeline shutdown interrupts supplies.",
+    "expected": "essential",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Trump threatens attack",
+    "source_slug": "bbc-news-local",
+    "summary": "",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "What is inflation?",
+    "source_slug": "ecb-communications",
+    "summary": "Annual inflation released today.",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Global bond selloff and French financing stress",
+    "source_slug": "reviewed-market-report",
+    "summary": "US Treasury yields surge.",
+    "expected": "essential",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "EIA raises Brent forecast",
+    "source_slug": "us-eia-energy",
+    "summary": "EIA forecasts Brent $105/b, $14/b higher than its previous forecast.",
+    "expected": "essential",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "OPEC participants maintain production",
+    "source_slug": "opec-releases",
+    "summary": "November output decision.",
+    "expected": "essential",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Bank interest rate statistics",
+    "source_slug": "ecb-communications",
+    "summary": "Euro-area retail interest rates.",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Summer celebrity wedding",
+    "source_slug": "bbc-news-local",
+    "summary": "",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Rainmakers: drones seed clouds",
+    "source_slug": "bbc-news-local",
+    "summary": "",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Inflation expected to rise next month",
+    "source_slug": "bbc-news-local",
+    "summary": "",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Tankan results released",
+    "source_slug": "bank-of-japan-communications",
+    "summary": "Japan manufacturing survey.",
+    "expected": "essential",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "Payroll report preview",
+    "source_slug": "bbc-news-local",
+    "summary": "Ahead of the report, nonfarm payroll growth is expected to rise.",
+    "expected": "background",
+    "reference": "reviewed regression/counterexample"
+  },
+  {
+    "headline": "EU sanctions 10 individuals over deportation of Ukrainian children",
+    "summary": "Council adopted targeted sanctions.",
+    "source_slug": "eu-council-communications",
+    "expected": "watch",
+    "reference": "shadow false-promotion regression"
+  },
+  {
+    "headline": "Monetary Policy Decision Press Conference Opening Statement",
+    "summary": "",
+    "source_slug": "bank-of-canada-communications",
+    "expected": "watch",
+    "reference": "shadow duplicate-decision regression"
+  },
+  {
+    "headline": "G7 Leaders Statement on energy security",
+    "summary": "",
+    "review": {
+      "brief": "G7 agrees a 100-million-barrel oil and diesel reserve release."
+    },
+    "source_slug": "eu-council-communications",
+    "expected": "essential",
+    "reference": "reviewed action regression"
+  },
+  {
+    "headline": "Inflation expected to rise as fuel prices rose",
+    "summary": "Last month oil prices rose.",
+    "source_slug": "bbc-news-local",
+    "expected": "background",
+    "reference": "prospective/observed temporal counterexample"
+  },
+  {
+    "headline": "Consumer prices increase 0.4 percent in August",
+    "source_slug": "us-bls-releases",
+    "summary": "CPI rises.",
+    "expected": "essential",
+    "reference": "live primary RSS naming regression"
+  },
+  {
+    "headline": "Tankan (Sept.): Summary and Outline",
+    "source_slug": "bank-of-japan-communications",
+    "summary": "",
+    "expected": "essential",
+    "reference": "live primary RSS naming regression"
+  },
+  {
+    "headline": "IAEA Lise Meitner Programme Advances Women’s Nuclear Careers through Visit to the Russian Federation",
+    "source_slug": "iaea-news",
+    "expected": "background"
+  },
+  {
+    "headline": "Mexico Strengthens Expertise for Long-Term Nuclear Power Plant Operation",
+    "source_slug": "iaea-news",
+    "expected": "background"
+  },
+  {
+    "headline": "US Marine arrested over murder of woman in Okinawa, Japan",
+    "source_slug": "bbc-news-local",
+    "expected": "background"
+  },
+  {
+    "headline": "Crypto thieves attack man in home and threaten to kill pregnant wife's baby in horrific robbery",
+    "source_slug": "bbc-news-local",
+    "expected": "background"
+  }
+]

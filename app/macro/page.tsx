@@ -1,5 +1,7 @@
+import {readNewsContext} from '@/lib/news/context.server';
+import {newsCoverage} from '@/lib/news/context';
+import {decisionNews} from '@/lib/news/decision';
 import PageHeader from "@/components/PageHeader";
-import CoverageSummary from "@/components/CoverageSummary";
 import GlobalMacroCalendar from "@/components/GlobalMacroCalendar";
 import MacroGlobe from "@/components/MacroGlobe";
 import GlobalRiskTape from "@/components/GlobalRiskTape";
@@ -9,18 +11,17 @@ export const metadata = { title: "Macro" };
 export const dynamic = "force-dynamic";
 
 export default async function MacroPage() {
-  const coverage = await getCoverageDashboard();
+  const [coverage,news] = await Promise.all([getCoverageDashboard(),readNewsContext()]);
+  const generatedAt=new Date().toISOString();
+  const tape={generatedAt,events:(news?.payload.events??[]).map(event=>({...event,decision:decisionNews(event)})),newsVersionId:news?.id??null,newsCoverage:newsCoverage(news,generatedAt)};
 
-  return <section className="page-shell">
+  return <section className="page-shell macro-page">
     <PageHeader
       number="04"
-      eyebrow="MACRO COUNTRY REGISTRY"
       title="Macro"
-      description="The initial coverage universe is a deliberately small set of economies that matter to the active macro framework."
     />
     <MacroGlobe coverage={coverage.countries.map(({ iso2, status, liveMetricCount }) => ({ iso2, status, liveMetricCount }))} />
-    <GlobalRiskTape />
+    <GlobalRiskTape initial={tape} />
     <GlobalMacroCalendar />
-    <CoverageSummary dashboard={coverage} />
   </section>;
 }

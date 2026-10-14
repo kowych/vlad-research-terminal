@@ -1,19 +1,24 @@
-export type MacroPoint = { date: string; value: number };
+export type MacroPoint = { date: string; value: number; segment?: "daily" };
 export type MacroSeries = {
+  fxQuote?: {instrumentId:string;seriesId:string;label:string;quality:string;updatedAt:string|null;dailyFrom:string;historySource:string|null};
   slug: string;
   name: string;
   unit: string;
   sourceName: string;
-  freshness: "CURRENT" | "DELAYED" | "ANNUAL BASELINE";
+  referenceBasis?:"period"|"effective-date";
+  frequency?:import("./market/macro-freshness").MacroFrequency;
+  freshness: import("./market/macro-freshness").MacroHealth["status"];
+  health?:import("./market/macro-freshness").MacroHealth;
   latest: MacroPoint;
   asOfDate: string;
   ingestedAt: string;
   change?: number;
   points: MacroPoint[];
 };
-export type EventVerification = "UNVERIFIED" | "CORROBORATED" | "OFFICIAL" | "MARKET_CONFIRMED";
+export type EventVerification = "UNVERIFIED" | "REPORTED" | "CORROBORATED" | "OFFICIAL" | "MARKET_CONFIRMED";
 export type EventRelevance = "MARKET_MOVING" | "RESEARCH_SIGNAL";
 export type MacroEvent = {
+  editorial?: import('./news/editorial').NewsEditorial;
   id: string;
   title: string;
   eventType: string;
@@ -21,6 +26,7 @@ export type MacroEvent = {
   score?: number;
   impactScope: "direct" | "regional" | "spillover";
   occurredAt: string;
+  timeBasis?: "publisher" | "unknown";
   sourceName: string;
   sourceCount: number;
   originalUrl: string;
@@ -28,13 +34,15 @@ export type MacroEvent = {
   verification: EventVerification;
   relevance: EventRelevance;
 };
-export type RiskEvent = MacroEvent & { countryIso2: string[] };
-export type RiskTapeResponse = { generatedAt: string; events: RiskEvent[] };
+export type RiskEvent = MacroEvent & { decision?:import('./news/decision').DecisionNews|null; countryIso2: string[] };
+export type RiskTapeResponse = {newsVersionId?:string|null;newsCoverage?:import('./news/context').NewsReasons['coverage']; generatedAt: string; events: RiskEvent[] };
 export type CalendarEvent = { id: string; title: string; category?: string; scheduledAt: string; timingPrecision: "exact" | "estimated" | "date_only"; importance: number; forecast?: string; previous?: string; currency?: string; sourceName?: string; sourceUrl?: string };
 export type GlobalCalendarEvent = CalendarEvent & { countryIso2?: string; countryName?: string };
 export type GlobalCalendarResponse = { generatedAt: string; events: GlobalCalendarEvent[] };
-export type NewsSourceHealth = { slug: string; name: string; status: "CURRENT" | "DELAYED" | "ATTENTION" | "PENDING"; checkedAt?: string; recordsWritten?: number; error?: string };
+export type NewsSourceHealth = { slug: string; name: string; status: "CURRENT" | "DELAYED" | "ATTENTION" | "PENDING"; checkedAt?: string; recordsWritten?: number; error?: string; feedId?:string;feedName?:string;countries?:string[];attemptedAt?:string;httpStatus?:number;cadenceSeconds?:number };
 export type MacroDesk = {
+  newsVersionId?:string|null;newsCoverage?:import('./news/context').NewsReasons['coverage'];
+  macroContext?: import("./market/macro-regime").MacroVersion|null;
   generatedAt: string;
   regime: string;
   rationale: string;
@@ -43,4 +51,5 @@ export type MacroDesk = {
   calendar: CalendarEvent[];
   calendarSources: string[];
   newsHealth: NewsSourceHealth[];
+  feedCoverage?:import("./news/context").CountryNewsCoverage;
 };

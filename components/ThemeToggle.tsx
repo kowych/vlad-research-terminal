@@ -1,4 +1,7 @@
 "use client";
+import I18nText from "@/components/I18nText";
+import {useLanguage} from "@/components/LanguageProvider";
+
 import { useEffect, useSyncExternalStore } from "react";
 type Theme = "light" | "dark";
 const key = "muklanovich-theme";
@@ -17,6 +20,7 @@ function subscribe(onChange:()=>void) {
 }
 const serverTheme=():Theme=>'dark';
 export default function ThemeToggle() {
+ const {t}=useLanguage();
  const theme=useSyncExternalStore(subscribe,readTheme,serverTheme);
  useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;},[theme]);
  function toggleTheme(){
@@ -24,5 +28,5 @@ export default function ThemeToggle() {
   try{window.localStorage.setItem(key,next);}catch{document.documentElement.dataset.theme=next;document.documentElement.style.colorScheme=next;}
   window.dispatchEvent(new Event('research-theme'));
  }
- return <button type="button" onClick={toggleTheme} className="theme-toggle" aria-label="Toggle colour theme"><span aria-hidden="true">{theme==='dark'?'☀':'◐'}</span><span className="hidden sm:inline">THEME</span></button>;
+ return <button type="button" onClick={toggleTheme} className="theme-toggle" aria-label={t("Toggle colour theme")}><span aria-hidden="true"><I18nText>{theme==='dark'?'☀':'◐'}</I18nText></span><span className="hidden sm:inline"><I18nText>{"THEME"}</I18nText></span></button>;
 }

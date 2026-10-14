@@ -1,11 +1,10 @@
 import { TRACKER_UNIVERSE } from "./types";
 import type { CacheRecord, RawBar, SourceIssue } from "./types";
 
-const YAHOO: Record<string, string> = {
-  USOIL: "Yahoo CL=F futures proxy", "XAG/USD": "Yahoo SI=F futures proxy",
-  SP500: "Yahoo ^GSPC cash index", NAS100: "Yahoo ^NDX cash index", GER40: "Yahoo ^GDAXI cash index", EU50: "Yahoo ^STOXX50E cash index",
-};
-export const providerFor = (pair: string) => YAHOO[pair] || "Twelve Data daily OHLC";
+import { trackerSeries } from "../market/catalog";
+import { assessFreshness, expectedClosedDate, warsawDate } from "../market/freshness";
+export { expectedClosedDate, warsawDate } from "../market/freshness";
+export const providerFor = (pair: string) => trackerSeries(pair).providerLabel;
 const object = (value: unknown): Record<string, unknown> => value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : {};
 const text = (value: unknown) => typeof value === "string" ? value : "";
 
@@ -19,14 +18,6 @@ export function parseSidecar(raw: string, variable: string): Record<string, unkn
   const envelope = object(JSON.parse(raw));
   if (envelope.schemaVersion !== 1 || envelope.kind !== variable || !envelope.payload || Array.isArray(envelope.payload)) throw new Error("Invalid snapshot envelope");
   return object(envelope.payload);
-}
-export function warsawDate(now: Date): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
-}
-export function expectedClosedDate(now: Date, crypto: boolean): string {
-  const date = new Date(`${warsawDate(now)}T12:00:00Z`);
-  do { date.setUTCDate(date.getUTCDate() - 1); } while (!crypto && [0, 6].includes(date.getUTCDay()));
-  return date.toISOString().slice(0, 10);
 }
 function timestamp(payload: Record<string, unknown>, now: Date): string {
   const value = payload.generated_epoch;
@@ -69,7 +60,7 @@ export function sourceRecords(variable: string, payload: Record<string, unknown>
     const pairs = object(payload.pairs);
     return TRACKER_UNIVERSE.flatMap(pair => {
       const bars = normaliseBars(pairs[pair]);
-      return bars.length ? [make(`market:${pair}`, providerFor(pair), { bars })] : [];
+      return bars.length ? [make(`market:${pair}`, providerFor(pair), { bars, instrumentId: trackerSeries(pair).instrumentId, seriesId: trackerSeries(pair).id })] : [];
     });
   }
   if (variable === "MARKET_CONTEXT") {
@@ -103,16 +94,25 @@ export function mergeRecords(existing: CacheRecord[], incoming: CacheRecord[]): 
 }
 export function buildSnapshot(records: CacheRecord[], issues: SourceIssue[] = [], now = new Date()) {
   const byKey = new Map(records.map(record => [record.key, record]));
-  const freshness = (record?: CacheRecord) => !record ? "missing" : (now.getTime() - Date.parse(record.generatedAt) > 18 * 3600_000 ? "stale" : "fresh");
   const markets = TRACKER_UNIVERSE.map(instrument => {
     const record = byKey.get(`market:${instrument}`);
+    const series = trackerSeries(instrument);
     const crypto = instrument === "BTC/USD" || instrument === "ETH/USD";
-    const bars = normaliseBars(record?.payload.bars).filter(bar => bar.datetime <= warsawDate(now) && (crypto || ![0, 6].includes(new Date(`${bar.datetime}T12:00:00Z`).getUTCDay())));
+    // Old cache rows have no IDs; the explicit legacy adapter supplies them.
+    // Tagged rows must agree with the selected series; never relabel another feed.
+    const identityValid = record?.payload.archiveIdentityValid!==false && (!record?.payload.instrumentId || record.payload.instrumentId===series.instrumentId)
+      && (!record?.payload.seriesId || record.payload.seriesId===series.id);
+    const bars = (identityValid ? normaliseBars(record?.payload.bars) : []).filter(bar => bar.datetime <= warsawDate(now) && (crypto || ![0, 6].includes(new Date(`${bar.datetime}T12:00:00Z`).getUTCDay())));
     const expected = expectedClosedDate(now, crypto);
     const closed = bars.find(bar => bar.datetime < warsawDate(now));
     const gap = !!record && (!closed || closed.datetime < expected);
-    return { instrument, bars, provider: record?.provider || providerFor(instrument), transport: record?.transport || null, generatedAt: record?.generatedAt || null,
-      latestBarDate: bars[0]?.datetime || null, expectedClosedDate: expected, gap, status: !bars.length ? "missing" : gap ? "stale" : freshness(record) };
+    const quality = assessFreshness({ referenceKind: record?.transport==='manual-refresh' ? 'source-acquisition' : 'source-publication', present: bars.length>0, referenceAt: record?.generatedAt || null, asOf: now,
+      times: { sourcePublishedAt: text(record?.payload.sourcePublishedAt) || null, acquiredAt: text(record?.payload.acquiredAt) || null,
+        lastSuccessfulCheckAt: text(record?.payload.lastSuccessfulCheckAt) || null, availableAt: record?.importedAt || text(record?.payload.acquiredAt) || null },
+      expectedClosedDate: expected, latestClosedDate: closed?.datetime || null, closedBars: bars.filter(b=>b.datetime<warsawDate(now)).length });
+    if (!identityValid) quality.reasons.push('identity-mismatch');
+    return { instrument, identityValid, instrumentId: series.instrumentId, seriesId: series.id, series, quality, bars, provider: record?.provider || providerFor(instrument), transport: record?.transport || null, generatedAt: record?.generatedAt || null,
+      latestBarDate: bars[0]?.datetime || null, expectedClosedDate: expected, gap, status: quality.state==='unknown' ? 'stale' : quality.state };
   });
   const feeds = ["context", "calendar", "news"].map(key => {
     const record = byKey.get(key);
@@ -130,10 +130,28 @@ export function buildSnapshot(records: CacheRecord[], issues: SourceIssue[] = []
       const weekEvents = [...unique.values()].sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
       data = { weekEvents, todayEvents: weekEvents.filter(row => row.date === warsawDate(now)), sourceStatus: text(record.payload.sourceStatus) };
     }
-    return { key, generatedAt: record?.generatedAt || null, provider: record?.provider || null, transport: record?.transport || null, status: key === "calendar" && /stale|error|unavailable|failed/i.test(text(record?.payload.sourceStatus)) ? "stale" : freshness(record), data };
+    const quality = assessFreshness({ policyId: 'tracker-feed-v1', referenceKind: key==='calendar' ? 'source-acquisition' : 'source-publication', present: !!record, referenceAt: record?.generatedAt || null, asOf: now,
+      times: { sourcePublishedAt: text(record?.payload.sourcePublishedAt) || null, acquiredAt: text(record?.payload.acquiredAt) || null,
+        lastSuccessfulCheckAt: text(record?.payload.lastSuccessfulCheckAt) || null, availableAt: record?.importedAt || text(record?.payload.acquiredAt) || null }, sourceStatus: text(record?.payload.sourceStatus) });
+    return { key, quality, generatedAt: record?.generatedAt || null, provider: record?.provider || null, transport: record?.transport || null, status: quality.state==='unknown' ? 'stale' : quality.state, data };
   });
   const marketStatus = markets.every(market => market.status === "missing") ? "missing" : markets.some(market => market.status === "missing") ? "partial" : markets.some(market => market.status === "stale") ? "stale" : "fresh";
   const status = marketStatus === "missing" ? "missing" : marketStatus === "partial" || feeds.some(feed => feed.status === "missing") ? "partial"
     : marketStatus === "stale" || feeds.some(feed => feed.status === "stale") ? "stale" : "fresh";
-  return { schemaVersion: 1, observedAt: now.toISOString(), status, marketStatus, markets, feeds, sourceIssues: issues };
+  const derived = trackerSeries('DXY');
+  const dependencies = derived.dependencies.map(id => markets.find(m=>m.seriesId===id)!);
+  const alignedDates = dependencies[0].bars.map(b=>b.datetime).filter(date=>dependencies.every(m=>m.bars.some(b=>b.datetime===date)));
+  const alignedClosed = alignedDates.filter(date=>date<warsawDate(now));
+  const referenceTimes = dependencies.map(m=>m.generatedAt).filter((t):t is string=>!!t).sort();
+  const availableTimes = dependencies.map(m=>m.quality.times.availableAt).filter((t):t is string=>!!t).sort();
+  const derivedQuality = assessFreshness({ present: alignedDates.length>0, referenceAt: referenceTimes[0] || null, asOf:now,
+    times:{sourcePublishedAt:null,acquiredAt:null,lastSuccessfulCheckAt:null,availableAt:availableTimes.length===dependencies.length ? availableTimes.at(-1)! : null},
+    expectedClosedDate:expectedClosedDate(now,false),latestClosedDate:alignedClosed[0] || null,closedBars:alignedClosed.length });
+  const dependencyIssues = dependencies.filter(m=>!m.quality.eligible).map(m=>({seriesId:m.seriesId,reasons:m.quality.reasons}));
+  if(dependencyIssues.length)derivedQuality.reasons.push('dependency-quality-ineligible');
+  derivedQuality.eligible = derivedQuality.eligible && dependencyIssues.length===0;
+  const derivedSeries = [{ instrumentId:derived.instrumentId,seriesId:derived.id,definition:derived,
+    constituentSeriesIds:derived.dependencies,available:alignedDates.length>0,
+    quality:{...derivedQuality,issues:dependencyIssues} }];
+  return { schemaVersion: 1, derivedSeries, identityContractVersion: 1, observedAt: now.toISOString(), status, marketStatus, markets, feeds, sourceIssues: issues };
 }

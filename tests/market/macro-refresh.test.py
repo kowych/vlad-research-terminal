@@ -1,0 +1,102 @@
+"""Macro acquisition contracts and isolated PostgreSQL acceptance; no live requests."""
+from pathlib import Path
+import contextlib
+import io
+import os
+import sys
+import unittest
+from datetime import date, datetime, timezone
+from decimal import Decimal
+from unittest.mock import patch
+from uuid import uuid4
+from urllib.parse import urlsplit,urlunsplit,parse_qsl,urlencode
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'ingestion'))
+import macro_adapters as a
+import macro_refresh as w
+
+class Contracts(unittest.TestCase):
+ def test_shared_dataset_registry_and_bounded_windows(self):
+  specs=a.registry({'US':'USA','FR':'FRA','DE':'DEU','AU':'AUS'})
+  self.assertEqual(len([s for s in specs if s.dataset=='wdi:NY.GDP.MKTP.CD']),4)
+  self.assertEqual(len([s for s in specs if s.dataset=='ecb:mro']),2)
+  self.assertLess((date.today()-date.fromisoformat(a.lookback([specs[0]],date.today()))).days,366)
+ def test_missing_key_and_invalid_values_fail_without_request(self):
+  s=a.Spec('US','fred','policy-rate','DFF','Rate','percent','daily','fred:DFF')
+  with patch.dict(os.environ,{},clear=True),patch.object(a,'request') as request:
+   with self.assertRaisesRegex(a.AcquisitionError,'missing-fred-key'):a.fetch([s],'2026-01-01',date(2026,10,10))
+   request.assert_not_called()
+  with self.assertRaises(a.AcquisitionError):a.validate([a.Point('2026-01-01',None,Decimal('NaN'))],s,date(2026,10,10))
+  with self.assertRaises(a.AcquisitionError):a.validate([a.Point('2026-10-11',None,Decimal(1))],s,date(2026,10,10))
+ def test_eurostat_wrong_geography_does_not_mark_series_healthy(self):
+  s=next(s for s in a.registry({'FR':'FRA'}) if s.source=='eurostat-data')
+  payload={'id':['geo','time'],'dimension':{'geo':{'category':{'index':{'DE':0}}}}}
+  with patch.object(a,'request',return_value=payload):
+   with self.assertRaisesRegex(a.AcquisitionError,'dimension-mismatch'):a.fetch([s],'2026-01-01',date(2026,10,10))
+ def test_world_bank_incomplete_pagination_is_rejected(self):
+  s=next(s for s in a.registry({'FR':'FRA'}) if s.source=='world-bank-wdi')
+  with patch.object(a,'request',return_value=[{'pages':2},[]]):
+   with self.assertRaisesRegex(a.AcquisitionError,'incomplete-response'):a.fetch([s],'2020-01-01',date(2026,10,10))
+
+@unittest.skipUnless(os.environ.get('CALENDAR_TEST_DATABASE_URL'),'isolated PostgreSQL requires full gate')
+class Database(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):
+  import psycopg
+  from psycopg import sql
+  cls.schema='macro_refresh_accept_'+uuid4().hex
+  base=os.environ['CALENDAR_TEST_DATABASE_URL']
+  with psycopg.connect(base) as db:
+   db.execute(sql.SQL('create schema {}').format(sql.Identifier(cls.schema)))
+   for table in ('countries','sources','indicators','source_series','observations'):
+    db.execute(sql.SQL('create table {}.{} (like public.{} including all)').format(sql.Identifier(cls.schema),sql.Identifier(table),sql.Identifier(table)))
+  parts=urlsplit(base);q=dict(parse_qsl(parts.query));q['options']='-c search_path='+cls.schema+',public';cls.url=urlunsplit((*parts[:3],urlencode(q).replace('+','%20'),parts.fragment))
+  with psycopg.connect(cls.url) as db:
+   db.execute((Path(__file__).resolve().parents[2]/'database/migrations/046_macro_refresh.sql').read_text())
+   db.execute("insert into countries(iso2,iso3,name) values('GB','GBR','Fixture GB'),('US','USA','Fixture US')")
+   db.execute("insert into sources(slug,name,tier,source_type,base_url) values('bank-of-england','Fixture',1,'official','https://example.com'),('fred','Fixture FRED',1,'official','https://example.com')")
+   db.execute("insert into indicators(slug,name,category,unit,frequency) values('policy-rate','Rate','policy','percent','daily')")
+  cls.gb=a.Spec('GB','bank-of-england','policy-rate','fixture-gb','Rate','percent','daily','fixture:shared')
+  cls.us=a.Spec('US','fred','policy-rate','fixture-us','Rate','percent','daily','fixture:shared')
+  print('Retained macro acceptance schema: '+cls.schema)
+ def test_cycle_revision_reversion_partial_failure_and_read_only_plan(self):
+  import psycopg
+  today=datetime.now(timezone.utc).date();point=lambda v:a.Point(today.isoformat(),today.isoformat(),Decimal(v),today.isoformat())
+  with psycopg.connect(self.url) as db,patch.object(w,'registry',return_value=[self.gb,self.us]),patch('publish_context.publish_context') as publish,contextlib.redirect_stdout(io.StringIO()):
+   n=db.execute('select count(*) from source_series').fetchone()[0]
+   w.cycle(db,plan=True);self.assertEqual(db.execute('select count(*) from source_series').fetchone()[0],n)
+   calls=[]
+   def both(specs,*_):calls.append(len(specs));return {s:[point('4')] for s in specs}
+   first=w.cycle(db,'GB',fetcher=both);self.assertEqual(first['observations'],2);self.assertEqual(calls,[2]);publish.assert_called_once_with('macro')
+   sid=w.series_id(db,self.gb);db.commit()
+   original=db.execute('select id,value,as_of_date,ingested_at from observations order by id').fetchall()
+   skipped=w.cycle(db,fetcher=both);self.assertEqual(skipped['skipped'],2);self.assertEqual(calls,[2])
+   def due():db.execute("update macro_dataset_refresh_state set next_check_at=now()-interval '1 minute'");db.commit()
+   due();unchanged=w.cycle(db,fetcher=both);self.assertEqual(unchanged['observations'],0);self.assertEqual(db.execute('select id,value,as_of_date,ingested_at from observations order by id').fetchall(),original)
+   old_checked=db.execute('select checked_at from macro_series_refresh_state where source_series_id=(select id from source_series where external_id=%s)',(self.us.external,)).fetchone()[0]
+   due();w.cycle(db,fetcher=lambda specs,*_:{self.gb:[point('3.75')],self.us:a.AcquisitionError('fixture-failed')})
+   self.assertEqual(db.execute('select count(*) from observations where source_series_id=%s',(sid,)).fetchone()[0],2)
+   self.assertEqual(db.execute('select status from macro_series_refresh_state where source_series_id=%s',(sid,)).fetchone()[0],'updated')
+   usid=w.series_id(db,self.us);self.assertEqual(db.execute('select status,checked_at is not null from macro_series_refresh_state where source_series_id=%s',(usid,)).fetchone(),('failed',True));self.assertEqual(db.execute('select checked_at from macro_series_refresh_state where source_series_id=%s',(usid,)).fetchone()[0],old_checked);db.commit()
+   due();w.cycle(db,fetcher=both)
+   self.assertEqual(db.execute('select value from observations where source_series_id=%s order by ingested_at desc limit 1',(sid,)).fetchone()[0],Decimal('4'))
+   self.assertEqual(db.execute('select count(distinct revision_no) from observations where source_series_id=%s',(sid,)).fetchone()[0],3)
+   for row in original:self.assertEqual(db.execute('select id,value,as_of_date,ingested_at from observations where id=%s',(row[0],)).fetchone(),row)
+   db.execute("update macro_dataset_refresh_state set next_check_at=now()-interval '1 minute'");db.commit()
+   holder=psycopg.connect(self.url)
+   try:
+    holder.execute("select pg_advisory_lock(hashtextextended('macro-refresh-cycle',0))");holder.commit()
+    with patch.object(w,'fetch') as fetch:
+     self.assertEqual(w.cycle(db,fetcher=fetch),{'locked':True});fetch.assert_not_called()
+   finally:holder.close()
+   with patch.object(w,'STOPPED',True),patch.object(w,'fetch') as fetch:
+    w.cycle(db,fetcher=fetch);fetch.assert_not_called()
+    self.assertEqual(db.execute('select status from macro_refresh_runs order by started_at desc limit 1').fetchone()[0],'interrupted')
+   holder=psycopg.connect(self.url)
+   try:
+    holder.execute("select pg_advisory_lock(hashtextextended('macro-dataset:fixture:shared',0))");holder.commit()
+    with patch.object(w,'fetch') as fetch:
+     self.assertEqual(w.cycle(db,fetcher=fetch)['skipped'],2);fetch.assert_not_called()
+   finally:holder.close()
+
+
+if __name__=='__main__':unittest.main()

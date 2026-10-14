@@ -15,3 +15,9 @@ function getPool() {
 export async function query<T extends QueryResultRow>(text: string, values: unknown[] = []) {
   return getPool().query<T>(text, values);
 }
+
+export async function databaseTransaction<T>(work: (client: import("pg").PoolClient) => Promise<T>) {
+ const client=await getPool().connect();
+ try{await client.query('begin');const result=await work(client);await client.query('commit');return result;}
+ catch(error){await client.query('rollback');throw error;}finally{client.release();}
+}

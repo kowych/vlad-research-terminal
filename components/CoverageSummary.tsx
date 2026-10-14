@@ -1,3 +1,5 @@
+
+import I18nText from "@/components/I18nText";
 import Link from "next/link";
 import type { CoverageDashboardResponse, CoverageState } from "@/lib/coverage";
 
@@ -10,16 +12,16 @@ export default function CoverageSummary({ dashboard }: { dashboard: CoverageDash
 
   return <section className="coverage-summary" aria-labelledby="coverage-summary-heading">
     <div className="section-label">
-      <span>DATA QUALITY</span>
-      <h2 id="coverage-summary-heading">COVERAGE STATUS</h2>
-      <Link href="/macro/coverage">OPEN COVERAGE TOOL →</Link>
+      <span><I18nText>{"DATA QUALITY"}</I18nText></span>
+      <h2 id="coverage-summary-heading"><I18nText>{"COVERAGE STATUS"}</I18nText></h2>
+      <Link href="/macro/coverage"><I18nText>{"OPEN COVERAGE TOOL →"}</I18nText></Link>
     </div>
     <div className="coverage-summary-grid">
-      <div><strong>{counts.LIVE}</strong><span>OF {metrics.length} METRICS LIVE</span></div>
-      <div><strong>{fullyCovered}</strong><span>OF {dashboard.countries.length} DESKS COMPLETE</span></div>
-      <div><strong>{counts.PARTIAL + counts.DELAYED}</strong><span>METRICS NEED REVIEW</span></div>
-      <div><strong>{counts.MISSING}</strong><span>CONNECTORS MISSING</span></div>
+      <div><strong><I18nText>{counts.LIVE}</I18nText></strong><span><I18nText>{"OF "}</I18nText><I18nText>{metrics.length}</I18nText><I18nText>{" METRICS LIVE"}</I18nText></span></div>
+      <div><strong><I18nText>{fullyCovered}</I18nText></strong><span><I18nText>{"OF "}</I18nText><I18nText>{dashboard.countries.length}</I18nText><I18nText>{" DESKS COMPLETE"}</I18nText></span></div>
+      <div><strong><I18nText>{counts.PARTIAL + counts.DELAYED}</I18nText></strong><span><I18nText>{"METRICS NEED REVIEW"}</I18nText></span></div>
+      <div><strong><I18nText>{counts.MISSING}</I18nText></strong><span><I18nText>{"CONNECTORS MISSING"}</I18nText></span></div>
     </div>
-    <p>Country labels and globe states use these same source, cadence and freshness rules. Full provenance and news-source health live in the coverage tool.</p>
+    <p><I18nText>{"Country labels and globe states use these same source, cadence and freshness rules. Full provenance and news-source health live in the coverage tool."}</I18nText></p>
   </section>;
 }

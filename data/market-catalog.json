@@ -1,0 +1,1026 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "market-catalog-v1",
+  "providers": [
+    {
+      "id": "twelve-data",
+      "name": "Twelve Data"
+    },
+    {
+      "id": "yahoo",
+      "name": "Yahoo Finance"
+    },
+    {
+      "id": "derived",
+      "name": "Derived series"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "twelve-data-warsaw-date",
+      "dateMeaning": "Twelve Data daily date requested with Europe/Warsaw; exact interval bounds unverified",
+      "timezone": "Europe/Warsaw",
+      "weekends": "weekday",
+      "calendarStatus": "provisional-no-holidays"
+    },
+    {
+      "id": "yahoo-warsaw-projected-date",
+      "dateMeaning": "Yahoo timestamp projected to Warsaw date by legacy fetcher; exact interval bounds not retained",
+      "timezone": "Europe/Warsaw",
+      "weekends": "weekday",
+      "calendarStatus": "provisional-no-holidays"
+    },
+    {
+      "id": "crypto-warsaw-requested-date",
+      "dateMeaning": "Twelve Data daily date requested with Europe/Warsaw; exact interval bounds unverified",
+      "timezone": "Europe/Warsaw",
+      "weekends": "continuous",
+      "calendarStatus": "provisional-no-holidays"
+    }
+  ],
+  "instruments": [
+    {
+      "id": "eur-usd",
+      "label": "EUR/USD",
+      "name": "EUR/USD",
+      "assetClass": "fx",
+      "baseCurrency": "EUR",
+      "quoteCurrency": "USD",
+      "unit": "USD",
+      "aliases": [
+        "EUR/USD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "EUR",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "policy-area",
+          "target": "EA",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "currency",
+          "role": "context",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "gbp-usd",
+      "label": "GBP/USD",
+      "name": "GBP/USD",
+      "assetClass": "fx",
+      "baseCurrency": "GBP",
+      "quoteCurrency": "USD",
+      "unit": "USD",
+      "aliases": [
+        "GBP/USD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "GBP",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "GB",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "currency",
+          "role": "context",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "nzd-usd",
+      "label": "NZD/USD",
+      "name": "NZD/USD",
+      "assetClass": "fx",
+      "baseCurrency": "NZD",
+      "quoteCurrency": "USD",
+      "unit": "USD",
+      "aliases": [
+        "NZD/USD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "NZD",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "NZ",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "currency",
+          "role": "context",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "aud-usd",
+      "label": "AUD/USD",
+      "name": "AUD/USD",
+      "assetClass": "fx",
+      "baseCurrency": "AUD",
+      "quoteCurrency": "USD",
+      "unit": "USD",
+      "aliases": [
+        "AUD/USD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "AUD",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "AU",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "currency",
+          "role": "context",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "usd-cad",
+      "label": "USD/CAD",
+      "name": "USD/CAD",
+      "assetClass": "fx",
+      "baseCurrency": "USD",
+      "quoteCurrency": "CAD",
+      "unit": "CAD",
+      "aliases": [
+        "USD/CAD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "CAD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "country",
+          "target": "CA",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "currency",
+          "role": "context",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "usd-pln",
+      "label": "USD/PLN",
+      "name": "USD/PLN",
+      "assetClass": "fx",
+      "baseCurrency": "USD",
+      "quoteCurrency": "PLN",
+      "unit": "PLN",
+      "aliases": [
+        "USD/PLN"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "PLN",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "country",
+          "target": "PL",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "currency",
+          "role": "context",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "usd-jpy",
+      "label": "USD/JPY",
+      "name": "USD/JPY",
+      "assetClass": "fx",
+      "baseCurrency": "USD",
+      "quoteCurrency": "JPY",
+      "unit": "JPY",
+      "aliases": [
+        "USD/JPY"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "JPY",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "country",
+          "target": "JP",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "currency",
+          "role": "context",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "usd-chf",
+      "label": "USD/CHF",
+      "name": "USD/CHF",
+      "assetClass": "fx",
+      "baseCurrency": "USD",
+      "quoteCurrency": "CHF",
+      "unit": "CHF",
+      "aliases": [
+        "USD/CHF"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "CHF",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "country",
+          "target": "CH",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "currency",
+          "role": "context",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "wti-crude",
+      "label": "USOIL",
+      "name": "WTI crude oil",
+      "assetClass": "commodity",
+      "baseCurrency": null,
+      "quoteCurrency": "USD",
+      "unit": "USD/barrel",
+      "aliases": [
+        "USOIL"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "oil-risk",
+          "role": "context",
+          "channel": "oil-risk"
+        }
+      ]
+    },
+    {
+      "id": "xau-usd",
+      "label": "XAU/USD",
+      "name": "Gold / USD",
+      "assetClass": "commodity",
+      "baseCurrency": null,
+      "quoteCurrency": "USD",
+      "unit": "USD/troy-ounce",
+      "aliases": [
+        "XAU/USD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "metals-risk",
+          "role": "context",
+          "channel": "metals-risk"
+        }
+      ]
+    },
+    {
+      "id": "xag-usd",
+      "label": "XAG/USD",
+      "name": "Silver / USD",
+      "assetClass": "commodity",
+      "baseCurrency": null,
+      "quoteCurrency": "USD",
+      "unit": "USD/troy-ounce",
+      "aliases": [
+        "XAG/USD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "metals-risk",
+          "role": "context",
+          "channel": "metals-risk"
+        }
+      ]
+    },
+    {
+      "id": "btc-usd",
+      "label": "BTC/USD",
+      "name": "Bitcoin / USD",
+      "assetClass": "crypto",
+      "baseCurrency": null,
+      "quoteCurrency": "USD",
+      "unit": "USD",
+      "aliases": [
+        "BTC/USD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "global-risk",
+          "role": "context",
+          "channel": "global-risk"
+        }
+      ]
+    },
+    {
+      "id": "eth-usd",
+      "label": "ETH/USD",
+      "name": "Ether / USD",
+      "assetClass": "crypto",
+      "baseCurrency": null,
+      "quoteCurrency": "USD",
+      "unit": "USD",
+      "aliases": [
+        "ETH/USD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "global-risk",
+          "role": "context",
+          "channel": "global-risk"
+        }
+      ]
+    },
+    {
+      "id": "sp500",
+      "label": "SP500",
+      "name": "S&P 500",
+      "assetClass": "equity",
+      "baseCurrency": null,
+      "quoteCurrency": "USD",
+      "unit": "index",
+      "aliases": [],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "equity-risk",
+          "role": "context",
+          "channel": "equity-risk"
+        }
+      ]
+    },
+    {
+      "id": "nas100",
+      "label": "NAS100",
+      "name": "NASDAQ 100",
+      "assetClass": "equity",
+      "baseCurrency": null,
+      "quoteCurrency": "USD",
+      "unit": "index",
+      "aliases": [],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "country",
+          "target": "US",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "equity-risk",
+          "role": "context",
+          "channel": "equity-risk"
+        }
+      ]
+    },
+    {
+      "id": "ger40",
+      "label": "GER40",
+      "name": "DAX",
+      "assetClass": "equity",
+      "baseCurrency": null,
+      "quoteCurrency": "EUR",
+      "unit": "index",
+      "aliases": [],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "EUR",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "policy-area",
+          "target": "EA",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "country",
+          "target": "DE",
+          "role": "underlying",
+          "channel": "equity-risk"
+        },
+        {
+          "kind": "channel",
+          "target": "equity-risk",
+          "role": "context",
+          "channel": "equity-risk"
+        }
+      ]
+    },
+    {
+      "id": "eu50",
+      "label": "EU50",
+      "name": "EURO STOXX 50",
+      "assetClass": "equity",
+      "baseCurrency": null,
+      "quoteCurrency": "EUR",
+      "unit": "index",
+      "aliases": [],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "EUR",
+          "role": "quote",
+          "channel": "currency"
+        },
+        {
+          "kind": "policy-area",
+          "target": "EA",
+          "role": "context",
+          "channel": "monetary-policy"
+        },
+        {
+          "kind": "channel",
+          "target": "equity-risk",
+          "role": "context",
+          "channel": "equity-risk"
+        }
+      ]
+    },
+    {
+      "id": "dxy",
+      "label": "DXY",
+      "name": "Synthetic US dollar basket (SEK omitted)",
+      "assetClass": "fx",
+      "baseCurrency": "USD",
+      "quoteCurrency": null,
+      "unit": "index",
+      "aliases": [],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "USD",
+          "role": "basket",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "EUR",
+          "role": "basket",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "JPY",
+          "role": "basket",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "GBP",
+          "role": "basket",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "CAD",
+          "role": "basket",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "CHF",
+          "role": "basket",
+          "channel": "currency"
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "eur-usd.twelve-data.d1.v1",
+      "instrumentId": "eur-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/USD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-warsaw-date",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "gbp-usd.twelve-data.d1.v1",
+      "instrumentId": "gbp-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "GBP/USD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-warsaw-date",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "nzd-usd.twelve-data.d1.v1",
+      "instrumentId": "nzd-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "NZD/USD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-warsaw-date",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "aud-usd.twelve-data.d1.v1",
+      "instrumentId": "aud-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "AUD/USD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-warsaw-date",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-cad.twelve-data.d1.v1",
+      "instrumentId": "usd-cad",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/CAD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-warsaw-date",
+      "unit": "CAD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-pln.twelve-data.d1.v1",
+      "instrumentId": "usd-pln",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/PLN",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-warsaw-date",
+      "unit": "PLN",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-jpy.twelve-data.d1.v1",
+      "instrumentId": "usd-jpy",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/JPY",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-warsaw-date",
+      "unit": "JPY",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-chf.twelve-data.d1.v1",
+      "instrumentId": "usd-chf",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/CHF",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-warsaw-date",
+      "unit": "CHF",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "wti-crude.yahoo.d1.v1",
+      "instrumentId": "wti-crude",
+      "providerId": "yahoo",
+      "providerSymbol": "CL=F",
+      "timeframe": "D1",
+      "sessionId": "yahoo-warsaw-projected-date",
+      "unit": "USD/barrel",
+      "kind": "futures-proxy",
+      "providerLabel": "Yahoo CL=F futures proxy",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "xau-usd.twelve-data.d1.v1",
+      "instrumentId": "xau-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "XAU/USD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-warsaw-date",
+      "unit": "USD/troy-ounce",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "xag-usd.yahoo.d1.v1",
+      "instrumentId": "xag-usd",
+      "providerId": "yahoo",
+      "providerSymbol": "SI=F",
+      "timeframe": "D1",
+      "sessionId": "yahoo-warsaw-projected-date",
+      "unit": "USD/troy-ounce",
+      "kind": "futures-proxy",
+      "providerLabel": "Yahoo SI=F futures proxy",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "btc-usd.twelve-data.d1.v1",
+      "instrumentId": "btc-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "BTC/USD",
+      "timeframe": "D1",
+      "sessionId": "crypto-warsaw-requested-date",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eth-usd.twelve-data.d1.v1",
+      "instrumentId": "eth-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "ETH/USD",
+      "timeframe": "D1",
+      "sessionId": "crypto-warsaw-requested-date",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data daily OHLC",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "sp500.yahoo.d1.v1",
+      "instrumentId": "sp500",
+      "providerId": "yahoo",
+      "providerSymbol": "^GSPC",
+      "timeframe": "D1",
+      "sessionId": "yahoo-warsaw-projected-date",
+      "unit": "index",
+      "kind": "cash-index",
+      "providerLabel": "Yahoo ^GSPC cash index",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "nas100.yahoo.d1.v1",
+      "instrumentId": "nas100",
+      "providerId": "yahoo",
+      "providerSymbol": "^NDX",
+      "timeframe": "D1",
+      "sessionId": "yahoo-warsaw-projected-date",
+      "unit": "index",
+      "kind": "cash-index",
+      "providerLabel": "Yahoo ^NDX cash index",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "ger40.yahoo.d1.v1",
+      "instrumentId": "ger40",
+      "providerId": "yahoo",
+      "providerSymbol": "^GDAXI",
+      "timeframe": "D1",
+      "sessionId": "yahoo-warsaw-projected-date",
+      "unit": "index",
+      "kind": "cash-index",
+      "providerLabel": "Yahoo ^GDAXI cash index",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eu50.yahoo.d1.v1",
+      "instrumentId": "eu50",
+      "providerId": "yahoo",
+      "providerSymbol": "^STOXX50E",
+      "timeframe": "D1",
+      "sessionId": "yahoo-warsaw-projected-date",
+      "unit": "index",
+      "kind": "cash-index",
+      "providerLabel": "Yahoo ^STOXX50E cash index",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "dxy.synthetic.d1.legacy-v1",
+      "instrumentId": "dxy",
+      "providerId": "derived",
+      "providerSymbol": null,
+      "timeframe": "D1",
+      "sessionId": "twelve-data-warsaw-date",
+      "unit": "index",
+      "kind": "derived",
+      "providerLabel": "Synthetic USD basket \u00b7 SEK leg omitted",
+      "selectionPolicy": "tracker-legacy-v1",
+      "freshnessPolicy": "tracker-d1-v1",
+      "dependencies": [
+        "eur-usd.twelve-data.d1.v1",
+        "usd-jpy.twelve-data.d1.v1",
+        "gbp-usd.twelve-data.d1.v1",
+        "usd-cad.twelve-data.d1.v1",
+        "usd-chf.twelve-data.d1.v1"
+      ],
+      "formulaVersion": "tracker-dxy-sek-omitted-v1"
+    }
+  ],
+  "trackerSeriesIds": [
+    "eur-usd.twelve-data.d1.v1",
+    "gbp-usd.twelve-data.d1.v1",
+    "nzd-usd.twelve-data.d1.v1",
+    "aud-usd.twelve-data.d1.v1",
+    "usd-cad.twelve-data.d1.v1",
+    "usd-pln.twelve-data.d1.v1",
+    "usd-jpy.twelve-data.d1.v1",
+    "usd-chf.twelve-data.d1.v1",
+    "wti-crude.yahoo.d1.v1",
+    "xau-usd.twelve-data.d1.v1",
+    "xag-usd.yahoo.d1.v1",
+    "btc-usd.twelve-data.d1.v1",
+    "eth-usd.twelve-data.d1.v1",
+    "sp500.yahoo.d1.v1",
+    "nas100.yahoo.d1.v1",
+    "ger40.yahoo.d1.v1",
+    "eu50.yahoo.d1.v1"
+  ]
+}

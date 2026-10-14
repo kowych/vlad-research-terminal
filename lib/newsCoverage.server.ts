@@ -1,16 +1,19 @@
 import "server-only";
+import {readFeedHealth} from "@/lib/news/feed-health.server";
 
 import { newsCoverageDomains, type NewsCoverageDomain, type NewsCoverageResponse, type NewsCoverageSourceStatus } from "@/data/newsCoverage";
 import { query } from "@/lib/database";
 
 type SourceRunRow = {
   slug: string;
+  feedStatus?:NewsCoverageSourceStatus["status"];
   status: "completed" | "failed" | null;
   completed_at: string | null;
   records_written: number | null;
 };
 
 function sourceStatus(row?: SourceRunRow): NewsCoverageSourceStatus["status"] {
+  if(row?.feedStatus)return row.feedStatus;
   if (!row?.status) return "PENDING";
   if (row.status === "failed") return "ATTENTION";
   const ageHours = row.completed_at ? (Date.now() - Date.parse(row.completed_at)) / 3_600_000 : Number.POSITIVE_INFINITY;
@@ -57,6 +60,13 @@ export async function getNewsCoverage(): Promise<NewsCoverageResponse> {
     where sources.slug = any($1::text[])
   `, [slugs]);
   const runsBySlug = new Map(rows.map((row) => [row.slug, row]));
+  const feeds=await readFeedHealth();
+  for(const slug of new Set(feeds.map(f=>f.slug))){
+    const selected=feeds.filter(f=>f.slug===slug);
+    const status=selected.every(f=>f.status==='CURRENT')?'CURRENT':selected.some(f=>f.status==='ATTENTION')?'ATTENTION':selected.every(f=>f.status==='PENDING')?'PENDING':'DELAYED';
+    const dates=selected.map(f=>f.checkedAt).filter((d):d is string=>Boolean(d)).sort();
+    runsBySlug.set(slug,{slug,status:null,completed_at:dates[0]??null,records_written:null,feedStatus:status});
+  }
   const domains = newsCoverageDomains.map((domain) => assessDomain(domain, runsBySlug));
   return { generatedAt: new Date().toISOString(), domains };
 }
