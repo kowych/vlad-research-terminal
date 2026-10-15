@@ -92,6 +92,13 @@ export async function readFfCalendar(input: CalendarRead, run: typeof query = qu
     where source_slug='forex-factory' and acquired_at<=$1 and available_at<=$1
     order by acquired_at desc,available_at desc,id desc limit 1`, [asOf]);
   const health = await run<{last_successful_check_at:string|null}>(`select last_successful_check_at::text from calendar_refresh_state where source_slug='forex-factory' and last_successful_check_at<=$1 and updated_at<=$1`,[asOf]);
+  const weeks = await run<{id:string;from_date:string;to_date:string;acquired_at:string;available_at:string}>(`
+    select distinct on (provider_week_start) id::text,provider_week_start::text from_date,
+      (provider_week_start+7)::text to_date,acquired_at::text,available_at::text
+    from calendar_source_snapshots where source_slug='forex-factory' and membership_complete
+      and acquired_at<=$1 and available_at<=$1 and provider_week_start is not null
+      and provider_week_start<$3::timestamptz::date+1 and provider_week_start+7>=$2::timestamptz::date
+    order by provider_week_start,acquired_at desc,available_at desc,id desc`,[asOf,from,to]);
   const latest = snapshot.rows[0];
   const hasMore = rows.length > limit;
   const page = rows.slice(0, limit);
@@ -125,6 +132,7 @@ export async function readFfCalendar(input: CalendarRead, run: typeof query = qu
       availableAt: latest ? new Date(latest.available_at).toISOString() : null,
       sourceAgeSeconds: latest ? Math.max(0, (Date.parse(asOf) - Date.parse(latest.acquired_at)) / 1000) : null,
       lastSuccessfulCheckAt: health.rows[0]?.last_successful_check_at ? new Date(health.rows[0].last_successful_check_at).toISOString() : null,
+      scheduleWeeks: weeks.rows.map(w=>({snapshotId:w.id,fromDate:w.from_date,toDate:w.to_date,acquiredAt:new Date(w.acquired_at).toISOString(),availableAt:new Date(w.available_at).toISOString()})),
       capabilities: { actuals: true, actualsCoverage: "reviewed-major-events" as const, resultContractVersion: "ff-results-major-v2", verifiedTiming: false, verifiedRangeCompleteness: false },
       reasons: ["weekly-export-only", "timing-unverified", "actuals-partial-majors", "reference-period-unverified"],
     },

@@ -75,6 +75,10 @@ try {
   // Only the latest week's members are current; vanished rows stay readable historically.
   const current = await readFfCalendar(range);
   assert.deepEqual(current.events.map(e=>e.currency),['USD']);
+  const membershipRange={from:'2026-10-04T00:00:00Z',to:'2026-10-11T00:00:00Z'};
+  const membership=await readFfCalendar(membershipRange);
+  assert.equal(membership.coverage.scheduleWeeks[0].fromDate,'2026-10-04');assert.equal(membership.coverage.scheduleWeeks[0].toDate,'2026-10-11');assert.equal(membership.coverage.scheduleWeeks[0].snapshotId,newer);
+  assert.equal((await readFfCalendar({...membershipRange,asOf:iso(-25)})).coverage.scheduleWeeks.length,0,'Future weekly membership cannot clear an earlier screen');
   assert.equal((await readFfCalendar({...range,asOf:iso(-25)})).events.length,2);
   await client.query(`update calendar_refresh_state set last_successful_check_at=$1,updated_at=$2`,[iso(-10),iso(-5)]);
   assert.equal((await readFfCalendar(range)).coverage.lastSuccessfulCheckAt,iso(-10));

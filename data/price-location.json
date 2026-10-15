@@ -1,0 +1,69 @@
+{
+  "version": "price-location-v2",
+  "nearAtrH4": 0.25,
+  "timezone": "UTC",
+  "sessionId": "twelve-data-utc-provider-v1",
+  "h4Years": 3,
+  "d1Years": 5,
+  "instruments": [
+    {
+      "id": "xau-usd",
+      "symbol": "XAU/USD"
+    },
+    {
+      "id": "eur-usd",
+      "symbol": "EUR/USD"
+    },
+    {
+      "id": "gbp-usd",
+      "symbol": "GBP/USD"
+    },
+    {
+      "id": "usd-jpy",
+      "symbol": "USD/JPY"
+    },
+    {
+      "id": "usd-chf",
+      "symbol": "USD/CHF"
+    },
+    {
+      "id": "usd-cad",
+      "symbol": "USD/CAD"
+    },
+    {
+      "id": "aud-usd",
+      "symbol": "AUD/USD"
+    },
+    {
+      "id": "nzd-usd",
+      "symbol": "NZD/USD"
+    },
+    {
+      "id": "eur-jpy",
+      "symbol": "EUR/JPY"
+    },
+    {
+      "id": "eur-chf",
+      "symbol": "EUR/CHF"
+    },
+    {
+      "id": "eur-cad",
+      "symbol": "EUR/CAD"
+    },
+    {
+      "id": "eur-nzd",
+      "symbol": "EUR/NZD"
+    },
+    {
+      "id": "aud-nzd",
+      "symbol": "AUD/NZD"
+    },
+    {
+      "id": "aud-jpy",
+      "symbol": "AUD/JPY"
+    }
+  ],
+  "snapshotMaxAgeMinutes": 255,
+  "fvgPolicy": "untouched-only",
+  "seriesSelectionPolicy": "price-location-v1"
+}

@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';import {test} from 'node:test';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
+const {detectPoi,weeklyBars,assessPoi,poiAtr,POI_SCOPE,POI_NEAR_ATR}=await import(moduleUrl(new URL('../../lib/market/price-location.ts',import.meta.url)));
+const day=86400000,hour=3600000,t=Date.parse('2026-10-12T00:00Z');
+const bar=(start,width,h=12,l=8,c=10)=>({id:String(start),inputId:'input-'+start,start:new Date(start).toISOString(),end:new Date(start+width).toISOString(),open:10,high:h,low:l,close:c,availableAt:new Date(start+width).toISOString()});
+const at=new Date(t+6*day).toISOString();
+test('scope is14instruments with6minors; near threshold frozen',()=>{assert.equal(POI_SCOPE.length,14);assert(POI_SCOPE.some(i=>i.symbol==='EUR/NZD'));assert.equal(POI_NEAR_ATR,.25);});
+test('D1 swing is strict1left/1right and needs the following CLOSED day',()=>{
+ const d=[bar(t,day,12,8),bar(t+day,day,15,5),bar(t+2*day,day,13,7)];assert.equal(detectPoi([],d,new Date(t+3*day-1).toISOString()).length,0);
+ const p=detectPoi([],d,new Date(t+3*day).toISOString());assert.deepEqual(p.map(p=>p.kind),['swing-high','swing-low']);assert(p.every(p=>p.confirmedAt===d[2].end));
+ d[0].high=15;assert(!detectPoi([],d,at).some(p=>p.kind==='swing-high'));
+});
+test('future acquisition and future OHLC cannot confirm historical points',()=>{
+ const d=[bar(t,day,12,8),bar(t+day,day,15,5),bar(t+2*day,day,13,7)];const original=detectPoi([],d,new Date(t+3*day).toISOString());
+ const future=bar(t+3*day,day,100,1);assert.deepEqual(detectPoi([],[...d,future],new Date(t+3*day).toISOString()),original);
+ d[2].availableAt=new Date(t+4*day).toISOString();assert.equal(detectPoi([],d,new Date(t+3*day).toISOString()).length,0);
+});
+test('weekend adjacency works, a missing business day blocks swing/FVG formation',()=>{
+ const fri=Date.parse('2026-10-09T00:00Z');const d=[bar(fri,day,12,8),bar(fri+3*day,day,15,5),bar(fri+4*day,day,13,7)];assert.equal(detectPoi([],d,at).filter(p=>p.kind.startsWith('swing')).length,2);
+ d[2]=bar(fri+5*day,day,13,7);assert.equal(detectPoi([],d,at).filter(p=>p.kind.startsWith('swing')).length,0);
+});
+test('H4 FVG bounds, first-touch retirement and full fill preserve causal source references',()=>{
+ const h=[bar(t,4*hour,12,8),bar(t+4*hour,4*hour,15,9,14),{...bar(t+8*hour,4*hour,18,14,16),open:15}];
+ const p=detectPoi(h,[],new Date(t+12*hour).toISOString()).find(p=>p.kind==='fvg-up');assert(p);assert.equal(p.low,12);assert.equal(p.high,14);assert.equal(p.touchAt,null);assert.equal(p.inputIds.length,3);
+ const touch={...bar(t+12*hour,4*hour,17,13,14),open:14,availableAt:new Date(t+13*hour).toISOString()};
+ const half=detectPoi([...h,touch],[],new Date(t+13*hour).toISOString()).find(q=>q.id===p.id);assert.equal(half.fill,.5);assert(half.retired);assert.equal(half.touchAt,touch.start);
+ touch.low=11;const full=detectPoi([...h,touch],[],new Date(t+13*hour).toISOString()).find(p=>p.kind==='fvg-up');assert(full.retired);assert.equal(full.fill,1);
+});
+test('FVG cannot form from a forming third candle or across an H4 gap',()=>{
+ const h=[bar(t,4*hour,12,8),bar(t+4*hour,4*hour,15,9,14),{...bar(t+12*hour,4*hour,18,14,16),open:15}];assert.equal(detectPoi(h,[],new Date(t+13*hour).toISOString()).length,0);assert.equal(detectPoi(h,[],at).length,0);
+});
+test('taken D1 swing leaves active points, untouched levels remain',()=>{
+ const d=[bar(t,day,12,8),bar(t+day,day,15,5),bar(t+2*day,day,13,7)];const h=[bar(t+3*day,4*hour,16,8,12)];const p=detectPoi(h,d,new Date(t+4*day).toISOString());assert(p.find(p=>p.kind==='swing-high').retired);assert(!p.find(p=>p.kind==='swing-low').retired);
+});
+test('W1 needs five source days and a closed week; missing days never interpolate',()=>{
+ const d=Array.from({length:5},(_,i)=>bar(t+i*day,day,12+i,8,10));assert.equal(weeklyBars(d,new Date(t+6*day).toISOString()).length,0);assert.equal(weeklyBars(d,new Date(t+7*day).toISOString()).length,1);assert.equal(weeklyBars(d.slice(0,4),new Date(t+7*day).toISOString()).length,0);
+});
+test('W1 FVG uses completed provider weeks only',()=>{
+ const d=[];for(let week=0;week<3;week++)for(let i=0;i<5;i++){const shift=week*5;d.push({...bar(t+(week*7+i)*day,day,12+shift,8+shift,10+shift),open:10+shift});}
+ const p=detectPoi([],d,new Date(t+21*day).toISOString()).find(p=>p.timeframe==='W1');assert(p);assert.equal(p.low,12);assert.equal(p.high,18);assert.equal(p.confirmedAt,new Date(t+21*day).toISOString());
+});
+test('price snapshot can be forming H4 but cannot create FVG; stale price is explicit',()=>{
+ const h=Array.from({length:20},(_,i)=>bar(t+i*4*hour,4*hour));const a=new Date(t+79*hour).toISOString();h.at(-1).availableAt=a;
+ const s={H4:h,D1:[],h4CheckedAt:a,d1CheckedAt:a},r=assessPoi('eur-usd','EUR/USD',s,a);assert.equal(r.price,10);assert.equal(r.state,'missing');assert.equal(r.coverage.h4Bars,20);assert.equal(poiAtr(h,a),4);
+ assert(assessPoi('eur-usd','EUR/USD',s,new Date(Date.parse(a)+8*hour).toISOString()).issues.includes('price-old'));
+});
+test('old archived weekend rows cannot re-enter the current normalization policy',()=>{
+ const sat=Date.parse('2026-10-17T00:00Z'),h=[bar(sat,4*hour),bar(sat+4*hour,4*hour,15,9,14),{...bar(sat+8*hour,4*hour,18,14,16),open:15}];assert.equal(detectPoi(h,[],new Date(sat+day).toISOString()).length,0);
+});
+
+test('a boundary touch retires an FVG even with zero fill and a forming H4',()=>{
+ const h=[bar(t,4*hour,12,8),bar(t+4*hour,4*hour,15,9,14),{...bar(t+8*hour,4*hour,18,14,16),open:15}];
+ const touch={...bar(t+12*hour,4*hour,17,14,16),open:16,availableAt:new Date(t+13*hour).toISOString()};
+ const p=detectPoi([...h,touch],[],new Date(t+13*hour).toISOString()).find(p=>p.kind==='fvg-up'&&p.formedAt===h[1].start);
+ assert(p.retired);assert.equal(p.fill,0);assert.equal(p.touchAt,touch.start);
+ const future={...touch,availableAt:new Date(t+14*hour).toISOString()};assert(!detectPoi([...h,future],[],new Date(t+13*hour).toISOString()).find(p=>p.formedAt===h[1].start).retired);
+});
+test('D1 history rejects a touched weekly zone before H4 history starts',()=>{
+ const d=[];for(let week=0;week<3;week++)for(let i=0;i<5;i++){const shift=week*5;d.push({...bar(t+(week*7+i)*day,day,12+shift,8+shift,10+shift),open:10+shift});}
+ const asOf=new Date(t+22*day).toISOString(),fresh=detectPoi([],d,asOf).find(p=>p.timeframe==='W1');assert(fresh&&!fresh.retired);
+ const olderTouch={...bar(t+21*day,day,22,17,20),open:20};
+ const p=detectPoi([bar(t+22*day,4*hour,25,21,23)], [...d,olderTouch],new Date(t+22*day+hour).toISOString()).find(p=>p.id===fresh.id);
+ assert(p.retired);assert.equal(p.touchAt,olderTouch.start);assert(p.fill>0&&p.fill<1);
+});

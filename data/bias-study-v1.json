@@ -1,0 +1,71 @@
+{
+  "version": "daily-bias-study-v1",
+  "mode": "reconstructed-warsaw-h1",
+  "decision": "14:02",
+  "completedThroughHour": 14,
+  "entryHour": 15,
+  "assumedPublicationLagMinutes": 2,
+  "warmupSessions": 20,
+  "minimumDailyHours": 20,
+  "horizons": [
+    1,
+    3,
+    5
+  ],
+  "costScenariosAtr": [
+    0,
+    0.01,
+    0.025,
+    0.05
+  ],
+  "bootstrap": {
+    "seed": 38151,
+    "repetitions": 1000,
+    "blockSessions": 20
+  },
+  "periods": {
+    "developmentEnd": "2024-12-31",
+    "validationEnd": "2025-12-31"
+  },
+  "instruments": [
+    "XAU/USD",
+    "EUR/USD",
+    "GBP/USD",
+    "AUD/USD",
+    "NZD/USD",
+    "USD/CAD",
+    "USD/CHF",
+    "USD/JPY"
+  ],
+  "dxyDependencies": [
+    "EUR/USD",
+    "USD/JPY",
+    "GBP/USD",
+    "USD/CAD",
+    "USD/CHF"
+  ],
+  "limitations": [
+    "Retrospective cached prices; exact historical acquisition times are unavailable.",
+    "Warsaw calendar-day aggregation differs from provider-native D1; this does not reproduce historical Daily displays.",
+    "Price Bias uses the shared formula without unavailable calendar or risk inputs; FX general Bias is withheld because USD/PLN is missing.",
+    "Two-minute publication lag is an assumption, not a measured availability guarantee.",
+    "Weekdays only, observed sessions with at least 20 H1 bars; no exchange-holiday calendar. Missing weekday windows are excluded.",
+    "MAE/MFE cover observed H1 bars; unobserved intervals can hide larger excursions.",
+    "Costs are total ATR sensitivity scenarios, not observed bid/ask, swap or net account P/L.",
+    "Returns overlap and share USD exposure; they are not an executable portfolio equity curve.",
+    "Older caches have been used in other studies. Chronological blocks are not a pristine holdout.",
+    "No stops, targets, discretionary setup filters or intraday execution model are tested."
+  ],
+  "nativeClosedD1": {
+    "instruments": [
+      "XAU/USD",
+      "GBP/USD",
+      "AUD/USD"
+    ],
+    "mode": "native-closed-d1",
+    "entry": "next retained weekday D1 open",
+    "exit": "close of horizon-th retained weekday D1",
+    "generalBias": "withheld-missing-native-DXY",
+    "availability": "event sequence only; publisher session instants unverified"
+  }
+}

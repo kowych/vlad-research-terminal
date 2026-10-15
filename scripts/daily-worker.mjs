@@ -1,10 +1,10 @@
-// One queued Daily job: prices first, then due country series.
+// One queued Daily job: prices, optional H4+ screening, then due country series.
 import {spawn} from 'node:child_process';
 import path from 'node:path';
 import pg from 'pg';
 import './macro-worker-env.mjs';
 const args=process.argv.slice(2);
-if(!/^[-\da-f]{36}$/i.test(args[0]??'')||args.length>2||(args[1]&&args[1]!=='--prices-only'))throw Error('Invalid Daily job arguments.');
+if(!/^[-\da-f]{36}$/i.test(args[0]??'')||args.length>2||(args[1]&&!['--prices-only','--h1-only','--poi-only','--poi-pilot','--all-data'].includes(args[1])))throw Error('Invalid Daily job arguments.');
 const child=spawn(process.env.FX_TRACKER_PYTHON||path.resolve('.venv/bin/python'),
  ['-B','ingestion/fx_tracker_refresh.py','--job-id',...args],
  {cwd:process.cwd(),env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'},stdio:'inherit'});

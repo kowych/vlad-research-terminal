@@ -1,19 +1,19 @@
 export const MARKET_FILTERS = [
- {value:'all',label:'All markets'},
+ {value:'all',label:'All markets'}, {value:'screening',label:'Screening'},
  {value:'hot',label:'High volatility'}, {value:'elev',label:'Elevated uncertainty'},
- {value:'ready',label:'Ready to move'}, {value:'coil',label:'Compression'}, {value:'calm',label:'Quiet'},
+ {value:'ready',label:'Catalyst + volatility'}, {value:'coil',label:'Compression'}, {value:'calm',label:'Quiet'},
 ] as const;
 export type MarketFilter = typeof MARKET_FILTERS[number]['value'];
 export function stateLabel(state:string) {
  return MARKET_FILTERS.find(f=>f.value===state)?.label ?? 'Unavailable';
 }
-export function matchesMarketFilter(state:string,filter:MarketFilter) {
- return filter==='all' || state===filter;
+export function matchesMarketFilter(state:string,filter:MarketFilter,screening=false) {
+ return filter==='all' || (filter==='screening'?screening:state===filter);
 }
 
-export function availableMarketFilters(cards: readonly {state:string}[]) {
- return MARKET_FILTERS.map(filter=>({...filter,count:cards.filter(card=>matchesMarketFilter(card.state,filter.value)).length}))
-  .filter(filter=>filter.value==='all' || filter.count>0);
+export function availableMarketFilters(cards: readonly {state:string;screening?:boolean}[]) {
+ return MARKET_FILTERS.map(filter=>({...filter,count:cards.filter(card=>matchesMarketFilter(card.state,filter.value,card.screening)).length}))
+  .filter(filter=>filter.value==='all' || filter.value==='screening' || filter.count>0);
 }
 
 // Keep frozen engine outputs intact while distinguishing old risk heuristics.

@@ -20,7 +20,7 @@ const catalog=JSON.parse(readFileSync('data/market-catalog.json','utf8'));
 for(const instrument of catalog.instruments){const id=(await client.query('insert into market_instruments(slug) values($1) returning id',[instrument.id])).rows[0].id;for(const alias of [instrument.id,...instrument.aliases])await client.query("insert into market_instrument_aliases values('terminal',$1,$2) on conflict do nothing",[alias.toUpperCase(),id]);}
 for(const series of catalog.series)await client.query('insert into market_price_series select $1,id,$2,$3,$4 from market_instruments where slug=$5',[series.id,series.selectionPolicy,series.kind,series,series.instrumentId]);
 
-for(const name of ['029_fx_tracker_cache.sql','031_shared_ff_calendar.sql','032_ff_calendar_refresh.sql','033_ff_calendar_results.sql','034_calendar_release_periods.sql','035_positions_dashboards.sql','036_owner_sessions.sql','037_instrument_context.sql','038_position_instrument_labels.sql','040_macro_context_versions.sql','041_news_context_versions.sql'])await client.query(readFileSync(`database/migrations/${name}`,'utf8'));
+for(const name of ['029_fx_tracker_cache.sql','031_shared_ff_calendar.sql','032_ff_calendar_refresh.sql','033_ff_calendar_results.sql','034_calendar_release_periods.sql','035_positions_dashboards.sql','036_owner_sessions.sql','037_instrument_context.sql','049_price_location.sql','038_position_instrument_labels.sql','040_macro_context_versions.sql','041_news_context_versions.sql'])await client.query(readFileSync(`database/migrations/${name}`,'utf8'));
 client.release();
 globalThis.__positionsQuery=(text,values)=>pool.query(text,values);
 globalThis.__positionsTransaction=async work=>{const c=await pool.connect();try{await c.query('begin');const out=await work(c);await c.query('commit');return out;}catch(e){await c.query('rollback');throw e;}finally{c.release();}};
@@ -36,7 +36,7 @@ function moduleUrl(file){
   if(spec==='next/headers')return `from ${q}data:text/javascript;base64,${Buffer.from('export async function cookies(){return {get(){return undefined}}}').toString('base64')}${q}`;
   if(!spec.startsWith('.')&&!spec.startsWith('@/'))return `from ${q}${pathToFileURL(require.resolve(spec)).href}${q}`;
   let target=spec.startsWith('@/')?new URL('../../'+spec.slice(2),import.meta.url):new URL(spec,file);
-  if(!/\.(ts|js|json)$/.test(target.pathname))target=new URL(target.href+(target.pathname.endsWith('/calculations')?'.js':'.ts'));
+  if(!/\.(ts|js|mjs|json)$/.test(target.pathname))target=new URL(target.href+(target.pathname.endsWith('/calculations')?'.js':'.ts'));
   return `from ${q}${moduleUrl(target)}${q}`;
  });
  const output=`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;compiled.set(file.href,output);return output;
@@ -69,6 +69,8 @@ try{
  const records=sourceRecords('LEVELS_DATA',{generated_epoch:Date.now()/1000-1,pairs:fixture.pairs},'vault-json');
  const importAt=new Date();
  for(const record of records)await pool.query('insert into fx_tracker_cache(key,generated_at,provider,transport,payload) values($1,$2,$3,$4,$5)',[record.key,record.generatedAt,record.provider,record.transport,record.payload]);
+ const h1Acquired=new Date(Date.now()-500).toISOString();
+ await pool.query("insert into fx_tracker_cache(key,generated_at,provider,transport,payload) values('h1:eur-usd',$1,'Twelve Data H1 OHLC','manual-refresh',$2)",[h1Acquired,{instrumentId:'eur-usd',interval:'1h',timezone:'Europe/Warsaw',bars:[]}]);
  const before=await contexts.resolveTrackerContext(new Date(importAt.getTime()-1));assert.equal(before.snapshot.assessment.cards.length,0,'Old bar dates cannot backdate knowledge');
  const calendarOccurrence=randomUUID(),calendarRevision=randomUUID(),calendarSnapshot=randomUUID();
  await pool.query("insert into calendar_source_snapshots(id,source_slug,source_url,acquired_at,available_at,payload_hash,raw_payload,event_count) values($1,'forex-factory','https://www.forexfactory.com/calendar',clock_timestamp()-interval '2 hours',clock_timestamp()-interval '2 hours','reason-fixture','{}',1)",[calendarSnapshot]);
@@ -80,6 +82,7 @@ try{
  await pool.query("insert into news_context_versions(id,fingerprint,rule_version,as_of,published_at,payload) values($1,$2,'shared-news-evidence-v2',clock_timestamp()-interval '2 seconds',clock_timestamp()-interval '1 second',$3)",[newsId,newsId,newsFixture]);
  const asOf=new Date();const first=await contexts.resolveTrackerContext(asOf);const again=await contexts.resolveTrackerContext(asOf);assert.equal(first.version.id,again.version.id);assert.equal(first.snapshot.macroVersions[0].id,macroId);assert.equal(first.snapshot.newsReasons['eur-usd'].versionId,newsId);assert.equal(first.snapshot.newsReasons['eur-usd'].items[0].id,newsThread);
  assert.equal((await contexts.resolveTrackerContext(new Date(asOf.getTime()+1))).version.id,first.version.id,'Unchanged facts reuse the version despite age counters');
+ assert.equal(first.version.ruleVersion,'tracker-legacy-v1/context-v10');assert.equal(first.snapshot.dailyRisk['eur-usd'].rules,'daily-news-data-v3');assert(Date.parse(first.snapshot.dailyRisk['eur-usd'].until)<=asOf.getTime()+72*3600000);assert(first.snapshot.dailyRisk['eur-usd'].flatAt);
  const simultaneous=await Promise.all([contexts.resolveTrackerContext(asOf),contexts.resolveTrackerContext(asOf)]);assert.equal(simultaneous[0].version.id,simultaneous[1].version.id);
  const priceReader=await import(moduleUrl(new URL('../../lib/market/prices.server.ts',import.meta.url)));
  const contextCount=(await pool.query('select count(*)::int n from instrument_context_versions')).rows[0].n;
@@ -109,6 +112,9 @@ try{
  const concurrent=await Promise.all([createDashboard(input),createDashboard(input)]);assert.equal(concurrent[0].slug,concurrent[1].slug);
  const {slug}=concurrent[0];let d=await readDashboard(slug);assert.equal(d.dashboard.version,1);assert.equal(d.snapshots.length,1);assert.equal(d.dashboard.status,'waiting');assert.equal(d.snapshots[0].payload.contextVersion.id,first.version.id,'Save pins the displayed version');
  await assert.rejects(createDashboard({...input,content:{title:'different'}}),/different content/);
+ assert.deepEqual(d.snapshots[0].payload.priceLocation,retained.payload.priceLocation.rows.find(r=>r.instrumentId==='eur-usd'),'Save pins the exact original POI row');
+ assert.deepEqual(d.snapshots[0].payload.h1Watch,retained.payload.h1Watch['eur-usd'],'Save pins the original H1 inputs, clock and decision');
+ assert.deepEqual(d.snapshots[0].payload.dailyRisk,retained.payload.dailyRisk['eur-usd'],'Save pins the original news/data screen, including its clock');
  assert.equal(d.snapshots[0].payload.macroVersions[0].id,macroId,'Position retains the same macro version as Daily');assert.equal(d.snapshots[0].payload.newsReasons.versionId,newsId);assert.equal(d.snapshots[0].payload.newsReasons.items[0].id,newsThread);
  const resultSource=randomUUID(),resultId=randomUUID();
  await pool.query("insert into calendar_result_source_snapshots(id,source_url,acquired_at,available_at,payload_hash,raw_payload) values($1,'https://www.forexfactory.com/calendar',clock_timestamp(),clock_timestamp(),'result-fixture','{}')",[resultSource]);

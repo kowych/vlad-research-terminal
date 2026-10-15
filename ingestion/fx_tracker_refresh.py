@@ -12,9 +12,10 @@ import math
 import os
 import signal
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 import psycopg
 from psycopg.types.json import Jsonb
@@ -70,7 +71,7 @@ def refresh_countries(conn, job_id, completed, failed):
             previous_signals[sig] = signal.signal(sig,macro.stop)
         def heartbeat(totals,total):
             state.update(completed=sum(totals[k] for k in ('updated','unchanged','failed','skipped')),total=total)
-            progress(conn,job_id,'Checking country data',completed+state['completed'],failed,len(UNIVERSE)+total)
+            progress(conn,job_id,'Checking country data',completed+state['completed'],failed,completed+total)
         with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=5) as db:
             db.execute("set statement_timeout='30s'")
             db.commit()
@@ -95,7 +96,53 @@ def country_summary(result):
     return 'Country series: '+', '.join(counts)
 
 
-def run(conn, job_id, mc, prices_only=False):
+def hourly_bars(rows):
+    # Source labels are bar starts in Warsaw. Ambiguous DST folds are rejected.
+    result = {}
+    for row in rows:
+        try:
+            dt = datetime.strptime(row['dt'], '%Y-%m-%d %H:%M:%S')
+            if dt.minute or dt.second:raise ValueError('Invalid source interval')
+            if dt.weekday()>=5:continue
+            a, b = dt.replace(tzinfo=ZoneInfo('Europe/Warsaw'),fold=0), dt.replace(tzinfo=ZoneInfo('Europe/Warsaw'),fold=1)
+            if a.utcoffset()!=b.utcoffset() or a.astimezone(timezone.utc).astimezone(a.tzinfo).replace(tzinfo=None)!=dt:
+                raise ValueError('Ambiguous source hour')
+            o,h,low,c = [float(row[k]) for k in ('o','h','l','c')]
+            if not all(math.isfinite(v) and v>0 for v in (o,h,low,c)) or h<max(o,low,c) or low>min(o,h,c):
+                raise ValueError('Invalid H1 OHLC')
+            t = int(a.timestamp()*1000)
+            bar = {'t':t,'o':o,'h':h,'l':low,'c':c}
+            if t in result and result[t]!=bar:raise ValueError('Conflicting H1 rows')
+            result[t]=bar
+        except (KeyError,TypeError,ValueError):
+            return []
+    return [result[t] for t in sorted(result)]
+
+
+def refresh_h1(conn,job_id,mc,completed,failed,total):
+    scope={'XAU/USD':'xau-usd','EUR/USD':'eur-usd'}
+    progress(conn,job_id,'Checking H1 zones',completed,failed,total)
+    try:
+        if not mc.TD_KEY:raise ValueError('Provider unavailable')
+        fetched=mc.fetch_td(list(scope),'1h',1000)
+    except Exception:
+        fetched={}
+    success=0
+    for pair,instrument in scope.items():
+        bars=hourly_bars(fetched.get(pair,[]))
+        if len(bars)>=600:
+            stamp=datetime.now(mc.WARSAW)
+            save_record(conn,'h1:'+instrument,stamp,'Twelve Data H1 OHLC',
+                {'instrumentId':instrument,'symbol':pair,'interval':'1h','timezone':'Europe/Warsaw','acquiredAt':stamp.isoformat(),'bars':bars})
+            success+=1
+        else:
+            failed.append(pair+' H1')
+        completed+=1
+    progress(conn,job_id,'H1 checked',completed,failed,total)
+    return completed,success
+
+
+def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_pilot=False, all_data=False):
     # The connection-level advisory lock survives individual autocommit statements.
     # A worker declared abandoned cannot overlap a still-running old worker.
     locked = conn.execute("select pg_try_advisory_lock(87203941)").fetchone()[0]
@@ -107,6 +154,21 @@ def run(conn, job_id, mc, prices_only=False):
         if not row:
             return
         failed, completed, successes = [], 0, 0
+        if poi_only or poi_pilot:
+            import price_location
+            result=price_location.refresh(conn,mc,lambda phase,done,errors,total:progress(conn,job_id,phase,done,errors,total),pilot=poi_pilot,force=poi_pilot)
+            final='succeeded' if not result['failed'] else 'partial' if result['success'] else 'failed'
+            conn.execute("""update fx_tracker_refresh_jobs set status=%s,phase=%s,completed=%s,total=%s,
+                failed_instruments=%s,finished_at=now(),updated_at=now() where id=%s and status='running'""",
+                (final,'Screening updated' if final=='succeeded' else 'Some screening data unavailable',result['completed'],result['total'],Jsonb(result['failed']),job_id))
+            return
+        if h1_only:
+            completed,successes=refresh_h1(conn,job_id,mc,0,failed,2)
+            final='succeeded' if not failed else 'partial' if successes else 'failed'
+            conn.execute("""update fx_tracker_refresh_jobs set status=%s, phase=%s, completed=%s,
+                failed_instruments=%s, finished_at=now(), updated_at=now() where id=%s and status='running'""",
+                (final,'H1 updated' if final=='succeeded' else 'H1 unavailable',completed,Jsonb(failed),job_id))
+            return
         td_pairs = [pair for pair in UNIVERSE if pair not in YAHOO_SYMBOLS]
         for offset in range(0, len(td_pairs), 8):
             batch = td_pairs[offset:offset + 8]
@@ -114,7 +176,8 @@ def run(conn, job_id, mc, prices_only=False):
             try:
                 if not mc.TD_KEY:
                     raise ValueError("Provider configuration missing")
-                fetched = mc.fetch_td(batch, "1day", 30)
+                # Weekends/holidays can leave 30 provider rows below the 21-closed-bar gate.
+                fetched = mc.fetch_td(batch, "1day", 60)
             except Exception:
                 fetched = {}
             for pair in batch:
@@ -143,6 +206,26 @@ def run(conn, job_id, mc, prices_only=False):
             progress(conn, job_id, "Yahoo market complete", completed, failed)
         final = "succeeded" if not failed else "partial" if successes else "failed"
         phase = 'Prices updated' if final=='succeeded' else 'Some prices unavailable' if final=='partial' else 'Prices unavailable'
+        if all_data:
+            import price_location
+            offset = completed
+            previous_failed = list(failed)
+            try:
+                result = price_location.refresh(conn,mc,lambda title,done,errors,total:progress(conn,job_id,title,offset+done,previous_failed+errors,offset+total))
+                completed += result['completed']
+                failed.extend(result['failed'])
+                successes += result['success']
+                if result['failed']:
+                    final='partial' if successes else 'failed'
+                    phase += ' · Some screening data unavailable'
+                else:
+                    if final=='failed':final='partial'
+                    phase += ' · Screening updated'
+            except Exception:
+                # Retain successful legacy prices and still check due countries.
+                failed.append('H4+ screening')
+                final='partial' if successes else 'failed'
+                phase += ' · Screening unavailable'
         if not prices_only:
             progress(conn,job_id,'Checking country data',completed,failed)
             countries = refresh_countries(conn,job_id,completed,failed)
@@ -163,6 +246,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--job-id", required=True, type=UUID)
     parser.add_argument("--prices-only", action='store_true')
+    parser.add_argument("--h1-only", action="store_true")
+    parser.add_argument("--poi-only", action="store_true")
+    parser.add_argument("--poi-pilot", action="store_true")
+    parser.add_argument('--all-data', action='store_true')
     args = parser.parse_args()
     with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as conn:
         try:
@@ -171,7 +258,7 @@ def main():
                 raise ValueError("Absolute vault path required")
             sys.path.insert(0, str(vault / "morning-digest"))
             mc = importlib.import_module("market_context")
-            run(conn, args.job_id, mc, args.prices_only)
+            run(conn, args.job_id, mc, args.prices_only, args.h1_only, args.poi_only, args.poi_pilot, args.all_data)
         except Exception:
             # Never persist exception URLs/messages that may contain provider credentials.
             conn.execute("""update fx_tracker_refresh_jobs set status='failed', phase='worker configuration or execution failed',

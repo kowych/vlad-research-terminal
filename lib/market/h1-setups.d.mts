@@ -1,0 +1,15 @@
+export type H1Bar={t:number;o:number;h:number;l:number;c:number;quarantined?:boolean;qualityIssue?:string|null};
+export type Auction={state:string;direction:number|null;poc:number;val:number;vah:number;er:number};
+export type H1Features={sweep:boolean;riskSpreads:number;maAligned:boolean;fraction:number|null;auction:Auction|null;auctionAligned:boolean;historyReady:boolean;twoCandle:number};
+export type H1Plan={id:string;dir:number;blockAt:number;sweepAt:number|null;sweepBeforeBlock:boolean;confirmedAt:number;decisionAt:number;expiresAt:number;entry:number;stop:number;target:number;spread:number;barIndex:number;features:H1Features};
+export type H1Scan={rules:string;state:string;reason:string;plan:H1Plan|null;barEnd:number|null};
+export const H1_RULES:string;
+export const H1_SCOPE:Record<string,{pair:string;spread:number}>;
+export function localParts(t:number):{day:string;hour:number;minute:number};
+export function validBar(b:H1Bar):boolean;
+export function qualityBars(bars:H1Bar[]):H1Bar[];
+export function dailyFromH1(bars:H1Bar[],asOf:number):H1Bar[];
+export function generateSetups(bars:H1Bar[],spread:number):H1Plan[];
+export function setupFeatures(s:H1Plan,bars:H1Bar[],d1:H1Bar[]):H1Features;
+export function technicalPass(f:H1Features):boolean;
+export function scanH1(bars:H1Bar[],spread:number,asOf:number):H1Scan;

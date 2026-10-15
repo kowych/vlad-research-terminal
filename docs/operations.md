@@ -1,6 +1,6 @@
 # Local operation and recovery
 
-Updated: 2026-10-13. No scheduler was installed. These commands do not contact live providers except the explicitly named refresh commands.
+Updated: 2026-10-15. No scheduler was installed. These commands do not contact live providers except the explicitly named refresh commands.
 
 ## Verify changes
 
@@ -194,3 +194,65 @@ This dated batch is already installed; replay is idempotent. For new facts creat
 The shared `data/news-energy-contract.json` validates WTI supply risk, products access, energy-truce risk and refining operations. A reviewed report/proposal can qualify only through this explicit contract; ordinary geopolitical mentions do not qualify. Nonofficial reviewed exposure is Reported, never fake corroboration. New records use shared-news-evidence-v6 / decision-news-v2 / essential-news-v1.8. Existing saved contexts stay readable.
 
 Refresh news still collects only the17 configured RSS feeds. Reuters citation and Ukraine source identities added by migration048 are not collectors. All news includes official/international/market reports. Unknown publisher instants withhold these cards from primary-only Daily selection. Source-health warnings remain independent of manual card publication. Next: stable permitted targeted collection, OFAC checks and a measured72-hour shadow; no continuous-coverage claim.
+
+
+## Daily Bias research
+
+```bash
+npm run bias:backtest -- --saved --explain-date 2026-05-12
+```
+
+The command reads cached H1/D1 from `$HOME/Documents/Brain` and optionally audits current-v5 saved Daily contexts in a read-only DB transaction. No collectors or database writes run. Omit `--saved` for a fully file-only study. Alternate inputs/output:
+
+```bash
+npm run bias:backtest -- --vault /absolute/path/to/Brain --output /absolute/path/to/new-run
+```
+
+Output directories must be new; a run cannot overwrite prior results. Default: ignored `reports/bias/<timestamp-id>/`. Read `report.md`; `report.html` has filters for instrument/horizon/period. Visual/browser HTML acceptance remains unverified because the browser tool rejected file URLs. No HTTP preview workaround was used.
+
+`manifest.json` freezes source/code hashes, clock, unavailable features, costs, source checks and exclusions. `observations.csv` contains Warsaw-H1 reconstruction; `observations-native-d1.csv` contains next-open/closed-native-D1 observations. `summary.json` keeps those modes separate with all costs/periods/horizons and block intervals. `signals.json` records H1 directions; `saved-daily.json` records version IDs/availability/parity without scoring missing intraday outcomes. With `--explain-date`, `explanation.json` retains the entire available input set for that date. The report links all artifacts.
+
+Current profile:14:02 assumed H1 publication,15:00 opening reference,1/3/5 weekday sessions,20-session warm-up,minimum20 H1 bars/day,2-minute assumed latency and0/0.01/0.025/0.05 ATR total-cost sensitivity. These are research contracts, not observed broker execution. Provider-native D1 and Warsaw-H1 aggregation differ; unavailable calendar/risk inputs and long-run PLN withhold full general Bias. There is no automatic Daily rule/weight edit, predictive-probability label, scheduler or live trade from these results.
+
+
+## Daily news/data screen
+
+Refresh Data retains its existing price→country workflow. The price worker now requests60TD D1 rows; it does not add symbol batches. The existing prices-only scope skips country collection. Calendar refresh remains separate. No unattended schedule is installed.
+
+Collapsed cards show scheduled-red-news veto, missing/old inputs or no known red release. Default window: up to72hours, ending Friday21:00 Warsaw. Planned-exit support is currently a domain function, not an editor control. The screen requires at least21closed D1 bars, expected closed coverage, current-day input and a snapshot≤1hour old; it does not certify a live quote. DXY uses constituent quality. Cache-level18hour freshness remains separate.
+
+Calendar clearance needs known, fresh≤6hour export membership for every covered day and supported currency. Missing next week/PLN or truncated reads remain incomplete. FF times remain approximate. Known future High releases remain a veto even from stale evidence. Refresh failure/sleep cannot preserve an old positive screen: the client check expires after90seconds. No known release is not a setup/entry permission.
+
+Context-v7 retains `daily-news-data-v2` results; old captures remain unchanged. H1 setup/scanner integration and a compact candidate shortlist are next.
+
+
+## H4+ screening operations — 2026-10-15
+
+Apply additive `database/migrations/049_price_location.sql` after048 on an existing database. `database/schema.sql` includes049 for a new database; run `ingestion/market_catalog.py` with the existing `DATABASE_URL` environment to install the six minors/28price series before acquiring. Existing histories and Positions remain.
+
+```bash
+npm run poi:refresh
+# Explicit EUR/USD + EUR/JPY bootstrap/recheck:
+npm run poi:refresh -- --pilot
+```
+
+Uses the existing Python runtime/key, durable refresh job, advisory singleton and shared8credits/min throttle. No new dependency. First run backfills3yearsH4/5yearsD1 in bounded5000-row pages; repeat H4 uses7days, D1 checks once per UTC day. Errors retain last-good inputs. Raw rejected rows retain their reason; typed archive stores valid nativeH4/D1 and derivedW1 never enters the legacyD1 table. `poi:*:history` holds earlier pages without replacing current snapshot metadata.
+
+Daily Screening Refresh Data sends `scope=poi`. With local Daily visible/open, the client requests once after a nativeH4 end+2minutes, protected by the shared worker and session guard. No OS/hosted scheduler is installed. Closed/sleeping pages do not acquire. All markets retains existing price/country refresh; calendar/news buttons remain separate.
+
+`data/price-location.json` freezes universe/session/history and0.25ATR14H4 proximity. Price is a savedH4 snapshot; after255minutes it cannot remain a fresh candidate. Only closed candles form pivots/FVG; observed formingH4 may retire/fill existing zones. UTC native session/partial history can differ from OANDA17:00NY. Source-quarantine warnings remain conservative across history; no holiday/exhaustive news coverage is claimed.
+
+Context-v9 includes optional pinned price-location evidence. Old context payloads and real Positions remain unchanged. New minor routes omit unavailable legacyBias. Pre-change backup `backups/2026-10-15T15-30-25.492Z-97a4cadd.dump`/`.dump.json` restored identically into retained `research_restore_1792079934695_d5ca6e4a`; do not restore over working data without an explicit recovery decision. Final acceptance/proofs: migration ledger.
+
+
+## Unified Daily refresh and owner red-news policy — 2026-10-15
+
+This replaces the separate Screening/All markets views described above. Daily uses one24market list; Screening is a filter. POI coverage remains14 instruments. A card is marked only while saved price is fresh and near an eligible point. Missing H4 coverage never becomes a negative trading conclusion or invented Bias.
+
+FVG v2: remove at first observed contact, including equality at the boundary or a formingH4 touch. No partial-fill exception. Closed D1 also checks older history. D1 swing rules and0.25ATR14H4 proximity remain. Source-history gaps/quarantine and approximate native-session agreement still limit observations. Old v1 context pages keep their original explanation.
+
+The UI Refresh Data button POSTs `scope=all`: existing prices, POI checks, then due country data in one durable job/advisory lock. Error in one stage retains successful/last-good data and country checks continue. Progress totals include all three stages. `scope=prices`, `scope=poi`, `npm run poi:refresh` and the native-H4 open-page refresh remain available; calendar/news refresh stays separate. No scheduler is installed.
+
+`lib/market/red-news.ts` is the explicit High-impact consumer-inflation/PCE, US-NFP and rate-decision allowlist. It controls Daily veto and POI news labels. PPI/GDP/retail/ADP/ordinary jobs, speeches/minutes/conferences and regional CPI stay context. Extend aliases only when the provider title/meaning is verified. Existing holding window/data-coverage checks remain. `data/price-location.json` versions detector rules separately from unchanged `seriesSelectionPolicy=price-location-v1`; no catalogue/schema migration or repeated backfill is needed for this delivery.
+
+New publications use context-v10 / daily-news-data-v3 / price-location-v2; saved old contexts/Positions remain exact. Private pre-change backup `backups/2026-10-15T16-11-27.202Z-b5390d7e.dump` and manifest restored identically into retained `research_restore_1792081063415_e23651eb`. Working refresh202/202 succeeded; all33 file purposes and acceptance artifacts are in the migration ledger.

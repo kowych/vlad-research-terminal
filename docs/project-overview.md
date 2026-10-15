@@ -1,8 +1,8 @@
 # Muklanovich Research — Project Overview and Roadmap
 
-Updated: 2026-10-13 · Europe/Warsaw  
+Updated: 2026-10-15 · Europe/Warsaw
 Owner: Vlad Muklanovich  
-Status: manual news refresh, ENG/RU, country-data refresh and shared freshness are delivered; active local development; shared prices/calendar, retained macro/news context, reliable news acquisition and the Essential/Context quality delivery are implemented. Full claim/case timelines, directed country relationships, AI and installed scheduling remain future work.
+Status: unified24market Daily list and untouched-only Screening filter delivered; manual news refresh, ENG/RU, country-data refresh and shared freshness are delivered; active local development; shared prices/calendar, retained macro/news context, reliable news acquisition and the Essential/Context quality delivery are implemented. Full claim/case timelines, directed country relationships, AI and installed scheduling remain future work.
 
 This document is the primary living project memory and working document, as explicitly designated by Vlad on 2026-10-05. Read it before project work and update it after each meaningful task. It holds current implementation status, decisions, open questions, future ideas and the next actions. It is also the consolidated current-state handoff. It supersedes obsolete pending-work statements in early migration plans. Detailed implementation history and per-step file accounting remain in [fx-tracker-migration.md](fx-tracker-migration.md). Verification claims below refer to recorded checks, not tests rerun merely to write this document. Runtime data and source coverage can change after the verification date.
 
@@ -36,7 +36,7 @@ Interface supports ENG/RU; source/user content and project documentation retain 
 |---|---|---|
 | Research | Research catalogue and article/detail pages | Retain a place for long-form analysis |
 | Macro | Country registry/globe, country metrics, source coverage, news/research tape and common FF calendar | Shared country/currency context and evidence for Daily and Positions |
-| Daily | Native React FX/market Tracker, calendar and Macro Watch | Compact instrument overview with evidence-backed Reasons |
+| Daily | One market-card list with Screening/state filters, calendar and Macro Watch | Fewer charts to review, with source/time/news context |
 | Positions | Persistent PostgreSQL dashboards, status filters, editor, follow-ups and attachments | Persistent user-owned instrument dashboards with waiting / active / completed workflow |
 | About | Project information | Supporting content |
 
@@ -95,6 +95,8 @@ The pre-migration audit identified regenerable bytecode/Finder metadata and dist
 
 ### One database, shared meaning
 
+**Mandatory clarification — 2026-10-15:** the proposed fundamental analyzer must reuse the existing Macro statistics and geopolitical-news network, with shared identities, revisions, sources, freshness and evidence links through currency assessments, pair bias, Daily and Positions. New source collection must feed Macro too; no analyzer-only parallel data/news store. Same-cutoff views must agree; historical Positions stay pinned. Record this architecture in Stage1 before implementation.
+
 Macro, Daily and Positions should reference the same instrument, event and evidence identities. A release, news article, inferred impact and user's thesis are different objects. A new article about an existing release should not manufacture a second catalyst.
 
 ### Country developments and relationships — confirmed 2026-10-07
@@ -129,6 +131,8 @@ The calendar must persist expectations, released values, revisions and when thos
 - Calendar uses weekday grouping, impact dots and a separate bold currency column, consistently in Macro and Daily.
 
 ### Saved instrument dashboards
+
+**Future owner intent — 2026-10-15:** maintain pair follow-ups, enter personal price zones and receive a reminder when price enters a saved zone. Deferred; not implemented or scheduled. Source price, trigger timing, repeat-alert handling and notification channel remain open.
 
 Positions should hold dashboards for instruments Vlad follows, filtered by **waiting / active / completed**. Status is user-controlled. Saving an idea should preserve its thesis and evidence; live refresh must not overwrite historical analysis. Version 1 is implemented with optimistic version checks, idempotent commands, append-only revisions and explicit immutable context captures.
 
@@ -368,6 +372,8 @@ Steps:
 
 ### Stage 6 — Evidence-backed monetary-regime view
 
+**New owner proposal — 2026-10-15; awaiting approval:** extend the shared evidence into economy profiles, AI interpretation and relative currency-support/bias assessments. Detailed staged [Fundamental Currency Analyzer plan](fundamental-currency-analyzer-plan.md). Start USD/EUR, then eight currencies; source freshness and trading usefulness are separate acceptance gates. This is planning, not implemented ranking.
+
 **Current delivery (2026-10-06):** a retained US descriptive view is implemented: core inflation YoY, unemployment and effective federal funds rate changes over three months. Growth, financial conditions, other countries and validated forecasting remain outside this first release.
 
 **Working feature:** Macro presents a transparent country/currency regime assessment with its evidence/history; instrument dashboards reuse the relevant view.
@@ -504,6 +510,18 @@ Keep current status concise; preserve important decisions and the reasoning behi
 New thoughts about the project's future belong here. Do not silently promote an idea to a requirement or an implemented capability.
 
 ### Current working checkpoint
+
+- Awaiting owner approval,2026-10-15: detailed [fundamental currency analyzer plan](fundamental-currency-analyzer-plan.md). Official macro facts + geopolitical evidence → cited AI interpretation → traceable currency scores/relative pair bias → separate H4+ technical review. USD/EUR pilot, proposed eight-currency expansion, release-aware refresh, historical-vintage checks and prospective usefulness validation. Planning/research only; do not implement before explicit approval.
+
+- Future intent recorded,2026-10-15: pair follow-ups, owner-defined zones and zone-entry reminders. Deferred; no implementation or monitoring started.
+
+- Latest UI cleanup,2026-10-15: removed Daily snapshot-age/refresh prompts, holding-window boilerplate, coverage banner, success notices, extra market headings and methodology. Card filters, POI tags and actual release details remain. Lint/types and expanded24card ENG/RU/390px/1280px checks passed; see the dated cleanup below.
+
+- Latest delivery,2026-10-15: Screening is a filter of one24market card list, with14instrument H4+ coverage and compact POI tags. Any FVG touch retires it; D1 checks older touches. Only consumer inflation/PCE, US NFP and rate decisions trigger red-news skip. Context-v10 preserves earlier captures. Full179Node/99Python/process/DB/build and independent70point verification passed; combined UI refresh202/202 succeeded. Next: observe actual chart usefulness; no candidate/alpha claim. See the final delivery below.
+
+- Latest diagnostic priority,2026-10-15: verify a suspicious NZD/USD H1 high1.71632 near0.58 before using affected excursions/ATR results. Initial OHLC geometry did not catch this internal cross-rate inconsistency. Source data/report retained. Proposed next research: Bias as a causal setup filter, ER10 regime and MA20/ATR location; not validated changes.
+
+- Latest delivery,2026-10-15: offline Bias tester and first reports delivered. Separate H1 reconstruction/native closed-D1 studies, shared-engine ablation, costs and chronological/block uncertainty passed. Gold shows no stable added two-candle contribution in the primary H1 study. Saved1,062-card replay matches; exact intraday Daily performance remains unverified because source sessions/history differ. See delivery below.
 
 - Latest delivery,2026-10-13: reviewed energy-news pilot published: four updates, three mechanisms and two cases. Macro/country views show supported WTI exposure and contrary evidence; All news is retained. Shared admission, coherent review/case publication and recovery passed. Targeted automatic collection and measured72-hour shadow remain next; see section18 of news-system-rebuild-plan.md and delivery below.
 
@@ -1004,3 +1022,202 @@ The combined review command imports facts and case claims under one pipeline loc
 Acceptance: 122 Node/86 Python checks, SQL/DB,19 market/10 news lifecycle scenarios, lint/types and isolated production build passed. Final RU labels then passed targeted lint/types. Shadow and working projections passed source/date/WTI/case/All-news checks; repeated combined shadow import created0 clusters. Working ENG/RU,390px/desktop Macro and case views passed, with no horizontal overflow. Hashes of40 original table histories were unchanged. Before and final backups restored70 identical public tables with valid constraints. Exact files and artifacts: [migration ledger](fx-tracker-migration.md#reviewed-energy-news-pilot--2026-10-13).
 
 Limits and next work: these four entries are curated facts, not a new live wire connector. Refresh still checks the existing17 RSS endpoints. Exact publisher instants remain unknown; these entries are withheld from primary-only Daily news. No intraday causal validation or price-direction signal is supplied. Add stable, permitted targeted source collection and bounded OFAC checks next, then measure misses and lag over72 hours. The proposed12-positive-event benchmark and90%/85% targets are not yet established. Positions and the unpublished process draft were untouched.
+
+
+## Daily Bias validation — audited plan, 2026-10-15
+
+**Owner request:** determine whether Daily Bias and 2-candle bias help decisions, using existing history. This is a researched implementation plan, not a delivered tester or measured trading edge.
+
+### Facts: rules and actual data
+
+- `calculateTracker(input, now)` is pure and already shared with Daily. Two-candle compares the latest close/forming price against the preceding candle body: strictly above → Long, strictly below → Short, inside/on an edge → Skip. It does not require a break of the preceding high/low.
+- General Bias combines momentum, MA20, the two-candle term (±0.75), instrument-specific USD/DXY/risk inputs and available calendar context. Its threshold also depends on event importance and trend efficiency. The two labels are not independent votes. News Reasons and retained descriptive macro versions do not themselves add a directional score.
+- Read-only PostgreSQL audit:70 retained contexts across7 Warsaw dates. The current v5 group has59 contexts; rerunning their exact saved inputs/as-of with the existing function reproduced1,062 card verdicts and close-bias objects, with0 mismatches/missing cards. These are correlated card observations, not1,062 independent trials or performance results.
+- Operational D1 archive: most FX and gold have39 distinct raw dates, September7–October15;29 remain after the current weekday filter, including an unfinished last date. Crypto has40 dates; Yahoo assets have72–74 dates from July6. This is insufficient for a credible long-run verdict, especially after warm-up. Market local availability starts October5. Shared FF evidence covers October4–18, with acquisition from October5, not earlier years.
+- Existing vault `morning-digest/backtest_v11_data/H1_hist/` and `H1/` cover January2022–July22,2026 across11 instruments. Eight are in Daily: XAU/USD, EUR/USD, GBP/USD, AUD/USD, NZD/USD, USD/CAD, USD/CHF and USD/JPY. Their merged histories contain29,277–29,611 H1 rows each. Shared August2025 overlaps have no conflicting OHLC in these eight files. Twelve historical EUR/USD rows fail OHLC geometry; preserve originals and exclude affected bars/windows with a recorded reason. Counts are not verified complete sessions.
+- Legacy `backtest_data/` also has720 raw D1 rows each for gold/GBPUSD/AUDUSD, plus shorter intraday data. M5 gold/EURUSD histories may support a later13:30 study. The H1 fetchers request Europe/Warsaw; cached timestamps lack offsets. DST ambiguity, bar start/end meaning, weekend handling, missing hours and D1 aggregation agreement still need explicit checks.
+- Long history lacks USD/PLN, which contributes to Daily's currency breadth. It also lacks historical common FF vintages/risk context and much of the wider Daily universe. Never silently treat missing inputs as neutral or call a seven-FX reconstruction the full current Bias. Gold's price-only path and its five available DXY dependencies are the cleanest first general-Bias pilot, subject to session/quality checks. DXY remains the existing five-leg synthetic approximation; it is not an independently tradable benchmark.
+
+### Proposed scope and experiments
+
+Keep two modes separate in every report:
+
+| Mode | What it establishes | Boundary |
+|---|---|---|
+| Saved Daily | Evaluate the actual retained card/version and input references after publication | Short, irregular history; multiple refreshes are not independent opportunities |
+| Historical reconstruction | Evaluate today's frozen price rules on older bars, with explicit available features/universe | Retrospective data, not proof of what the application displayed or knew in2022 |
+
+Freeze these comparisons before reading outcomes:
+
+1. Two-candle alone.
+2. General Bias using the supported inputs for that mode.
+3. The same general Bias with only its two-candle scoring contribution disabled in an isolated research variant. All other inputs, thresholds and dates stay identical. This tests incremental value.
+4. Agreement/disagreement between the two labels, plus Skip/Sideways coverage. Agreement is a conditional subgroup, not independent confirmation. Neutral means no directional position; do not automatically label it a wrong forecast or a low-volatility forecast.
+
+Use matched dates, decision/entry times and costs for baselines: always Long, always Short, preceding-candle direction and a simple MA20 direction. Also show coverage; a selective method must not win merely by omitting difficult dates. Report all-opportunity results with cash=0 separately from active-signal results, and Long/Short separately. No pooled claim that18 related instruments multiply the independent sample.
+
+### Implementation sequence
+
+1. **Freeze and validate data.** Create a read-only dataset manifest with source paths/revision IDs, SHA256, engine hash, catalogue/session policy, chosen universe and unavailable inputs. Merge overlap deterministically; reject conflicts. Verify finite positive OHLC, order, duplicates, gaps, DST and complete outcome horizons. Never repair source files in place or relabel acquisition time as historical availability. Compare H1-derived D1 against overlapping cached D1 before claiming compatibility; unresolved session differences define a separate research series.
+2. **Replay a clock.** Call the existing JavaScript calculation, not a second Python formula. For each decision feed only bars whose intervals have ended. Form today's D1 solely from intraday bars already closed at that moment; historical full-day high/low/close must not enter that input. Align every DXY/breadth dependency to its own known cutoff. Preserve the existing lookback/warm-up semantics; record insufficient data instead of exploiting the engine's shorter-history fallback. Verify causality by changing/appending future bars and confirming earlier signals are unchanged.
+3. **Fix decision times.** Primary intraday reconstruction:14:00 Warsaw, using H1 data ending by14:00. It approximates the active pre-session read with available resolution. A13:30 read cannot use the entire13:00–14:00 H1 candle; defer it until finer data covers required dependencies. Study a closed-D1 signal separately at the next valid session opening. Never combine intraday and closed-D1 rows as the same experiment. For saved cards, use publication/input availability, not an earlier nominal as-of, as the earliest usable time; select one predeclared observation per instrument/day/time rule.
+4. **Evaluate direction before a trading strategy.** Primary horizon:1 trading session;3 and5 are secondary, not candidates for picking the nicest result. Score signed movement, hit rate with tie counts, mean/median ATR-normalised movement and favourable/adverse excursion after the signal. Freeze ATR at decision time. The economic proxy uses the first H1 opening strictly after the decision (15:00 for a14:00 read), then the corresponding opening1/3/5 trading sessions later; show this conservative delay explicitly. Weekend/holiday/gap handling must be data-backed. Exclude missing entry/exit intervals. These are separate labelled observations with overlapping outcomes, not a compounded account equity curve.
+5. **Add execution costs without inventing them.** Store spread, slippage and overnight-cost assumptions by instrument; display gross and net results plus break-even cost. Where historical bid/ask or swap is absent, show cost sensitivity and name assumptions. No “net profit” assertion from OHLC alone. Stop/target variants come later; if both barriers occur in one available bar, use finer data or an explicit pessimistic/ambiguous outcome. Do not optimise exits to rescue an unhelpful signal. A later portfolio/trade-engine study must enforce overlap/exposure and the owner's separate book rules.
+6. **Check stability and uncertainty.** Use chronological development/validation blocks; purge observations whose forward outcome crosses a boundary. Preserve a final time block before tuning; historical caches already used by other studies are not pristine untouched evidence. Publish year/instrument/side results and paired differences to baselines. Confidence intervals should resample contiguous time blocks jointly across instruments to respect serial dependence/shared USD exposure. Record every attempted variant; no threshold search on the final block. Forward saved observations remain the clean future test. This follows [time-ordered validation](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) and [look-ahead/overfitting controls](https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/research-guide).
+7. **Deliver one small report.** Start with a local command using the existing Node/Python tooling, emitting `manifest.json`, `observations.csv` and a compact summary. Rows: instrument/mode/method; columns: eligible count, signal coverage, direction hit rate, net ATR movement versus baseline, adverse excursion and uncertainty. Include skipped-data counts and links to the exact input/decision/outcome for any row. A small Daily “Bias check” link can follow once results are useful. No broad optimiser, new trading dashboard, ML, provider subscription or database rewrite is needed.
+
+### Acceptance and decision
+
+The first useful delivery is a gold pilot plus independent two-candle tests on the seven available FX pairs. Reconstructed FX general Bias is explicitly partial until USD/PLN is available; full historical calendar/risk inputs remain unscored. A correct engine must reproduce saved inputs, pass future-data invariance and exclude invalid/incomplete windows. The report must show all declared experiments, counterexamples, costs and limited coverage.
+
+Keep an input in Daily only if it adds stable, economically useful information relative to simple baselines and its ablation, with uncertainty stated. If evidence is insufficient, label it unvalidated. If two-candle adds no value, simplify its weight/display rather than add indicators. Predictive direction alone does not establish useful discretionary entry/exit rules; validation of the user's actual setups is a separate later test. Current trading rules and live Bias weights are unchanged.
+
+**Completed this task:** read-only rule/data/calendar audit, local H1 geometry/overlap checks and saved-output parity. No backtest outcomes, tester/UI implementation, app build, live acquisition, database/Position/rule edit or new scheduler. Audit artifacts and every changed document are listed in the migration ledger under “Daily Bias validation plan — 2026-10-15”.
+
+
+## Daily Bias tester — first delivery, 2026-10-15
+
+**Implemented:** offline `npm run bias:backtest`, frozen `data/bias-study-v1.json`, read-only source adapters, the actual Daily calculation and an opt-in research-only two-candle ablation. Default Daily outputs/weights stay identical. The command never collects providers, migrates schemas or writes working DB data. Each new run has an exclusive output directory, source/implementation SHA256, declared costs/clock/splits, skipped-data counts, CSV observations, signals, JSON summaries, an optional full-input explanation, Markdown and HTML reports. Runs stay local under ignored `reports/bias/`; no new dependencies or installed worker.
+
+**Two separate studies:** H1 reconstructs Warsaw-day candles at14:02 with an assumed2-minute close-publication delay, enters at15:00 and exits at the same hour1/3/5 weekday sessions later. Gold's price Bias uses available synthetic-DXY dependencies; seven FX pairs test two-candle/simple baselines only because long-run USD/PLN is absent. Original native D1 caches separately test closed two-candle on gold/GBPUSD/AUDUSD, entering the next retained weekday bar's open and exiting its1st/3rd/5th close. Full native-D1 general Bias is withheld. These modes have separate output arrays/CSVs; outcomes are not pooled.
+
+**Source finding:** official Twelve Data documentation says D1 timezone overrides are ignored; the H1 downloaders requested Warsaw. The cached D1 and Warsaw H1 aggregation fail equality checks: gold110/589 matched days, GBP1/630, AUD4/595, at the declared strict OHLC tolerance. Therefore the H1 study is labelled a distinct research series and not a historical reconstruction of actual Daily screens. Reference: [timezone parameter](https://twelvedata.com/docs), [provider latency](https://support.twelvedata.com/en/articles/5203307-data-delays), [bar interval-start semantics](https://raw.githubusercontent.com/twelvedata/twelvedata-java/main/docs/GetTimeSeriesSma200ResponseValuesInner.md). The2-minute delay is typical-provider evidence plus an explicit assumption, not verified historical availability.
+
+**Measured, bounded result:** gold H1 primary1-session set has802 eligible dates. Two-candle takes516 signals, direction hit rate50.2%; price Bias takes455,50.5%. Two-candle's incremental contribution versus the same Bias without it is−0.003616 ATR per eligible date under a0.025 ATR total-cost scenario,95% moving-block interval[−0.025357,+0.016277]. The contribution is positive in2025 and negative in2026; stable added value is not established. Agreement-only is a conditional subgroup, not independent confirmation. Native closed-D1 gold has571 eligible dates/413 two-candle signals,46.2% positive direction; mean gross+0.025437 ATR and approximately zero at the0.025 ATR cost scenario. See the exact report/JSON rather than rounded figures. These are overlapping directional observations, not account returns or validated discretionary setups; true spread/slippage/swap, old calendar/risk and pristine holdout evidence are missing. No Bias weight/label was removed or promoted on this evidence.
+
+**Acceptance:**134 Node/86 Python checks,19 market/10 news process scenarios, lint/types/SQL/DB and isolated production build `research-check-build-C3Mucu` passed. Twelve new research tests cover future-OHLC/validity invariance, partial-bar cutoff, warm-up gaps, missing DXY dependencies, research ablation isolation, native next-open timing, exit-bar exclusion, availability, boundary purge, costs with cash periods, block intervals and report escaping. Saved-current-v5 audit reproduced59 contexts/1,062 cards with0 mismatches in a read-only transaction. Independent Python spot checks verified real-data ATR/two-candle and native next-open arithmetic. Hashes confirm all19 source files and8 implementation inputs match the final run. Browser file-URL policy blocked HTML viewing; no workaround was attempted. HTML has static unit checks, not visual/browser acceptance. The inert Markdown report was opened through Codex's file panel (queued).
+
+Final run: `reports/bias/2026-10-15T09-51-54.294Z-df472157/`. Start with [report.md](../reports/bias/2026-10-15T09-51-54.294Z-df472157/report.md). The earlier H1-only run remains retained. Initial hypotheses, weights, thresholds, horizons and cost scenarios were not tuned after viewing outcomes; later work added the already-planned native closed-D1 mode/text report and removed floating-point cancellation in identical-method deltas.
+
+**Remaining useful work:** verify source-native D1 session boundaries before any exact intraday-Daily performance claim; acquire only missing history needed for complete inputs; collect genuinely new saved observations at a consistent decision clock. Saved Daily currently gets parity/availability checks, not realised intraday outcomes because matching H1 dates are absent. There is no new link/page in Daily yet; the first deliverable is the command plus readable/exportable report. Full details and every changed file are in the migration ledger under “Daily Bias tester — 2026-10-15”.
+
+
+## Signal-quality research priorities — 2026-10-15
+
+**Scope:** recommendations and read-only diagnostics requested by Vlad. No new factor/filter/model has been validated or installed. Improve the take/skip decision on a defined setup and horizon; hit rate alone is not the objective.
+
+### New source-quality finding: action before interpreting affected metrics
+
+The saved NZD/USD H1 row for2026-04-29 at20:00 Warsaw is open0.58395/high1.71632/low0.58165/close0.58251. It satisfies the first tester's OHLC geometry check but produces229.85 ATR adverse excursion on the April29 short outcome. Same-hour AUD/USD high0.71330 and AUD/NZD low1.22016 imply an approximate internal triangular upper bound0.584595 for NZD/USD, far below the recorded high. This is a strong internal inconsistency, not independently source-confirmed proof of a bad print. All three raw rows/file hashes are retained in `/private/tmp/bias-next-research-20261015.json`.
+
+Flag the affected NZD excursions and subsequent ATR-normalised windows as requiring source verification. A positive finite OHLC bar can still be unusable. Next data work: flag implausible intrabar spikes/gaps, compare with original M5 where available, verify cross-rate consistency and source session definitions, and document a reference-source resolution. Retain originals and an explicit quarantine/review decision; do not silently winsorise market crashes or delete outliers to improve performance. This NZD bar does not directly establish an error in the separate gold result. The first report remains an immutable initial study with this follow-up limitation; no outcomes were recomputed in this task.
+
+### Research queue
+
+| Priority | Study with current data | Pass question |
+|---|---|---|
+| P0 | Source sessions, spike/gap flags, cross-rate/M5 checks | Are signals and outcome paths based on credible, causally available prices? |
+| P1 | Bias as a filter on the same mechanical setup stream: all / aligned / opposed / neutral | Does it improve cost-adjusted expectancy per opportunity and adverse risk without discarding too much useful activity? |
+| P1 | Trend regime: ER10 and ATR state, evaluated separately before interactions | Does the same directional signal behave differently in persistent/noisy markets and different volatility states? |
+| P1 | Entry location: signed MA20 distance in ATR and distance to prior closed-day levels | Is directional information lost by entering after an extended move? |
+| P2 | Strength of two-candle body crossing, normalised by prior closed ATR | Does crossing magnitude add information beyond the current binary label and generic momentum? |
+| P2 | Decision/execution timing and path: declared14:02/17:02 reads, simple H1 confirmation/retest and M5 first-passage checks | Is a useful move accessible before adverse excursion/costs, with no future-bar or optimistic fill assumption? |
+| P2 | Long/Short asymmetry and DXY ablation | Is performance incremental to instrument drift/common USD exposure and stable over time? |
+| Later | Small regularised expected-return/probability model from validated causal features | Does it beat simple baselines with calibrated held-out predictions and economically useful selectivity? |
+
+Existing `trades_blocks2.json` contains four mechanical variants with252/444/706/209 rows. Its fields include fill_t/exit_t/R but not an explicit setup-creation/order-decision timestamp. The filter study must recover that decision time from the engine before using Bias; a later fill time cannot stand in for information available at order submission. Preserve the original entry/exit/risk assumptions or rerun both filtered and unfiltered paths under the same corrected data/execution model. Reconstruct outcomes rather than treating previous stored R as audited broker performance. Mechanical research does not override active personal instrument/book restrictions.
+
+M5 caches actually inspected: gold348,347 rows from2022-01-03 to2026-07-26; EUR/USD352,376 from2022-01-02 to2026-07-26. This enables finer path/13:30 studies on those instruments after session/gap/availability checks, not a full-universe13:30 general Bias. Possible research labels include whether a declared favourable ATR barrier is reached before an adverse barrier within a fixed horizon; these are research labels, not new live stop/target rules.
+
+Read-only gold H1 diagnostics: two-candle Long mean gross+0.0669 ATR and Short−0.0274 over the full sample; in2025 these are+0.1710/−0.1254, while2026 reverses to−0.0221/+0.0209. These are selected historical subgroups, not a validated long-only filter. Native-D1 gold has46.2% positive direction but positive mean gross movement; win frequency alone cannot measure usefulness. Measure payoff magnitude/tails and costs, with matched always-Long/Short and MA20 baselines. Never count MA20, momentum and two-candle as independent confirmations; they share prices. Distinguish signal selectivity, execution and position sizing so risk management is not misreported as predictive improvement.
+
+### First bounded batch and adoption rule
+
+After the data gate, preregister three experiments: setup-alignment filter, ER10 regime conditioning, MA20/ATR location conditioning. Start with gold, then replicate on EUR/USD before expanding. Study each alone, on the same timestamp/horizon/costs. Any bins/thresholds are fixed in advance or estimated only on the earlier training block. Record every attempted variant; limit interactions and parameter search. Existing2026 results have already been inspected and cannot become a new untouched holdout. Use purged chronological comparisons, calendar-block uncertainty/shared USD clustering, then genuinely new saved observations. Compare expectancy per trade and per eligible opportunity, drawdown/exposure under a defined portfolio model, activity retained and opportunity cost. A reduction in trades or a higher hit rate alone is insufficient.
+
+The multiple-search problem is established in [Bailey et al., Probability of Backtest Overfitting](https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf). Calibration means empirical frequencies agree with predicted probabilities; Brier/log loss mix several properties, so inspect reliability as well ([official calibration guide](https://scikit-learn.org/stable/modules/calibration.html)). Monthly/annual momentum evidence does not validate our two-candle intraday/D1 rule ([Moskowitz/Ooi/Pedersen](https://www.aqr.com/Insights/Research/Journal-Article/Time-Series-Momentum)). Deflated Sharpe/PBO belong to a later properly defined return/trial audit, not a Sharpe computed from overlapping forward-ATR rows.
+
+Macro/news/positioning/volume features remain deferred for this historical study: old point-in-time calendar/news vintages, reliable consolidated FX volume, order book/open interest and positioning data are not in the audited set. A trained probability or an extra score must earn its display through calibration/new observations. No new UI filters or confidence percentage was added.
+
+
+## Daily screening and news-risk audit — 2026-10-15
+
+**Initial research checkpoint (before the delivered follow-up below):** research/proposal completed; no production filter or UI change. [Screening study](daily-screening-study.md) records the exact filter, evidence and delivery order. Start with a visible hard news-risk gate, then the existing strategy's fresh H1 setup/auction/location gates; keep Bias as context. The old233-day snapshot archive falls from10.83 to7.82 to0.89pairs/day after auction and B/B+ vetoes. This measures historical review load, not improved trading returns. Current D1 Daily does not carry those live H1 inputs.
+
+Actual savedOctober14 Daily contexts already contained USD CPI at14:30 Warsaw. The approximately43hour-old calendar was excluded from technical scoring; warnings were inside collapsed cards, with no holding-horizon veto. Stale evidence must not erase known risk or mean clearance. Owner subsequently confirmed **1–3 days**. Proposed screening default: next three days; a specific idea checks releases through its planned exit. This preference is recorded, not yet implemented.
+
+Exploratory gold802-date fixed-clock study: trend-only ER10≥0.45 reduces2-candle activity516→195 and mean net ATR+0.0028→−0.0506 at assumed0.025ATR costs. MA20/alignment/agreement/location screens show no established incremental gain; all paired intervals include zero. This does not refute the strategy's resting-limit location rule or establish a macro-regime effect. Full controls, causal timing/live-feed gaps, unresolved GBP review and new-forward acceptance are in the study. Independent1,604-row arithmetic/parity/source-hash verification passed. No production code/data/Position/rule change, live collection, test/build or scheduler.
+
+
+## Daily scheduled-news/data gate — delivered 2026-10-15
+
+**Implemented first two steps:** collapsed Daily cards show Skip/red release, Check data or No red news; nearest relevant release/time and D1 snapshot age are visible. The technical Ready label is now Catalyst + volatility; engine states/weights stay unchanged. ENG/RU, themes and responsive layout are preserved. No red news describes this screen only, not a valid setup or permission to enter.
+
+`daily-news-data-v2`, context-v7: scan all known High releases on either exposed currency before display caps; default up to72hours, ending by Friday21:00 Warsaw under active System3.0. Explicit planned exit is supported by the pure selector, not a new Position editor field. Weekend holds are vetoed. Stale/missing/truncated/uncovered calendar windows cannot clear a pair; known future risks remain visible. Coverage uses as-of complete FF export membership per provider week; it does not certify complete world-news coverage or precise release timing. PLN remains unsupported by FF. Headlines do not supply automatic vetoes/direction.
+
+The decision snapshot must be at most1hour old, have sufficient closed history/expected D1 and a current-day observation; DXY checks constituents. This is an operational screening policy, not tested alpha or verified live-quote latency. The existing18hour D1-cache freshness contract is unchanged. Client checks older than90seconds degrade to Check data if polling fails; known future risks remain. Current source-day/session labels remain provisional.
+
+Refresh requests60 TD D1 rows instead of30, with the same symbol batches. Actual prices-only run succeeded17/17; FX/gold now have42closed weekday bars, crypto59, Yahoo65–66. FF refresh also succeeded, including selected released results. Read-only replay ofOctober14 at13:30 Warsaw now marks gold Skip for the already-known14:30 CPI despite the stale calendar. Old saved contexts are unchanged.
+
+**Acceptance:**147 Node/87 Python checks;19 market/10 news process cases; calendar/owner/Positions/macro/news DB acceptance; lint/types and final isolated production build `research-check-build-NhMukF` passed. Final weekend/pinning changes received targeted DB/Node checks and a new build. Working API3000 returns context-v7 and the expected gate. ENG/RU/light/dark at390/1280px passed without horizontal overflow. Seventy-table backup restored identically with valid constraints;54unrelated tables and all original context rows are unchanged. Prototype v6 contexts created during preview remain immutable; final v7 avoids relabelling that earlier policy.
+
+**Next:** connect fresh H1 auction/qualified-zone/sweep inputs, audit bar-end/arrival/first-touch/expiry, then add one Review/All shortlist and measure alert lead time/opportunity cost. Personal universe/GBP review, M15 setup/risk checks and holding-plan UI are not claimed delivered. No H1 feed/scanner, new predictive rule, macro-regime model, scheduler, dependency, Position edit, content publication, commit or deployment.
+
+
+### Price-location screener direction — 2026-10-15
+
+Confirmed: find instruments near meaningful D1 swing highs/lows and W1/D1/H4 FVG, with majors and selected minors. Preserve simple proximity states and separate news warnings. Match Vlad's reference chart: OANDA EUR/USD, D1 close17:00 New York (`America/New_York`); never assume a fixed UTC/Warsaw close. Owner's comparison candle: O1.12,H1.12113,L1.1113,C1.11565; verify exact date/session before comparing. A single OHLC candle is a price-source check, not sufficient evidence of a swing. Definition of meaningful swing, precise coverage and minor list remain to be agreed.
+
+Implemented now: removed the standalone H1 gold/EUR/USD section, its button and unused component/styles. Existing cards, calendar and refresh remain. Prior research backend/evidence remains retained; no screener or OANDA connector is claimed implemented. Component lint, TypeScript and working-browser acceptance passed:0H1panels,18market cards, no horizontal overflow. Six touched files/purposes: [ledger](fx-tracker-migration.md#price-location-direction-and-h1-panel-removal--2026-10-15).
+
+
+## H4-and-higher price-location screener plan — 2026-10-15
+
+**Confirmed scope:** planning only. Approximate agreement with OANDA is acceptable; exact pip parity is not a prerequisite. Retain source/session metadata and reject gaps/bad prices. OANDA17:00America/New_York remains a visual reference, not a claim that the current feed uses identical session boundaries. No H1/M15/M5 inputs for this new screener.
+
+**Exact D1 swing rule:** the middle CLOSED daily candle is a swing high when its high is strictly above both adjacent days' highs; swing low mirrors this with strictly lower lows. Equal extremes do not pass. The swing becomes known only when the following D1 candle closes. Store level time and confirmation time separately. No extra BOS/displacement/ATR significance gate is implied. Screening detects returns to these established levels.
+
+**Proposed first universe,14instruments:** majors EUR/USD,GBP/USD,USD/JPY,USD/CHF,USD/CAD,AUD/USD,NZD/USD; new minors EUR/JPY,EUR/CHF,EUR/CAD,EUR/NZD,AUD/NZD,AUD/JPY; retain XAU/USD. This is data coverage, not automatic trading permission or a change to the owner's instrument rules. Existing other markets remain available. Exact minor list is a proposal.
+
+**Source/history:** reuse Twelve Data and the existing shared throttle/credentials. Probe account access for each proposed symbol before committing coverage. Native H4 for3years from2023-10-15 to2026-10-15; native D1 for5years from2021-10-15. Derive W1 from complete provider-aligned D1 weeks. API supports4h/1day/1week and a5000row cap; check actual returned start/end, page older ranges when needed, never infer completeness from requested size. No new OANDA integration or paid provider is approved. Sources: https://twelvedata.com/docs ; https://support.twelvedata.com/en/articles/5214728-getting-historical-data .
+
+**Detection:** D1 swings above; bullish3bar FVG when H(first)<L(third), zone[H(first),L(third)], bearish mirror L(first)>H(third), zone[H(third),L(first)]. Use closed H4/D1/W1 bars only. Formation/confirmation and later touch/fill evidence are separate. Preserve partial fills; record full fill/history. H4 cannot resolve intrabar event order. No order blocks or lower-timeframe confirmation layer.
+
+**Storage:** reuse shared instrument identities and PostgreSQL source archives; retain timeframe/session, bar start/end, acquisition/availability, gaps and append-only revisions. Add typed H4 storage/selection without altering the current D1 readers. Derived levels/zones carry source revision IDs, boundaries, confirmation clock and lifecycle state. No per-pair files or independent calendars.
+
+**Refresh:** initial backfill once; incremental closed-H4 updates after each H4 close, D1 after daily close, W1 after weekly close. A manual Refresh can check the forming H4 close for current proximity; a forming candle cannot confirm a new zone/swing. Show actual acquisition time; do not call an old H4 close a live quote. Automation is a later explicitly installed step, not running now. Share API budgets and last-good retention.
+
+**UI:** keep the existing market overview. One compact price-location list: instrument, nearest D1 swing/FVG timeframe, level/bounds, distance, inside/near/far, touch/fill status and separate important-news warning. Sort by proximity, normalized with H4ATR for cross-pair comparison; freeze a simple Near cutoff before evaluating examples. No invented signal probability, grade or entry command.
+
+**Delivery order:**1 validate EUR/USD and one new minor, actual history coverage/session metadata;2 backfill14instruments;3 causal D1 swing detector;4 H4/D1/W1 FVG and lifecycle;5 proximity list/current-price refresh and existing news context;6 compare chart examples and verify no future-bar use, stale-source fallback, gaps/DST and lookahead-free confirmations. First verify usable screening, not trade expectancy. No implementation/data collection/build was performed for this planning task.
+
+
+## H4-and-higher price-location screener — delivered 2026-10-15
+
+**Delivered:** Daily opens Screening: near/inside candidates, one All pairs disclosure and one rules/coverage disclosure. All markets retains the18 previous cards. Scope: XAU/USD; EUR/USD, GBP/USD, USD/JPY, USD/CHF, USD/CAD, AUD/USD, NZD/USD; EUR/JPY, EUR/CHF, EUR/CAD, EUR/NZD, AUD/NZD, AUD/JPY. No input belowH4 is used by this screen.
+
+D1 highs/lows use the owner's strict3bar pivot: known after the following D1 closes. Closed3bar wick gaps form H4/D1/W1 FVG; W1 requires all five weekdays. Later H4 ranges retire taken swings/fully filled gaps and retain partial mitigation. Formation never uses a forming candle; an observed formingH4 may update mitigation. No intrabar event order is claimed. Near means≤0.25ATR14H4, frozen before inspection; this is an initial review-distance setting, not an optimized edge. Price is a saved nativeH4 close with check time, not a streaming quote. Rows older than4h15m are withheld from the shortlist.
+
+**Data:** existing Twelve Data key and shared8credits/minute throttle; additive migration049 and context-v9. Real bootstrap28/28series succeeded: nativeH4 from2023-10-15, nativeD1 from2021-10-18, roughly4,757–4,784H4 and1,292–1,304D1 observations per instrument after the common weekend policy. W1 is derived. Native UTC provider sessions are retained; historical H4 phase can start13:00 and is not forced to00/04/08. Exact OANDA17:00NY parity is not promised. Invalid OHLC rows are quarantined and visibly reduce coverage; sources/prices are never repaired. Original source revisions, session identity, observed times and typed H4/D1 bars remain auditable.
+
+**Refresh:** Screening Refresh Data queues the existing singleton worker with scope=poi. H4 fetches a7day overlap after bootstrap; D1 skips a same-UTC-day repeat. While local Daily is visible/open, a guarded refresh runs after the nativeH4 close+2minutes. Working auto refresh succeeded28/28 series checks (including same-day D1 skips) and updated the shortlist5/14 at18:05Warsaw. There is no installed scheduler or update guarantee when the page is closed. All markets retains price→due-country refresh. Calendar/news collection remains separate. News is a saved next72h High-release warning, not permission to trade or exhaustive geopolitical coverage.
+
+**Integration:** new minor instrument routes work without invented legacy Bias. Evidence/API/Positions pin the original optional price-location row; old captures remain unchanged. Context fingerprint excludes the rolling screen clock, includes decisions/source identity. Real14instrument calculation fell22.7s→0.82s using numerical timestamps/binary search, with unchanged rules.
+
+**Verification:** full gate170Node/96Python plus PostgreSQL/owner/Positions/calendar/macro/news and19market/10news process checks passed. Final171Node tests, lint, TypeScript and exact separate production build passed. Independent Python verified70displayed points across14instruments against85,387as-of source rows: formation/confirmation, mitigation, untaken levels, ATR/distances. Browser checked ENG/RU,390px/1280px without overflow,18old cards,14pair disclosure, newEUR/JPY pinned route and actual auto refresh. Backup restore matched70public tables/constraints;62unrelated table digests and every pre-backup context row are unchanged. Real Positions/post/news/calendar were not edited.
+
+**Limits / next:** not a tested entry strategy or alpha claim. Missing source history, bad-row quarantine, native-session differences and uncertain calendar completeness stay visible. Validate actual chart usefulness on fresh days; record accepted/rejected POIs before considering more pairs or optimized thresholds. No H1 promotion, new dependency/account/paid service, unattended scheduler, commit/push or deployment.
+
+All source/test/document paths and retained proofs: [migration ledger](fx-tracker-migration.md#h4-and-higher-price-location-screener--delivered-2026-10-15).
+
+
+## Unified Daily filter and untouched FVG — delivered 2026-10-15
+
+**Owner rules / UI:** Screening is a state filter beside All markets, Elevated uncertainty and Catalyst + volatility. No separate Daily screening panel or alternate pair list remains. One stable list contains the existing18 markets plus six minors; filtering reuses the same card objects/order and expansion/search state. Candidates receive a small H4/D1/W1 FVG or D1 swing tag in the common list. The filter remains visible at zero. H4+ source coverage remains14 instruments; the other10 retain D1 cards and have no invented POI. Minors use the same card shell, actual H4 quote/time, news checks and context/Positions links; unavailable legacy Bias is omitted.
+
+**FVG:** price-location-v2 removes a zone at its first observed touch, including exact boundary contact and a forming H4 touch. No partial-fill survivor or first-touch exception. D1 ranges also reject touches before the three-year H4 history starts. Formation still requires three closed candles; strict confirmed D1 swings are unchanged. Source gaps/quarantine and native-session limits remain visible; absence of a recorded touch is bounded by saved history. Proximity stays≤0.25ATR14H4. The fresh18:23Warsaw snapshot has zero candidates; no threshold was widened to manufacture a result.
+
+**Red news:** daily-news-data-v3 uses a shared explicit title/currency/High-impact policy: consumer CPI/core CPI, PCE/core PCE, US nonfarm payrolls and policy-rate decisions. Speeches, minutes, press conferences, PPI, GDP, retail sales, ADP, ordinary employment/unemployment and regional CPI do not veto. They remain calendar/context facts and can still affect the unchanged legacy volatility classifier. Both FX currencies count; the existing up-to72h window, Friday21:00Warsaw boundary and incomplete/stale-data warnings remain. POI/news display uses the same admission policy. Rule matching is conservative; new provider titles need an explicit reviewed alias.
+
+**Refresh / evidence:** the single Refresh Data button uses scope=all under the existing singleton:17 legacy source series →28 H4/D1 checks →due country checks. Same-day D1 skips and shared8credits/min throttle remain. Native-H4 automatic refresh still uses poi-only and works while local Daily is open/visible. Context-v10 retains original optional POI/news policy; older contexts and Positions are not recomputed. Detector version and immutable source-series selection policy are separate. Historical v1 pages retain their old rule explanation.
+
+**Acceptance:**179 Node/99 Python, PostgreSQL/owner/Positions/calendar/macro/news,21 market-process/10 news-process cases and isolated production build passed. Final interface/history-label changes passed lint/types and a separate production build. Independent Python verified70 displayed points from85,401 saved source rows across14 instruments, including no post-confirmation touch in H4 or closed D1. Working ENG/RU,24 cards,zero-candidate filter,minor expansion and390px no-overflow checks passed. Actual UI refresh `ec74c09e-41f1-468a-a92f-80ae3920af2d` succeeded202/202 at18:22:54Warsaw:45 price/POI slots and157 due-country skips,0 failures. Backup restore matched71 public tables;64 unrelated table digests and all pre-backup contexts are unchanged. No Position/post/news/calendar edit, source rewrite, new dependency/credential/provider, installed scheduler, commit/push or deployment.
+
+All33 source/test/document file purposes and retained proofs: [migration ledger](fx-tracker-migration.md#unified-daily-filter-and-untouched-fvg--delivered-2026-10-15).
+
+
+## Daily copy cleanup — 2026-10-15
+
+Removed the owner-listed explanatory text: snapshot-age/Refresh prices lines, news-window/Friday/setup boilerplate, global calendar-coverage prompt, persistent success notice, Markets heading, news-check timestamp and Methodology. POI summary count/rules prose is also removed from the shared detail component; shared news components omit generic coverage paragraphs. Cards retain concise risk badges, actual release names/times, technical values, POI tags and links. Active refresh progress and actual failures remain brief.
+
+Verification: targeted ESLint/TypeScript passed. Working Daily expanded all24 cards with zero listed English/Russian strings, switched Screening/All, and showed no horizontal overflow at1280px/390px. Browser language/viewport restored. UI-only change; no new tests/full build/provider acquisition were needed. All nine changed file purposes and screenshots: [ledger](fx-tracker-migration.md#daily-copy-cleanup--2026-10-15).

@@ -49,3 +49,6 @@ next-env.d.ts
 
 # Private database backups and verification manifests
 /backups/
+
+# Local reproducible research runs
+/reports/bias/

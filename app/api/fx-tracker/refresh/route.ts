@@ -13,9 +13,9 @@ export async function POST(request: Request) {
   }
   if (!process.env.FX_TRACKER_VAULT_PATH || !process.env.DATABASE_URL) return Response.json({ message: "Refresh worker is not configured." }, { status: 503, headers });
   const scope=new URL(request.url).searchParams.get('scope');
-  if(scope!==null&&scope!=='prices')return Response.json({message:'Invalid refresh scope.'},{status:400,headers});
+  if(scope!==null&&!['prices','h1','poi','all'].includes(scope))return Response.json({message:'Invalid refresh scope.'},{status:400,headers});
   try {
-    const result = await startRefreshJob({pricesOnly:scope==='prices'});
+    const result = await startRefreshJob({pricesOnly:scope==='prices',h1Only:scope==='h1',poiOnly:scope==='poi',allData:scope==='all'});
     return Response.json(result, { status: result.job?.status === "failed" ? 503 : 202, headers });
   } catch { return Response.json({ message: "Refresh could not be queued." }, { status: 503, headers }); }
 }

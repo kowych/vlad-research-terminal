@@ -1,0 +1,69 @@
+{
+  "version": "h1-block-watch-v1",
+  "frozenOn": "2026-10-15",
+  "status": "exploratory: historical outcomes previously inspected; no pristine holdout",
+  "instruments": [
+    "XAU/USD",
+    "EUR/USD"
+  ],
+  "parameters": {
+    "fractalWidth": 2,
+    "bosLookback": 48,
+    "blockLookback": 10,
+    "sweepLookback": 24,
+    "atr": 14,
+    "displacementAtr": 1,
+    "stopBuffer": 0.1,
+    "lifeHours": 48,
+    "minimumRiskSpreads": 10,
+    "maxDailyFraction": 0.6666666666666666
+  },
+  "decisions": "H1 end + 2 minutes assumed availability. Use next full M5 bar (end+5m); quarantine the overlapping 0-5m interval if limit/stop touched. Actual historical arrivals unverified.",
+  "primary": "Gold; EUR/USD replication. H1 closed-bar structural watch, not full discretionary system.",
+  "baseline": "All causal BOS/displacement blocks; same immutable opportunities, entry, structural stop, impulse target, 72h maximum hold capped Friday21Warsaw, no break-even. No portfolio reinvestment.",
+  "arms": [
+    "baseline",
+    "sweep-before-block",
+    "sweep+cost",
+    "sweep+cost+ma20",
+    "technical-watch",
+    "technical-watch+bias",
+    "technical-watch+two-candle"
+  ],
+  "execution": "M5 only, first touch, conservative SL before TP, no TP credited in fill bar unless already proven before fill (cancel target-first). Gap-through stop cancels entry; stop gap slips to open. Round-trip static spread + declared slippage; no swaps/commissions available. This is a gross financing-excluded sensitivity study, not broker P/L.",
+  "spread": {
+    "XAU/USD": 0.35,
+    "EUR/USD": 9e-05
+  },
+  "slippageSpreadMultiples": [
+    0,
+    1,
+    2
+  ],
+  "quality": "Keep raw untouched. Conflicting timestamps fail; invalid/nonpositive OHLC, DST ambiguity, >25x prior48 median H1 range quarantine35calendar days; >3h weekday gaps quarantine the next60H1 observations (maximum H1 structure/auction lookback). Reconstructed D1 MA uses the latest20 complete observed weekday sessions; missing sessions are not native-D1 parity. H1/M5 hour extrema/close mismatch >max(2spreads,0.5% H1 ATR) withholds outcomes. Missing M5 active-session intervals withhold outcomes. No replacement data.",
+  "periods": {
+    "developmentEnd": "2024-12-31",
+    "validationEnd": "2025-12-31",
+    "later": "2026 already seen"
+  },
+  "purge": "Remove observations whose decision, fill or exit cross period boundary; purge all arms identically.",
+  "bootstrap": {
+    "blockSessions": 20,
+    "repetitions": 1000,
+    "seed": 38151
+  },
+  "comparison": "Joint chronological date blocks, sum R per opportunity date; rejected opportunities zero. Same opportunity stream; also separate non-overlap replay per arm. No ranking/threshold tuning from results.",
+  "latency": "First touch prior/overlapping first tradable M5 boundary is missed, not fill. Report lead time, before-touch fraction, candidates at13:30Warsaw and per-day zero counts.",
+  "withheld": [
+    "historical calendar/news veto unavailable",
+    "historical native-D1 session parity unverified",
+    "full grade and macro vintage unavailable",
+    "M15 reaction, owner exposure, actual quotes, spread and financing unavailable"
+  ],
+  "executionWindows": "Common to every arm: Warsaw14:00-15:55 and17:00-21:00; Monday/Wednesday evening only. First touch outside windows consumes the zone. Monday A++ and per-day personal limits remain unavailable; independent R diagnostics are not permission.",
+  "revisionNotes": [
+    "Initial frozen audit over-quarantined every gap for35days. This source-coverage defect was corrected after inspecting the first exploratory run. Both runs are retained; no return threshold was selected.",
+    "Rule audit restricts continuation watch to aligned TREND/BREAKOUT; ROTATION requires a POC target and COIL a separate confirmation sequence. Baseline and execution stay unchanged. These post-initial-run compliance repairs remain exploratory."
+  ],
+  "technicalWatch": "Sweep strictly before block; risk>=10 model spreads; aligned D1 MA20; planned entry fraction<=2/3 observed daily range; auction TREND or BREAKOUT aligned. Rotation/coil need a different entry/target and are not this continuation setup."
+}

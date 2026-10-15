@@ -27,6 +27,17 @@ await fs.mkdir(path.join(app,'ingestion'),{recursive:true});
 for(const name of ['fx_tracker_refresh.py','ff_calendar_import.py','ff_calendar_results.py']) await fs.copyFile(path.join(root,'ingestion',name),path.join(app,'ingestion',name));
 for(const name of ['macro_refresh.py','fred_us.py','world_bank_core.py','eurostat_country_metrics.py','ecb_euro_area.py','bank_of_england_uk.py','boj_japan.py','rba_macro.py','publish_context.py'])await fs.copyFile(path.join(root,'ingestion',name),path.join(app,'ingestion',name));
 await fs.copyFile(path.join(root,'ingestion/macro_adapters.py'),path.join(app,'ingestion/macro_adapters_real.py'));
+// The combined coordinator is tested with an explicit offline POI fixture.
+await fs.writeFile(path.join(app,'ingestion/price_location.py'),`from pathlib import Path
+import json
+BASE=Path(${JSON.stringify(source)})
+def refresh(conn,mc,heartbeat,**kwargs):
+ mode=json.loads((BASE/'control.json').read_text())['mode']
+ with (BASE/'poi-calls.txt').open('a') as f:f.write('check\\n')
+ failed=['EUR/JPY H4'] if mode=='poi-failure' else []
+ heartbeat('Checking H4',28,failed,28)
+ return {'completed':28,'total':28,'failed':failed,'success':27 if failed else 28}
+`);
 for(const entry of ['node_modules','.venv','public'])await fs.symlink(path.join(root,entry),path.join(app,entry));
 await base.query(`create schema ${schema}`);
 for(const table of ['fx_tracker_cache','fx_tracker_refresh_jobs','calendar_source_snapshots','calendar_occurrences','calendar_event_revisions','calendar_snapshot_members','calendar_refresh_state','calendar_result_source_snapshots','calendar_event_results','calendar_result_event_links','countries','sources','indicators','source_series','observations','macro_dataset_refresh_state','macro_series_refresh_state','macro_refresh_runs'])await base.query(`create table ${schema}.${table} (like public.${table} including all)`);
@@ -35,6 +46,7 @@ const dbUrl=new URL(process.env.DATABASE_URL);dbUrl.searchParams.set('options',`
 dbUrl.search=dbUrl.search.replaceAll('+','%20');
 const db=new Pool({connectionString:dbUrl.href});
 await db.query(await fs.readFile(path.join(root,'database/migrations/037_instrument_context.sql'),'utf8'));
+await db.query(await fs.readFile(path.join(root,'database/migrations/049_price_location.sql'),'utf8'));
 await db.query(await fs.readFile(path.join(root,'database/migrations/040_macro_context_versions.sql'),'utf8'));
 await db.query(await fs.readFile(path.join(root,'database/migrations/041_news_context_versions.sql'),'utf8'));
 await db.query("insert into calendar_refresh_state(source_slug) values('forex-factory')");
@@ -123,6 +135,8 @@ try{
  const macroRuns=(await db.query('select count(*)::int n from macro_refresh_runs')).rows[0].n;
  countryJob=await post('?scope=prices');assert.equal((await done(countryJob.id)).status,'succeeded');assert.equal((await db.query('select count(*)::int n from macro_refresh_runs')).rows[0].n,macroRuns);check('automatic price-gap scope does not collect country data');
  assert.equal((await fetch(url+'/api/fx-tracker/refresh?scope=unknown',{method:'POST',headers:{origin:url}})).status,400);check('invalid scope is rejected before creating a job');await mode('success');
+ const combined=await post('?scope=all');const allResult=await done(combined.id);assert.equal(allResult.status,'succeeded');assert.equal(allResult.total,46);assert.equal(allResult.completed,46);assert.match(allResult.phase,/Screening updated/);assert.equal((await fs.readFile(path.join(source,'poi-calls.txt'),'utf8')).trim(),'check');check('combined refresh checks legacy prices, screening and due countries under one worker');
+ await mode('poi-failure');const poiFailure=await post('?scope=all');const partialPoi=await done(poiFailure.id);assert.equal(partialPoi.status,'partial');assert(partialPoi.failedInstruments.includes('EUR/JPY H4'));assert.match(partialPoi.phase,/Country series:/);check('screening failure preserves prices and country checks in the combined job');await mode('success');
  const good=await read();const eur=good.markets.find(m=>m.instrument==='EUR/USD');assert.equal(eur.bars[0].close,2);
  await fs.writeFile(path.join(source,'levels_data.json'),'{invalid fixture');const report=importSource();assert.match(report,/3 unavailable\/invalid/);snap=await read();assert.equal(snap.markets.find(m=>m.instrument==='EUR/USD').bars[0].close,2);check('corrupt source does not erase last-good PostgreSQL cache');
  await mode('partial');let j=await post();assert.equal((await done(j.id)).status,'partial');snap=await read();assert.deepEqual(snap.markets.find(m=>m.instrument==='EUR/USD').bars,eur.bars);assert.equal(snap.markets.find(m=>m.instrument==='GBP/USD').bars[0].close,3);check('partial provider failure keeps failed instrument and updates successful ones');

@@ -11,7 +11,7 @@ export function moduleUrl(file){
   if(spec==='pg'){const wrapper=`import pg from ${JSON.stringify(pathToFileURL(require.resolve('pg')).href)};export const Pool=pg.Pool;`;return `from ${q}data:text/javascript;base64,${Buffer.from(wrapper).toString('base64')}${q}`;}
   if(!spec.startsWith('.')&&!spec.startsWith('@/'))return `from ${q}${pathToFileURL(require.resolve(spec)).href}${q}`;
   let target=spec.startsWith('@/')?new URL(spec.slice(2),root):new URL(spec,file);
-  if(!/\.(ts|js|json)$/.test(target.pathname))target=new URL(target.href+(target.pathname.endsWith('/calculations')?'.js':'.ts'));
+  if(!/\.(ts|js|mjs|json)$/.test(target.pathname))target=new URL(target.href+(target.pathname.endsWith('/calculations')?'.js':'.ts'));
   return `from ${q}${moduleUrl(target)}${q}`;
  });
  const output=`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;compiled.set(file.href,output);return output;

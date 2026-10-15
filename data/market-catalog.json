@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "market-catalog-v1",
+  "catalogVersion": "market-catalog-v2",
   "providers": [
     {
       "id": "twelve-data",
@@ -36,6 +36,13 @@
       "timezone": "Europe/Warsaw",
       "weekends": "continuous",
       "calendarStatus": "provisional-no-holidays"
+    },
+    {
+      "id": "twelve-data-utc-provider-v1",
+      "dateMeaning": "Provider UTC-labelled intervals; D1 assumed UTC date bounds. OANDA session parity not asserted.",
+      "timezone": "UTC",
+      "weekends": "provider-weekday-D1",
+      "calendarStatus": "provider-calendar-provisional"
     }
   ],
   "instruments": [
@@ -724,6 +731,162 @@
           "channel": "currency"
         }
       ]
+    },
+    {
+      "id": "eur-jpy",
+      "label": "EUR/JPY",
+      "name": "EUR/JPY",
+      "assetClass": "fx",
+      "baseCurrency": "EUR",
+      "quoteCurrency": "JPY",
+      "unit": "JPY",
+      "aliases": [
+        "EUR/JPY"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "EUR",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "JPY",
+          "role": "quote",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "eur-chf",
+      "label": "EUR/CHF",
+      "name": "EUR/CHF",
+      "assetClass": "fx",
+      "baseCurrency": "EUR",
+      "quoteCurrency": "CHF",
+      "unit": "CHF",
+      "aliases": [
+        "EUR/CHF"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "EUR",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "CHF",
+          "role": "quote",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "eur-cad",
+      "label": "EUR/CAD",
+      "name": "EUR/CAD",
+      "assetClass": "fx",
+      "baseCurrency": "EUR",
+      "quoteCurrency": "CAD",
+      "unit": "CAD",
+      "aliases": [
+        "EUR/CAD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "EUR",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "CAD",
+          "role": "quote",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "eur-nzd",
+      "label": "EUR/NZD",
+      "name": "EUR/NZD",
+      "assetClass": "fx",
+      "baseCurrency": "EUR",
+      "quoteCurrency": "NZD",
+      "unit": "NZD",
+      "aliases": [
+        "EUR/NZD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "EUR",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "NZD",
+          "role": "quote",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "aud-nzd",
+      "label": "AUD/NZD",
+      "name": "AUD/NZD",
+      "assetClass": "fx",
+      "baseCurrency": "AUD",
+      "quoteCurrency": "NZD",
+      "unit": "NZD",
+      "aliases": [
+        "AUD/NZD"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "AUD",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "NZD",
+          "role": "quote",
+          "channel": "currency"
+        }
+      ]
+    },
+    {
+      "id": "aud-jpy",
+      "label": "AUD/JPY",
+      "name": "AUD/JPY",
+      "assetClass": "fx",
+      "baseCurrency": "AUD",
+      "quoteCurrency": "JPY",
+      "unit": "JPY",
+      "aliases": [
+        "AUD/JPY"
+      ],
+      "exposures": [
+        {
+          "kind": "currency",
+          "target": "AUD",
+          "role": "base",
+          "channel": "currency"
+        },
+        {
+          "kind": "currency",
+          "target": "JPY",
+          "role": "quote",
+          "channel": "currency"
+        }
+      ]
     }
   ],
   "series": [
@@ -1002,6 +1165,426 @@
         "usd-chf.twelve-data.d1.v1"
       ],
       "formulaVersion": "tracker-dxy-sek-omitted-v1"
+    },
+    {
+      "id": "xau-usd.twelvedata.poi.h4.v1",
+      "instrumentId": "xau-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "XAU/USD",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "xau-usd.twelvedata.poi.d1.v1",
+      "instrumentId": "xau-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "XAU/USD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eur-usd.twelvedata.poi.h4.v1",
+      "instrumentId": "eur-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/USD",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eur-usd.twelvedata.poi.d1.v1",
+      "instrumentId": "eur-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/USD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "gbp-usd.twelvedata.poi.h4.v1",
+      "instrumentId": "gbp-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "GBP/USD",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "gbp-usd.twelvedata.poi.d1.v1",
+      "instrumentId": "gbp-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "GBP/USD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-jpy.twelvedata.poi.h4.v1",
+      "instrumentId": "usd-jpy",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/JPY",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "JPY",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-jpy.twelvedata.poi.d1.v1",
+      "instrumentId": "usd-jpy",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/JPY",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "JPY",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-chf.twelvedata.poi.h4.v1",
+      "instrumentId": "usd-chf",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/CHF",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "CHF",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-chf.twelvedata.poi.d1.v1",
+      "instrumentId": "usd-chf",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/CHF",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "CHF",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-cad.twelvedata.poi.h4.v1",
+      "instrumentId": "usd-cad",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/CAD",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "CAD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-cad.twelvedata.poi.d1.v1",
+      "instrumentId": "usd-cad",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/CAD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "CAD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "aud-usd.twelvedata.poi.h4.v1",
+      "instrumentId": "aud-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "AUD/USD",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "aud-usd.twelvedata.poi.d1.v1",
+      "instrumentId": "aud-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "AUD/USD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "nzd-usd.twelvedata.poi.h4.v1",
+      "instrumentId": "nzd-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "NZD/USD",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "nzd-usd.twelvedata.poi.d1.v1",
+      "instrumentId": "nzd-usd",
+      "providerId": "twelve-data",
+      "providerSymbol": "NZD/USD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "USD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eur-jpy.twelvedata.poi.h4.v1",
+      "instrumentId": "eur-jpy",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/JPY",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "JPY",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eur-jpy.twelvedata.poi.d1.v1",
+      "instrumentId": "eur-jpy",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/JPY",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "JPY",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eur-chf.twelvedata.poi.h4.v1",
+      "instrumentId": "eur-chf",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/CHF",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "CHF",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eur-chf.twelvedata.poi.d1.v1",
+      "instrumentId": "eur-chf",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/CHF",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "CHF",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eur-cad.twelvedata.poi.h4.v1",
+      "instrumentId": "eur-cad",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/CAD",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "CAD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eur-cad.twelvedata.poi.d1.v1",
+      "instrumentId": "eur-cad",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/CAD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "CAD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eur-nzd.twelvedata.poi.h4.v1",
+      "instrumentId": "eur-nzd",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/NZD",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "NZD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "eur-nzd.twelvedata.poi.d1.v1",
+      "instrumentId": "eur-nzd",
+      "providerId": "twelve-data",
+      "providerSymbol": "EUR/NZD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "NZD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "aud-nzd.twelvedata.poi.h4.v1",
+      "instrumentId": "aud-nzd",
+      "providerId": "twelve-data",
+      "providerSymbol": "AUD/NZD",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "NZD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "aud-nzd.twelvedata.poi.d1.v1",
+      "instrumentId": "aud-nzd",
+      "providerId": "twelve-data",
+      "providerSymbol": "AUD/NZD",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "NZD",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "aud-jpy.twelvedata.poi.h4.v1",
+      "instrumentId": "aud-jpy",
+      "providerId": "twelve-data",
+      "providerSymbol": "AUD/JPY",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "JPY",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "aud-jpy.twelvedata.poi.d1.v1",
+      "instrumentId": "aud-jpy",
+      "providerId": "twelve-data",
+      "providerSymbol": "AUD/JPY",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "JPY",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
     }
   ],
   "trackerSeriesIds": [

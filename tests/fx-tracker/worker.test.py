@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import tempfile
+import sys
 import unittest
 from datetime import datetime
 from pathlib import Path
@@ -86,6 +87,52 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(payload["lastSuccessfulCheckAt"], acquired.isoformat())
         self.assertNotIn("sourcePublishedAt", payload)
 
+    def test_daily_request_has_enough_history_without_extra_batches(self):
+        source = fake_source(Path('/fixture'))
+        calls = []
+        original = source.fetch_td
+        def fetch(pairs, interval, size):
+            calls.append((list(pairs), interval, size))
+            return original(pairs, interval, size)
+        source.fetch_td = fetch
+        worker.run(Connection(), 'fixture-job', source, prices_only=True)
+        self.assertTrue(calls)
+        self.assertTrue(all(interval == '1day' and size == 60 for _, interval, size in calls))
+        self.assertEqual(sum(len(pairs) for pairs, _, _ in calls), len(worker.UNIVERSE) - len(worker.YAHOO_SYMBOLS))
+
+    def test_h1_only_uses_two_symbols_and_preserves_d1_country_work(self):
+        from datetime import timedelta
+        source=fake_source(Path('/fixture'))
+        now=datetime(2026,10,15,16,0)
+        rows=[{'dt':(now-timedelta(hours=i)).strftime('%Y-%m-%d %H:%M:%S'),'o':100,'h':101,'l':99,'c':100} for i in range(1000)]
+        calls=[]
+        def fetch(pairs,interval,size):
+            calls.append((pairs,interval,size))
+            return {pair:rows for pair in pairs}
+        source.fetch_td=fetch
+        conn=Connection();worker.run(conn,'job',source,h1_only=True)
+        self.assertEqual(calls,[(['XAU/USD','EUR/USD'],'1h',1000)])
+        self.country_refresh.assert_not_called()
+        writes=[params for sql,params in conn.calls if 'insert into fx_tracker_cache' in sql]
+        self.assertEqual([r[0] for r in writes],['h1:xau-usd','h1:eur-usd'])
+        self.assertEqual(len(writes[0][-1].obj['bars']),sum(1 for row in rows if datetime.strptime(row['dt'],'%Y-%m-%d %H:%M:%S').weekday()<5))
+        self.assertEqual(writes[0][-1].obj['interval'],'1h')
+        final=[p for sql,p in conn.calls if 'set status=%s' in sql][0]
+        self.assertEqual(final[:3],('succeeded','H1 updated',2))
+
+    def test_bad_h1_retains_previous_cache_and_redacts_source_errors(self):
+        source=fake_source(Path('/fixture'),fail=True);conn=Connection()
+        worker.run(conn,'job',source,h1_only=True)
+        self.assertFalse(any('insert into fx_tracker_cache' in sql for sql,_ in conn.calls))
+        final=[p for sql,p in conn.calls if 'set status=%s' in sql][0]
+        self.assertEqual(final[0],'failed');self.assertEqual(len(final[3].obj),2)
+
+    def test_h1_dst_fold_and_invalid_interval_fail_closed(self):
+        row={'dt':'2026-10-25 02:00:00','o':1,'h':2,'l':.5,'c':1}
+        self.assertEqual(worker.hourly_bars([row]),[])
+        row['dt']='2026-10-15 02:30:00'
+        self.assertEqual(worker.hourly_bars([row]),[])
+
     def test_duplicate_worker_cannot_fetch(self):
         conn = Connection(locked=False)
         worker.run(conn, "fixture-job", None)
@@ -122,6 +169,27 @@ class WorkerTests(unittest.TestCase):
         final=[params for sql,params in conn.calls if 'set status=%s' in sql][0]
         self.assertEqual(final[0],'succeeded');self.assertEqual(final[1],'Prices updated')
 
+
+class CombinedRefreshTests(unittest.TestCase):
+    def test_all_data_combines_prices_screening_and_country_offsets(self):
+        conn=Connection()
+        def poi(_conn,_mc,heartbeat):
+            heartbeat('Checking H4',28,[],28)
+            return {'completed':28,'total':28,'failed':[],'success':28}
+        with patch.dict(sys.modules,{'price_location':SimpleNamespace(refresh=poi)}),patch.object(worker,'refresh_countries',return_value={'completed':1}) as countries:
+            worker.run(conn,'job',fake_source(Path('/fixture')),all_data=True)
+        self.assertEqual(countries.call_args.args[2],45)
+        final=[args for sql,args in conn.calls if "finished_at=now()" in sql][-1]
+        self.assertEqual(final[0],'succeeded');self.assertEqual(final[2],46)
+        self.assertTrue(any(args[3]==45 for sql,args in conn.calls if 'total = coalesce' in sql and len(args)>3))
+    def test_poi_failure_retains_prices_and_still_checks_countries(self):
+        conn=Connection()
+        def fail(*args):raise RuntimeError('fixture provider unavailable')
+        with patch.dict(sys.modules,{'price_location':SimpleNamespace(refresh=fail)}),patch.object(worker,'refresh_countries',return_value={'completed':0}) as countries:
+            worker.run(conn,'job',fake_source(Path('/fixture')),all_data=True)
+        countries.assert_called_once()
+        final=[args for sql,args in conn.calls if "finished_at=now()" in sql][-1]
+        self.assertEqual(final[0],'partial');self.assertIn('Screening unavailable',final[1])
 
 if __name__ == "__main__":
     unittest.main()

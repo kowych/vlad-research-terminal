@@ -24,7 +24,9 @@ test('presentation labels are plain and every classifier state is selectable',()
 test('only populated state filters appear, with accurate counts',()=>{
  const filters=availableMarketFilters([{state:'hot'},{state:'hot'},{state:'elev'},{state:'calm'}]);
  assert.deepEqual(filters.map(({value,count})=>({value,count})),[
-  {value:'all',count:4},{value:'hot',count:2},{value:'elev',count:1},{value:'calm',count:1},
+  {value:'all',count:4},{value:'screening',count:0},{value:'hot',count:2},{value:'elev',count:1},{value:'calm',count:1},
  ]);
- assert.deepEqual(availableMarketFilters([]).map(({value,count})=>({value,count})),[{value:'all',count:0}]);
+ assert.deepEqual(availableMarketFilters([]).map(({value,count})=>({value,count})),[{value:'all',count:0},{value:'screening',count:0}]);
 });
+
+test('volatility label cannot imply permission to enter',()=>{assert.equal(stateLabel('ready'),'Catalyst + volatility');assert.doesNotMatch(stateLabel('ready'),/ready/i);});

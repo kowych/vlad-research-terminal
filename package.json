@@ -23,7 +23,10 @@
     "news:watch": "node scripts/news-worker.mjs --watch",
     "news:review": "node scripts/news-review.mjs",
     "news:case-review": "node scripts/news-case-review.mjs",
-    "macro:refresh": "node scripts/macro-worker.mjs"
+    "macro:refresh": "node scripts/macro-worker.mjs",
+    "poi:refresh": "node scripts/poi-refresh.mjs",
+    "h1:backtest": "node scripts/h1-backtest.mjs",
+    "bias:backtest": "node scripts/bias-backtest.mjs"
   },
   "dependencies": {
     "@types/pg": "^8.23.1",

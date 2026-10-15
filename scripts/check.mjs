@@ -31,6 +31,7 @@ try{
  const nodeTests=[];for(const dir of ['fx-tracker','calendar','market','positions'])for(const name of await readdir(path.join(root,'tests',dir)))if(name.endsWith('.test.mjs'))nodeTests.push('tests/'+dir+'/'+name);
  await run('Node contracts/parity',process.execPath,['--test',...nodeTests.sort()]);
  await run('Tracker Python worker',python,['tests/fx-tracker/worker.test.py']);
+ await run('Price-location normalization',python,['-B','tests/market/price-location.test.py']);
  await run('News feed parsing/revision/recovery',python,['-B','tests/market/rss-news.test.py']);
  await run('News editorial quality and reviewed evidence',python,['-B','tests/market/news-quality.test.py']);
  await run('Retained case review contracts',python,['-B','tests/market/news-cases.test.py']);
@@ -46,6 +47,7 @@ try{
   await run('Owner/Positions/context PostgreSQL',process.execPath,['tests/positions/integration.mjs']);
   await run('Macro evidence PostgreSQL',process.execPath,['tests/market/macro-regime.integration.mjs']);
   await run('Country macro / Coverage parity',process.execPath,['tests/market/macro-reader.integration.mjs']);
+  await run('Price-location PostgreSQL',process.execPath,['tests/market/price-location.integration.mjs']);
   await run('Shared news PostgreSQL',process.execPath,['tests/market/news-context.integration.mjs']);
   await run('Country/case timeline PostgreSQL',process.execPath,['tests/market/news-timelines.integration.mjs']);
   await run('World news read-only PostgreSQL',process.execPath,['tests/market/world-news.integration.mjs']);

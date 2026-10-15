@@ -1902,3 +1902,364 @@ Recovery artifacts retained, private0600, in repository `backups/`: before `2026
 Temporary artifacts: `/private/tmp/news-energy-delivery-20261013/` holds the isolated stage, protected-history/source hashes, originals, prepared docs, adoption manifest, guarded scripts, shadow/working import results, idempotency logs, build/check/recovery logs and desktop/mobile UI proofs. The isolated build is `research-check-build-MYpivq`. Node/Python checks use synthetic fixtures separately from the four real reviewed updates; they are not a measured12-event reference or72-hour source benchmark. Generated caches/build/test schemas remain retained. Existing user server3000 and browser preferences are preserved; the owned3029 preview and temporary tabs are closed after acceptance.
 
 No original news/Position/calendar/source-history rewrite, All-news deletion, raw edit, file deletion/move/rename, paid account, new dependency/credential, scheduler, AI generation, trade, content-post publication, commit or deployment. All original40 protected histories match their pre-change digests. Publication `aeffb4d0-01b3-4d59-ba45-b30fe5a9fdee` holds the final reviewed briefs/cases; later reads do not collect providers.
+
+
+## Daily Bias validation plan — 2026-10-15
+
+Prepared an executable design to test Daily Bias/2-candle utility without duplicating production formulas. Read-only audit found70 contexts across7 Warsaw dates,59 current-v5 contexts and short operational price/calendar history. Existing H1 caches cover January2022–July2026 for gold/seven Daily FX pairs; eight overlap checks have no conflicts, but12 old EUR/USD bars violate OHLC bounds. Missing long-run PLN/calendar/risk inputs and unverified session compatibility limit reconstructed full Bias. The plan separates saved/live evidence from retrospective price research, forms partial D1 bars at a fixed clock, compares matched baselines and a two-candle ablation, states costs and uses chronological validation with shared-time uncertainty.
+
+Verification actually run: readonly repeatable-read DB queries; local file geometry/date/overlap checks; current pure engine replay over59 saved v5 inputs matched1,062 verdict/close-bias cards,0 mismatches/missing. This is reproducibility, not forecast accuracy. No app source/UI/rule/schema/data change, full app tests/build, collection, scheduler, trade, commit or deployment.
+
+Every four document touched:
+
+| File | Purpose |
+|---|---|
+| `docs/project-overview.md` | Primary checkpoint, audited facts, proposed experiment, implementation sequence and acceptance limits. |
+| `docs/fx-tracker-migration.md` | This exact task/verification/file accounting. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Facts, interpretation and next actions with the detailed plan link. |
+| Vault `log.md` | Append-only audit/planning record. |
+
+Retained temporary artifacts: `/private/tmp/daily-bias-audit-20261015.mjs`, its `.json` and `.log`; `daily-bias-local-data-20261015.json`, `daily-bias-h1-coverage-20261015.json`, `daily-bias-h1-overlap-20261015.json`, `daily-bias-parity-20261015.mjs` and its `.json`; `/private/tmp/daily-bias-plan-docs-20261015.py`; `/private/tmp/daily-bias-plan-20261015/` contains original/prepared docs and hash guard/manifest. Audits do not expose credentials or inspect private Positions. Readonly transactions were rolled back; no source file was deleted, moved, renamed or edited under raw. Existing tracked Python bytecode change remains unrelated and preserved.
+
+
+## Daily Bias tester — 2026-10-15
+
+**Implemented:** offline `npm run bias:backtest`, frozen `data/bias-study-v1.json`, read-only source adapters, the actual Daily calculation and an opt-in research-only two-candle ablation. Default Daily outputs/weights stay identical. The command never collects providers, migrates schemas or writes working DB data. Each new run has an exclusive output directory, source/implementation SHA256, declared costs/clock/splits, skipped-data counts, CSV observations, signals, JSON summaries, an optional full-input explanation, Markdown and HTML reports. Runs stay local under ignored `reports/bias/`; no new dependencies or installed worker.
+
+**Two separate studies:** H1 reconstructs Warsaw-day candles at14:02 with an assumed2-minute close-publication delay, enters at15:00 and exits at the same hour1/3/5 weekday sessions later. Gold's price Bias uses available synthetic-DXY dependencies; seven FX pairs test two-candle/simple baselines only because long-run USD/PLN is absent. Original native D1 caches separately test closed two-candle on gold/GBPUSD/AUDUSD, entering the next retained weekday bar's open and exiting its1st/3rd/5th close. Full native-D1 general Bias is withheld. These modes have separate output arrays/CSVs; outcomes are not pooled.
+
+**Source finding:** official Twelve Data documentation says D1 timezone overrides are ignored; the H1 downloaders requested Warsaw. The cached D1 and Warsaw H1 aggregation fail equality checks: gold110/589 matched days, GBP1/630, AUD4/595, at the declared strict OHLC tolerance. Therefore the H1 study is labelled a distinct research series and not a historical reconstruction of actual Daily screens. Reference: [timezone parameter](https://twelvedata.com/docs), [provider latency](https://support.twelvedata.com/en/articles/5203307-data-delays), [bar interval-start semantics](https://raw.githubusercontent.com/twelvedata/twelvedata-java/main/docs/GetTimeSeriesSma200ResponseValuesInner.md). The2-minute delay is typical-provider evidence plus an explicit assumption, not verified historical availability.
+
+**Measured, bounded result:** gold H1 primary1-session set has802 eligible dates. Two-candle takes516 signals, direction hit rate50.2%; price Bias takes455,50.5%. Two-candle's incremental contribution versus the same Bias without it is−0.003616 ATR per eligible date under a0.025 ATR total-cost scenario,95% moving-block interval[−0.025357,+0.016277]. The contribution is positive in2025 and negative in2026; stable added value is not established. Agreement-only is a conditional subgroup, not independent confirmation. Native closed-D1 gold has571 eligible dates/413 two-candle signals,46.2% positive direction; mean gross+0.025437 ATR and approximately zero at the0.025 ATR cost scenario. See the exact report/JSON rather than rounded figures. These are overlapping directional observations, not account returns or validated discretionary setups; true spread/slippage/swap, old calendar/risk and pristine holdout evidence are missing. No Bias weight/label was removed or promoted on this evidence.
+
+**Acceptance:**134 Node/86 Python checks,19 market/10 news process scenarios, lint/types/SQL/DB and isolated production build `research-check-build-C3Mucu` passed. Twelve new research tests cover future-OHLC/validity invariance, partial-bar cutoff, warm-up gaps, missing DXY dependencies, research ablation isolation, native next-open timing, exit-bar exclusion, availability, boundary purge, costs with cash periods, block intervals and report escaping. Saved-current-v5 audit reproduced59 contexts/1,062 cards with0 mismatches in a read-only transaction. Independent Python spot checks verified real-data ATR/two-candle and native next-open arithmetic. Hashes confirm all19 source files and8 implementation inputs match the final run. Browser file-URL policy blocked HTML viewing; no workaround was attempted. HTML has static unit checks, not visual/browser acceptance. The inert Markdown report was opened through Codex's file panel (queued).
+
+Final run: `reports/bias/2026-10-15T09-51-54.294Z-df472157/`. Start with [report.md](../reports/bias/2026-10-15T09-51-54.294Z-df472157/report.md). The earlier H1-only run remains retained. Initial hypotheses, weights, thresholds, horizons and cost scenarios were not tuned after viewing outcomes; later work added the already-planned native closed-D1 mode/text report and removed floating-point cancellation in identical-method deltas.
+
+**Remaining useful work:** verify source-native D1 session boundaries before any exact intraday-Daily performance claim; acquire only missing history needed for complete inputs; collect genuinely new saved observations at a consistent decision clock. Saved Daily currently gets parity/availability checks, not realised intraday outcomes because matching H1 dates are absent. There is no new link/page in Daily yet; the first deliverable is the command plus readable/exportable report. Exact files follow.
+
+
+Every16 implementation/test/document file touched (two vault records are listed explicitly):
+
+| File | Purpose |
+|---|---|
+| `.gitignore` | Keep local research outputs out of Git. |
+| `package.json` | Expose the explicit offline bias:backtest command. |
+| `lib/fx-tracker/calculations.js` | Add an opt-in research ablation; default production outputs remain identical. |
+| `data/bias-study-v1.json` | Freeze the two study modes, features, clock, cost scenarios, splits and uncertainty policy. |
+| `lib/research/bias-data.mjs` | Read/validate/merge unchanged sources; enforce causal snapshots, sessions and provenance. |
+| `lib/research/bias-replay.mjs` | Reuse Daily calculations, align dependencies and construct matched forward observations. |
+| `lib/research/bias-native.mjs` | Evaluate separate closed-native-D1 signals with next-open timing. |
+| `lib/research/bias-summary.mjs` | Summarise matched baselines, costs, sides and moving-calendar-block intervals. |
+| `lib/research/bias-report.mjs` | Generate inert Markdown and standalone HTML/CSV with explicit scope. |
+| `scripts/bias-backtest.mjs` | Coordinate reproducible new runs and optional read-only saved-context parity. |
+| `tests/market/bias-backtest.test.mjs` | Add12 causal/data/timing/statistical/report contract checks. |
+| `docs/project-overview.md` | Record implemented scope, measured limits, actual acceptance and next work. |
+| `docs/operations.md` | Document invocation, output files, retry/non-overwrite and research boundaries. |
+| `docs/fx-tracker-migration.md` | Retain complete task, test, artifact and file accounting. |
+| `Vault trading/projects/Trading Desk — Terminal Migration.md` | Record facts, interpretation and remaining actions. |
+| `Vault log.md` | Append this implementation/verification record. |
+
+Retained artifacts outside source accounting: final and initial local `reports/bias/` directories (ignored, files0600); final9 files are manifest.json, observations.csv, observations-native-d1.csv, signals.json, summary.json, saved-daily.json, explanation.json, report.md and report.html. `/private/tmp/daily-bias-build-20261015/` retains stage source, originals/hash guards/adoption, initial file-only run, before/prepared docs, acceptance.py/acceptance.json and complete targeted/full/run logs. Earlier planning audit artifacts remain unchanged. Two isolated production builds and test schemas were retained, not deleted. No DB backup was needed for this read-only-data/code-only delivery; working DB was not migrated or replaced. Do not imply restore verification was rerun.
+
+Preserved: original19 H1/D1 source files, all raw material, working context/evidence history, Positions, unpublished post, feeds, credentials/dependencies, live/default Daily rules and the pre-existing tracked Python bytecode edit. No scheduler/server/preview process, file deletion/move/rename, provider refresh, public report publication, commit/push or deployment. The HTML browser open was rejected for a disallowed file protocol; this was a tool policy restriction, not an approval-review rejection, and no browser workaround followed. Text report delivery uses inert file content.
+
+
+## Signal-quality research priorities — 2026-10-15
+
+Read-only diagnostic/recommendation task. Re-examined saved side/year/excursion summaries; identified NZD/USD April29 20:00 high1.71632 around0.58 open/close and229.85 ATR adverse excursion, internally inconsistent with same-hour AUD/USD/AUDNZD. Recorded as suspicious/unconfirmed, not deleted/corrected. The first tester's geometric validity gate is insufficient for that input; affected excursion/subsequent ATR studies require review. Verified existing M5 gold/EUR coverage and mechanical archive fields/counts; noted missing order-decision time. Proposed source gate, setup-alignment filter, regime/location/strength/timing/DXY research and disciplined calibration/selection controls. Reviewed primary overfitting/calibration/momentum sources; no claim that literature proves our short-horizon edge.
+
+All four changed documents:
+
+| File | Purpose |
+|---|---|
+| `docs/project-overview.md` | Source-quality limitation, prioritised hypotheses, required causal setup timestamp and adoption criteria. |
+| `docs/fx-tracker-migration.md` | Record actual read-only scope, evidence and every touched document. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Facts, interpretation and next actions. |
+| Vault `log.md` | Append research/query record. |
+
+Artifacts retained: `/private/tmp/bias-next-research-20261015.json` stores original suspect/cross-rate rows and hashes; `/private/tmp/bias-quant-priorities-20261015.py` plus `/private/tmp/bias-quant-priorities-20261015/` store guarded original/prepared docs and adoption hashes. No app/data/old-report/Position/rule edit, new experiment/backtest/filter/model, provider request, app tests/build, raw edit/deletion/move/rename, scheduler, commit/push/deployment. Old reports remain frozen; this is an added limitation, not retrospective alteration of outcomes.
+
+
+## Daily screening and news-risk audit — 2026-10-15
+
+Read-only research requested to reduce pair review, investigate regime conditioning and diagnose the missed important-news restriction. Audited active System3.0/Decision Card, source bridge, D1/auction/setup code and stored calendar/news. Read-only repeatable-read transaction reconstructed13:30/17:00 October14 and currentOctober15, inspected four retainedOctober14 contexts. CPI risk was already known for14:30; stale calendar suppression, hidden collapsed-card evidence and absent admission veto explain the gap. Fresh-calendar Ready promotion is a separate permission-design conflict, not the observed yesterday cause. Verified official BLS schedule.
+
+Exploratory fixed-screen batch used only gold,802 eligible dates/two methods, seven frozen screens, existing0.20/0.45ER10 bands, MA20 side, current-location proxy and label agreement. Retained same dates/forward price outcomes and0.025ATR costs, zero exposure on rejections,20-observation paired-block intervals. No tested screen establishes added edge. This is not a new untouched holdout, macro-regime test, executable setup/limit test or rule amendment. Snapshot-count funnel10.83→7.82→0.89pairs/day is historical attention volume only; state/grade caps overlap and inherited source limits remain.
+
+All five changed source/document files:
+
+| File | Purpose |
+|---|---|
+| `docs/daily-screening-study.md` | Detailed findings, measured screens, proposed shortlist/news contract and causal/live-feed acceptance. |
+| `docs/project-overview.md` | Current checkpoint, decisive evidence and next implementation. |
+| `docs/fx-tracker-migration.md` | Scope, checks, artifacts and complete file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Facts, interpretation and remaining action. |
+| Vault `log.md` | Append research/query record. |
+
+Retained local ignored artifacts, each mode0600, under `reports/bias/screening-2026-10-15/`: `design.json`, `manifest.json`, `results.json`, `observations.json`, `run.mjs`, `verify.py`, `acceptance.txt`. Original temporary directory `/private/tmp/daily-screen-study-20261015/` also holds report/prepared docs, original doc copies, hash guards and adoption result. `/private/tmp/daily-filter-audit-20261015.mjs` and `.json` retain the read-only DB audit. These files are explicit local research provenance, not a supported public CLI or installed automation.
+
+Independent Python acceptance: all1,604 method observations match the original frozen study; direction, regime/location range, counts, cost/paired arithmetic and all16 H1 source hashes passed. No operational implementation or app tests/build. No existing report/source/schema/history/Position/rule/post edit, refresh/provider call, dependency/credential/scheduler/server change, deletion/move/rename, commit/push/deployment. Existing dirty files preserved.
+
+
+## Holding horizon confirmed — 2026-10-15
+
+Owner selected1–3days. Updated the proposed news veto: default three-day screening; a specific idea checks only through its explicit planned exit. Existing weekend-flat rule still applies. No production setting, filter, trading rule or data changed; documentation checks only.
+
+All five files touched: `docs/daily-screening-study.md` (confirmed horizon and proposed window); `docs/project-overview.md` (current preference); `docs/fx-tracker-migration.md` (this ledger); Vault `trading/projects/Trading Desk — Terminal Migration.md` (resolved horizon question); Vault `log.md` (append-only confirmation). Original/prepared copies and hashes: `/private/tmp/daily-horizon-20261015/`.
+
+
+## Daily scheduled-news/data gate — 2026-10-15
+
+Delivered the first two approved steps: independent scheduled-news veto and decision-data eligibility, visible on collapsed cards. Default72hour window respects Friday21:00 Warsaw flat rule; pure selector supports an explicit earlier exit and rejects a weekend hold. It uses full shared as-of FF revisions before display caps, export-week membership/freshness and exposed currencies. Missing/stale/truncated/unsupported/uncovered evidence cannot clear; retained future red risk survives. Source timing remains approximate; no geopolitical headline-to-direction rule.
+
+TD refresh now asks60D1 rows with existing batches; actual prices-only job0560a9a1-3798-4eb3-b811-a9d893b8288b updated17/17, zero failures. FX/gold42closed bars, crypto59, Yahoo65–66. Calendar job0856c5b5-2ce4-4d01-bf84-2ce56214fc7d succeeded12:53:53 Warsaw, with no source/result error. No country refresh or scheduler was started. The shared provider budget file changed normally.
+
+Final source: `daily-news-data-v2`, context-v7. Stage preview had already persisted v6 before Friday policy was added; those rows remain retained, with final rules separated by version. Saved contexts/Positions carry their original optional risk payload, never a recomputation under today's policy. No new schema migration. Existing calculations/weights and generic OHLC normalization remain unchanged; negative futures prices were not globally rejected.
+
+Acceptance: initial full gate plus final147 Node/87 Python,19 market/10 news process cases, all calendar/owner/Positions/macro/news DB checks, lint/types and final isolated build `research-check-build-NhMukF`. Final Friday/clock/pinning changes passed targeted DB tests; final source passed all Node contracts/build. Working3000 API returns v7. Actual October14 read-only regression flags stored CPI14:30 at13:30 despite43hour-old source. CUA verified ENG/RU, light/dark,390px/1280px, expanded/collapsed warnings, dates/age/links and no horizontal overflow. Only HMR development warnings were observed.
+
+All21 changed source/document files:
+
+| File | Purpose |
+|---|---|
+| `lib/market/daily-risk.ts` | Pure news/data/Friday policy, clock expiry and concise labels. |
+| `lib/calendar/repository.server.ts` | As-of provider-week export-membership metadata. |
+| `lib/market/context-contract.ts` | Add optional retained gate payload; final context-v7. |
+| `lib/market/context.server.ts` | Compute/version risk decisions without timestamp-only churn. |
+| `lib/positions/repository.server.ts` | Pin the original optional gate when saving a displayed context. |
+| `lib/fx-tracker/presentation.ts` | Rename Ready display to Catalyst + volatility. |
+| `components/FxTracker.tsx` | Visible collapsed risk/age, detailed sources and clock/poll fallback. |
+| `components/FxTracker.module.css` | Aligned compact warning rows and responsive layout. |
+| `lib/i18n-ru.ts` | Russian policy/action labels and methodology. |
+| `ingestion/fx_tracker_refresh.py` | Request60D1 rows to satisfy unchanged history requirements. |
+| `tests/market/daily-risk.test.mjs` | Twelve causal/clock/window/dependency/history/Friday cases. |
+| `tests/fx-tracker/worker.test.py` | Verify60-row request with unchanged batching. |
+| `tests/fx-tracker/presentation.test.mjs` | Volatility label cannot imply entry permission. |
+| `tests/calendar/repository.integration.mjs` | Export membership and historical availability. |
+| `tests/positions/integration.mjs` | Retained gate/version/pinning and unchanged-fact reuse. |
+| `docs/project-overview.md` | Current delivery checkpoint, evidence and remaining H1 work. |
+| `docs/operations.md` | Refresh depth, screen thresholds and coverage limits. |
+| `docs/daily-screening-study.md` | Distinguish initial proposal from delivered first steps. |
+| `docs/fx-tracker-migration.md` | This scope/check/artifact/file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Facts and next action. |
+| Vault `log.md` | Append-only task record. |
+
+Runtime file: Vault `morning-digest/.td_credits.json` — normal shared-provider credit reservations. New private backup files: `backups/2026-10-15T10-51-17.760Z-b66bb146.dump` and `.dump.json`; restore into retained `research_restore_1792062202977_0c2fef65` verified all70tables/valid constraints. Read-only preservation comparison found54tables identical, including Positions/macro/news, and every pre-backup context row unchanged. The16changed tables are the expected price/cache/archive/context and calendar acquisition/result/health tables.
+
+Retained `/private/tmp/daily-risk-delivery-20261015/`: stage/originals/guards/adoption, initial/full-tail/final integration and final Node/build logs, working/live API results, actual-refresh status, yesterday/preservation read-only scripts/results, document originals/prepared files, and desktop/mobile screenshots. No file deletion/move/rename, raw/history rewrite, rulebook/post/Position edit, new account/credential/dependency, H1 acquisition, unattended worker, commit/push/deployment. Existing3000 server is retained; only the task's3114 preview is stopped.
+
+
+## Price-location direction and H1 panel removal — 2026-10-15
+
+Owner simplified the goal: meaningful D1 swing highs/lows replace order blocks; retain proposed W1/D1/H4 FVG, simple proximity states, selected minors and separate news context. Reference: OANDA EUR/USD, D1 close17:00 America/New_York with DST. Supplied comparison candle O1.12/H1.12113/L1.1113/C1.11565 is a source/session check, not a confirmed swing. Exact swing definition, minor list and source-session parity remain open. No detector/provider connector is claimed implemented.
+
+Removed the standalone gold/EUR/USD H1 panel/button and unused client code/styles. Remaining Daily cards/calendar/refresh are unchanged. Research backend and retained evidence remain; no source acquisition, dependency, migration, deletion/move/rename or commit.
+
+Checks: targeted component ESLint and TypeScript passed. Working browser shows0H1panels,18market cards and no horizontal overflow. Screenshot `/private/tmp/remove-h1-panel-20261015/daily.png`. Originals/prepared files and source guards are alongside it. No full build or new tests were needed for this UI removal.
+
+All six files touched:
+
+| File | Purpose |
+|---|---|
+| `components/FxTracker.tsx` | Remove standalone H1 panel/import/button and unused refresh scope. |
+| `components/FxTracker.module.css` | Remove panel-only styles. |
+| `docs/project-overview.md` | Record current direction, reference session and verified removal. |
+| `docs/fx-tracker-migration.md` | Record scope, checks and this file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append confirmed direction and open definitions. |
+| Vault `log.md` | Append task record. |
+
+
+## H4-and-higher screening technical plan — 2026-10-15
+
+Planning only. Owner accepts approximate source agreement and defines a significant D1 swing as a strict3bar pivot, known only after the following day's close. Minimum intervalH4. Detailed technical plan appended to project overview: proposed14instrument universe, existing Twelve Data/shared budget,3yearsH4/5yearsD1, derivedW1, closed-bar FVG, lifecycle/proximity/news and staged validation. No implementation, provider call, scheduler, tests/build or source changes.
+
+All four files touched:
+
+| File | Purpose |
+|---|---|
+| `docs/project-overview.md` | Record exact owner rules, proposed pairs/source/history and implementation steps. |
+| `docs/fx-tracker-migration.md` | Scope and this file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Preserve confirmed rules and link the technical plan. |
+| Vault `log.md` | Append planning record. |
+
+Official API/history documentation checked for4h intervals and5000row maximum. Account-specific pair/history access remains to be tested. Prepared/original documents and guards: `/private/tmp/poi-plan-20261015/`.
+
+
+## H4-and-higher price-location screener — delivered 2026-10-15
+
+**Delivered:** Daily opens Screening: near/inside candidates, one All pairs disclosure and one rules/coverage disclosure. All markets retains the18 previous cards. Scope: XAU/USD; EUR/USD, GBP/USD, USD/JPY, USD/CHF, USD/CAD, AUD/USD, NZD/USD; EUR/JPY, EUR/CHF, EUR/CAD, EUR/NZD, AUD/NZD, AUD/JPY. No input belowH4 is used by this screen.
+
+D1 highs/lows use the owner's strict3bar pivot: known after the following D1 closes. Closed3bar wick gaps form H4/D1/W1 FVG; W1 requires all five weekdays. Later H4 ranges retire taken swings/fully filled gaps and retain partial mitigation. Formation never uses a forming candle; an observed formingH4 may update mitigation. No intrabar event order is claimed. Near means≤0.25ATR14H4, frozen before inspection; this is an initial review-distance setting, not an optimized edge. Price is a saved nativeH4 close with check time, not a streaming quote. Rows older than4h15m are withheld from the shortlist.
+
+**Data:** existing Twelve Data key and shared8credits/minute throttle; additive migration049 and context-v9. Real bootstrap28/28series succeeded: nativeH4 from2023-10-15, nativeD1 from2021-10-18, roughly4,757–4,784H4 and1,292–1,304D1 observations per instrument after the common weekend policy. W1 is derived. Native UTC provider sessions are retained; historical H4 phase can start13:00 and is not forced to00/04/08. Exact OANDA17:00NY parity is not promised. Invalid OHLC rows are quarantined and visibly reduce coverage; sources/prices are never repaired. Original source revisions, session identity, observed times and typed H4/D1 bars remain auditable.
+
+**Refresh:** Screening Refresh Data queues the existing singleton worker with scope=poi. H4 fetches a7day overlap after bootstrap; D1 skips a same-UTC-day repeat. While local Daily is visible/open, a guarded refresh runs after the nativeH4 close+2minutes. Working auto refresh succeeded28/28 series checks (including same-day D1 skips) and updated the shortlist5/14 at18:05Warsaw. There is no installed scheduler or update guarantee when the page is closed. All markets retains price→due-country refresh. Calendar/news collection remains separate. News is a saved next72h High-release warning, not permission to trade or exhaustive geopolitical coverage.
+
+**Integration:** new minor instrument routes work without invented legacy Bias. Evidence/API/Positions pin the original optional price-location row; old captures remain unchanged. Context fingerprint excludes the rolling screen clock, includes decisions/source identity. Real14instrument calculation fell22.7s→0.82s using numerical timestamps/binary search, with unchanged rules.
+
+**Verification:** full gate170Node/96Python plus PostgreSQL/owner/Positions/calendar/macro/news and19market/10news process checks passed. Final171Node tests, lint, TypeScript and exact separate production build passed. Independent Python verified70displayed points across14instruments against85,387as-of source rows: formation/confirmation, mitigation, untaken levels, ATR/distances. Browser checked ENG/RU,390px/1280px without overflow,18old cards,14pair disclosure, newEUR/JPY pinned route and actual auto refresh. Backup restore matched70public tables/constraints;62unrelated table digests and every pre-backup context row are unchanged. Real Positions/post/news/calendar were not edited.
+
+**Limits / next:** not a tested entry strategy or alpha claim. Missing source history, bad-row quarantine, native-session differences and uncertain calendar completeness stay visible. Validate actual chart usefulness on fresh days; record accepted/rejected POIs before considering more pairs or optimized thresholds. No H1 promotion, new dependency/account/paid service, unattended scheduler, commit/push or deployment.
+
+
+Final isolated production build: `/private/tmp/research-poi-final-Mm6gkD`. Full gate retained build: `research-check-build-LwO4gg`. The full gate predates final weekend-policy test/client cadence/locale polish; final171Node/lint/types/build cover the accepted source. First strict pilot rejected a native13:00H4 phase and an invalid EURJPY2022-04-26D1 row; final policy preserves native whole-hour phases and quarantines bad rows. Attempts remain archived. No clip/repair or silent replacement.
+
+All38 source/test/document files touched:
+
+| File | Purpose |
+|---|---|
+| `app/api/instruments/[instrument]/route.ts` | Expose pinned optional POI evidence. |
+| `app/api/instruments/[instrument]/evidence/route.ts` | Export original pinned POI row. |
+| `app/api/fx-tracker/refresh/route.ts` | Validate shared poi refresh scope. |
+| `app/instruments/[instrument]/page.tsx` | Show new minors and saved POIs without fake legacy metrics. |
+| `components/FxTracker.module.css` | Style Screening/All switch. |
+| `components/FxTracker.tsx` | Default shortlist, manual/native-close refresh and retained All markets. |
+| `components/PriceLocation.module.css` | Responsive compact POI table/cards. |
+| `components/PriceLocation.tsx` | Price/zone/distance/mitigation/news/coverage presentation. |
+| `lib/i18n-ru.ts` | Translate new screening UI. |
+| `lib/fx-tracker/repository.server.ts` | Persist/reuse shared POI refresh jobs. |
+| `lib/positions/repository.server.ts` | Pin optional original POI row. |
+| `lib/market/evidence.ts` | Retain optional POI in evidence contract. |
+| `lib/market/price-location.server.ts` | As-of typed history and shared-calendar reader. |
+| `lib/market/context.server.ts` | Publish v9 screening from common inputs. |
+| `lib/market/context-contract.ts` | Optional POI contract and stable fingerprint. |
+| `lib/market/archive.server.ts` | Project source metadata without duplicating large bar payloads. |
+| `lib/market/price-location.ts` | Causal swing/FVG/lifecycle/ATR/proximity engine. |
+| `data/market-catalog.json` | Six canonical minors and28native POIseries. |
+| `data/price-location.json` | Freeze14instrument source/session/history/threshold contract. |
+| `ingestion/fx_tracker_refresh.py` | Reuse existing singleton for POI collection. |
+| `ingestion/price_location.py` | Bounded nativeH4/D1 collection, normalization and quarantine. |
+| `scripts/poi-refresh.mjs` | Manual/pilot command using shared job worker. |
+| `scripts/daily-worker.mjs` | Pass validated POI/pilot mode. |
+| `scripts/check.mjs` | Include Python normalization and typed-archive integration checks. |
+| `tests/fx-tracker/contracts.test.mjs` | Separate24canonical instruments from18legacy cards. |
+| `tests/fx-tracker/lifecycle.integration.mjs` | Install049 and retain worker lifecycle coverage. |
+| `tests/positions/integration.mjs` | Verify exact optionalPOI pinning/v9 compatibility. |
+| `tests/market/price-location.test.mjs` | Eleven causal detector/lifecycle/quality cases. |
+| `tests/market/price-location.integration.mjs` | Typed revisions, identity, deduplication, immutability/as-of checks. |
+| `tests/market/price-location.test.py` | Six normalization/pagination/failure contracts. |
+| `database/schema.sql` | Include additive049 schema. |
+| `database/migrations/049_price_location.sql` | Immutable typed interval archive and validated source trigger. |
+| `package.json` | Register poi:refresh command. |
+| `docs/project-overview.md` | Current facts/checkpoint/limits and next action. |
+| `docs/operations.md` | Migration, refresh/session/history and recovery instructions. |
+| `docs/fx-tracker-migration.md` | Verification and this complete file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append delivered facts and next action. |
+| Vault `log.md` | Append task/file accounting. |
+
+Runtime artifacts: migration049/catalogue additions, raw input revisions and typed bar revisions, POIcache/jobs and context-v9 publications; normal shared provider reservations in Vault `morning-digest/.td_credits.json`. No oldD1table change. Private backup/manifest above; restored database retained. Browser language/viewport restored; existing3000 server stays running.
+
+Proofs/scripts retained under `/private/tmp/poi-delivery-20261015/`: stage/originals/guards/adoption, frozen policy, pilot/full/automatic coverage logs, full/final check logs, independent source export/calculation/report, backup restore/preservation scripts/results and390px/1280px/working RU screenshots. Final preservation:70pre-existing tables checked,62identical; only catalogue/cache/jobs/input/context additions changed, and all pre-backup context rows match. Actual automatic job28/28 series checks succeeded (including same-day D1 skips) after18:02Warsaw. Standalone oldH1research remains archived and does not enter the new screen. No file deletion/move/rename, raw-source/rulebook/post/Position edit, provider account/spend/credential/dependency, installed scheduler, commit/push or deployment.
+
+
+## Unified Daily filter and untouched FVG — delivered 2026-10-15
+
+**Owner rules / UI:** Screening is a state filter beside All markets, Elevated uncertainty and Catalyst + volatility. No separate Daily screening panel or alternate pair list remains. One stable list contains the existing18 markets plus six minors; filtering reuses the same card objects/order and expansion/search state. Candidates receive a small H4/D1/W1 FVG or D1 swing tag in the common list. The filter remains visible at zero. H4+ source coverage remains14 instruments; the other10 retain D1 cards and have no invented POI. Minors use the same card shell, actual H4 quote/time, news checks and context/Positions links; unavailable legacy Bias is omitted.
+
+**FVG:** price-location-v2 removes a zone at its first observed touch, including exact boundary contact and a forming H4 touch. No partial-fill survivor or first-touch exception. D1 ranges also reject touches before the three-year H4 history starts. Formation still requires three closed candles; strict confirmed D1 swings are unchanged. Source gaps/quarantine and native-session limits remain visible; absence of a recorded touch is bounded by saved history. Proximity stays≤0.25ATR14H4. The fresh18:23Warsaw snapshot has zero candidates; no threshold was widened to manufacture a result.
+
+**Red news:** daily-news-data-v3 uses a shared explicit title/currency/High-impact policy: consumer CPI/core CPI, PCE/core PCE, US nonfarm payrolls and policy-rate decisions. Speeches, minutes, press conferences, PPI, GDP, retail sales, ADP, ordinary employment/unemployment and regional CPI do not veto. They remain calendar/context facts and can still affect the unchanged legacy volatility classifier. Both FX currencies count; the existing up-to72h window, Friday21:00Warsaw boundary and incomplete/stale-data warnings remain. POI/news display uses the same admission policy. Rule matching is conservative; new provider titles need an explicit reviewed alias.
+
+**Refresh / evidence:** the single Refresh Data button uses scope=all under the existing singleton:17 legacy source series →28 H4/D1 checks →due country checks. Same-day D1 skips and shared8credits/min throttle remain. Native-H4 automatic refresh still uses poi-only and works while local Daily is open/visible. Context-v10 retains original optional POI/news policy; older contexts and Positions are not recomputed. Detector version and immutable source-series selection policy are separate. Historical v1 pages retain their old rule explanation.
+
+**Acceptance:**179 Node/99 Python, PostgreSQL/owner/Positions/calendar/macro/news,21 market-process/10 news-process cases and isolated production build passed. Final interface/history-label changes passed lint/types and a separate production build. Independent Python verified70 displayed points from85,401 saved source rows across14 instruments, including no post-confirmation touch in H4 or closed D1. Working ENG/RU,24 cards,zero-candidate filter,minor expansion and390px no-overflow checks passed. Actual UI refresh `ec74c09e-41f1-468a-a92f-80ae3920af2d` succeeded202/202 at18:22:54Warsaw:45 price/POI slots and157 due-country skips,0 failures. Backup restore matched71 public tables;64 unrelated table digests and all pre-backup contexts are unchanged. No Position/post/news/calendar edit, source rewrite, new dependency/credential/provider, installed scheduler, commit/push or deployment.
+
+
+Full-gate retained build: `research-check-build-ESa7sp`; final production build: /private/tmp/research-poi-final-XLXh6W. Full gate preceded final compact price/label/history-explanation polish; final lint/types/build cover accepted source. Independent verification uses a read-only as-of export and a separate Python implementation. Initial version-coupled ingestion test failed and was corrected by separating detector/source selection; the failed log is retained.
+
+All33 files touched:
+
+| File | Purpose |
+|---|---|
+| `app/api/fx-tracker/refresh/route.ts` | Validate the combined all scope. |
+| `app/instruments/[instrument]/page.tsx` | Use the retained POI rule version on historical pages. |
+| `components/FxTracker.module.css` | Remove separate-view styling; add compact POI labels. |
+| `components/FxTracker.tsx` | One card list/state filter, badges, minor cards and combined refresh. |
+| `components/PriceLocation.tsx` | Untouched label and versioned historical rule explanation. |
+| `lib/i18n-ru.ts` | Translate new compact labels and versioned methodology. |
+| `lib/fx-tracker/daily-markets.ts` | Stable union of legacy cards/minors; same rows for every filter. |
+| `lib/fx-tracker/presentation.ts` | Screening filter/count, including zero candidates. |
+| `lib/fx-tracker/repository.server.ts` | Pass combined scope through existing singleton worker. |
+| `lib/market/red-news.ts` | Shared explicit consumer inflation/PCE, NFP and rate allowlist. |
+| `lib/market/daily-risk.ts` | Narrow red-news veto; use real minor H4 data quality. |
+| `lib/market/price-location.server.ts` | Apply the shared news policy to POI context. |
+| `lib/market/context.server.ts` | Assess all canonical instruments and retain minor news/data risk. |
+| `lib/market/context-contract.ts` | Version new publications as context-v10. |
+| `lib/market/price-location.ts` | First-touch retirement, older D1 touches and fresh candidate selection. |
+| `data/price-location.json` | Version untouched-only detection separately from source identity. |
+| `ingestion/fx_tracker_refresh.py` | Combined price/POI/country workflow and correct progress offsets. |
+| `ingestion/price_location.py` | Keep source-series identity independent of detector changes. |
+| `scripts/daily-worker.mjs` | Validate and pass combined worker mode. |
+| `tests/fx-tracker/presentation.test.mjs` | Keep accurate zero/nonzero screening counts. |
+| `tests/fx-tracker/worker.test.py` | Combined progress/failure tests with retained country checks. |
+| `tests/fx-tracker/lifecycle.integration.mjs` | Offline process acceptance for combined success/partial failure. |
+| `tests/fx-tracker/daily-markets.test.mjs` | Same24rows/card identity/order and no badges for touched/expired inputs. |
+| `tests/positions/integration.mjs` | New versions with exact old evidence pinning. |
+| `tests/market/red-news.test.mjs` | Accept narrow release families; reject common false vetoes. |
+| `tests/market/price-location.test.mjs` | Boundary/forming touches and pre-H4 weekly touch history. |
+| `tests/market/daily-risk.test.mjs` | Narrow veto, revised titles and minor currency/data checks. |
+| `tests/market/price-location.test.py` | Detector changes cannot orphan existing source series. |
+| `docs/project-overview.md` | Current delivery/checkpoint and coverage limits. |
+| `docs/operations.md` | Combined refresh, explicit red news, immutable source identity and recovery. |
+| `docs/fx-tracker-migration.md` | Complete file/verification ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append facts, limits and next observation step. |
+| Vault `log.md` | Append task/file accounting. |
+
+Runtime artifacts: normal shared-provider reservations in Vault `morning-digest/.td_credits.json`; appended price/H4/input/cache/job/context data and one country-refresh run with157skips. Real source/Position/news/calendar records are not rewritten. Backup dump/manifest and verified isolated restore are retained. The71-table preservation audit found64identical tables; only expected cache/jobs/input/price/interval/context/macro-run append activity changed. Every original context digest matches.
+
+Retained `/private/tmp/poi-refinement-20261015/`: stage/originals/guards/adoption, failed/final full logs, final build acceptance, source/calendar/read-only audit and independent Python proof, backup/restore/preservation logs, screenshots and document guards. Existing3000 server retained. No file deletion/move/rename, raw/rulebook/post/Position edit, new dependency/account/credential/provider or paid feed, scheduler, commit/push or deployment. Browser language/viewport restored after checks.
+
+
+## Daily copy cleanup — 2026-10-15
+
+Removed the requested Daily explanations, snapshot ages, holding-window/setup text, repeated refresh prompts, calendar-coverage banner, success status, market heading, news-check timestamp and Methodology. Shared POI details omit summary/rules prose; shared news components omit generic coverage text. Actual red-release details, compact risk/POI labels, numeric analysis, controls and failure/progress feedback remain.
+
+Checks: targeted ESLint and TypeScript passed. Working browser expanded24 cards and found zero requested strings in ENG/RU; All/Screening and390px/1280px layouts passed without horizontal overflow. Screenshot `/private/tmp/daily-copy-cleanup-20261015/working-daily.png`; mobile proof, originals/guards/adoption and check logs are alongside it. No full build/new tests for this presentation-only change. No data/rule/schema/provider/dependency/credential/scheduler change, file deletion/move/rename, commit/push or deployment. Existing3000 server retained; language/viewport restored.
+
+All nine files touched:
+
+| File | Purpose |
+|---|---|
+| `components/FxTracker.tsx` | Remove explanatory blocks, age/status clutter and extra heading; retain actual release/price/control data. |
+| `components/FxTracker.module.css` | Align the remaining Refresh button; remove unused explanation styles. |
+| `components/NewsReasons.tsx` | Remove generic news-coverage paragraphs from cards/headlines. |
+| `components/PriceLocation.tsx` | Remove summary count and rules prose from POI details. |
+| `lib/i18n-ru.ts` | Translate the concise partial-refresh failure label. |
+| `docs/project-overview.md` | Record the current UI preference/checkpoint and verified delivery. |
+| `docs/fx-tracker-migration.md` | Record checks and this full file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append delivered facts and UI preference. |
+| Vault `log.md` | Append task/file accounting. |
+
+
+## Future pair zones and reminders — recorded 2026-10-15
+
+Owner intends to maintain pair follow-ups, define personal price zones and receive a reminder on entry. Recorded as deferred intent, not an implementation commitment or active monitor. Alert timing/source/channel and repeat behaviour remain open. Documentation only; no code, data, tests/build, acquisition or scheduling.
+
+Four files touched: `docs/project-overview.md` (future scope/checkpoint), `docs/fx-tracker-migration.md` (this record), Vault `trading/projects/Trading Desk — Terminal Migration.md` (future intent), Vault `log.md` (append-only task accounting).
+
+
+## Fundamental currency analyzer plan — 2026-10-15
+
+Owner requests a detailed plan before approval. Prepared economy profiles, an evidence-based currency-support scale and relative pair bias, followed by separate H4+ technical review. Proposed USD/EUR pilot and staged eight-currency expansion. Data identity/comparability, actual policy targets, release-aware refresh, unchanged-data reuse, source/AI failure, geopolitical attribution, fixed scoring rules, compact UI and economic-versus-trading acceptance are explicit. Exact weights/thresholds and paid AI/market-source choices remain design decisions, not validated contracts.
+
+Read-only code inspection confirmed existing shared observations/news/calendar/context infrastructure, US-only descriptive macro assessment and24h nonannual/seven-day annual collection cadence. Primary ECB/BIS/BLS/BEA/Eurostat/FRED documentation was checked. Eurostat API update/vintage limits and date-level ALFRED limitations are recorded. One ECB API-help page returned503; documented capability is not claimed tested availability. No new live DB coverage audit, source collection job, code/schema/data edit, AI call, test/build, account/spend, scheduler or deployment. Planning only; implementation requires the owner's explicit approval.
+
+Five files touched:
+
+| File | Purpose |
+|---|---|
+| `docs/fundamental-currency-analyzer-plan.md` | Detailed staged plan, source candidates, method, freshness, acceptance and approval boundary. |
+| `docs/project-overview.md` | Link the proposal and record approval-pending status in the current checkpoint. |
+| `docs/fx-tracker-migration.md` | Record planning verification and all file purposes. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append proposed scope and approval requirement. |
+| Vault `log.md` | Append planning/file accounting. |
+
+Prepared plan and original app documents: `/private/tmp/fundamental-plan-20261015/`. No deletion/move/rename, commit or push.
+
+
+## Fundamental analyzer shared network — clarification2026-10-15
+
+Owner requires existing Macro data and geopolitical news to form one network with the analyzer, Daily and Positions. Updated the approval-pending plan with shared canonical IDs/revisions, common acquisition, traceable bias→assessment→fact/source links, same-cutoff consistency and immutable saved contexts. Stage1 must map dependencies; integration acceptance must prove shared updates/corrections across views. No parallel analyzer data/news store or assumed graph-database requirement.
+
+Five files touched: `docs/fundamental-currency-analyzer-plan.md` (mandatory architecture/acceptance), `docs/project-overview.md` (confirmed shared-network requirement), `docs/fx-tracker-migration.md` (this record), Vault `trading/projects/Trading Desk — Terminal Migration.md` (owner clarification), Vault `log.md` (append-only accounting). Documentation only; no code/data/source job/AI call/test/build/scheduler/commit/push/deployment. Implementation remains approval-gated. Prepared a single copyable handoff message for the next chat.

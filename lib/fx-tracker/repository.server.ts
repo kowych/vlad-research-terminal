@@ -18,7 +18,7 @@ export async function latestRefreshJob(): Promise<TrackerJob | null> {
   const { rows } = await query<JobRow>(`select ${jobColumns} from fx_tracker_refresh_jobs order by created_at desc limit 1`);
   return rows[0] ? mapJob(rows[0]) : null;
 }
-export async function startRefreshJob({pricesOnly=false}:{pricesOnly?:boolean}={}) {
+export async function startRefreshJob({pricesOnly=false,h1Only=false,poiOnly=false,allData=false}:{pricesOnly?:boolean;h1Only?:boolean;poiOnly?:boolean;allData?:boolean}={}) {
   await expireAbandonedJobs();
   const { rows } = await query<JobRow>(`insert into fx_tracker_refresh_jobs (status) values ('queued')
     on conflict (singleton) where status in ('queued', 'running') do nothing returning ${jobColumns}`);
@@ -29,7 +29,7 @@ export async function startRefreshJob({pricesOnly=false}:{pricesOnly?:boolean}={
   const job = mapJob(rows[0]);
   try {
     const worker = path.join(process.cwd(), "scripts/daily-worker.mjs");
-    const child = spawn(process.execPath, [worker, job.id, ...(pricesOnly?['--prices-only']:[])], { cwd: process.cwd(), env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" }, detached: true, stdio: "ignore" });
+    const child = spawn(process.execPath, [worker, job.id, ...(allData?['--all-data']:poiOnly?['--poi-only']:h1Only?['--h1-only']:pricesOnly?['--prices-only']:[])], { cwd: process.cwd(), env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" }, detached: true, stdio: "ignore" });
     await new Promise<void>((resolve, reject) => { child.once("error", reject); child.once("spawn", resolve); });
     child.unref();
   } catch {
