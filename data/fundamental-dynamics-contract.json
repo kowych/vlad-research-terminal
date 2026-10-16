@@ -1,0 +1,47 @@
+{
+  "version": "fundamental-dynamics-v1",
+  "status": "monetary-pilot-only",
+  "name": "Fundamental currency strength",
+  "lookbackMonths": [
+    12,
+    24,
+    36
+  ],
+  "defaultLookbackMonths": 36,
+  "minimumAnalysisMonths": 12,
+  "basis": "relative monetary regime and fundamental currency support, not institutional stability or a return forecast",
+  "refresh": "on new verified evidence; reuse unchanged evidence; no installed scheduler",
+  "requiredDimensions": [
+    "current-regime",
+    "change-over-history",
+    "relative-policy-gap",
+    "verified-market-expectations",
+    "risk-and-external-conditions"
+  ],
+  "movementAttribution": {
+    "status": "not-implemented",
+    "requires": [
+      "explicit-pair-and-price-window",
+      "known-before-release-expectations-for-surprise-claims",
+      "separate-analyst-and-verifier",
+      "counterevidence-and-unexplained-residual"
+    ],
+    "rule": "No forced causal story, no guaranteed inverse USDJPY response, no fitted historical ranking target"
+  },
+  "historyBasis": "latest known vintage at cutoff; not an as-released backtest",
+  "scoreHistory": "retain published assessment versions; reconstructed estimates require a separate labelled vintage-safe method",
+  "unchanged": [
+    "seven-currency identity registry",
+    "v1/v2 rubric history",
+    "standing USD0.25 daily/run budget"
+  ],
+  "measurement": "current-fundamental-regime",
+  "legacyPilotHorizon": "one-to-three-months",
+  "historyPresentation": "offline validation; no profile history viewer",
+  "pairUniverse": "all 21 unordered pairs of seven currencies",
+  "validation": {
+    "report": "docs/fundamental-pair-backtest-2026-10-16.md",
+    "basis": "current-vintage monetary-component experiment",
+    "result": "stable predictive edge not established"
+  }
+}

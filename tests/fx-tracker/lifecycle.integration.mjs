@@ -24,8 +24,10 @@ for(const entry of ['app','components','lib','data','content','scripts','package
  try{await fs.cp(path.join(root,entry),path.join(app,entry),{recursive:true});}catch(e){if(e.code!=='ENOENT')throw e;}
 }
 await fs.mkdir(path.join(app,'ingestion'),{recursive:true});
+await fs.mkdir(path.join(app,'data'),{recursive:true});
+await fs.copyFile(path.join(root,'data/fundamental-release-contracts.json'),path.join(app,'data/fundamental-release-contracts.json'));
 for(const name of ['fx_tracker_refresh.py','ff_calendar_import.py','ff_calendar_results.py']) await fs.copyFile(path.join(root,'ingestion',name),path.join(app,'ingestion',name));
-for(const name of ['macro_refresh.py','fred_us.py','world_bank_core.py','eurostat_country_metrics.py','ecb_euro_area.py','bank_of_england_uk.py','boj_japan.py','rba_macro.py','publish_context.py'])await fs.copyFile(path.join(root,'ingestion',name),path.join(app,'ingestion',name));
+for(const name of ['abs_statistics.py','japan_cpi.py','stats_nz.py','official_statistics.py','macro_release_watch.py','economy_definitions.py','macro_refresh.py','fred_us.py','world_bank_core.py','eurostat_country_metrics.py','ecb_euro_area.py','bank_of_england_uk.py','boj_japan.py','rba_macro.py','publish_context.py'])await fs.copyFile(path.join(root,'ingestion',name),path.join(app,'ingestion',name));
 await fs.copyFile(path.join(root,'ingestion/macro_adapters.py'),path.join(app,'ingestion/macro_adapters_real.py'));
 // The combined coordinator is tested with an explicit offline POI fixture.
 await fs.writeFile(path.join(app,'ingestion/price_location.py'),`from pathlib import Path

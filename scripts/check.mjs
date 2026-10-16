@@ -35,6 +35,13 @@ try{
  await run('News feed parsing/revision/recovery',python,['-B','tests/market/rss-news.test.py']);
  await run('News editorial quality and reviewed evidence',python,['-B','tests/market/news-quality.test.py']);
  await run('Retained case review contracts',python,['-B','tests/market/news-cases.test.py']);
+ await run('BIS policy history contracts',python,['-B','tests/market/bis-policy.test.py']);
+ await run('Shared economy source contracts',python,['-B','tests/market/economy-sources.test.py']);
+ await run('Official statistics and release bindings',python,['-B','tests/market/official-statistics.test.py']);
+ await run('Stats NZ release/workbook contracts',python,['-B','tests/market/stats-nz.test.py']);
+ await run('ABS current release workbook contracts',python,['-B','tests/market/abs-statistics.test.py']);
+ await run('Japan national CPI source contracts',python,['-B','tests/market/japan-cpi.test.py']);
+ await run('Scheduled release acquisition contracts',python,['-B','tests/market/macro-release.test.py']);
  await run('Macro refresh contracts and PostgreSQL',python,['-B','tests/market/macro-refresh.test.py']);
  await run('Reviewed energy contract',python,['-B','tests/market/news-energy.test.py']);
  await run('Post-ingestion publication',python,['tests/market/publication.test.py']);
@@ -45,8 +52,14 @@ try{
   await run('Calendar PostgreSQL reader',process.execPath,['tests/calendar/repository.integration.mjs']);
   await run('Automatic CPI reporting-period reader',process.execPath,['tests/calendar/cpi-release.integration.mjs']);
   await run('Owner/Positions/context PostgreSQL',process.execPath,['tests/positions/integration.mjs']);
+  await run('Shared economy PostgreSQL',process.execPath,['tests/market/economies.integration.mjs']);
+  await run('Historical economy evidence PostgreSQL',process.execPath,['tests/market/economy-history.integration.mjs']);
+  await run('Monetary support PostgreSQL',process.execPath,['tests/market/monetary-support.integration.mjs']);
+  await run('Currency ranking PostgreSQL',process.execPath,['tests/market/currency-ranking.integration.mjs']);
+  await run('Fundamental source audit PostgreSQL',process.execPath,['tests/market/fundamental-audit.integration.mjs']);
   await run('Macro evidence PostgreSQL',process.execPath,['tests/market/macro-regime.integration.mjs']);
   await run('Country macro / Coverage parity',process.execPath,['tests/market/macro-reader.integration.mjs']);
+  await run('Native country-unit and period compatibility',process.execPath,['tests/market/macro-native.integration.mjs']);
   await run('Price-location PostgreSQL',process.execPath,['tests/market/price-location.integration.mjs']);
   await run('Shared news PostgreSQL',process.execPath,['tests/market/news-context.integration.mjs']);
   await run('Country/case timeline PostgreSQL',process.execPath,['tests/market/news-timelines.integration.mjs']);

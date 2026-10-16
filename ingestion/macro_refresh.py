@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 import psycopg
 from psycopg.types.json import Jsonb
 from macro_adapters import AcquisitionError, fetch, lookback, registry, validate
+from macro_release_watch import due_release_ids, should_probe
 
 STOPPED = False
 
@@ -19,6 +20,18 @@ def stop(_signal, _frame):
 
 
 def series_id(db, spec):
+    if spec.economy:
+        row = db.execute('''insert into source_series(source_id,indicator_id,country_id,external_id,display_name,unit,frequency)
+            select s.id,i.id,null,%s,%s,%s,%s from sources s,indicators i
+            where s.slug=%s and i.slug=%s
+            on conflict(source_id,external_id) where country_id is null do update set display_name=excluded.display_name
+            returning id''', (spec.external,spec.name,spec.unit,spec.frequency,spec.source,spec.indicator)).fetchone()
+        if not row:
+            raise AcquisitionError('registry-missing')
+        linked = db.execute('insert into economy_source_series(source_series_id,economy_id,definition) select %s,id,%s from economies where slug=%s on conflict(source_series_id) do update set definition=excluded.definition returning economy_id', (row[0],Jsonb(spec.metadata or {}),spec.economy)).fetchone()
+        if not linked:
+            raise AcquisitionError('economy-missing')
+        return row[0]
     row = db.execute('''insert into source_series(source_id,indicator_id,country_id,external_id,display_name,unit,frequency)
         select s.id,i.id,c.id,%s,%s,%s,%s from sources s,indicators i,countries c
         where s.slug=%s and i.slug=%s and c.iso2=%s and c.active
@@ -26,10 +39,12 @@ def series_id(db, spec):
         (spec.external,spec.name,spec.unit,spec.frequency,spec.source,spec.indicator,spec.country)).fetchone()
     if not row:
         raise AcquisitionError('registry-missing')
+    if spec.metadata:
+        db.execute('insert into economy_source_series(source_series_id,economy_id,definition) select %s,e.id,%s from economies e where e.country_id=(select country_id from source_series where id=%s) on conflict(source_series_id) do update set definition=excluded.definition', (row[0],Jsonb(spec.metadata),row[0]))
     return row[0]
 
 
-def append_points(db, sid, spec, points, today):
+def append_points(db, sid, spec, points, today, snapshot_ids=()):
     old = {str(r[0]):r for r in db.execute('''select distinct on(period_start) period_start,value,period_end,raw_payload,as_of_date
         from observations where source_series_id=%s and period_start=any(%s::date[])
         order by period_start,coalesce(as_of_date,period_start) desc,ingested_at desc,id desc''', (sid,[p.period for p in points])).fetchall()}
@@ -43,14 +58,32 @@ def append_points(db, sid, spec, points, today):
             continue
         vintage = p.vintage or today.isoformat()
         raw = {'adapter':'macro-refresh-v1','external_id':spec.external,'country':spec.country,'unit':spec.unit,'frequency':spec.frequency,
-               'source_updated_at':p.vintage,'vintage_basis':'source-update' if p.vintage else 'local-acquisition','observation_status':p.flag}
+               'economy':spec.economy or (spec.country or '').lower(),'definition':spec.metadata,'snapshotIds':[str(x) for x in snapshot_ids],
+               'sourceMetadata':p.metadata,'source_updated_at':p.vintage,'vintage_basis':'source-update' if p.vintage else 'local-acquisition','observation_status':p.flag}
         # Same-day revisions receive a new ordinal; older values are never updated.
-        db.execute('''insert into observations(source_series_id,period_start,period_end,value,as_of_date,revision_no,raw_payload)
-            select %s::uuid,%s::date,%s::date,%s::numeric,%s::date,coalesce(max(revision_no),-1)+1,%s::jsonb from observations
+        db.execute('''insert into observations(source_series_id,period_start,period_end,value,as_of_date,revision_no,raw_payload,published_at)
+            select %s::uuid,%s::date,%s::date,%s::numeric,%s::date,coalesce(max(revision_no),-1)+1,%s::jsonb,%s::timestamptz from observations
             where source_series_id=%s and period_start=%s and as_of_date=%s''',
-            (sid,p.period,p.end,p.value,vintage,Jsonb(raw),sid,p.period,vintage))
+            (sid,p.period,p.end,p.value,vintage,Jsonb(raw),p.published_at,sid,p.period,vintage))
         changed += 1
     return changed
+
+
+def record_release_check(db, sid, spec, proof, snapshot_ids, now):
+    from zoneinfo import ZoneInfo
+    valid_until=now+timedelta(hours=24)
+    if proof.get('nextReleaseDate'):
+        next_release=datetime.fromisoformat(proof['nextReleaseDate']).replace(tzinfo=ZoneInfo(proof['publisherTimezone'])).astimezone(timezone.utc)
+        valid_until=min(valid_until,next_release)
+    if valid_until<=datetime.now(timezone.utc):raise AcquisitionError('official-release-due',900)
+    row=db.execute('''select id,value::text from observations where source_series_id=%s and period_start=%s and period_end=%s and value=%s
+        order by coalesce(as_of_date,period_start) desc,ingested_at desc,id desc limit 1''', (sid,proof['latestPeriod'],proof['latestPeriodEnd'],proof['latestValue'])).fetchone()
+    if not row or not snapshot_ids:
+        raise AcquisitionError('release-binding-missing')
+    proof={**proof,'latestValue':row[1],'acquisitionStartedAt':now.isoformat()}
+    db.execute('''insert into macro_official_release_checks(source_series_id,observation_id,dataset_key,valid_until,snapshot_ids,proof)
+        values(%s,%s,%s,%s,%s,%s)''', (sid,row[0],spec.dataset,valid_until,list(snapshot_ids),Jsonb(proof)))
+    return valid_until
 
 
 def cadence(specs):
@@ -63,24 +96,32 @@ def fail_series(db, sid, key, code, next_check):
         dataset_key=excluded.dataset_key,attempted_at=excluded.attempted_at,next_check_at=excluded.next_check_at,status='failed',error_code=excluded.error_code''', (sid,key,next_check,code))
 
 
-def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None):
+def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None, economy=None, source=None):
     now = datetime.now(timezone.utc)
     today = now.date()
     countries = dict(db.execute('select iso2,iso3 from countries where active order by iso2').fetchall())
     if country and country not in countries:
         raise ValueError('Unknown country')
+    if economy and (country or economy not in ('us','euro-area','gb','nz','jp','au','ca')):
+        raise ValueError('Unknown or conflicting economy scope')
     all_specs = registry(countries)
     groups = defaultdict(list)
     for spec in all_specs:
         groups[spec.dataset].append(spec)
     if country:
         groups = {k:v for k,v in groups.items() if any(s.country == country for s in v)}
+    if economy:
+        groups = {k:v for k,v in groups.items() if any((s.economy or (s.country or '').lower()) == economy for s in v)}
+    if source:
+        if source not in {s.source for s in all_specs}:raise ValueError('Unknown source scope')
+        groups={k:v for k,v in groups.items() if any(s.source==source for s in v)}
+        if not groups:raise ValueError('Source unavailable in selected scope')
     if plan:
         # No state registration, provider requests or publication in plan mode.
         output = {'countries':len(countries),'series':sum(len(v) for v in groups.values()),'datasets':len(groups),
-                  'scope':country or 'all','fredConfigured':bool(os.environ.get('FRED_API_KEY')),
+                  'scope':economy or country or 'all','sourceScope':source,'fredConfigured':bool(os.environ.get('FRED_API_KEY')),
                   'externalOwners':['market FX archive','official FX reference collectors','Forex Factory calendar'],
-                  'planned':[{'dataset':k,'countries':sorted({s.country for s in v}),'series':len(v)} for k,v in groups.items()]}
+                  'planned':[{'dataset':k,'countries':sorted({s.country or s.economy for s in v}),'series':len(v)} for k,v in groups.items()]}
         print(json.dumps(output))
         return output
     locked = db.execute("select pg_try_advisory_lock(hashtextextended('macro-refresh-cycle',0))").fetchone()[0]
@@ -112,16 +153,39 @@ def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None):
                 continue
             try:
                 db.execute('insert into macro_dataset_refresh_state(dataset_key,next_check_at) values(%s,%s) on conflict do nothing',(key,now))
-                state = db.execute('select next_check_at,failures from macro_dataset_refresh_state where dataset_key=%s',(key,)).fetchone()
+                state = db.execute('select next_check_at,failures,least(checked_at,attempted_at) from macro_dataset_refresh_state where dataset_key=%s',(key,)).fetchone()
                 db.commit()
-                if state[0] > now:
+                bootstrap = False
+                for spec in specs:
+                    if not spec.metadata:
+                        continue
+                    has_history = db.execute('''select exists(select 1 from observations o join source_series ss on ss.id=o.source_series_id join sources s on s.id=ss.source_id
+                        left join countries c on c.id=ss.country_id where ss.external_id=%s and s.slug=%s
+                        and ((%s::text is null and ss.country_id is null) or c.iso2=%s))''', (spec.external,spec.source,spec.country,spec.country)).fetchone()[0]
+                    bootstrap = bootstrap or not has_history
+                    if has_history and spec.metadata.get('officialReleaseContract'):
+                        current_contract=db.execute('''select exists(select 1 from macro_official_release_checks r
+                            join source_series ss on ss.id=r.source_series_id join sources s on s.id=ss.source_id
+                            left join countries c on c.id=ss.country_id
+                            where ss.external_id=%s and s.slug=%s and c.iso2=%s and r.proof->>'method'=%s
+                            and r.proof ? 'acquisitionStartedAt')''', (spec.external,spec.source,spec.country,spec.metadata['officialReleaseContract'])).fetchone()[0]
+                        bootstrap=bootstrap or not current_contract
+                db.commit()
+                release_ids = due_release_ids(db,key,state[2],now)
+                db.commit()
+                if not should_probe(state[0],state[1],bootstrap,release_ids,now):
                     totals['skipped'] += len(specs)
                     report_progress()
                     continue
+                if release_ids:
+                    print(f'{key}: scheduled release probe ({len(release_ids)} shared revisions)',flush=True)
                 db.execute('update macro_dataset_refresh_state set attempted_at=clock_timestamp() where dataset_key=%s',(key,))
                 db.commit()
                 try:
-                    batch = fetcher(specs,lookback(specs,today),today)
+                    start = lookback(specs,today)
+                    if bootstrap:
+                        start = today.replace(year=today.year-10,day=min(today.day,28)).isoformat()
+                    batch = fetcher(specs,start,today)
                     error = None
                 except AcquisitionError as exc:
                     error = exc
@@ -131,6 +195,7 @@ def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None):
                     batch = {}
                 failures = []
                 updated = 0
+                dataset_next_check=now+timedelta(seconds=cadence(specs))
                 for spec in specs:
                     sid = None
                     try:
@@ -141,9 +206,17 @@ def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None):
                         if isinstance(points,AcquisitionError):
                             raise points
                         points = validate(points or [],spec,today)
-                        n = append_points(db,sid,spec,points,today)
+                        snapshot_ids = []
+                        for snapshot in getattr(batch, 'snapshots', []):
+                            db.execute('insert into macro_dataset_snapshots(dataset_key,source_url,content_hash,payload) values(%s,%s,%s,%s) on conflict do nothing', (key,snapshot['url'],snapshot['hash'],Jsonb(snapshot['payload'])))
+                            snapshot_ids.append(db.execute('select id from macro_dataset_snapshots where dataset_key=%s and source_url=%s and content_hash=%s',(key,snapshot['url'],snapshot['hash'])).fetchone()[0])
+                        n = append_points(db,sid,spec,points,today,snapshot_ids)
                         updated += n
                         next_check = now + timedelta(seconds=cadence(specs))
+                        proof=getattr(batch,'releases',{}).get(spec)
+                        if proof:
+                            next_check=min(next_check,record_release_check(db,sid,spec,proof,snapshot_ids,now))
+                        dataset_next_check=min(dataset_next_check,next_check)
                         db.execute('''insert into macro_series_refresh_state(source_series_id,dataset_key,attempted_at,checked_at,next_check_at,source_updated_at,status)
                             values(%s,%s,clock_timestamp(),clock_timestamp(),%s,%s,%s) on conflict(source_series_id) do update set
                             dataset_key=excluded.dataset_key,attempted_at=excluded.attempted_at,checked_at=excluded.checked_at,next_check_at=excluded.next_check_at,
@@ -168,14 +241,14 @@ def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None):
                             sid = series_id(db,spec)
                             fail_series(db,sid,key,failure.code,now+timedelta(seconds=delay))
                             db.commit()
-                        print(f'{spec.country} {spec.indicator}: {failure.code}',flush=True)
+                        print(f'{spec.country or spec.economy} {spec.indicator}: {failure.code}',flush=True)
                     report_progress()
                 if failures:
                     failure = failures[0]
                     delay = max(min(86400,900*(2**min(state[1],6))),max(e.retry_seconds for e in failures))
                     db.execute("update macro_dataset_refresh_state set status='failed',failures=failures+1,error_code=%s,next_check_at=%s where dataset_key=%s",(failure.code,now+timedelta(seconds=delay),key))
                 else:
-                    db.execute("update macro_dataset_refresh_state set status=%s,checked_at=clock_timestamp(),failures=0,error_code=null,next_check_at=%s where dataset_key=%s",('updated' if updated else 'unchanged',now+timedelta(seconds=cadence(specs)),key))
+                    db.execute("update macro_dataset_refresh_state set status=%s,checked_at=clock_timestamp(),failures=0,error_code=null,next_check_at=%s where dataset_key=%s",('updated' if updated else 'unchanged',dataset_next_check,key))
                 db.commit()
                 print(f'{key}: {"partial" if failures else "updated" if updated else "unchanged"}',flush=True)
             finally:
@@ -211,6 +284,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--country',type=str.upper)
     parser.add_argument('--plan',action='store_true')
+    parser.add_argument('--source')
+    parser.add_argument('--economy',choices=['us','euro-area','gb','nz','jp','au','ca'])
     args = parser.parse_args()
     for sig in (signal.SIGINT,signal.SIGTERM):
         signal.signal(sig,stop)
@@ -218,7 +293,7 @@ def main():
         with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=5) as db:
             db.execute("set statement_timeout='30s'")
             db.commit()
-            result = cycle(db,args.country,args.plan)
+            result = cycle(db,args.country,args.plan,economy=args.economy,source=args.source)
         if result.get('failed') or result.get('publicationFailed') or STOPPED:
             return 1
         return 0

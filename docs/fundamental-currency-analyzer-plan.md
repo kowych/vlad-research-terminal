@@ -1,19 +1,33 @@
 # Fundamental Currency Analyzer — Execution Plan
 
 Date: 2026-10-15 · Europe/Warsaw  
-Status: **Awaiting owner approval. Planning only.**
+Status: **Owner approved staged work on 2026-10-15. Shared economy identities and first official USD/EUR facts delivered; release freshness and full research-readiness gates remain open.**
 
 ## 1. Intended workflow
 
-Official economic facts + attributed geopolitical developments → economy profiles → currency-support assessments → relative pair bias → separate H4+ technical review → owner's trade decision.
+Official economic facts + attributed geopolitical developments → checked economy profiles → separately reviewed interpretations → daily research context. Currency-support assessments/relative pair bias can summarize that context; trade selection remains the owner's separate workflow.
 
 Owner example is hypothetical: EUR7 / USD4 supports looking for EUR/USD longs fundamentally. It does not establish a current EUR/USD assessment, a profitable entry or a win probability. A+++ is the owner's intended setup quality, not a statistical label the system has earned.
 
 Distinguish economic health from currency support. Inflation, growth and rates have conditional FX effects through policy expectations, external exposure, risk and what markets already price. The model must be able to abstain. A common currency score is a first projection; pair-specific shocks and regime differences can qualify or suspend its implied ordering.
 
-Scope proposal: pilot USD/United States and EUR/euro area, then GBP/UK, JPY/Japan, CAD/Canada, AUD/Australia, NZD/New Zealand, CHF/Switzerland. Treat the euro area as the currency's economic unit; member-country releases remain attributed subinputs. Other countries remain accessible but unscored until their contracts pass. Gold/indices/crypto are not economies/currencies to put into this ranking.
+Confirmed ranking scope: USD/United States, EUR/euro area, GBP/UK, NZD/New Zealand, JPY/Japan, AUD/Australia and CAD/Canada. All seven are now listed with shared profiles and source-readiness gates. CHF remains a future proposal. Treat the euro area as the currency's economic unit; member-country releases remain attributed subinputs. Other countries remain accessible but unscored until their contracts pass. Gold/indices/crypto are not economies/currencies to put into this ranking.
 
 Owner's holding horizon remains1–3 days. Propose a slower macro thesis over the coming weeks plus a separate next72h catalyst/risk view. A changed monthly statistic must not become a late instruction to buy after its price effect. Keep H4+ price-location screening and manual technical confirmation separate from this fundamental model.
+
+## Research reliability requirement — owner clarification, 2026-10-15
+
+The product is a dependable morning research/work assistant. It is not a trading strategy, entry signal or promise of profit. Currency support/bias, if retained, is labelled research context. Trading-performance studies are optional separate work, not a condition for useful research delivery. This clarification supersedes the earlier mandatory trading-utility gate.
+
+Trust means checked provenance, comparable definitions, current release readiness and honest separation of fact from interpretation. Do not promise zero real-world uncertainty or infallible models. Display a specific source gap, disagreement or unavailable conclusion instead of hiding it behind fluent text or neutral5/10.
+
+Mandatory chain: **shared sources → deterministic fact/calculation checks → analyst with a dedicated prompt → separate verifier with its own prompt/context and original evidence → deterministic publication gate → shared Macro/Daily/Positions version**. Every material economic inference, including a rule-generated narrative, needs the separate verification stage. Raw facts and arithmetic are validated by code; no model may supply missing canonical values. The reviewer checks evidence and logic, not merely whether the prose sounds plausible. Model agreement is not independent source corroboration.
+
+Prepared prompt specifications: [analyst v1](prompts/fundamental-analyst-v1.md) and [verifier v1](prompts/fundamental-verifier-v1.md). They are not active agents/API integrations. Each accepted interpretation retains exact evidence/candidate hashes, observation/news revisions, prompt/model/rubric versions, review results, cutoff and time. Corrections append versions. Unsupported, contradicted or insufficient-evidence conclusions cannot be published as checked. Conditional interpretations remain labelled conditional after review.
+
+Morning view: what changed, current evidence-backed interpretation, contrary evidence and the next known release/check. Keep facts usable when analysis fails. Before asserting current readiness, use existing shared collection owners/jobs to check the critical release set; page GETs remain read-only. While checking, show that state; on failure keep last-good values with the concrete problem, and identify previous analysis as previous. Never relabel cached analysis as newly generated or hide overdue releases behind24h cooldown. No new persistent scheduler is activated by this requirement.
+
+Evaluate inexpensive API models on the same labelled benchmark and adversarial cases before selection. Test citation/numeric/date fidelity, unsupported-mechanism rejection, disagreement/abstention, repeated-run consistency, failure behaviour, latency and actual cost. Independent contexts/prompts are mandatory; different providers/models may reduce shared failure modes but are not an untested reliability guarantee. Provider/model/budget/retention remain open; no paid API is activated here.
 
 ## Mandatory shared-network requirement — owner clarification,2026-10-15
 
@@ -30,7 +44,11 @@ Stage1 must map this network and identify duplicated/missing links. Integration 
 
 ## 2. Confirmed current implementation
 
-Code inspection, not a new live database coverage audit:
+**Ranking increment, 2026-10-15:** owner selected fundamental currency support as the primary 0–10 ranking. The fixed pilot rubric, retained evidence/candidate/review/publication and separate stateless agent adapter are implemented; current scores remain withheld by open source/review gates. OpenAI connection-only authorization supersedes the previously undecided provider for this increment. Standing generation limits are now USD 0.25 per UTC day and per run under the later owner instruction. The later owner reply authorizes at most USD 1 for one run after data checks; that allowance is unused. Broader paid benchmarking is not authorized. Known shared-calendar releases can advance the existing macro coordinator, but authoritative latest-release certification remains open. [Method, commands and limits](fundamental-ranking-method.md).
+
+**Delivered 2026-10-15:** migration050 adds a separate euro-area economy with dated membership, shared source-series links and currency identities. Common Macro API/pages at `/macro/economies/us` and `/macro/economies/euro-area` read the same observation archive. Ten added source series cover Fed target bounds/PCE and EA21 inflation, unemployment/GDP plus ECB DFR/MRO. Working acquisition/repeat/preservation/recovery checks passed. Country/globe routes remain; future globe union selection must use the stable euro-area ID/route without replacing member-country desks. Publication instants, release-aware checks, additional mandatory inputs and reviewer/API integration remain pending. See the latest overview/ledger.
+
+Planning baseline; the later [dated USD/EUR audit](fundamental-source-audit-2026-10-15.md) records the live inventory and remaining gaps:
 
 - Shared PostgreSQL observations, revisions, country sources, calendar, news evidence, cases, source health and saved instrument contexts already exist.
 - Existing statistical adapters include FRED, Eurostat, ECB, BoE, BoJ, RBA and annual World Bank inputs. Adapter existence does not prove complete/current source coverage.
@@ -38,6 +56,16 @@ Code inspection, not a new live database coverage audit:
 - Current nonannual statistical acquisition uses a24h cadence; annual acquisition uses seven days. A recent overall job does not prove a new critical release was checked.
 - Existing news acquisition/case evidence is bounded; targeted geopolitical/energy collection remains incomplete.
 - Shared Daily context already supports pinned evidence. Reuse it; do not create a second calendar/news/database stack.
+
+## Immediate delivery order — current checkpoint, 2026-10-15
+
+1. Implement official latest-release/version contracts in shared Macro acquisition. The reader currently cannot certify current readiness; API activation alone cannot fix it.
+2. Add comparable BEA/ECB current-account and international-investment-position evidence to shared Macro series. Preserve quarter versus trailing-year flows and end-quarter stocks.
+3. Add bounded histories/derived changes, original policy guidance and currency-specific current risk evidence. Keep unsupported market-pricing claims unavailable.
+4. Freeze one fully ready USD/euro-area packet. Use the owner's unused one-run allowance of at most USD 1 for separate analyst/verifier requests. Publish only if all checks pass; no automatic paid correction loop.
+5. Validate real revisions, reviewer quality and weight sensitivity; address unchanged-evidence reuse before routine morning operation. Expand currencies and add explicit euro-area globe selection after the pilot passes.
+
+Latest working preflight `a912b944-539c-4647-983e-a0885eba1c50` at 23:13 Warsaw still has official-release and external-position gaps for both economies. The due FF calendar check succeeded; no model call or score publication occurred. Permanent budgets stay zero. The CLI now supports run-bound allowances, full-comparison preflight and duplicate-attempt/cost protection. [Exact gates, acceptance and commands](fundamental-ranking-method.md#one-run-attempt-and-remaining-work--2026-10-15).
 
 ## 3. Stage1 — Data and source audit
 
@@ -77,7 +105,7 @@ Manual Refresh pipeline:
 3. Fetch new/revised macro observations, relevant policy publications, geopolitical changes and permitted market proxies.
 4. Validate expected newest periods and source consistency. If a release occurs during acquisition, recheck that source before publishing a current assessment.
 5. Freeze a common assessment cutoff; select facts available by that cutoff.
-6. Produce/validate AI interpretation only for changed evidence. Reuse unchanged analysis by content/rule/model hash, without relabelling its original generation time.
+6. Produce an analyst proposal only for changed evidence. Verify it in a separate context with the original evidence and dedicated verifier prompt; enforce deterministic publication checks. Reuse a previously accepted matching evidence/candidate/prompt/model/rule hash without relabelling its original generation time.
 7. Publish a coherent version with per-economy readiness. A pair requires both sides ready under the same assessment run/cutoff policy.
 
 Freshness states: current latest release; awaiting scheduled/new release; acquisition delayed; source unavailable/conflicting. Store acquisition latency separately from reference-period age. A monthly observation can remain the latest official value for weeks. A green check time must not pretend it describes today's economy.
@@ -112,9 +140,11 @@ Reuse the current source revisions, occurrences, cases, exposures and publicatio
 
 Each relevant event retains: original source/time; event versus report time; attributed facts and proposals; actor/affected economy; channel (energy, trade, sanctions, shipping, fiscal/credit or risk demand); status; contrary evidence; affected currencies and review/expiry condition. Deduplicate a continuing event across publishers. Publisher nationality does not establish currency exposure. No currency penalty from every conflict headline. An official statement is evidence of a statement, not automatic independent confirmation of its claimed outcome.
 
-AI receives validated public facts and selected original documents, not private Positions/account data. It produces structured cited factor assessments, mechanisms, alternative interpretation, conflicts and invalidation. Numeric values come from typed facts. Evidence references must resolve to the same cutoff. The application validates schemas, citations, numbers/units/dates and factor permissions; unsupported effects are rejected or marked uncertain.
+The analyst receives validated public facts and selected original documents, not private Positions/account data. It produces structured cited factor assessments, mechanisms, alternative interpretation, conflicts and invalidation. Numeric values come from typed facts. Evidence references must resolve to the same cutoff. The application validates schemas, citations, numbers/units/dates and factor permissions; unsupported effects are rejected or marked uncertain.
 
-Use a deterministic final scoring/pair-policy engine over accepted structured outputs. AI can propose bounded categorical interpretations under the frozen rubric; it cannot invent data, source freshness, unobserved consensus or ad hoc score adjustments. Retain model/prompt/rule versions, exact evidence set, output and reviewer corrections. Cache unchanged input. Test repeat-run stability, news-order invariance, duplicated-story invariance, prompt injection, contradictions, provider failure and model-version changes. Numeric scoring reproducibility and LLM interpretation variability are separate checks.
+A separate verifier must check each material inference using the original evidence and a dedicated prompt/context. Schema/citation/number/time checks remain deterministic and override model approval. Reject unresolved factual errors and unsupported mechanisms; surface conditional conclusions and contrary evidence. Persist per-claim dispositions, exact input/candidate hashes and review versions. Revisions require re-review; source/model failures withhold affected current conclusions, while facts remain readable. Bound correction attempts; never retry until agreement.
+
+Use a deterministic final scoring/pair-policy engine over separately reviewed, accepted structured outputs. AI can propose bounded categorical interpretations under the frozen rubric; it cannot invent data, source freshness, unobserved consensus or ad hoc score adjustments. Retain model/prompt/rule versions, exact evidence set, output and reviewer corrections. Cache unchanged input. Test repeat-run stability, news-order invariance, duplicated-story invariance, prompt injection, contradictions, provider failure and model-version changes. Numeric scoring reproducibility and LLM interpretation variability are separate checks.
 
 Provider/model/budget/data-retention choice is open. Select with a small labelled benchmark and cost/latency measurements after approval. Do not activate a paid external service until its budget/terms are agreed. Source checks and stored facts remain usable if AI fails; a stale AI assessment is not published as a new current bias.
 
@@ -124,25 +154,25 @@ Provider/model/budget/data-retention choice is open. Select with a small labelle
 
 Start with score(base)−score(quote), then check factor conflicts, pair-specific exposures, quality, current regime and the next72h catalyst window. A threshold must be met; a small or unstable gap produces Neutral/Wait. A missing side or pending critical release produces Unavailable/Wait. USD safe-haven behaviour or another regime conflict can suspend the naive ordering.
 
-Illustrative output only: `EUR7 · USD4 → EUR/USD Long watch`. Expanded view: up to three drivers, contrary evidence, what changed and what invalidates the view. Scores, source readiness and near-term catalyst risk are separate fields. No permanent wall of methodology/status prose. Country desk holds the profile; Daily has a short Fundamental label; Positions pins original version/changes. Never replace the existing2candle/technical Bias without an explicit design decision.
+Illustrative research output only: `EUR7 · USD4 → stronger fundamental support for EUR`. This is not an instruction to enter EUR/USD. Expanded view: up to three drivers, contrary evidence, what changed and what invalidates the view. Scores, source readiness and near-term catalyst risk are separate fields. No permanent wall of methodology/status prose. Country desk holds the profile; Daily has a short Fundamental label; Positions pins original version/changes. Never replace the existing2candle/technical Bias without an explicit design decision.
 
 Keep the owner's High CPI/PCE, US NFP and rate-decision veto separate from a fundamental direction. A valid long thesis can coexist with a temporary no-entry window. Existing strict D1 swings, untouched H4/D1/W1 FVG and the later manual zone/alert feature remain separate technical tools. Human technical confirmation remains the next step; no trade execution or automatic A+++ grade.
 
 **Pass:** the same version produces the same fundamental result in Macro, Daily and saved context; past Positions retain original evidence; all uncertain/empty cases work; UI remains compact in ENG/RU and mobile.
 
-## 8. Stage6 — Validate economic integrity and trading usefulness separately
+## 8. Stage6 — Validate research reliability and daily usefulness
 
-Economic/engineering checks: identities, units/seasonality, target versus effective rates, revisions and release clocks, cutoff isolation, source failure/retry, atomic readiness, citations/contradictions, score explanations and unchanged-input reuse.
+Economic/engineering checks: exact source/series identity, units/seasonality, target versus effective rates, revision/release clocks, cutoff isolation, source failure/retry, shared-view consistency, citations, reviewer independence, deterministic publication gates and unchanged-input reuse.
 
-Trading research must use information actually known then. ALFRED vintages do not automatically establish an intraday release/availability time; sources with only revised current history cannot support an honest historical information set. Historical source access must be validated per series. LLM hindsight/memorized later events is another leakage risk: retrospective language-model narratives are scenario tests, not clean historical alpha evidence.
+Create an independently reviewed reference set with correct, conditional, conflicting and deliberately invalid examples. Every seeded numeric/unit/date/citation/identity error must be rejected by deterministic checks. The verifier must reject unsupported mechanisms, hidden assumptions, claimed consensus without pre-release evidence, proposals relabelled as outcomes and duplicated stories treated as independent evidence. Measure false acceptance and false rejection against the reference labels; do not infer overall accuracy from a few passing examples. Economic judgement cases need independent editorial adjudication. Freeze the benchmark split before model/prompt selection and retain failures, disagreements and abstentions.
 
-Pre-register the rulebook/test periods and measure 1/3/5 trading-session outcomes, with 1/3 primary for the owner's horizon. Existing covered FX D1 history is approximately five years and native H4 approximately three; ten years of macro normalization history does not create a ten-year price/setup test. Compare: no fundamental filter; deterministic macro-only; macro+accepted geopolitical interpretation; each combined with the same unchanged technical setups. Separate direction-screen usefulness from trade returns; only known setup/entry/exit/cost data permits the latter. Include appropriate spread/slippage/financing, opportunity retained, fewer charts reviewed, lead time, turnover and bias flips. Account for correlated currencies and overlapping holding windows; one US release is not many independent observations because it affects several pairs.
+Exercise source outage, missed/delayed/revised release, mid-refresh changes, absent critical fields, unknown dates, analyst/verifier timeout, malformed output, source prompt injection and model/prompt version changes. Every such case must preserve last-good facts and saved history, withhold affected unchecked conclusions and show a specific limitation. Agent agreement cannot override failed deterministic checks or missing evidence. No arbitrary model confidence percentage serves as a readiness gate.
 
-Use chronological blocks and sensitivity checks without repeated holdout tuning. Already examined historical data is not a fresh unseen test. Start prospective immutable snapshots as soon as the pilot is approved for collection. Propose at least8–12weeks of observation spanning CPI/jobs/central-bank cycles; extend for insufficient independent events. Duration alone is not proof of edge.
+Observe morning runs through CPI/jobs/central-bank cycles. Record expected/acquired releases, measured delays, correction frequency/severity, reviewer disagreement, time/cost, and what the owner actually found useful. Mark checked status only within the explicitly covered source/metric set. Unchecked optional scope stays visible by disclosure, rather than becoming an implicit claim of complete coverage. The UI should answer what changed, why it may matter, what conflicts, what is missing and what comes next without a methodology wall.
 
-If only software/data integrity passes, publish a research assessment with that status, not a validated A+++ selector. If the filter does not improve useful selection, revise the hypothesis or omit the composite; do not manufacture favourable metrics.
+Historical diagnostics use only known-then revisions. ALFRED dates do not establish intraday availability; revised current history is not an honest historical information set. LLM hindsight is another leakage risk. Prospective immutable evidence/review versions validate actual daily operation. No fixed observation duration alone proves reliability.
 
-**Pass:** reproducible economic provenance, explicit uncertainty, honest historical coverage, matched comparisons and a prospective assessment of usefulness. No preset win-rate/alpha promise.
+**Pass:** traceable facts, current release checks, independently reviewed bounded interpretations, reproducible publication rules, honest failure/uncertainty handling and measured usefulness for research. Backtested profit, a technical entry strategy and A+++ classification are not required deliverables. Any later trading study needs its own question and unchanged technical comparison; it must not silently redefine research-readiness acceptance.
 
 ## 9. Delivery order and completion gates
 
@@ -151,15 +181,17 @@ If only software/data integrity passes, publish a research assessment with that 
 | 1 | USD/EUR source/quality audit and concrete metric contract | Critical identities, access, periods and release freshness verified |
 | 2 | Release-aware USD/EUR acquisition and vintages | New/unchanged/revised/delayed/failing-source cases pass |
 | 3 | Frozen factor rubric, hand-worked cases, retained profiles | Conditional FX logic and abstention accepted against labelled cases |
-| 4 | Bounded geopolitical/AI pilot | Factual references/outputs stable enough; cost/retention contract set |
+| 4 | Analyst + separate verifier pilot | Per-claim evidence/logic checks, deterministic publication gate, benchmark and cost/retention contract pass |
 | 5 | EUR/USD assessment and compact integration | Consistent versions, red-news separation, old-context preservation |
-| 6 | Historical diagnostic study + prospective shadow | Integrity/usefulness measured separately; gaps and limits documented |
+| 6 | Research-reliability benchmark + morning observation | Source/review accuracy, release readiness, failures and daily usefulness measured; no profit target |
 | 7 | Add GBP/JPY, then CAD/AUD, then NZD/CHF | Each batch meets the same source/quality/semantic gates |
 | 8 | Operational hardening and optional scheduling | Measured source lags, recovery, idempotence and failure visibility |
 
-Pilot can be visible as research while the forward shadow runs, but must not be labelled statistically validated. No irreversible fixed deadline before source audit; estimates follow actual connector/gap scope. Use existing storage/jobs/readers with additive versioned changes, appropriate meaningful tests and backup/preservation checks. Do not rebuild the site or add many filters to present the result. Installed monitoring and the separate personal-zone reminder feature are outside this approval request.
+Pilot can be visible with explicit research/review state while morning observation runs. No claim of infallibility or validated trading edge follows from successful checks. No irreversible fixed deadline before source audit; estimates follow actual connector/gap scope. Use existing storage/jobs/readers with additive versioned changes, appropriate meaningful tests and backup/preservation checks. Do not rebuild the site or add many filters to present the result. Installed monitoring and the separate personal-zone reminder feature are outside this approval request.
 
 ## 10. Approval boundary
+
+**Owner approval received, 2026-10-15:** commit current work, then start the analyzer. Checkpoint commit: `0ca699c`. The [first USD/EUR audit](fundamental-source-audit-2026-10-15.md) and repeatable read-only command are delivered. Continue routine shared-data implementation under this approval. Paid sources/AI budget remain unresolved; no spend is authorized. The paragraphs below preserve the original proposal and pre-approval boundary.
 
 This document requests approval of the staged plan, USD/EUR-first pilot, proposed eight-currency expansion, evidence-based0–10 support scale, separate AI interpretation/deterministic scoring and explicit data-readiness gates. Exact factor weights/thresholds, paid market/news coverage and AI provider/budget are unresolved implementation-design outputs, not established contracts or authorized expenditure.
 
@@ -173,3 +205,37 @@ Until approval: documentation/research only. No application/schema changes, sour
 - [Eurostat API introduction](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-introduction): API dataset updates twice daily when newer data exists; current datasets do not provide a complete past-vintage archive. Release publications and locally retained vintages need separate handling.
 - [ECB data service](https://data.ecb.europa.eu/help/getting-data-web-services-sdmx-0), [ECB API data parameters](https://data.ecb.europa.eu/help/api/data): documented SDMX retrieval, update/history parameters. Search retrieved documentation; one direct data-help page fetch returned503, illustrating that documented access is not a service-availability guarantee.
 - [FRED/ALFRED real-time periods](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html): historical vintage selection; date-level vintage access is not proof of exact intraday availability.
+
+
+Standing-budget change2026-10-15: owner approved USD 0.25 permanently, applied as daily UTC and per-run caps. Config is enabled; source/review gates remain. The prior explicit one-run USD 1 exception remains unused. This supersedes earlier zero recurring-budget statements; no model call or scheduler was started.
+
+
+## Seven-currency expansion — owner request, 2026-10-15
+
+GBP, NZD, JPY, AUD and CAD now join USD/EUR in the current ranking universe and profile navigation. Existing shared country identities/facts are reused; the globe and saved Positions remain. The v2 rubric changes only the version/universe and retains v1 weights/anchors/horizon. Old rubric/packets remain historical; no score is invented for missing data.
+
+Next source work now covers all seven currencies. NZD/CAD need native critical collection; GBP needs current inflation/activity/labour, JPY needs CPI/core and policy-target definitions, AUD needs current decision/native-period/release proof. Every currency still needs comparable external evidence and fresh reviewed risk inputs. Use the current shared archive/coordinator; retain existing FX/annual facts as background. No new provider/model call or budget increase occurred. [Coverage matrix and limits](fundamental-ranking-method.md#seven-currency-scope--2026-10-15).
+
+## Official statistics and release checks — 2026-10-16
+
+Delivered native ONS/StatCan/BoC/StatsNZ/SBJ-eStat/ABS intake through the shared Macro coordinator, immutable observation-bound release checks, honest source details and lossless model-input encoding. Added 40 series/4,876 observations; all preceding records and unrelated tables preserved. Both independent model contexts fit the current evidence. No AI inference or score publication.
+
+Next work, in order:
+1. Verify policy targets, effective dates, decisions and guidance for each currency. Resolve ordinary public access for RBNZ; do not substitute FX or a money-market average.
+2. Complete US/euro-area publisher-edition proof and native Japanese activity/external inputs.
+3. Add bounded same-cutoff histories and typed calculations with observation lineage. Align nominal GDP, current-account flows and position signs before comparison.
+4. Refresh and review calendar/risk evidence, then test analyst/verifier performance on labelled examples.
+5. Freeze a fully ready packet and use the unused one-run $1 allowance. Publish only after both reviews and host checks pass.
+
+Standing budget remains $0.25 per UTC day/run. No scheduler is installed. Euro area remains separate; future globe selection must preserve member desks/history. Evidence and operational limits: [source intake report](fundamental-source-intake-2026-10-16.md).
+
+
+## Dynamic currency-strength clarification — 2026-10-16
+
+Confirmed: dynamic fundamental strength with current level, historical change and explained drivers. Default context36 months, optional12/24. The JPY example tests monetary/funding-regime change; it must not hardcode JPY below USD or force an inverse USDJPY response.
+
+Delivered: historical source reader/API/viewer, actual coverage, time/unit lineage, strict temporal boundaries and history readiness blocking. Remaining: complete required series histories (native NZ CPI currently has one point), verify policy targets/paths, build compatible relative features with calculation lineage, bind bounded historical evidence into each separately reviewed assessment, validate a new method version, retain genuine assessment steps and add reviewed FX attribution. Two v2 prompt drafts remain inactive. Economic evidence changes, source-health changes and price-only updates need separate handling under the $0.25 cap. [Specification](fundamental-dynamic-strength.md).
+
+## Current pilot · 2026-10-16
+
+Seven monetary-only scores are published. Full fundamentals remain withheld. Profile history viewing was removed; history serves offline validation. The fixed-policy21-pair test found no stable predictive edge. See [test](fundamental-pair-backtest-2026-10-16.md) and [scope](fundamental-dynamic-strength.md). Next:expectation/vintage contracts and the remaining full-rating inputs, then frozen-method validation.

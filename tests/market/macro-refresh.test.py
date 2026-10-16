@@ -18,7 +18,7 @@ class Contracts(unittest.TestCase):
  def test_shared_dataset_registry_and_bounded_windows(self):
   specs=a.registry({'US':'USA','FR':'FRA','DE':'DEU','AU':'AUS'})
   self.assertEqual(len([s for s in specs if s.dataset=='wdi:NY.GDP.MKTP.CD']),4)
-  self.assertEqual(len([s for s in specs if s.dataset=='ecb:mro']),2)
+  self.assertEqual(len([s for s in specs if s.dataset=='ecb:mro']),3)
   self.assertLess((date.today()-date.fromisoformat(a.lookback([specs[0]],date.today()))).days,366)
  def test_missing_key_and_invalid_values_fail_without_request(self):
   s=a.Spec('US','fred','policy-rate','DFF','Rate','percent','daily','fred:DFF')
@@ -37,6 +37,19 @@ class Contracts(unittest.TestCase):
   with patch.object(a,'request',return_value=[{'pages':2},[]]):
    with self.assertRaisesRegex(a.AcquisitionError,'incomplete-response'):a.fetch([s],'2020-01-01',date(2026,10,10))
 
+ def test_source_plan_is_scoped_and_never_mutates_or_fetches(self):
+  class ReadOnly:
+   def execute(self,query):
+    if not query.startswith('select iso2,iso3 from countries'):raise AssertionError('Unexpected state access in plan')
+    return self
+   def fetchall(self):return [('JP','JPN'),('US','USA')]
+  with contextlib.redirect_stdout(io.StringIO()),patch.object(w,'fetch') as fetch:
+   result=w.cycle(ReadOnly(),economy='jp',source='statistics-bureau-japan',plan=True)
+   self.assertEqual((result['series'],result['datasets'],result['sourceScope']),(5,1,'statistics-bureau-japan'))
+   self.assertEqual(result['planned'][0]['dataset'],'sbj:cpi-japan');fetch.assert_not_called()
+   with self.assertRaises(ValueError):w.cycle(ReadOnly(),source='unknown-source',plan=True)
+   with self.assertRaises(ValueError):w.cycle(ReadOnly(),economy='us',source='statistics-bureau-japan',plan=True)
+
 @unittest.skipUnless(os.environ.get('CALENDAR_TEST_DATABASE_URL'),'isolated PostgreSQL requires full gate')
 class Database(unittest.TestCase):
  @classmethod
@@ -47,7 +60,7 @@ class Database(unittest.TestCase):
   base=os.environ['CALENDAR_TEST_DATABASE_URL']
   with psycopg.connect(base) as db:
    db.execute(sql.SQL('create schema {}').format(sql.Identifier(cls.schema)))
-   for table in ('countries','sources','indicators','source_series','observations'):
+   for table in ('countries','sources','indicators','source_series','observations','calendar_event_revisions'):
     db.execute(sql.SQL('create table {}.{} (like public.{} including all)').format(sql.Identifier(cls.schema),sql.Identifier(table),sql.Identifier(table)))
   parts=urlsplit(base);q=dict(parse_qsl(parts.query));q['options']='-c search_path='+cls.schema+',public';cls.url=urlunsplit((*parts[:3],urlencode(q).replace('+','%20'),parts.fragment))
   with psycopg.connect(cls.url) as db:

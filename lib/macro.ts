@@ -10,6 +10,7 @@ export type MacroSeries = {
   freshness: import("./market/macro-freshness").MacroHealth["status"];
   health?:import("./market/macro-freshness").MacroHealth;
   latest: MacroPoint;
+  periodEnd?: string|null;
   asOfDate: string;
   ingestedAt: string;
   change?: number;

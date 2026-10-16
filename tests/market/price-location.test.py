@@ -43,4 +43,13 @@ class PoiTests(unittest.TestCase):
   t=datetime(2026,10,15,tzinfo=UTC);conn=Connection();bars=poi.normalise([row(t)],'D1',t)
   poi.store(conn,{'id':'eur-usd','symbol':'EUR/USD'},'D1',bars,t,t-timedelta(days=7),t,[{'reason':'invalid-ohlc','raw':{}}])
   payload=conn.calls[-1][1][-1].obj;self.assertEqual(payload['seriesId'],'eur-usd.twelvedata.poi.d1.v1');self.assertEqual(payload['timezone'],'UTC');self.assertEqual(payload['rejected'][0]['reason'],'invalid-ohlc')
+ def test_conflicting_timestamp_quarantines_both_versions_and_later_duplicates(self):
+  t=datetime(2026,10,15,tzinfo=UTC);issues=[];a=row(t);b=row(t,c=1.6)
+  self.assertEqual(poi.normalise([a,b,a],'H4',t+timedelta(hours=1),issues),[])
+  self.assertEqual(len(issues),3);self.assertTrue(all(x['reason']=='conflicting-source-row' for x in issues))
+ def test_aware_timestamps_convert_to_utc_and_subseconds_are_off_grid(self):
+  t=datetime(2026,10,15,13,tzinfo=UTC);a=row(t);a['datetime']='2026-10-15T15:00:00+02:00'
+  self.assertEqual(poi.normalise([a],'H4',t+timedelta(hours=1))[0]['start'],t.isoformat())
+  a['datetime']='2026-10-15T13:00:00.100+00:00';issues=[]
+  self.assertEqual(poi.normalise([a],'H4',t+timedelta(hours=1),issues),[]);self.assertEqual(issues[0]['reason'],'off-grid-time')
 if __name__=='__main__':unittest.main()

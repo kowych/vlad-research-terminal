@@ -2263,3 +2263,544 @@ Prepared plan and original app documents: `/private/tmp/fundamental-plan-2026101
 Owner requires existing Macro data and geopolitical news to form one network with the analyzer, Daily and Positions. Updated the approval-pending plan with shared canonical IDs/revisions, common acquisition, traceable bias→assessment→fact/source links, same-cutoff consistency and immutable saved contexts. Stage1 must map dependencies; integration acceptance must prove shared updates/corrections across views. No parallel analyzer data/news store or assumed graph-database requirement.
 
 Five files touched: `docs/fundamental-currency-analyzer-plan.md` (mandatory architecture/acceptance), `docs/project-overview.md` (confirmed shared-network requirement), `docs/fx-tracker-migration.md` (this record), Vault `trading/projects/Trading Desk — Terminal Migration.md` (owner clarification), Vault `log.md` (append-only accounting). Documentation only; no code/data/source job/AI call/test/build/scheduler/commit/push/deployment. Implementation remains approval-gated. Prepared a single copyable handoff message for the next chat.
+
+
+## Fundamental analyzer — USD/EUR audit, 2026-10-15
+
+**Authorization/checkpoint:** owner requested a commit, then analyzer work. Committed 70 existing code/document files as `0ca699c` (`Preserve Daily screening, research tools and analyzer plan`), without push. Existing generated `ingestion/__pycache__/fred_us.cpython-313.pyc` remains modified and uncommitted. Pre-commit fast checks passed; no full DB/build rerun for the checkpoint. Credential-pattern scan found only a local fixture URI.
+
+**Delivered:** read-only, repeatable shared-DB inventory; 67-series CSV; exact-identity/units/revision/calendar/news audit; bounded Eurostat/ECB API access checks; concrete shared-network extension and remaining gates. Snapshot2026-10-15 16:55:28.610768UTC. 141,207 numeric versions,2,191nulls,zero nonfinite numeric values; no publisher instants;65changed-value periods. Missing aggregate euro-area economy/critical policy inputs and release/vintage readiness prevent scoring. USD SA indexes versus published NSA YoY and annualized GDP versus EUR q/q remain explicit. Verified source gaps are not interpolated.
+
+**Verification:** four unit cases and PostgreSQL temporary-table cutoff/revision/invalid-value test passed. Actual working audit succeeded in enforced READ ONLY/REPEATABLE READ and rolled back. Six bounded public API probes returned200 with checked keys/dimensions/status flags; metadata for US source candidates was checked on primary publisher pages. Final `check:fast` passed: lint, Next type generation, TypeScript,183Node tests and fast Python contracts; DB-dependent Python cases were explicitly skipped. Registered CLI and the PostgreSQL temporary-table test passed again after adoption. No full production build/process suite is claimed for an audit command with no app-runtime/UI change.
+
+**All 14 changed files in this delivery (checkpoint files are listed by `git show --stat 0ca699c`):**
+
+| File | Purpose |
+|---|---|
+| `lib/research/fundamental-audit.mjs` | Read-only shared-DB snapshot and period/revision/quality inventory. |
+| `scripts/fundamental-audit.mjs` | Safe CLI; no acquisition or secret error output. |
+| `tests/market/fundamental-audit.test.mjs` | Gaps, one cutoff, enforced read-only mode and failure rollback. |
+| `tests/market/fundamental-audit.integration.mjs` | Real PostgreSQL selection under future knowledge/publisher/vintage dates and bad values, using temp fixtures. |
+| `package.json` | Register fundamental:audit. |
+| `scripts/check.mjs` | Include the temporary-table audit integration in the full gate. |
+| `docs/fundamental-source-audit-2026-10-15.md` | Dated findings, exact source/semantic contracts, shared-network map and gates. |
+| `docs/fundamental-source-audit-2026-10-15.csv` | All67existing series/selected observation UUIDs and coverage at one cutoff. |
+| `docs/fundamental-currency-analyzer-plan.md` | Record owner approval and first audit; preserve the original approval boundary as history. |
+| `docs/project-overview.md` | Update approval/current checkpoint and next shared-data work. |
+| `docs/operations.md` | Read-only command, test, limitations and no-migration operation. |
+| `docs/fx-tracker-migration.md` | This acceptance/file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append approved start, audit facts and next gates. |
+| Vault `log.md` | Append task and complete file accounting reference. |
+
+Artifacts retained under `/private/tmp/fundamental-audit-20261015/`: 12 staged terminal files plus two vault append records, `prepare_delivery.py`, file guards/originals, `audit.json`, `audit-final.json`, `probe_sources.py`, `source-probes.json`, `ea-hicp.response`, `ea-core.response`, `ea-unemployment.response`, `ea-gdp.response`, `ecb-dfr.response`, `ecb-mro.response`, final check logs. Pre-commit fast log: `/private/tmp/research-pre-analyzer-check.log`. No working public-table/schema/source/Position/context/raw changes, dependency/credential/provider account/spend, AI call, installed scheduler, deletion/move/rename, commit after checkpoint, push or deployment. Existing3000server retained.
+
+
+## Research-assistant reliability — owner clarification, 2026-10-15
+
+Owner wants dependable morning research and everyday assistance, not a trading strategy. Revised the current analyzer plan: verified shared facts and deterministic calculations → analyst proposal → separate verifier with its own prompt/context and original evidence → deterministic publication gate. Prepared versioned prompt specifications with per-claim dispositions, exact evidence/candidate hashes, unsupported/conditional/conflicting handling, retained review failures and bounded corrections. Agreement between models does not certify truth or independent source corroboration. No missing value, consensus, freshness or economic causal link may be fabricated.
+
+Research-readiness acceptance now covers source/number/date/citation integrity, release freshness, review quality, failure behaviour and useful morning output. The former mandatory trading-profit/filter study is superseded; optional trading research and all earlier historical results remain separate. Model/provider/budget choice stays open; inexpensive API options need a labelled benchmark, cost/latency and independent judgement checks. Prepared prompts are not running agents and do not implement publication controls by themselves.
+
+Seven files touched:
+
+| File | Purpose |
+|---|---|
+| `docs/fundamental-currency-analyzer-plan.md` | Define research reliability, separate review/publication contracts and replace the mandatory trading-utility gate. |
+| `docs/prompts/fundamental-analyst-v1.md` | Bounded evidence-only analyst role and host validation requirements. |
+| `docs/prompts/fundamental-verifier-v1.md` | Independent per-claim review role, explicit rejection/conditional states and publication gate. |
+| `docs/project-overview.md` | Record owner requirement, current checkpoint, prepared-versus-active state and next step. |
+| `docs/fx-tracker-migration.md` | This decision, verification and complete file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append research-assistant purpose and reliability requirement. |
+| Vault `log.md` | Append task/file accounting. |
+
+Validation: checked changed Markdown links, required prompt/publication fields, removal of the old mandatory trading-acceptance section and Git whitespace. Documentation/prompt specifications only; no app tests/build required or rerun, source/data/schema/Position/context/runtime change, active agent/API call, model/provider spend, scheduling, deletion/move/rename, commit/push/deployment. Prepared originals/guards and edits retained under `/private/tmp/fundamental-reliability-20261015/`.
+
+
+## Shared economies and official USD/EUR facts — delivered 2026-10-15
+
+**Owner constraints: ** implement the research assistant, preserve everything that already works, and make euro area a separate entity that can later be selected on the Macro globe. Delivered additive shared identities/links and official facts. Existing globe component/country click handlers, Daily rules, Positions and historical contexts were not rewritten. Future union globe interaction remains pending; stable ID and `/macro/economies/euro-area` are ready.
+
+**Model/data: **050 adds `currencies`, `economies`, `economy_country_memberships`, `economy_source_series`, `macro_dataset_snapshots`. Countries remain country identities; no fabricated EA country. Source-series country scope is nullable only for genuine union data, with deferred scope checks and immutable link ownership. All existing source-series IDs remain. Membership dates and full 21 country scope follow [ECB membership reference](https://www.ecb.europa.eu/euro/intro/html/index.en.html), including Bulgaria from 2026-01-01. 17 identity-only countries are inactive; 21 previous desks stay active. The shared registry has 39 economies, 203 source series and 21 union memberships. EA21 is fixed-composition statistical geography, distinct from historical membership and ECB U2 policy scope.
+
+**Acquisition: ** extended the current registry/adapters/coordinator, not a second collector. 4 US additions: DFEDTARL/DFEDTARU/PCEPI/PCEPILFE. 6 union additions: headline/core HICP, unemployment, real GDP q/q, DFR, MRO. Exact metadata/dimensions/keys/units are validated. US target percent metadata distinguishes FRED long `Percent` and short `%`; published/effective policy roles remain separate. Existing ECB MRO dataset has one fetch/fan-out. Immutable response snapshots use normalized-response-v1 hashes, safe URLs without credentials and current knowledge time; new observations pin definition/snapshot references. Source dataset updates or local acquisition dates are not invented official publication instants.
+
+Actual working US refresh: 4 updated/115 due-skipped/7, 544 new observations. EUR refresh: 6 updated/4 unchanged/440 new observations. Total 10 series/7, 984 observations/14 response snapshots, 0 failures. Repeat: 119 US/10 EUR checks skipped, 0 new observations. Existing country-refresh cadence still 24 h/seven days; release-aware clocks remain next. Old Japanese adapter gaps and aged news/calendar checks are retained honestly, not silently marked fixed by this statistical delivery.
+
+**UI/links: ** new economy pages/API use the common observation archive and existing FF calendar/publication identities; GETs are read-only. Six EUR native facts and 19 US source-specific facts show exact periods/units with disclosure of source/IDs/flags/missing publication time. US GDP SAAR, EUR q/q and index-versus-rate semantics stay explicit. No score, current-release certification or agent interpretation is produced. Shared-data/claim-review implementation continues under existing approval; no model/API budget is selected.
+
+**Verification: ** full 183 Node/105 Python, SQL/PostgreSQL/owner/Positions/calendar/macro/news, 21 market/10 news process scenarios and isolated production build passed in restored DB `research_restore_1792084159237_c379ef7c`. Final migration/metadata/UI details then passed 6 new offline source cases, isolated migration/profile acceptance, fast gate and separate exact production build in `/private/tmp/economy-delivery-20261015/preview`. Fresh bootstrap `research_test_economy1792094254599` passed 21 active desks/21 members; retained schemas are in logs. Working fast gate and 21 country/Coverage source/period/freshness parity passed; source GETs caused no data/context/Position writes. Browser checked ENG/RU, 390 px/1280 px, source disclosure/membership links, existing country routes and working 3000 page without horizontal overflow. Browser language/viewport restored.
+
+Preservation compares pre-adoption row/content digests: all 295, 759 original observations, 193 original source-series rows and 21 original country rows are byte-identical as JSON. 64 original tables, including Positions/attachments/news/calendar/all saved contexts, retain full digests. Only expected country/indicator/source additions, observation appends and macro checkpoint/run state changed. Total 76 public tables. Working-source guards matched before adoption; unrelated modified/untracked audit/prompt work and generated bytecode were preserved.
+
+**Recovery: ** initial private `2026-10-15T17-06-59.718Z-d8b085fa.dump` restored 71 identical tables into `research_restore_1792084159237_c379ef7c`. Fresh pre-adoption `2026-10-15T20-02-50.279Z-fd97949b.dump` restored 71 into `research_restore_1792094610567_1949c706`. Final `2026-10-15T20-07-17.033Z-77ee52a7.dump` restored 76 identical tables/valid constraints; restore database `research_restore_1792094877048_15c61ab0`. All copies/manifests/restores remain private/retained. No overwritten working restore.
+
+Initial isolated source checks correctly rejected absent preview FRED configuration, then a Percent/% metadata mismatch. The original-key in-memory fallback and exact compact-unit contract were corrected; failed logs are retained. No working source mismatch/failure occurred. Tests were not weakened to accept another unit. Final full gate preceded small native-unit display/source-metadata/bootstrap refinements; final fast/build and targeted PostgreSQL/fresh-bootstrap checks cover those changes.
+
+All 24 files touched in this delivery:
+
+| File | Purpose |
+|---|---|
+| `database/migrations/050_shared_economies.sql` | Add shared economy/currency/membership/source links, safe aggregate scope and immutable response archive. |
+| `database/schema.sql` | Include 050 for fresh bootstrap. |
+| `ingestion/economy_definitions.py` | Exact USD/EUR pilot series/geographies/native-unit contracts. |
+| `ingestion/macro_adapters.py` | Extend existing registry; validate new source metadata/keys; capture credential-free evidence. |
+| `ingestion/macro_refresh.py` | Shared economy scope, bootstrap and snapshot references under existing locks/checkpoints. |
+| `scripts/macro-worker.mjs` | Validate/forward explicit --economy scope. |
+| `lib/market/economies.server.ts` | Read-only common-cutoff fact/member profile over existing observations. |
+| `app/api/macro/economies/[economy]/route.ts` | Read-only profile API with honest 404/503. |
+| `app/macro/economies/[economy]/page.tsx` | US/euro-area Macro desks and common FF calendar. |
+| `components/EconomyProfile.tsx` | Compact native facts, source disclosure and existing member-desk links. |
+| `app/macro/page.tsx` | Two economy links; existing globe/country navigation remains. |
+| `lib/i18n-ru.ts` | New labels and member-country translations. |
+| `scripts/doctor.mjs` | Require new shared tables without source acquisition. |
+| `scripts/check.mjs` | Include economy source/PostgreSQL acceptance. |
+| `tests/fx-tracker/lifecycle.integration.mjs` | Copy added registry module into existing offline process fixture. |
+| `tests/market/macro-refresh.test.py` | Account for shared canonical MRO binding alongside national bindings. |
+| `tests/market/economy-sources.test.py` | Six source/scope/metadata/secret-stripping/effective-date contracts. |
+| `tests/market/economies.integration.mjs` | Idempotent migration, membership dates, preserved national identities, scope rejection, as-of/read-only profiles. |
+| `docs/project-overview.md` | Current implementation/checkpoint/limits and next release-aware work. |
+| `docs/fundamental-currency-analyzer-plan.md` | Mark shared facts delivered; retain unresolved readiness/review gates and future globe requirement. |
+| `docs/operations.md` |050, scoped acquisition, provenance, readiness and recovery. |
+| `docs/fx-tracker-migration.md` | This acceptance/preservation/file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append delivered facts, preservation and next step. |
+| Vault `log.md` | Append task and complete file accounting. |
+
+Artifacts under `/private/tmp/economy-delivery-20261015/`: original/guarded source copies, staged/final preview sources, backup/restore logs, failed/final acquisition logs, full/fast/build/bootstrap/SQL checks, profile JSON, exports and `before-working.json`/`working-preservation.json`. Existing 3000 server stays running; temporary 3028 preview stops after acceptance. No file deletion/move/rename, raw/rulebook/Position/historical-context edit, dependency/credential/provider account/spend, active AI, scheduler, commit/push or deployment.
+
+
+## Currency-support ranking and connection-only agents — delivered 2026-10-15
+
+**Owner decisions: ** continue analyzer work; add a 0–10 ranking; primary meaning is fundamental currency support. OpenAI key supplied for connection, then owner explicitly selected “connection only, no paid calls”. No model generation or budget activation is authorized. Existing country desks, euro-area identity, globe links, Positions and saved contexts remain.
+
+**Delivered: ** `/macro/rankings` and read-only `/api/macro/rankings`; a versioned pilot support rubric (policy 40%, activity 25%, external 15%, risk 20%); deterministic fixed-weight category-to-score calculation, one decimal and shared tie ranks. Weights/horizon are design choices, not validated coefficients. Missing factors withhold the result without becoming neutral or changing weights. Economic health and current nominal rates do not directly determine currency support.
+
+One repeatable-read packet pins original observation/source IDs and definitions, publisher news revisions, calendar revisions/period evidence and news version. Exact source slugs are checked. Truncated or missing original news inputs withhold publication. Analyst and verifier have separate prompts/contexts, per-factor dispositions and host-bound evidence/candidate/rubric hashes. Typed numeric quotes must match original values/units/periods; prose/conditional labels cannot introduce unchecked numeric characters. This does not certify semantic economic correctness. Independent editorial/model benchmarking remains open.
+
+Migration 051 adds five append-only tables for runs, candidates, reviews, publications and cost events. Failed reviews remain stored; current publication requires matching current evidence and the one-hour pilot policy. Both economies share a run/cutoff. GETs do not acquire, call models, queue jobs or publish. Operator imports assert provenance; only the API runner supplies provider response IDs. A model agreement is not proof or independent source corroboration.
+
+**Release work: ** the existing macro coordinator now probes healthy cooled-down datasets after exact known USD/EUR shared-calendar release hints. Latest revisions, rescheduling, knowledge cutoffs, request-start timing and failed-source backoff are tested. Forex Factory hints can advance acquisition; they do not establish official publication time/latest vintage or complete coverage. Authoritative source release/version contracts, external-position evidence and current risk assessment remain gaps. Real USD/EUR scores are withheld, not fabricated. No official collection cycle or existing coverage-label rewrite was required.
+
+**OpenAI: ** dedicated ignored mode 0600 `.env.openai.local`; no key in tracked files, packet, browser/API payloads or logs. One authenticated GET of pinned candidate-model metadata returned 200; no generation request or research evidence was sent. Candidate model `gpt-5.4-mini-2026-03-17` follows fetched official OpenAI documentation, not a completed quality benchmark. Adapter uses strict schemas, separate stateless calls, foreground store=false, no tools or automatic retries, bounded payload/output and dated price checks. Advisory-locked daily UTC/per-run reservations precede network calls; unknown usage keeps the hold. These are application controls, not an account-wide billing cap. Source config remains enabled=false/dailyUsd=0/runUsd=0. Working --plan confirms configured=true/disabled; --run stops before provider I/O. Paid calls and spend events: 0.
+
+**Verification: ** full gate passed 200 Node/109 Python, PostgreSQL/calendar/owner/Positions/macro/news, 21 market/10 news process cases and isolated production build `research-check-build-1z92Ws`. Final source-identity/news-truncation refinements then passed fast gate, targeted ranking PostgreSQL and a separate exact production build in `/private/tmp/currency-ranking-20261015/preview`. Fresh database `research_test_ranking1792096978028` initialized 81 tables/21 active desks/21 members. Working fast gate and API passed. Browser verified ENG/RU, 390 px/1280 px, reasons/weights and working 3000 route without horizontal overflow; locale/viewport restored. A second hidden tab did not honor the viewport capability; responsive acceptance used the original controlled tab, with actual width checked.
+
+**Working preservation: ** all 76 pre-existing public tables retain identical row counts/content digests after migration, first retained research packet and UI/API reads. This includes every old observation, source identity, price, news/calendar record, Position/attachment and saved context. 81 tables total. Working new state: 1 evidence run, 0 candidates, 0 reviews, 0 publications, 0 spend events; 21 active desks. No genuine economic rating or active autonomous agent is claimed. Existing modified/untracked audit/prompt/generated-bytecode work was preserved.
+
+**Recovery: ** pre-change private `2026-10-15T20-37-26.088Z-b9b41903.dump` restored 76 identical tables/valid constraints into `research_restore_1792096954229_a9f4d0dc`. Final `2026-10-15T20-44-39.054Z-be40276e.dump` restored 81 identical tables/valid constraints into `research_restore_1792097101734_88c9bd09`. Working database was never restored over. Copies/manifests/test schemas remain private/retained. Environment secrets are outside database backups.
+
+All 42 source/document/private files touched in this delivery:
+
+| File | Purpose |
+|---|---|
+| `app/api/macro/rankings/route.ts` | Read-only current ranking API; no acquisition or model request. |
+| `app/macro/page.tsx` | Add the ranking link; preserve globe/country navigation. |
+| `app/macro/rankings/page.tsx` | Pilot ranking page over the shared reader. |
+| `components/CurrencyRankings.tsx` | Score/pending states, fixed weights and missing-check disclosure. |
+| `components/EconomyProfile.tsx` | Link existing economy fact profiles to rankings. |
+| `data/currency-support-rubric-v1.json` | Freeze support scale, horizon, factors, weights and comparison universe. |
+| `data/fundamental-agent-schemas.json` | Strict structured analyst/verifier response schemas. |
+| `data/fundamental-ai-config.json` | Pin candidate model/prices; disable generation with zero budgets. |
+| `data/fundamental-release-contracts.json` | Exact shared-calendar dataset/currency/title acquisition hints. |
+| `database/migrations/051_fundamental_ranking.sql` | Five additive immutable assessment/review/publication/spend tables. |
+| `database/schema.sql` | Include 051 for a fresh install. |
+| `docs/fundamental-currency-analyzer-plan.md` | Record currency-support priority and connection-only authorization. |
+| `docs/fundamental-ranking-method.md` | Explain pilot formula, evidence/review/cost contracts, CLI and open gates. |
+| `docs/operations.md` | Migration, zero-budget operation and preservation/recovery boundary. |
+| `docs/project-overview.md` | Current checkpoint, confirmed delivery and next source/benchmark work. |
+| `docs/prompts/currency-support-analyst-v1.md` | Evidence-only categorical currency-support analyst prompt. |
+| `docs/prompts/currency-support-verifier-v1.md` | Independent original-evidence review and abstention prompt. |
+| `ingestion/macro_refresh.py` | Advance healthy cooldown after known releases; retain failure backoff. |
+| `ingestion/macro_release_watch.py` | Read latest known shared-calendar revisions using request-start timing. |
+| `lib/i18n-ru.ts` | Brief ranking, weights, paused-AI and missing-evidence labels. |
+| `lib/market/economies.server.ts` | Reusable shared-transaction profile reader and exact source slug. |
+| `lib/research/currency-ranking.server.ts` | One-cutoff evidence, retained workflow, current fingerprint and publication gate. |
+| `lib/research/currency-ranking.ts` | Exact numeric/citation/hash/review validation and deterministic 0–10 ranking. |
+| `lib/research/fundamental-agents.ts` | Separate stateless analyst/verifier requests with host-bound identities. |
+| `lib/research/fundamental-ai.ts` | Bounded pinned-model Responses adapter, no tools/retries and zero-budget gate. |
+| `lib/research/fundamental-budget.server.ts` | Serialize daily/run reservations; retain unknown-usage holds. |
+| `lib/research/release-readiness.ts` | Due/delayed/failed/unknown states without false official freshness. |
+| `package.json` | Register explicit fundamental: ranking and fundamental: agents commands. |
+| `scripts/check.mjs` | Include release-watch and ranking PostgreSQL acceptance. |
+| `scripts/doctor.mjs` | Require the five new tables. |
+| `scripts/fundamental-agents.mjs` | Safe plan/metadata connection check and explicitly gated agent runner. |
+| `scripts/fundamental-ranking.mjs` | Explicit prepare/candidate/review/publication CLI; no GET writes. |
+| `tests/fx-tracker/lifecycle.integration.mjs` | Package release-watch module/data in existing offline worker fixtures. |
+| `tests/market/currency-ranking.integration.mjs` | Immutable/idempotent workflow, zero-write reads, withheld publication, truncation and concurrent budget limits. |
+| `tests/market/currency-ranking.test.mjs` | Ten score/quote/review/conditional/cutoff/tie/missing-data cases. |
+| `tests/market/fundamental-ai.test.mjs` | Seven no-spend, bounded request, failure and separate-context cases using mocked transport. |
+| `tests/market/macro-refresh.test.py` | Isolate calendar tables from public data in coordinator fixtures. |
+| `tests/market/macro-release.test.py` | Healthy/failure cadence and real PostgreSQL latest-revision/scope/midcheck cases. |
+| `docs/fx-tracker-migration.md` | This decision/verification/recovery and complete file ledger. |
+| Private `.env.openai.local` | Store the supplied key locally with 0600 permissions and zero-budget settings; ignored by Git. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append delivery facts, open gates and preservation. |
+| Vault `log.md` | Append task and complete file-accounting reference. |
+
+Artifacts: `/private/tmp/currency-ranking-20261015/` retains guarded originals, preview/verified sources, failed/final check logs, migration/preservation reports, exclusive mode 0600 working evidence packet, backup/restore logs, mobile/final screenshots and source manifest. Initial secure-input setup received EOF without a key and made no file; the key was then written through input with echo disabled. App/test logs contain no key value. No file deletion/move/rename, raw/rulebook/Position/history rewrite, dependency installation, paid API/source call, scheduler, new commit, push or deployment. Working dev process was restarted without source/cache deletion. Canonical http://localhost:3000 passed hydration, language, clock and method controls; dev-origin protection remains unchanged. Temporary3029preview stops after acceptance. Next: authoritative release/version checks and comparable external inputs, then independently adjudicated review/weight/cost testing before paid activation.
+
+
+## One-run allowance and current ranking preflight — 2026-10-15
+
+**Owner scope:** at most USD 1 for this one current ranking run after data checks. This supersedes connection-only spending permission for that run; recurring budgets remain zero. No API key/config edit. Current ratings are not delivered: the authoritative-current success branch and contracted external-position series are unfinished. We did not remove those gates to manufacture scores.
+
+**Implemented:** `--preflight UUID [--max-usd USD]` and `--run UUID --max-usd 1`; bounded decimal allowance, immutable run identity, whole-comparison readiness/fingerprint/age checks before the first provider call. Allowance is in-memory only. Reservations retain grant/economy/role under the existing advisory lock. The ledger rejects changed grants, mismatched universes, duplicate role/economy attempts, allowance-free reuse and overspend. Failed attempts cannot be retried silently; unknown usage retains its reserve. Per-run totals include prior UTC days. At most four requests for the pilot; existing no-retry/publication gates remain.
+
+**Actual outcome:** first packet 8fec7e32-f164-48c7-a3b8-99a03219f869 at 21:11 UTC withheld with official-release/calendar/external gaps. The existing free FF worker then succeeded with 111 events,0 schedule revisions,7 results/0 unmatched, removing the calendar gap. Latest packet a912b944-539c-4647-983e-a0885eba1c50 at21:13:18.503UTC/23:13 Warsaw still has `official-release-unverified` and `external-position-gap` for both economies. No analyst/verifier request, model result, rating publication or spend event. One-run allowance remains unused; recurring config enabled=false/dailyUsd=0/runUsd=0.
+
+**Verification:**204 Node tests, fast Python checks, lint/route types/TypeScript passed. PostgreSQL acceptance passed in retained schema `ranking_accept_584a515ea1b5476284ef0c3d64c64f40` of restored database `research_restore_1792097101734_88c9bd09`; synthetic tests never call providers. Includes concurrent duplicate reservation, grant/universe/purpose mismatch, cap exhaustion, unknown hold, no allowance-free reuse and prior-day run spend. Working ranking API200, two unavailable scores, AI disabled. Full build/process suite not repeated for this server CLI/budget increment.
+
+**Preservation:**81 working public tables. Each prepare/preflight changed only `fundamental_assessment_runs` (+1), leaving80 identical. The free calendar refresh changed only `calendar_source_snapshots`8→9, `calendar_snapshot_members`704→815, `calendar_result_source_snapshots`7→8, `calendar_event_results`51→58, `calendar_result_event_links`51→58, plus the two existing health records `calendar_refresh_state`/`calendar_period_refresh_state`. It added0 schedule revisions. All 73 other tables retain their initial digests, including all observations/source identities, news, prices, Positions/attachments and saved contexts. Runs now 3; candidates/reviews/publications/spend events remain 0. Existing bytecode/unrelated edits are preserved.
+
+All14 project/source/document files touched:
+
+| File | Purpose |
+|---|---|
+| `lib/research/fundamental-run.ts` | Parse bounded one-run commands; derive ephemeral config; check whole-comparison readiness and evidence age/binding. |
+| `lib/research/fundamental-ai.ts` | Pass host economy/role to reservation metadata. |
+| `lib/research/fundamental-agents.ts` | Identify each analyst/verifier reservation without changing prompts or provider payloads. |
+| `lib/research/fundamental-budget.server.ts` | Bind stable allowance/universe/role to a run; reject duplicate or excess requests under the existing lock. |
+| `scripts/fundamental-agents.mjs` | Add read-only preflight and explicit one-run execution; report exact readiness before loading a key or starting a comparison. |
+| `tests/market/fundamental-run.test.mjs` | Bounded parsing, unchanged defaults, whole-universe gaps and stale/changed evidence. |
+| `tests/market/currency-ranking.integration.mjs` | Concurrent one-run reservation, grant/slot/cost guards and UTC-day persistence using isolated synthetic records. |
+| `docs/fundamental-ranking-method.md` | Actual attempt, incomplete source contracts, one-run controls, commands and ordered acceptance. |
+| `docs/fundamental-currency-analyzer-plan.md` | Record one-run approval and concrete next delivery order. |
+| `docs/operations.md` | Explain one-run commands without enabling a recurring budget. |
+| `docs/project-overview.md` | Update current checkpoint, observed blockers, preservation and next steps. |
+| `docs/fx-tracker-migration.md` | This decision/outcome/verification/file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append unused allowance, actual readiness and implementation order. |
+| Vault `log.md` | Append task and complete file accounting. |
+
+Private artifacts in `/private/tmp/ranking-readiness-20261015/`: guarded originals, scoped implementation/test scripts,11 targeted mocked unit results/204-test fast log, retained PostgreSQL logs, both private evidence packets/preflight logs and before/after table digests, free-calendar result and read-only API snapshot. No source-data/config/key/schema/history overwrite, file deletion/move/rename, paid call, dependency installation, persistent worker/scheduler, new commit/push/deployment. No live economic inference was generated. Official-source browser research is linked in the method; it did not import or certify those releases. Next implementation remains official release/version checks and common external evidence, not another paid activation request.
+
+
+## Standing AI budget of USD 0.25 — 2026-10-15
+
+Owner requested a permanent USD 0.25 budget. Applied enabled=true/dailyUsd=0.25/runUsd=0.25. The existing ledger counts spending/reservations per UTC day and per run; no budget logic, model, price contract or key changed. The prior USD 1 one-run approval remains a separate explicit exception and is not automatic. No model call, data collection, scheduler, schema change or publication occurred. Source-readiness gates still withhold current USD/EUR scores.
+
+Verification: effective CLI plan shows enabled=true and both limits0.25; working ranking API reports AI enabled and keeps both scores withheld. Eleven existing mocked agent/preflight tests passed. No full build/new tests needed for this configuration-only change. Earlier zero-budget records remain historical.
+
+All eight files touched:
+
+| File | Purpose |
+|---|---|
+| `data/fundamental-ai-config.json` | Enable the owner's standing USD 0.25 daily/per-run limits. |
+| `docs/project-overview.md` | Update the current budget/checkpoint. |
+| `docs/fundamental-ranking-method.md` | State normal limits and the separate explicit one-run exception. |
+| `docs/operations.md` | Update effective operator configuration and UTC counter. |
+| `docs/fundamental-currency-analyzer-plan.md` | Record the latest standing-budget authorization. |
+| `docs/fx-tracker-migration.md` | Record scope, verification and file purposes. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append the owner's budget change. |
+| Vault `log.md` | Append task/file accounting. |
+
+Private originals and check results: `/private/tmp/fundamental-budget-025-20261015/`. Existing unrelated edits, source/history/Positions and local key are preserved. No deletion/move/rename, commit/push/deployment.
+
+
+## Seven-currency ranking scope — 2026-10-15
+
+**Owner request:** add GBP, NZD, JPY, AUD and CAD. Delivered seven ranking rows, named/currency-linked profiles and common navigation using the existing shared economy/country/source identities. No database migration, acquisition, AI call or score publication. Country desks, separate euro-area identity and future globe-union route remain.
+
+**Method/history:** new `currency-support-v2` changes only rubric version and universe. V1 JSON and all three retained v1 packets are byte/content-identical. Factors/anchors/horizon/weights are unchanged; the hand-worked score still7.1. A new rubric hash requires new review. Critical USD/euro-area selection now checks exact source/series/indicator/frequency and includes payrolls. New currencies use explicit `source-contract-gap` rather than accidentally inheriting EUR requirements or treating annual/FX/averaged rates as ready. The current full-universe publication rule remains; missing factors are not neutral/reweighted.
+
+**Calendar/packet:** all seven currencies participate in the shared latest-known revision query. Known GBP/NZD/JPY/AUD/CAD events each change the fingerprint; future-known revisions do not. Seven profiles are read sequentially within one repeatable-read transaction, avoiding concurrent queries on one PostgreSQL client. Original news revisions stay retained context, not automatic currency-exposure proof. Current source/news/external gates remain open. GBP has Bank Rate but missing native critical statistics; NZD/CAD mostly annual/FX; JPY has failed legacy CPI and a call-rate average; AUD has native RBA series with unverified decision/definitions/release contracts. Details/matrix are in the method.
+
+**Cost:** standing config remains byte-identical, enabled=true/dailyUsd=0.25/runUsd=0.25. Explicit unused USD 1 exception remains. Up to14 analyst/verifier slots for seven economies are still subject to the same budgets/readiness; no assumption that the daily cap funds all requests. No provider call, reservation or scheduler.
+
+**Verification:** full210 Node/109 Python, PostgreSQL/calendar/owner/Positions/macro/news, market/news process cases and isolated production build passed. Retained build:`/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-check-build-EcCSvG`; all nine changed source files match the exact built copies. Full gate's ranking case ran before a sequential-read cleanup; final case then passed on the cleanup in schema `ranking_accept_4ad73646680b40168b39dad1cdc5d906` of restored database `research_restore_1792097101734_88c9bd09`, without the earlier single-client concurrency warning. Current source/logic is compiled by the retained production build. No live provider used by checks.
+
+**Working acceptance/preservation:** all81 public table counts/digests exactly match preceding delivery, including all source/observation IDs/values, prices, calendar/news, Positions/attachments, contexts and retained ranking packets. Working research counts:3runs,0candidates,0reviews,0publications,0spend events. All seven APIs/pages return200 and keep prior fact values/periods/units:US19, euro area6, GB8, NZ7, JP13, AU13, CA7 saved series. English/Russian names/links and actual GBP profile/calendar tested; translated NZD missing-check disclosure verified.1280px has no overflow; no viewport override was set. Original English preference restored and deliverable ranking tab retained. Screenshot saved and visually inspected.
+
+All19 project/source/document files touched:
+
+| File | Purpose |
+|---|---|
+| `data/currency-economies.json` | Shared seven-currency display identity/route registry. |
+| `data/currency-support-rubric-v2.json` | New comparison universe/version with unchanged economic scale/weights. |
+| `lib/research/currency-ranking.ts` | Select v2; require its exact review binding. |
+| `lib/research/currency-source-readiness.ts` | Exact critical source checks; explicit pending contracts for added countries. |
+| `lib/research/currency-ranking.server.ts` | Collect seven profiles/calendar currencies at one cutoff; preserve read-only/source gates. |
+| `components/CurrencyRankings.tsx` | Use shared names/currencies and brief new readiness messages. |
+| `components/EconomyProfile.tsx` | Add navigation across all seven profiles. |
+| `app/macro/economies/[economy]/page.tsx` | Allow the five added profile routes. |
+| `lib/i18n-ru.ts` | Translate source/definition/identity gaps. |
+| `tests/market/currency-source-readiness.test.mjs` | Verify exact seven-currency scope, unchanged rubric economics and conservative source matching. |
+| `tests/market/currency-ranking.test.mjs` | Reject old rubric bindings without rewriting them. |
+| `tests/market/currency-ranking.integration.mjs` | Seven-identity fixtures, calendar fingerprint/known-time and existing immutable/cost gates. |
+| `docs/fundamental-ranking-method.md` | Current universe, stored coverage, actual missing contracts and budget/history limits. |
+| `docs/fundamental-currency-analyzer-plan.md` | Record requested seven-currency scope and native source priorities. |
+| `docs/project-overview.md` | Current checkpoint, verified outcomes and remaining work. |
+| `docs/operations.md` | Routes, version/budget requirements and unchanged collection scope. |
+| `docs/fx-tracker-migration.md` | This scope/verification/history/file ledger. |
+| Vault `trading/projects/Trading Desk — Terminal Migration.md` | Append scope and preserved shared history. |
+| Vault `log.md` | Append task and full file-accounting reference. |
+
+Private originals, source manifests, initial shared-profile inventory, full/final PostgreSQL logs, working table digests/API report and screenshot are retained in `/private/tmp/currency-universe-20261015/`. No new dependency, key/config/schema/source-data/Position/history edit, deletion/move/rename, installed scheduling, commit/push/deployment. Next: native critical data/release contracts for all seven economies, external accounts and current separately reviewed risk evidence. The addition is scope/profile/readiness support; no current real score is claimed.
+
+## Native source intake and release proof — 2026-10-16
+
+Added 40 series/4,876 observations through shared Macro intake. Final totals:243 series/308,619 observations,52 retained checks across 38 series,69 snapshots. Ranking scores remain withheld; no model request/spend. See [source report](fundamental-source-intake-2026-10-16.md) for definitions, limits and next work.
+
+Verified221 Node/150 Python tests, PostgreSQL,21 process checks and isolated production build `research-check-build-2L0uty`. Final formatting removes one extra EOF blank line. All preceding303,743 observations/203 series and ownership links/14 snapshots/three original packets preserved against untouched pre-intake restore. All unrelated tables retain digests. Two new assessment preparations appended, no candidates/reviews/publications/budget events. Final backup `2026-10-16T08-30-13.840Z-ddc05d8a.dump` restored82 tables identically in `research_restore_1792139445450_a2741271`. Live seven-profile/board and four country APIs200; GBP/AUD/JPY browser proof passed. Standing budget remains0.25 USD/day UTC/run; first-run1 USD allowance unused.
+
+All 65 application source/docs/fixture files and two vault files touched in this increment:
+
+| File | Purpose |
+|---|---|
+| [app/api/macro/[country]/route.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/api/macro/[country]/route.ts) | Preserve published annual CPI and withhold unknown growth bases. |
+| [components/CountryMacroDesk.tsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/CountryMacroDesk.tsx) | Use shared native-value/period formatting. |
+| [components/CurrencyRankings.tsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/CurrencyRankings.tsx) | Show concrete missing-check details. |
+| [components/EconomyProfile.tsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/EconomyProfile.tsx) | Show full units/windows, native status, source dates and check evidence. |
+| [data/fundamental-release-contracts.json](/Users/vladmuklanovich/Desktop/vlad-research-terminal/data/fundamental-release-contracts.json) | Bind native datasets to supported observed release titles. |
+| [database/migrations/052_official_statistics.sql](/Users/vladmuklanovich/Desktop/vlad-research-terminal/database/migrations/052_official_statistics.sql) | Add official publishers, indicators and immutable bound release checks. |
+| [database/migrations/053_stats_nz.sql](/Users/vladmuklanovich/Desktop/vlad-research-terminal/database/migrations/053_stats_nz.sql) | Add NZ source/ratios and replay-safe source/method binding. |
+| [database/migrations/054_japan_cpi.sql](/Users/vladmuklanovich/Desktop/vlad-research-terminal/database/migrations/054_japan_cpi.sql) | Add Japan source/baskets and checked method binding. |
+| [database/migrations/055_abs_statistics.sql](/Users/vladmuklanovich/Desktop/vlad-research-terminal/database/migrations/055_abs_statistics.sql) | Add ABS source, explicit liability indicator and checked method binding. |
+| [database/schema.sql](/Users/vladmuklanovich/Desktop/vlad-research-terminal/database/schema.sql) | Include ordered additive migrations052–055. |
+| [docs/fundamental-currency-analyzer-plan.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fundamental-currency-analyzer-plan.md) | Record delivered foundation and ordered remaining work. |
+| [docs/fundamental-ranking-method.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fundamental-ranking-method.md) | Document native statistical bases and unvalidated comparison limits. |
+| [docs/fundamental-source-intake-2026-10-16.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fundamental-source-intake-2026-10-16.md) | Record source limits, counts, checks and backup proof. |
+| [docs/fx-tracker-migration.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fx-tracker-migration.md) | Append this full file/check ledger. |
+| [docs/operations.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/operations.md) | Document migrations, scoped acquisition and blocked-run handling. |
+| [docs/project-overview.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/project-overview.md) | Update delivered scope, preservation and next work. |
+| [ingestion/abs_statistics.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/abs_statistics.py) | Validate current ABS release workbooks, native scales/signs and publisher clocks. |
+| [ingestion/japan_cpi.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/japan_cpi.py) | Cross-check national CPI release, e-Stat edition/workbook and official schedule. |
+| [ingestion/macro_adapters.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/macro_adapters.py) | Register native providers; bounded POST/binary/encoding responses and retained snapshots. |
+| [ingestion/macro_refresh.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/macro_refresh.py) | Source selector, native publication metadata, bound checks and due-release expiry. |
+| [ingestion/official_statistics.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/official_statistics.py) | ONS, StatCan and BoC native acquisition/definition checks. |
+| [ingestion/stats_nz.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/stats_nz.py) | Resolve Stats NZ releases; parse bounded workbooks and published series. |
+| [lib/i18n-ru.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/i18n-ru.ts) | Translate new source/provenance/gap labels. |
+| [lib/macro.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/macro.ts) | Carry optional full period end to country cards. |
+| [lib/market/economies.server.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/market/economies.server.ts) | Read native provenance and bound checks at the profile cutoff. |
+| [lib/market/macro-series.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/market/macro-series.ts) | Recognize explicit native percent/index bases; preserve fractional rates/windows. |
+| [lib/research/currency-ranking.server.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/currency-ranking.server.ts) | Describe outstanding comparable external-position checks accurately. |
+| [lib/research/currency-source-readiness.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/currency-source-readiness.ts) | Require exact native series and preserve unfinished policy/comparison gaps. |
+| [lib/research/fundamental-agents.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/fundamental-agents.ts) | Supply the same lossless evidence to separate analyst/verifier contexts. |
+| [lib/research/fundamental-ai.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/fundamental-ai.ts) | Share pure request construction with exact preflight size checks. |
+| [lib/research/fundamental-model-input.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/fundamental-model-input.ts) | Lossless aliases/source/edition defaults and exact-hash reconstruction. |
+| [lib/research/release-readiness.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/release-readiness.ts) | Verify exact binding, cutoff, expiry and same-period release timing. |
+| [scripts/check.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/scripts/check.mjs) | Run native-source and country compatibility checks. |
+| [scripts/doctor.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/scripts/doctor.mjs) | Check required official-release schema. |
+| [scripts/fundamental-agents.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/scripts/fundamental-agents.mjs) | Report both role input sizes/headroom; block oversize before transport. |
+| [scripts/macro-worker.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/scripts/macro-worker.mjs) | Expose safe country/economy/source selection. |
+| [tests/fx-tracker/lifecycle.integration.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/fx-tracker/lifecycle.integration.mjs) | Include native adapter modules in isolated process fixtures. |
+| [tests/market/abs-statistics.test.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/abs-statistics.test.py) | Regress native source/release identity, lossless transport or country-unit compatibility. |
+| [tests/market/currency-source-readiness.test.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/currency-source-readiness.test.mjs) | Regress native source/release identity, lossless transport or country-unit compatibility. |
+| [tests/market/fixtures/abs/5206001_Key_Aggregates.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/abs/5206001_Key_Aggregates.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/abs/530201.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/abs/530201.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/abs/530202.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/abs/530202.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/abs/62020001.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/abs/62020001.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/abs/640101.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/abs/640101.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/abs/640106.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/abs/640106.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/abs/README.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/abs/README.md) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/abs/pages.json](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/abs/pages.json) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/japan-cpi/README.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/japan-cpi/README.md) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/japan-cpi/am01-1.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/japan-cpi/am01-1.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/japan-cpi/pages.json](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/japan-cpi/pages.json) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/official-statistics.json](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/official-statistics.json) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/stats-nz/balance-of-payments-and-international-investment-position-june-2026-quarter.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/stats-nz/balance-of-payments-and-international-investment-position-june-2026-quarter.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/stats-nz/consumers-price-index-june-2026-quarter-infoshare-data.csv](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/stats-nz/consumers-price-index-june-2026-quarter-infoshare-data.csv) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/stats-nz/gross-domestic-product-june-2026-quarter-current-price-income-and-expenditure.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/stats-nz/gross-domestic-product-june-2026-quarter-current-price-income-and-expenditure.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/stats-nz/gross-domestic-product-june-2026-quarter.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/stats-nz/gross-domestic-product-june-2026-quarter.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/stats-nz/household-labour-force-survey-june-2026-quarter.xlsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/stats-nz/household-labour-force-survey-june-2026-quarter.xlsx) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fixtures/stats-nz/pages.json](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fixtures/stats-nz/pages.json) | Retain public source workbook/CSV or metadata excerpt and fixture provenance. |
+| [tests/market/fundamental-ai.test.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fundamental-ai.test.mjs) | Regress native source/release identity, lossless transport or country-unit compatibility. |
+| [tests/market/fundamental-model-input.test.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fundamental-model-input.test.mjs) | Regress native source/release identity, lossless transport or country-unit compatibility. |
+| [tests/market/japan-cpi.test.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/japan-cpi.test.py) | Regress native source/release identity, lossless transport or country-unit compatibility. |
+| [tests/market/macro-native.integration.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/macro-native.integration.mjs) | Exercise actual country Route Handler with native units/windows and zero writes. |
+| [tests/market/macro-refresh.test.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/macro-refresh.test.py) | Check source selection and unchanged shared refresh/backoff behavior. |
+| [tests/market/macro-series.test.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/macro-series.test.mjs) | Regress native source/release identity, lossless transport or country-unit compatibility. |
+| [tests/market/official-statistics.test.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/official-statistics.test.py) | Regress native source/release identity, lossless transport or country-unit compatibility. |
+| [tests/market/stats-nz.test.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/stats-nz.test.py) | Regress native source/release identity, lossless transport or country-unit compatibility. |
+| [trading/projects/Trading Desk — Terminal Migration.md](</Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md>) | Update project checkpoint and remaining source/review work. |
+| [log.md](</Users/vladmuklanovich/Documents/Brain/log.md>) | Append task outcome and link complete file accounting. |
+
+Private artifacts/backups and isolated test schemas/builds are retained under the proof directory named in the source report. These include staged/public source responses, scoped intake results, preserved-row digests, frozen packets, model-size/preflight logs and screenshots. Existing unrelated bytecode changes were preserved. No file deletion/move/rename, raw edit, key/budget/model/rubric rewrite, new dependency, scheduler, commit, push or deployment.
+
+
+## Dynamic currency-strength clarification — 2026-10-16
+
+Owner clarified the JPY funding/carry example: current fundamental strength, its change over 1–3 years and independently reviewed explanations. Delivered source-history API/viewer and a hard history readiness gate. Dynamic score computation, genuine assessment trajectories and FX attribution remain pending; v2 drafts are inactive. Rubrics, identities, budget and CLI prompt bindings remain unchanged.
+
+Verification:223 Node/150 Python tests, PostgreSQL,21 process checks and production build `research-check-build-Ep1UXT`. Seven live history APIs200. Browser checked 1Y/3Y selection, original source coverage and limitations; ENG/light preference retained. Final API proof:`api-final.json`; full gate:`full-checked.log`; historical schema:`history_accept_` recorded in that log. Source profile/board GETs do not queue collection or models.
+
+An early live audit matched all82 working table digests. Later an existing Daily/macro refresh advanced caches, health and append archives. No acquisition command was issued by this increment and no rollback was attempted. The final repeatable-read preservation check confirms all308,619 prior observations,243 series/ownership links,69 snapshots,52 checks,five assessment runs,126 pinned context versions and preceding market input/bar revisions unchanged. Positions table digests remain unchanged. Budget events/publications remain0. Per-session parallelism was disabled only for the preservation query to avoid the local container shared-memory limit; no data/config cleanup.
+
+Private proofs:`/private/tmp/fundamental-dynamics-20261016/` (`full-checked.log`, `api-final.json`, `preservation.json`, earlier `live-verification.json`, `history-jp.png`, before-images). No schema migration, model call, new prepared run, dependency, scheduler, deletion/move/rename, commit, push or deployment.
+
+All21 application files and two vault files touched:
+
+| File | Purpose |
+|---|---|
+| [app/api/macro/economies/[economy]/history/route.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/api/macro/economies/[economy]/history/route.ts) | Expose bounded read-only history with strict query validation and honest errors. |
+| [app/macro/economies/[economy]/page.tsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/macro/economies/[economy]/page.tsx) | Add the history viewer to shared economy profiles. |
+| [components/CurrencyRankings.tsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/CurrencyRankings.tsx) | Explain the new historical-context readiness gap. |
+| [components/EconomyHistory.tsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/EconomyHistory.tsx) | Show 1Y/2Y/3Y source coverage and original point values/IDs/times. |
+| [data/fundamental-dynamics-contract.json](/Users/vladmuklanovich/Desktop/vlad-research-terminal/data/fundamental-dynamics-contract.json) | Record the current-regime index, historical window and attribution requirements; foundation status. |
+| [docs/fundamental-currency-analyzer-plan.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fundamental-currency-analyzer-plan.md) | Prioritise temporal evidence, relative policy and calibrated scoring. |
+| [docs/fundamental-dynamic-strength.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fundamental-dynamic-strength.md) | Define dynamic strength, JPY example, historical integrity and pending model work. |
+| [docs/fundamental-ranking-method.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fundamental-ranking-method.md) | Separate current strength, historical change and FX attribution. |
+| [docs/fx-tracker-migration.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fx-tracker-migration.md) | Append complete files, checks, preservation and runtime limits. |
+| [docs/operations.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/operations.md) | Document history endpoints, boundaries and inactive prompt drafts. |
+| [docs/project-overview.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/project-overview.md) | Record clarified product intent, delivered foundation and remaining work. |
+| [docs/prompts/currency-regime-analyst-v2-draft.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/prompts/currency-regime-analyst-v2-draft.md) | Draft inactive historical-regime and conditional-attribution analysis instructions. |
+| [docs/prompts/currency-regime-verifier-v2-draft.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/prompts/currency-regime-verifier-v2-draft.md) | Draft inactive independent temporal/causality verification instructions. |
+| [lib/i18n-ru.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/i18n-ru.ts) | Translate history, vintage, coverage and readiness labels. |
+| [lib/research/currency-ranking.server.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/currency-ranking.server.ts) | Block latest-only assessment packets until historical evidence is bound. |
+| [lib/research/economy-history.server.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/economy-history.server.ts) | Read complete, same-cutoff historical vintages and overlapping reporting windows without writes. |
+| [lib/research/economy-history.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/economy-history.ts) | Define strict history windows and original observation/time/unit contracts. |
+| [scripts/check.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/scripts/check.mjs) | Include historical-reader PostgreSQL acceptance in the quality gate. |
+| [tests/market/currency-ranking.integration.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/currency-ranking.integration.mjs) | Require historical-context blocking in real frozen packets. |
+| [tests/market/economy-history.integration.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/economy-history.integration.mjs) | Check revisions, future timestamps, incomplete/overlapping periods, units and read-only API. |
+| [tests/market/economy-history.test.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/economy-history.test.mjs) | Check calendar windows and invalid bounds. |
+| [trading/projects/Trading Desk — Terminal Migration.md](</Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md>) | Record owner definition, historical foundation and next work. |
+| [log.md](</Users/vladmuklanovich/Documents/Brain/log.md>) | Append task outcome and complete file-accounting link. |
+
+## Monetary scores and cross-pair validation — 2026-10-16
+
+Owner requested a backtest, arbitrary cross-pair comparison, current scores and minimal text. Delivered a **monetary-only pilot**; full fundamental scores remain incomplete. Published AUD7.8, USD6.6, GBP6.3, NZD5.0, EUR4.6, CAD4.0, JPY2.8 at `/macro/rankings`. Source dates and exact IDs remain attached. The profile history viewer is removed; its file and diagnostic API are preserved. Euro area remains a separate economy; country desks are preserved. Future globe selection remains pending.
+
+Fixed formula:common seven-currency medians, rate-level coefficient1.5, six-month-change coefficient0.5, centre5, clip0–10. These are conventions, not fitted predictive weights. The score excludes inflation, expectations, activity, external accounts and risk. Full-ranking gates and published/pinned history retain their earlier meaning. A new monetary publication cannot appear as a complete fundamental rating.
+
+**Experiment:**2023–2025,21unordered pairs,36monthly decisions; three-reference-session primary horizon.540active/756pair-dates; hit50.9%, descriptive95% interval44.5–57.6%; mean signed log spot return−0.102%, interval spans zero. AUD/NZD:30active,56.7%, interval42.3–69.0%. No stable predictive edge established. Policy-only/current-vintage, not as-released or daily-entry trading validation. All pair/horizon/rule/year/lag results retained. The initial two-month run is rejected by its audit; explicit ECB event continuity plus a predecessor and full36-month coverage fixed the data contract. Weights/thresholds were unchanged. [Result](fundamental-pair-backtest-2026-10-16.md).
+
+**Shared data:**six BIS benchmark series,16,535observations. ECB MRO/DFR backfill adds22observations; original events are unchanged. Two euro-area HICP observations were also appended by an existing refresh. Total249source series/325,188observations. Daily missing BIS values remain missing; bounded multi-year requests preserve compilation metadata and snapshots. ECB effective-change events hold until their next published change. Native targets, target midpoint, effective averages and monetary benchmarks remain distinct. No full-release readiness proof was fabricated.
+
+**Agent delivery:**six generation calls cost$0.062965 in total, under the standing$0.25/day UTC/run cap. The separate$1exception was not used. Two analyst attempts failed exact-ID validation. The first raw output predates the retention fix; usage is recorded. A later verifier rejected a misread median; publication remained blocked. Explicit common medians, host arithmetic terms, exact-ID schema enums and low reasoning resolved the review. One monetary publication binds seven accepted candidate/review records. Earlier rejected records remain. Five raw responses are retained; fourteen candidates/reviews include rejected and accepted batches. Repeated `--run` with unchanged current facts reuses the publication with0model calls. No automatic retry, scheduler or provider/model calls from GET.
+
+**Verification:**234Node/154Python tests, isolated PostgreSQL/process checks, lint/types and production build passed. Build:`research-check-build-YOJE8b`. New SQL acceptance covers seven original histories, exact arithmetic, publication, future revisions, failed checks, expiry and immutable rejected outputs. Fixed an isolated fixture transaction so the union source and its economy link commit together. Offline replay verified input/engine hashes and all main summary metrics exactly. Later CLI reuse/report-heading changes passed targeted lint and a real zero-call repeat. Live API200:7monetary rows,0full ratings,7pending full analyses. UI:all7scores, AUD/NZD+2.8 and reciprocal−2.8, preserved JPY profile with no history viewer, original English/theme retained. No overflow observed at the existing1280px viewport.
+
+**Preservation:**the pre-increment backup restores all82public tables identically. Compared original308,629observations,243series/links,114snapshots,52release checks,5prepared runs,135pinned contexts and preceding market archives by IDs/content; unchanged. All owner/Positions table digests unchanged. Final backup restores all83public tables identically; verified restore:`research_restore_1792158510416_dd075462`. No deletion/move/rename, raw-source edit, dependency addition, commit, push or deployment.
+
+Private proofs:`/private/tmp/fundamental-backtest-20261016/` (`full-checked.log`, `runtime-audit.json`, `preservation.json`, `offline-replay.json`, `live-api.json`, model-attempt logs, screenshots). Pre-increment dump:`2026-10-16T09-08-47.076Z-92634244.dump`; verified restore:`research_restore_1792158182624_6beba32a`. Final dump:`2026-10-16T13-47-42.032Z-9b17340e.dump` plus manifest. Restored databases and isolated test schemas are retained.
+
+Next:finish expectation/vintage and remaining full-fundamental source contracts; freeze the complete scoring method; validate against monetary/price controls and unseen forward observations. This delivery does not establish full fundamental readiness or a reliable trading bias.
+
+All35application source/config/document files and two vault files touched:
+
+| File | Purpose |
+|---|---|
+| [.gitignore](/Users/vladmuklanovich/Desktop/vlad-research-terminal/.gitignore) | Keep large retained research bundles local. |
+| [app/macro/economies/[economy]/page.tsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/macro/economies/[economy]/page.tsx) | Remove the history viewer; preserve source component/API. |
+| [components/CurrencyRankings.tsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/CurrencyRankings.tsx) | Show the monetary pilot; collapse incomplete full-rating checks. |
+| [components/MonetaryRankings.tsx](/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/MonetaryRankings.tsx) | Compact seven-score table and arbitrary pair comparison. |
+| [data/fundamental-dynamics-contract.json](/Users/vladmuklanovich/Desktop/vlad-research-terminal/data/fundamental-dynamics-contract.json) | Record backtest-first scope and partial monetary delivery. |
+| [data/fundamental-pair-study-v1.json](/Users/vladmuklanovich/Desktop/vlad-research-terminal/data/fundamental-pair-study-v1.json) | Freeze universe, score formula, thresholds, horizons, lags and bootstrap. |
+| [data/monetary-support-v1.json](/Users/vladmuklanovich/Desktop/vlad-research-terminal/data/monetary-support-v1.json) | Version the fixed monetary-only scoring rule and exclusions. |
+| [database/migrations/056_bis_policy_history.sql](/Users/vladmuklanovich/Desktop/vlad-research-terminal/database/migrations/056_bis_policy_history.sql) | Register separate shared BIS benchmark source/indicator. |
+| [database/migrations/057_fundamental_agent_responses.sql](/Users/vladmuklanovich/Desktop/vlad-research-terminal/database/migrations/057_fundamental_agent_responses.sql) | Retain raw structured responses before validation; prohibit rewrites. |
+| [database/schema.sql](/Users/vladmuklanovich/Desktop/vlad-research-terminal/database/schema.sql) | Mirror additive migrations for fresh databases. |
+| [ingestion/bis_policy.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/bis_policy.py) | Validate bounded BIS histories, native units/definitions and explicit missing values. |
+| [ingestion/macro_adapters.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/macro_adapters.py) | Connect BIS to the existing Macro registry, transport and immutable snapshots. |
+| [lib/i18n-ru.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/i18n-ru.ts) | Translate compact score, method and pair controls. |
+| [lib/research/currency-ranking.server.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/currency-ranking.server.ts) | Include the monetary board; keep full-rating publications separate. |
+| [lib/research/fundamental-ai.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/fundamental-ai.ts) | Allow the reviewed low-reasoning mode within existing token/cost bounds. |
+| [lib/research/fundamental-pair-study.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/fundamental-pair-study.mjs) | Pure timing, score, pair-return, matched-control and time-block calculations. |
+| [lib/research/monetary-review.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/monetary-review.ts) | Bound schema/citation/coverage checks; require a separate accepted verifier. |
+| [lib/research/monetary-support.server.ts](/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/research/monetary-support.server.ts) | Read exact current/6m/12m facts; compute/audit scores and gate publications. |
+| [package.json](/Users/vladmuklanovich/Desktop/vlad-research-terminal/package.json) | Expose explicit backtest and monetary-review commands. |
+| [scripts/check.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/scripts/check.mjs) | Include BIS and monetary SQL acceptance. |
+| [scripts/fundamental-pair-backtest.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/scripts/fundamental-pair-backtest.mjs) | Freeze/export shared inputs; run and retain the experiment. |
+| [scripts/monetary-support.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/scripts/monetary-support.mjs) | Run bounded separate agents, retain attempts and publish accepted monetary scores; reuse unchanged publication. |
+| [tests/market/bis-policy.test.py](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/bis-policy.test.py) | Reject source/unit/date/value errors; retain missing/status provenance. |
+| [tests/market/fundamental-pair-study.test.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/fundamental-pair-study.test.mjs) | Check quote orientation, timing, neutral signals, windows and dependence. |
+| [tests/market/monetary-review.test.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/monetary-review.test.mjs) | Reject invented IDs, incomplete reviews and shared schema mutations. |
+| [tests/market/monetary-support.integration.mjs](/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/monetary-support.integration.mjs) | Check source histories, publication, future data, failed freshness and immutable responses. |
+| [docs/prompts/monetary-analyst-v1.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/prompts/monetary-analyst-v1.md) | Limit analysis to supplied monetary facts and short conditional claims. |
+| [docs/prompts/monetary-verifier-v1.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/prompts/monetary-verifier-v1.md) | Independently review original facts, common-median arithmetic and scope. |
+| [docs/fundamental-pair-backtest-2026-10-16.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fundamental-pair-backtest-2026-10-16.md) | Report actual results, coverage and validation limits. |
+| [docs/fundamental-dynamic-strength.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fundamental-dynamic-strength.md) | Replace history viewing with offline validation; state pilot boundaries. |
+| [docs/fundamental-currency-analyzer-plan.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fundamental-currency-analyzer-plan.md) | Record partial delivery and remaining full-rating requirements. |
+| [docs/fundamental-ranking-method.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fundamental-ranking-method.md) | Separate monetary scores from full fundamentals. |
+| [docs/operations.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/operations.md) | Document collection, preflight, review and experiment commands. |
+| [docs/project-overview.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/project-overview.md) | Update current checkpoint, scores, actual costs and remaining work. |
+| [docs/fx-tracker-migration.md](/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/fx-tracker-migration.md) | Record all files, acceptance, failed attempts and preservation. |
+| [trading/projects/Trading Desk — Terminal Migration.md](</Users/vladmuklanovich/Documents/Brain/trading/projects/Trading Desk — Terminal Migration.md>) | Record current delivery and limits. |
+| [log.md](</Users/vladmuklanovich/Documents/Brain/log.md>) | Append the task record and complete accounting link. |
+
+Generated retained files:
+
+- Each of `reports/fundamental-pairs/2026-10-16-v1/` and `.../2026-10-16-v2/`: `protocol.json`, `inputs.json`, `summary.json`, `skips.json`, `observations.csv`, `sensitivity-observations.csv`, `report.md`, `manifest.json`. V1 also has `audit.json`, marking its incomplete coverage invalid. Large bundles are ignored by Git.
+- The two named `backups/*.dump` files and their `.dump.json` manifests. Test/build/restore artifacts remain at the private proof paths above.
+
+## HTF purpose and score legitimacy audit — 2026-10-16
+
+Read-only code/data/source review. Recomputed all7scores independently; no arithmetic discrepancy. Verified current nominal inputs against all7central banks. Coefficients and0–10scale remain uncalibrated pilot conventions. Current calculation uses now/6m/12mobservations, not full1–3year trajectory analysis. AUD/NZD gap currently reflects nominal rates alone. Existing quarterly result54.9%has only12starting dates and wide uncertainty; the three-session primary test does not address the clarified HTF use. No new model call, data acquisition/write, publication, scoring/UI change, schema change or commit. No tests rerun for documentation-only changes. [Findings and primary sources](fundamental-ranking-method.md#htf-purpose-and-method-audit--2026-10-16).
+
+All6files touched:
+
+| File | Purpose |
+|---|---|
+| `docs/project-overview.md` | Record confirmed HTF purpose and verified scope limits. |
+| `docs/fundamental-ranking-method.md` | Explain exact arithmetic, verify nominal inputs and distinguish proposed broader factors. |
+| `docs/fundamental-dynamic-strength.md` | Align the intended product with broad macro context. |
+| `docs/fx-tracker-migration.md` | Record this audit and file accounting. |
+| Vault:`trading/projects/Trading Desk — Terminal Migration.md` | Preserve the owner's clarified purpose. |
+| Vault:`log.md` | Append the audit record. |
+
+## Australia labour freshness audit — 2026-10-16
+
+Read-only DB/source check:15October ABS release is stored, ingested about32hours later. The subsequent AUD7.8publication uses only rates and excludes the labour release. No code, score, data, paid call or trade change. No tests rerun for documentation-only edits. Evidence and timestamps:latest section of `docs/fundamental-ranking-method.md`; private proof:`/private/tmp/fundamental-htf-audit-20261016/au-freshness.json`.
+
+Files touched:`docs/project-overview.md` (current gap), `docs/fundamental-ranking-method.md` (source/timestamp audit and future acceptance case), `docs/fx-tracker-migration.md` (accounting), vault `trading/projects/Trading Desk — Terminal Migration.md` (project limitation), vault `log.md` (task record). No file deletion/move/rename or raw edit.
+
+
+## Macro rankings and pair context cleanup — 2026-10-16
+
+Implemented requested Macro/Daily/instrument cleanup. Rankings follow the calendar and use its section style; the old page redirects. Removed the calculator, scale/method copy, incomplete full-ranking panel, Daily news/Macro Watch/Check data/new-cross spot prices, and instrument retention disclosures. Actual event links, technical inputs, save/export actions and historical URLs remain. New contexts bind reviewed currency scores and expose technical/policy conflicts. Full score readiness stays enforced; native histories are now bound rather than merely available through a separate API.
+
+POI-v3 addresses unverified lifecycle gaps and conflicting source timestamps. Strict closed-bar creation, first-touch FVG retirement and 0.25 ATR H4 remain. Missing weekday coverage cannot assert an untouched level. Conservative exclusions can reduce Screening; UTC/provider-session and source-price quality limits remain. No Position, historical context, source identity, rubric/score value, model, budget, dependency or schema rewrite; no deletion/move/rename, commit/push/deployment.
+
+Verification:full 246 Node / 156 Python, PostgreSQL/process 21 cases and isolated production build passed. The initial new Positions fixture used an invalid category; corrected it to the existing`policy`enum, then the full gate passed. Final UI-only calendar/label/precision changes passed lint/types,8 calendar/locale tests and a repeated isolated production build. Live six-pair checks prove equal Daily/instrument/export policy bindings and a 307 ranking redirect. Desktop 1280px and 390px ENG/RU views have no horizontal overflow; locale/viewport restored. Sources and Positions remain pinned; no model calls, total recorded usage still 6 calls / $0.062965.
+
+Preservation proof retains all 325,188 observations, the original ranking publication, every pre-check context, all saved Positions and owner rows exactly; appended operational versions are allowed. No working source history was rewritten. Score-readiness limits and future HTF work are in the method document. Ordinary calendar refresh outcome is recorded below.
+
+Proofs:`/private/tmp/macro-cleanup-bias-20261016/` — `full-check-final.log`, `build-final.log`, `runtime-before.json`, `live-check.json`, `preserved-before.json`, `preserved-after.json`, `calendar-refresh.log`, `macro-rankings.png`; pre-edit copies/helpers retained there. Final build:`/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-check-build-8VNO0l`. No paid requests or automated trade recommendation.
+
+Every changed application/vault file and purpose:
+
+| File | Purpose |
+|---|---|
+| `Vault:log.md` | Append the task record. |
+| `Vault:trading/projects/Trading Desk — Terminal Migration.md` | Update the existing project checkpoint. |
+| `app/api/instruments/[instrument]/evidence/route.ts` | Pass the original policy binding to export. |
+| `app/api/instruments/[instrument]/route.ts` | Return the original policy binding for retained contexts. |
+| `app/instruments/[instrument]/page.tsx` | Simplify instrument view; retain actions/evidence and consistent FX precision. |
+| `app/macro/page.tsx` | Render rankings after the calendar. |
+| `app/macro/rankings/page.tsx` | Redirect the previous URL without deleting the route. |
+| `components/CalendarReasons.tsx` | Allow concise Daily/instrument evidence without repeated status paragraphs. |
+| `components/CurrencyPairBias.tsx` | Display retained policy direction, scores and conflict. |
+| `components/CurrencyRankings.module.css` | Match section typography, rows and responsive alignment. |
+| `components/CurrencyRankings.tsx` | Shared Macro section; remove incomplete full panel. |
+| `components/EconomicCalendar.tsx` | Accept initial shared evidence before client polling. |
+| `components/EconomyProfile.tsx` | Link profiles to the Macro ranking anchor. |
+| `components/FxTracker.tsx` | Remove requested Daily clutter/news; render retained policy context. |
+| `components/GlobalMacroCalendar.tsx` | Load saved calendar evidence on the server; avoid anchor shift. |
+| `components/InstrumentContext.module.css` | Unify instrument fonts, metrics and responsive grid. |
+| `components/MonetaryRankings.tsx` | Keep reviewed scores/source details; remove calculator and copy. |
+| `components/PriceLocation.tsx` | Label economic releases as calendar; remove empty-status boilerplate. |
+| `components/SectionToolbar.tsx` | Allow a simple section header without empty control rows. |
+| `data/price-location.json` | Version detector changes as v3; retain provider-series identity and threshold. |
+| `docs/fundamental-ranking-method.md` | Record history binding, scope, remaining gaps and POI limits. |
+| `docs/fx-tracker-migration.md` | Record verification and every changed file. |
+| `docs/project-overview.md` | Update current placement, context/detector versions and checkpoint. |
+| `ingestion/price_location.py` | Quarantine conflicting duplicates; normalize aware clocks and reject subseconds. |
+| `lib/i18n-ru.ts` | Translate new scope/bias labels. |
+| `lib/market/context-contract.ts` | Add optional retained score/bias fields; version new contexts as v11. |
+| `lib/market/context.server.ts` | Bind scores at the common cutoff and include them in fingerprints. |
+| `lib/market/currency-bias.ts` | Compute base/quote comparison and technical alignment without a return forecast. |
+| `lib/market/evidence.ts` | Export retained score rows and the pair comparison. |
+| `lib/market/price-location.ts` | Validate interval geometry and withhold points with unknown lifecycle coverage. |
+| `lib/positions/repository.server.ts` | Pin the displayed policy comparison when saving a retained context. |
+| `lib/research/currency-ranking.server.ts` | Bind actual historical observations and specific remaining history gaps. |
+| `lib/research/currency-ranking.ts` | Allow additive retained history metadata in packets. |
+| `lib/research/currency-source-readiness.ts` | Share exact critical-series identities with history selection. |
+| `lib/research/economy-history.server.ts` | Select only requested existing series without truncating their windows. |
+| `lib/research/monetary-support.server.ts` | Reuse caller transactions, expose a read-only board and reject future freshness checks. |
+| `lib/research/ranking-history.ts` | Check minimum native reference history, continuity and unit changes. |
+| `tests/market/currency-bias.test.mjs` | Check pair orientation, conflicts, abstention, ties and unsupported assets. |
+| `tests/market/economy-history.integration.mjs` | Verify selected/empty series filters and retained observation cutoffs. |
+| `tests/market/monetary-support.integration.mjs` | Reject future source-check timestamps in historical reads. |
+| `tests/market/price-location.test.mjs` | Check bearish symmetry, missing lifecycle coverage, weekly/clock boundaries. |
+| `tests/market/price-location.test.py` | Check conflicting alternatives, UTC conversion and subsecond quarantine. |
+| `tests/market/ranking-history.test.mjs` | Check continuity, minimum depth, units and uncontracted policy history. |
+| `tests/positions/integration.mjs` | Verify real score publication binding, later publication isolation and pinned saves. |
+
+Calendar outcome:ordinary refresh checked 111 events, appended no event revisions and saved four release results. The current full-rating packet no longer has a calendar-freshness gap; official-release, source/history, external-position and risk-review gates remain. Final live binding/preservation checks passed after this refresh.

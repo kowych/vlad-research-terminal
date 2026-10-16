@@ -1037,3 +1037,367 @@ do $$ begin
  create trigger immutable_evidence before update or delete on market_interval_bar_revisions for each row execute function prevent_context_rewrite();end if;
 end $$;
 commit;
+
+begin;
+-- Add identities and links; retain every existing series/observation UUID.
+create table if not exists currencies (
+ code text primary key check(code ~ '^[A-Z]{3}$')
+);
+insert into currencies(code) values('USD'),('EUR') on conflict do nothing;
+insert into currencies(code) select distinct currency_code from countries where currency_code is not null on conflict do nothing;
+
+create table if not exists economies (
+ id uuid primary key default gen_random_uuid(),
+ slug text not null unique check(slug ~ '^[a-z][a-z0-9-]+$'),
+ name text not null,
+ kind text not null check(kind in ('country','currency-union')),
+ country_id uuid unique references countries(id),
+ currency_code text references currencies(code),
+ created_at timestamptz not null default clock_timestamp(),
+ check((kind='country')=(country_id is not null))
+);
+create or replace function register_country_economy() returns trigger language plpgsql as $$
+begin
+ if new.currency_code is not null then insert into currencies(code) values(new.currency_code) on conflict do nothing; end if;
+ insert into economies(slug,name,kind,country_id,currency_code)
+ values(lower(new.iso2),new.name,'country',new.id,new.currency_code) on conflict(country_id) do nothing;
+ return new;
+end $$;
+do $$ begin
+ if not exists(select 1 from pg_trigger where tgrelid='countries'::regclass and tgname='country_economy_identity') then
+ create trigger country_economy_identity after insert on countries for each row execute function register_country_economy();
+ end if;
+end $$;
+insert into economies(slug,name,kind,country_id,currency_code)
+select lower(iso2),name,'country',id,currency_code from countries on conflict(country_id) do nothing;
+insert into economies(slug,name,kind,currency_code) values('euro-area','Euro area','currency-union','EUR') on conflict(slug) do nothing;
+
+-- Identity-only countries: no new desks, data collectors or LIVE coverage.
+insert into countries(iso2,iso3,name,currency_code,active) values
+ ('AT','AUT','Austria','EUR',false),('BE','BEL','Belgium','EUR',false),('BG','BGR','Bulgaria','EUR',false),
+ ('CY','CYP','Cyprus','EUR',false),('EE','EST','Estonia','EUR',false),('FI','FIN','Finland','EUR',false),
+ ('GR','GRC','Greece','EUR',false),('HR','HRV','Croatia','EUR',false),('IE','IRL','Ireland','EUR',false),
+ ('LT','LTU','Lithuania','EUR',false),('LU','LUX','Luxembourg','EUR',false),('LV','LVA','Latvia','EUR',false),
+ ('MT','MLT','Malta','EUR',false),('NL','NLD','Netherlands','EUR',false),('PT','PRT','Portugal','EUR',false),
+ ('SI','SVN','Slovenia','EUR',false),('SK','SVK','Slovakia','EUR',false)
+on conflict(iso2) do nothing;
+
+create table if not exists economy_country_memberships (
+ economy_id uuid not null references economies(id),country_id uuid not null references countries(id),
+ valid_from date not null,valid_to date,source_url text not null,
+ known_at timestamptz not null default clock_timestamp(),
+ primary key(economy_id,country_id,valid_from),check(valid_to is null or valid_to>valid_from)
+);
+-- ECB membership dates, distinct from retrospective fixed-composition EA21 statistics.
+insert into economy_country_memberships(economy_id,country_id,valid_from,source_url)
+select e.id,c.id,v.joined::date,'https://www.ecb.europa.eu/euro/intro/html/index.en.html'
+from (values ('AT','1999-01-01'),('BE','1999-01-01'),('DE','1999-01-01'),('ES','1999-01-01'),
+ ('FI','1999-01-01'),('FR','1999-01-01'),('IE','1999-01-01'),('IT','1999-01-01'),('LU','1999-01-01'),
+ ('NL','1999-01-01'),('PT','1999-01-01'),('GR','2001-01-01'),('SI','2007-01-01'),('CY','2008-01-01'),
+ ('MT','2008-01-01'),('SK','2009-01-01'),('EE','2011-01-01'),('LV','2014-01-01'),('LT','2015-01-01'),
+ ('HR','2023-01-01'),('BG','2026-01-01')) v(iso2,joined)
+join countries c on c.iso2=v.iso2 cross join economies e where e.slug='euro-area'
+on conflict do nothing;
+
+-- Fresh bootstrap seeds its original country desks after schema.sql. Link them too.
+create or replace function register_euro_area_member() returns trigger language plpgsql as $$
+declare joined date;
+begin
+ joined:=case
+ when new.iso2 in ('AT','BE','DE','ES','FI','FR','IE','IT','LU','NL','PT') then date '1999-01-01'
+ when new.iso2='GR' then date '2001-01-01' when new.iso2='SI' then date '2007-01-01'
+ when new.iso2 in ('CY','MT') then date '2008-01-01' when new.iso2='SK' then date '2009-01-01'
+ when new.iso2='EE' then date '2011-01-01' when new.iso2='LV' then date '2014-01-01'
+ when new.iso2='LT' then date '2015-01-01' when new.iso2='HR' then date '2023-01-01'
+ when new.iso2='BG' then date '2026-01-01' else null end;
+ if joined is not null then
+ insert into economy_country_memberships(economy_id,country_id,valid_from,source_url)
+ select id,new.id,joined,'https://www.ecb.europa.eu/euro/intro/html/index.en.html' from economies where slug='euro-area'
+ on conflict do nothing;
+ end if;
+ return new;
+end $$;
+do $$ begin
+ if not exists(select 1 from pg_trigger where tgrelid='countries'::regclass and tgname='euro_area_membership_identity') then
+ create trigger euro_area_membership_identity after insert on countries for each row execute function register_euro_area_member();
+ end if;
+end $$;
+
+-- Existing collectors keep their country scope. Aggregate rows have no fake country.
+alter table source_series alter column country_id drop not null;
+create unique index if not exists source_series_aggregate_identity on source_series(source_id,external_id) where country_id is null;
+create table if not exists economy_source_series (
+ source_series_id uuid primary key references source_series(id),economy_id uuid not null references economies(id),
+ definition jsonb not null default '{}' check(jsonb_typeof(definition)='object')
+);
+insert into economy_source_series(source_series_id,economy_id)
+select s.id,e.id from source_series s join economies e on e.country_id=s.country_id on conflict do nothing;
+-- Describe retained US values without changing the source row or its history.
+update economy_source_series x set definition=v.definition
+from source_series ss join sources s on s.id=ss.source_id join countries c on c.id=ss.country_id,
+ (values
+ ('CPIAUCSL','{"nativeUnit":"Index 1982-1984=100, SA","seasonalAdjustment":"SA"}'::jsonb),
+ ('CPILFESL','{"nativeUnit":"Index 1982-1984=100, SA","seasonalAdjustment":"SA"}'::jsonb),
+ ('UNRATE','{"nativeUnit":"Percent of labour force, SA","seasonalAdjustment":"SA"}'::jsonb),
+ ('PAYEMS','{"nativeUnit":"Thousands of employees, SA","seasonalAdjustment":"SA"}'::jsonb),
+ ('GDPC1','{"nativeUnit":"Billions of chained 2017 USD, SAAR","seasonalAdjustment":"SAAR"}'::jsonb),
+ ('A191RL1Q225SBEA','{"nativeUnit":"Percent q/q, annualized (SAAR)","seasonalAdjustment":"SAAR","growthBasis":"annualized-qoq"}'::jsonb)
+ ) v(external_id,definition)
+where x.source_series_id=ss.id and c.iso2='US' and s.slug='fred' and ss.external_id=v.external_id and x.definition='{}'::jsonb;
+create or replace function check_economy_series_link() returns trigger language plpgsql as $$
+begin
+ if tg_op='UPDATE' and (new.source_series_id<>old.source_series_id or new.economy_id<>old.economy_id) then
+ raise exception 'Shared series scope cannot be reassigned';
+ end if;
+ if not exists(select 1 from source_series s join economies e on e.id=new.economy_id where s.id=new.source_series_id
+ and ((s.country_id is null and e.kind='currency-union') or s.country_id=e.country_id)) then
+ raise exception 'Inconsistent shared economy scope';
+ end if;
+ return new;
+end $$;
+do $$ begin
+ if not exists(select 1 from pg_trigger where tgrelid='economy_source_series'::regclass and tgname='economy_scope_consistency') then
+ create trigger economy_scope_consistency before insert or update on economy_source_series for each row execute function check_economy_series_link();
+ end if;
+end $$;
+create or replace function register_country_series_economy() returns trigger language plpgsql as $$
+begin
+ if new.country_id is not null then
+ insert into economy_source_series(source_series_id,economy_id)
+ select new.id,e.id from economies e where e.country_id=new.country_id on conflict do nothing;
+ end if;
+ return new;
+end $$;
+do $$ begin
+ if not exists(select 1 from pg_trigger where tgrelid='source_series'::regclass and tgname='series_economy_identity') then
+ create trigger series_economy_identity after insert on source_series for each row execute function register_country_series_economy();
+ end if;
+end $$;
+create or replace function validate_series_economy() returns trigger language plpgsql as $$
+begin
+ if not exists(select 1 from source_series s join economy_source_series x on x.source_series_id=s.id
+ join economies e on e.id=x.economy_id where s.id=new.id
+ and ((s.country_id is null and e.kind='currency-union') or (s.country_id=e.country_id))) then
+ raise exception 'Missing or inconsistent shared economy scope';
+ end if;
+ return new;
+end $$;
+do $$ begin
+ if not exists(select 1 from pg_trigger where tgrelid='source_series'::regclass and tgname='series_economy_required') then
+ create constraint trigger series_economy_required after insert or update of country_id on source_series
+ deferrable initially deferred for each row execute function validate_series_economy();
+ end if;
+end $$;
+
+create table if not exists macro_dataset_snapshots (
+ id uuid primary key default gen_random_uuid(),dataset_key text not null,source_url text not null,
+ content_hash text not null,payload jsonb not null,known_at timestamptz not null default clock_timestamp(),
+ hash_basis text not null default 'normalized-response-v1',unique(dataset_key,source_url,content_hash),
+ check(source_url !~* '(api_key|token|password)=')
+);
+create or replace function preserve_economy_evidence() returns trigger language plpgsql as $$
+begin raise exception 'Shared economy evidence is immutable';end $$;
+do $$ declare tbl text; begin
+ foreach tbl in array array['economy_country_memberships','macro_dataset_snapshots'] loop
+ if not exists(select 1 from pg_trigger where tgrelid=tbl::regclass and tgname='immutable_economy_evidence') then
+ execute format('create trigger immutable_economy_evidence before update or delete on %I for each row execute function preserve_economy_evidence()',tbl);
+ end if;
+ end loop;
+end $$;
+
+insert into indicators(slug,name,category,unit,frequency) values
+ ('policy-target-lower','Fed target range · lower','policy','percent','daily'),
+ ('policy-target-upper','Fed target range · upper','policy','percent','daily'),
+ ('pce-index','PCE price index','inflation','index','monthly'),
+ ('core-pce-index','Core PCE price index','inflation','index','monthly'),
+ ('deposit-facility-rate','ECB deposit facility rate','policy','percent per annum','daily')
+on conflict(slug) do nothing;
+commit;
+
+begin;
+-- Retain public research evidence and independent review; no Position/context rewrite.
+create table if not exists fundamental_assessment_runs (
+ id uuid primary key default gen_random_uuid(), cutoff timestamptz not null,
+ evidence_hash text not null check(evidence_hash ~ '^[0-9a-f]{64}$'),
+ rubric_version text not null, packet jsonb not null check(jsonb_typeof(packet)='object'),
+ created_at timestamptz not null default clock_timestamp(), unique(evidence_hash)
+);
+create table if not exists fundamental_analysis_candidates (
+ id uuid primary key default gen_random_uuid(),run_id uuid not null references fundamental_assessment_runs(id),
+ economy_slug text not null references economies(slug),candidate_hash text not null check(candidate_hash ~ '^[0-9a-f]{64}$'),
+ payload jsonb not null check(jsonb_typeof(payload)='object'),created_at timestamptz not null default clock_timestamp(),
+ unique(run_id,economy_slug,candidate_hash)
+);
+create table if not exists fundamental_claim_reviews (
+ id uuid primary key default gen_random_uuid(),candidate_id uuid not null references fundamental_analysis_candidates(id),
+ review_hash text not null check(review_hash ~ '^[0-9a-f]{64}$'),payload jsonb not null check(jsonb_typeof(payload)='object'),
+ gate_result jsonb not null check(jsonb_typeof(gate_result)='object'),created_at timestamptz not null default clock_timestamp(),
+ unique(candidate_id,review_hash)
+);
+-- Publication binds exact candidate/review IDs inside its immutable payload.
+create table if not exists fundamental_ranking_publications (
+ id uuid primary key default gen_random_uuid(),run_id uuid not null references fundamental_assessment_runs(id),
+ content_hash text not null unique check(content_hash ~ '^[0-9a-f]{64}$'),payload jsonb not null check(jsonb_typeof(payload)='object'),
+ published_at timestamptz not null default clock_timestamp()
+);
+create table if not exists fundamental_ai_budget_events (
+ id uuid primary key default gen_random_uuid(),run_id uuid not null references fundamental_assessment_runs(id),
+ invocation_id uuid not null,phase text not null check(phase in ('reserved','completed','failed')),
+ reserved_microusd bigint not null check(reserved_microusd>=0),actual_microusd bigint check(actual_microusd>=0),
+ metadata jsonb not null default '{}',created_at timestamptz not null default clock_timestamp(),
+ unique(invocation_id,phase),check((phase='reserved' and actual_microusd is null) or phase<>'reserved')
+);
+create unique index if not exists fundamental_ai_terminal_event on fundamental_ai_budget_events(invocation_id) where phase in ('completed','failed');
+create index if not exists fundamental_publication_latest on fundamental_ranking_publications(published_at desc,id desc);
+create or replace function preserve_fundamental_evidence() returns trigger language plpgsql as $$
+begin raise exception 'Fundamental evidence and reviews are immutable';end $$;
+do $$ declare tbl text;begin
+ foreach tbl in array array['fundamental_assessment_runs','fundamental_analysis_candidates','fundamental_claim_reviews','fundamental_ranking_publications','fundamental_ai_budget_events'] loop
+ if not exists(select 1 from pg_trigger where tgrelid=tbl::regclass and tgname='immutable_fundamental_evidence') then
+ execute format('create trigger immutable_fundamental_evidence before update or delete on %I for each row execute function preserve_fundamental_evidence()',tbl);
+ end if;
+ end loop;
+end $$;
+commit;
+
+-- Migration 052: primary statistical feeds and bound release checks.
+begin;
+insert into sources(slug,name,tier,source_type,base_url) values
+ ('ons','Office for National Statistics',1,'official','https://www.ons.gov.uk'),
+ ('statcan','Statistics Canada',1,'official','https://www150.statcan.gc.ca'),
+ ('bank-of-canada','Bank of Canada',1,'official','https://www.bankofcanada.ca')
+on conflict(slug) do nothing;
+insert into indicators(slug,name,category,unit,frequency) values
+ ('cpi-index','Consumer price index','inflation','index','monthly'),
+ ('trimmed-mean-inflation-yoy','Trimmed-mean annual inflation','inflation','percent y/y','monthly'),
+ ('employment-level','Employment level','labour','thousand persons','monthly'),
+ ('real-gdp-level','Real GDP level','growth','native currency and basis','quarterly'),
+ ('nominal-gdp-level','Nominal GDP level','growth','native currency and basis','quarterly'),
+ ('current-account-balance','Current account balance','external','native currency and flow basis','quarterly'),
+ ('net-international-investment-position','Net international investment position','external','native currency and valuation basis','quarterly')
+on conflict(slug) do nothing;
+
+-- Every successful check binds a specific retained value and the original publisher payloads.
+create table if not exists macro_official_release_checks (
+ id uuid primary key default gen_random_uuid(),
+ source_series_id uuid not null references source_series(id),
+ observation_id uuid not null references observations(id),
+ dataset_key text not null,
+ checked_at timestamptz not null default clock_timestamp(),
+ valid_until timestamptz not null,
+ snapshot_ids uuid[] not null check(cardinality(snapshot_ids)>0),
+ proof jsonb not null check(jsonb_typeof(proof)='object'),
+ check(proof->>'method' in ('ons-latest-edition-v1','statcan-latest-cube-v1'))
+);
+create index if not exists macro_official_release_check_latest on macro_official_release_checks(source_series_id,checked_at desc,id desc);
+create or replace function check_official_release_binding() returns trigger language plpgsql as $$
+begin
+ if not exists(select 1 from observations o join source_series ss on ss.id=o.source_series_id join sources s on s.id=ss.source_id
+   where o.id=new.observation_id and ss.id=new.source_series_id
+   and o.period_start=(new.proof->>'latestPeriod')::date and o.period_end=(new.proof->>'latestPeriodEnd')::date
+   and o.value=(new.proof->>'latestValue')::numeric and ss.external_id=new.proof->>'identity'
+   and ((s.slug='ons' and new.proof->>'method'='ons-latest-edition-v1') or (s.slug='statcan' and new.proof->>'method'='statcan-latest-cube-v1')))
+ then raise exception 'Official release observation binding mismatch';end if;
+ if exists(select 1 from unnest(new.snapshot_ids) x(id) left join macro_dataset_snapshots m on m.id=x.id
+   where m.id is null or m.dataset_key<>new.dataset_key or m.known_at>new.checked_at)
+ then raise exception 'Official release snapshot binding mismatch';end if;
+ return new;
+end $$;
+do $$ begin
+ if not exists(select 1 from pg_trigger where tgrelid='macro_official_release_checks'::regclass and tgname='official_release_binding') then
+ create trigger official_release_binding before insert on macro_official_release_checks for each row execute function check_official_release_binding();end if;
+ if not exists(select 1 from pg_trigger where tgrelid='macro_official_release_checks'::regclass and tgname='immutable_economy_evidence') then
+ create trigger immutable_economy_evidence before update or delete on macro_official_release_checks for each row execute function preserve_economy_evidence();end if;
+end $$;
+commit;
+
+-- Migration053: native Stats NZ data and release contracts.
+begin;
+insert into sources(slug,name,tier,source_type,base_url) values('stats-nz','Stats NZ',1,'official','https://www.stats.govt.nz') on conflict(slug) do nothing;
+insert into indicators(slug,name,category,unit,frequency) values
+ ('current-account-gdp-ttm','Current account / trailing-year GDP','external','percent, trailing-year flows','quarterly'),
+ ('niip-gdp-ttm','NIIP / trailing-year GDP','external','percent, stock / trailing-year flow','quarterly') on conflict(slug) do nothing;
+do $$ declare constraint_name text; begin
+ for constraint_name in select conname from pg_constraint where conrelid='macro_official_release_checks'::regclass and contype='c'
+  and pg_get_constraintdef(oid) like '%method%' loop
+ execute format('alter table macro_official_release_checks drop constraint %I',constraint_name);
+ end loop;
+ alter table macro_official_release_checks add constraint official_release_method check(jsonb_typeof(proof->'method')='string' and (proof->>'method') ~ '^[a-z][a-z0-9-]{1,79}$');
+end $$;
+create or replace function check_official_release_binding() returns trigger language plpgsql as $$
+begin
+ if not exists(select 1 from observations o join source_series ss on ss.id=o.source_series_id join sources s on s.id=ss.source_id
+   where o.id=new.observation_id and ss.id=new.source_series_id
+   and o.period_start=(new.proof->>'latestPeriod')::date and o.period_end=(new.proof->>'latestPeriodEnd')::date
+   and o.value=(new.proof->>'latestValue')::numeric and ss.external_id=new.proof->>'identity'
+   and ((s.slug='ons' and new.proof->>'method'='ons-latest-edition-v1') or (s.slug='statcan' and new.proof->>'method'='statcan-latest-cube-v1') or (s.slug='stats-nz' and new.proof->>'method'='statsnz-latest-release-v1')))
+ then raise exception 'Official release observation binding mismatch';end if;
+ if exists(select 1 from unnest(new.snapshot_ids) x(id) left join macro_dataset_snapshots m on m.id=x.id
+   where m.id is null or m.dataset_key<>new.dataset_key or m.known_at>new.checked_at)
+ then raise exception 'Official release snapshot binding mismatch';end if;
+ return new;
+end $$;
+commit;
+
+-- Migration054: verified Japan national CPI editions, distinct from Tokyo.
+begin;
+insert into sources(slug,name,tier,source_type,base_url) values('statistics-bureau-japan','Statistics Bureau of Japan / e-Stat',1,'official','https://www.stat.go.jp') on conflict(slug) do nothing;
+insert into indicators(slug,name,category,unit,frequency) values
+ ('core-cpi-ex-fresh-food-energy','CPI excluding fresh food and energy','inflation','percent y/y','monthly'),
+ ('cpi-ex-food-ex-alcohol-and-energy','CPI excluding food except alcohol and energy','inflation','percent y/y','monthly') on conflict(slug) do nothing;
+-- The source/method binding trigger remains the authoritative allowlist.
+create or replace function check_official_release_binding() returns trigger language plpgsql as $$
+begin
+ if not exists(select 1 from observations o join source_series ss on ss.id=o.source_series_id join sources s on s.id=ss.source_id
+   where o.id=new.observation_id and ss.id=new.source_series_id
+   and o.period_start=(new.proof->>'latestPeriod')::date and o.period_end=(new.proof->>'latestPeriodEnd')::date
+   and o.value=(new.proof->>'latestValue')::numeric and ss.external_id=new.proof->>'identity'
+   and ((s.slug='ons' and new.proof->>'method'='ons-latest-edition-v1') or (s.slug='statcan' and new.proof->>'method'='statcan-latest-cube-v1') or (s.slug='stats-nz' and new.proof->>'method'='statsnz-latest-release-v1') or (s.slug='statistics-bureau-japan' and new.proof->>'method'='sbj-estat-monthly-file-v1')))
+ then raise exception 'Official release observation binding mismatch';end if;
+ if exists(select 1 from unnest(new.snapshot_ids) x(id) left join macro_dataset_snapshots m on m.id=x.id
+   where m.id is null or m.dataset_key<>new.dataset_key or m.known_at>new.checked_at)
+ then raise exception 'Official release snapshot binding mismatch';end if;
+ return new;
+end $$;
+commit;
+
+-- 055 ABS current-release statistical workbooks
+begin;
+insert into sources(slug,name,tier,source_type,base_url) values('abs','Australian Bureau of Statistics',1,'official','https://www.abs.gov.au') on conflict(slug) do nothing;
+insert into indicators(slug,name,category,unit,frequency) values
+ ('net-international-liability-position','Net international liability position','external','million AUD, liabilities minus assets','quarterly') on conflict(slug) do nothing;
+-- Native liability sign is retained; no implicit conversion to assets minus liabilities.
+create or replace function check_official_release_binding() returns trigger language plpgsql as $$
+begin
+ if not exists(select 1 from observations o join source_series ss on ss.id=o.source_series_id join sources s on s.id=ss.source_id
+   where o.id=new.observation_id and ss.id=new.source_series_id
+   and o.period_start=(new.proof->>'latestPeriod')::date and o.period_end=(new.proof->>'latestPeriodEnd')::date
+   and o.value=(new.proof->>'latestValue')::numeric and ss.external_id=new.proof->>'identity'
+   and ((s.slug='ons' and new.proof->>'method'='ons-latest-edition-v1') or (s.slug='statcan' and new.proof->>'method'='statcan-latest-cube-v1') or (s.slug='stats-nz' and new.proof->>'method'='statsnz-latest-release-v1') or (s.slug='abs' and new.proof->>'method'='abs-current-workbook-v1') or (s.slug='statistics-bureau-japan' and new.proof->>'method'='sbj-estat-monthly-file-v1')))
+ then raise exception 'Official release observation binding mismatch';end if;
+ if exists(select 1 from unnest(new.snapshot_ids) x(id) left join macro_dataset_snapshots m on m.id=x.id
+   where m.id is null or m.dataset_key<>new.dataset_key or m.known_at>new.checked_at)
+ then raise exception 'Official release snapshot binding mismatch';end if;
+ return new;
+end $$;
+commit;
+
+-- 056: additional policy benchmark histories, retaining all native rate identities.
+insert into sources(slug,name,tier,source_type,base_url) values
+ ('bis-policy-rates','BIS · central bank policy rates',1,'official','https://data.bis.org/topics/CBPOL') on conflict(slug) do nothing;
+-- Separate benchmark identity: no replacement of targets, effective rates or current release proofs.
+insert into indicators(slug,name,category,unit,frequency) values
+ ('policy-benchmark-rate','BIS policy benchmark','policy','percent per annum','daily') on conflict(slug) do nothing;
+
+-- 057: retain raw structured outputs before host validation.
+create table if not exists fundamental_agent_responses (
+ id uuid primary key default gen_random_uuid(),run_id uuid not null references fundamental_assessment_runs(id),
+ context_id uuid not null unique,role text not null check(role in ('analyst','verifier')),
+ prompt_hash text not null check(prompt_hash ~ '^[0-9a-f]{64}$'),payload jsonb not null,
+ invocation jsonb not null,created_at timestamptz not null default clock_timestamp()
+);
+do $$ begin
+ if not exists(select 1 from pg_trigger where tgrelid='fundamental_agent_responses'::regclass and tgname='immutable_fundamental_evidence') then
+ create trigger immutable_fundamental_evidence before update or delete on fundamental_agent_responses for each row execute function preserve_fundamental_evidence();
+ end if;
+end $$;

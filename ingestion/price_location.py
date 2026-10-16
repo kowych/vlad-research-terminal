@@ -14,12 +14,13 @@ SERIES={(s['instrumentId'],s['timeframe']):s for s in CATALOG['series'] if s['se
 UTC=timezone.utc
 
 def normalise(values,tf,acquired,rejected=None):
-    bars={}
+    bars={};raw_rows={};conflicted=set()
     duration=timedelta(hours=4) if tf=='H4' else timedelta(days=1)
     for v in values:
         try:
-            dt=datetime.fromisoformat(v['datetime']).replace(tzinfo=UTC)
-            if dt.minute or dt.second or (tf=='D1' and dt.hour):raise ValueError('off-grid-time')
+            parsed=datetime.fromisoformat(v['datetime'])
+            dt=parsed.replace(tzinfo=UTC) if parsed.tzinfo is None else parsed.astimezone(UTC)
+            if dt.minute or dt.second or dt.microsecond or (tf=='D1' and dt.hour):raise ValueError('off-grid-time')
             if dt>acquired:raise ValueError('future-bar')
             o,h,l,c=[float(v[k]) for k in ('open','high','low','close')]
             if not all(math.isfinite(x) and x>0 for x in (o,h,l,c)) or h<max(o,l,c) or l>min(o,h,c):raise ValueError('invalid-ohlc')
@@ -27,8 +28,13 @@ def normalise(values,tf,acquired,rejected=None):
             if tf=='H4' and (dt.weekday()==5 or dt.weekday()==6 and dt.hour<20):continue
             if tf=='H4' and dt.weekday()>=5 and h==l:continue
             b={'start':dt.isoformat(),'end':(dt+duration).isoformat(),'open':o,'high':h,'low':l,'close':c}
-            if b['start'] in bars and bars[b['start']]!=b:raise ValueError('conflicting-source-row')
-            bars[b['start']]=b
+            key=b['start']
+            if key in conflicted:raise ValueError('conflicting-source-row')
+            if key in bars and bars[key]!=b:
+                del bars[key];conflicted.add(key)
+                if rejected is not None:rejected.append({'reason':'conflicting-source-row','raw':raw_rows[key]})
+                raise ValueError('conflicting-source-row')
+            bars[key]=b;raw_rows[key]=v
         except (ValueError,KeyError,TypeError) as error:
             if rejected is None:raise
             rejected.append({'reason':str(error) if isinstance(error,ValueError) else 'invalid-row','raw':v})

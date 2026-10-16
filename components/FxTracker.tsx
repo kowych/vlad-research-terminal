@@ -1,12 +1,11 @@
 "use client";
 import {dailyMarkets,type DailyMarket} from '@/lib/fx-tracker/daily-markets';
 import {poiTag} from '@/lib/market/price-location';
+import CurrencyPairBias from './CurrencyPairBias';
 import I18nText from "@/components/I18nText";
 import {useLanguage} from "@/components/LanguageProvider";
 
 import {technicalReasons} from '@/lib/fx-tracker/presentation';
-import NewsReasons,{SharedHeadlines} from './NewsReasons';
-import {MacroAssessmentLinks} from './MacroAssessment';
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type {AssessedTrackerSnapshot} from "@/lib/market/context-contract";
@@ -35,12 +34,11 @@ function Card({row,snapshot,expanded,onExpanded,now}:{row:DailyMarket;snapshot:A
  const bias=(lines[0]??'').replace('Bias - ','');
  return <article className={styles.card} data-instrument={symbol} data-instrument-id={instrumentId} data-state={row.state} data-screening={row.screening}>
   <details open={expanded} onToggle={e=>onExpanded(e.currentTarget.open)}><summary className={styles.cardTop}>
-   <span className={styles.cardHeadline}><h2><I18nText>{symbol}</I18nText></h2><span className={styles.badge} data-risk={risk?.state??'check-data'}><I18nText>{dailyRiskLabel(risk)}</I18nText></span><span className={styles.cardToggle} aria-hidden="true">{expanded?'−':'+'}</span></span>
+   <span className={styles.cardHeadline}><h2><I18nText>{symbol}</I18nText></h2>{risk?.state==='skip'&&<span className={styles.badge} data-risk={risk.state}><I18nText>{dailyRiskLabel(risk)}</I18nText></span>}<span className={styles.cardToggle} aria-hidden="true">{expanded?'−':'+'}</span></span>
    {point&&<span className={styles.poiTag} data-poi-tag={point.timeframe}><I18nText>{poiTag(point)}</I18nText></span>}
    {firstRelease&&<span className={styles.riskSummary}><span className={styles.releaseTitle} title={t(firstRelease.title)}><I18nText>{firstRelease.currency+' · '+firstRelease.title}</I18nText></span><time dateTime={firstRelease.scheduledAt}>~{riskTime(firstRelease.scheduledAt,locale)}</time></span>}
-   {!card&&poi?.price!=null&&<span className={styles.summaryPrice}>{poi.price.toFixed(symbol.endsWith('/JPY')?3:5)}</span>}
   </summary><div className={styles.cardBody}>
-  {poi&&<div className={styles.poiDetails}>{poi.price!=null&&<p>{poi.price.toFixed(symbol==='XAU/USD'?2:symbol.endsWith('/JPY')?3:5)}</p>}{point&&<p><I18nText>{poiTag(point)}</I18nText>{' · '}{point.low}{point.low!==point.high?' – '+point.high:''}{' · '}{point.distanceAtr?.toFixed(2)} ATR H4</p>}</div>}
+  {poi&&<div className={styles.poiDetails}>{card&&poi.price!=null&&<p>{poi.price.toFixed(symbol==='XAU/USD'?2:symbol.endsWith('/JPY')?3:5)}</p>}{point&&<p><I18nText>{poiTag(point)}</I18nText>{' · '}{point.low}{point.low!==point.high?' – '+point.high:''}{' · '}{point.distanceAtr?.toFixed(2)} ATR H4</p>}</div>}
   {!!risk?.events.length&&<div className={styles.riskDetails}>{risk.events.map(e=><p key={e.occurrenceId}><Link href={`/calendar/${e.occurrenceId}?asOf=${encodeURIComponent(risk.assessedAt)}`}><I18nText>{e.currency+' · '+e.title}</I18nText></Link>{' · ~'}{riskTime(e.scheduledAt,locale)}</p>)}</div>}
   {card&&<>
   <div className={styles.metrics}>
@@ -54,9 +52,10 @@ function Card({row,snapshot,expanded,onExpanded,now}:{row:DailyMarket;snapshot:A
    {stale&&<span className={styles.warning}><I18nText>{market?.gap?'Data gap':'Stale snapshot'}</I18nText></span>}
   </div>
   <div className={styles.biasStrip} aria-label={t("Ten daily close biases")}><span className={styles.biasLabel}><I18nText>{"10D bias"}</I18nText></span>{[...card.biasStrip].reverse().map((b,index)=><div key={`${b.date}-${index}`} title={t(`${b.date}: ${b.sig}${b.live?' (forming)':''}`)}><i aria-hidden="true" className={`${styles.biasCell} ${b.sig==='long'?styles.bull:b.sig==='short'?styles.bear:styles.flat} ${b.live?styles.forming:''}`}><I18nText>{b.sig==='long'?'↑':b.sig==='short'?'↓':'·'}</I18nText></i><span><I18nText>{b.live?'LIVE':b.dow}</I18nText></span></div>)}</div>
-  <div className={styles.verdict}><p><I18nText>{"Bias "}</I18nText><strong className={bias==='Long'?styles.up:bias==='Short'?styles.down:styles.neutral}><I18nText>{bias}</I18nText></strong></p><span className={styles.reasonsLabel}><I18nText>{"Reasons:"}</I18nText></span><ul>{technicalReasons(card.verdict).filter(line=>!line.startsWith('D1 close-bias')).map((line,i)=><li key={i}><I18nText>{line}</I18nText></li>)}</ul><CalendarReasons news={snapshot.newsReasons?.[instrumentId]} evidence={remainingCalendar} asOf={snapshot.contextVersion.asOf}/><NewsReasons evidence={snapshot.newsReasons?.[instrumentId]} calendarIds={snapshot.calendarReasons?.[instrumentId]?.items.map(e=>e.occurrenceId)}/></div>
+  <div className={styles.verdict}><p><I18nText>{"Technical bias"}</I18nText>{' '}<strong className={bias==='Long'?styles.up:bias==='Short'?styles.down:styles.neutral}><I18nText>{bias}</I18nText></strong></p><span className={styles.reasonsLabel}><I18nText>{"Reasons:"}</I18nText></span><ul>{technicalReasons(card.verdict).filter(line=>!line.startsWith('D1 close-bias')).map((line,i)=><li key={i}><I18nText>{line}</I18nText></li>)}</ul><CalendarReasons showStatus={false} evidence={remainingCalendar} asOf={snapshot.contextVersion.asOf}/></div>
   </>}
-  {!card&&<><CalendarReasons news={snapshot.newsReasons?.[instrumentId]} evidence={remainingCalendar} asOf={snapshot.contextVersion.asOf}/><NewsReasons evidence={snapshot.newsReasons?.[instrumentId]} calendarIds={snapshot.calendarReasons?.[instrumentId]?.items.map(e=>e.occurrenceId)}/></>}
+  {!card&&<><CalendarReasons showStatus={false} evidence={remainingCalendar} asOf={snapshot.contextVersion.asOf}/></>}
+  <CurrencyPairBias bias={snapshot.currencyBias?.[instrumentId]}/>
   <p><Link href={`/instruments/${instrumentId}?context=${snapshot.contextVersion.id}`}><I18nText>{"Instrument context →"}</I18nText></Link><I18nText>{" · "}</I18nText><Link href={`/positions/new?instrument=${encodeURIComponent(instrumentId)}&context=${snapshot.contextVersion.id}`}><I18nText>{"Save to Positions →"}</I18nText></Link></p>
   </div></details>
  </article>;
@@ -73,10 +72,9 @@ export default function FxTracker({initialSnapshot,refreshEnabled}:{initialSnaps
  const [expanded,setExpanded]=useState<Set<string>>(new Set());
  const [search,setSearch]=useState('');
  const calendarPanel=useRef<HTMLDetailsElement>(null);
- const macroPanel=useRef<HTMLDetailsElement>(null);
  const panelsRestored=useRef(false);
  useEffect(()=>{
-  try {for(const [ref,key] of [[calendarPanel,'fx-calendar-open'],[macroPanel,'fx-macro-open']] as const){const saved=localStorage.getItem(key);if(saved!==null&&ref.current)ref.current.open=saved==='1';}}
+  try {for(const [ref,key] of [[calendarPanel,'fx-calendar-open']] as const){const saved=localStorage.getItem(key);if(saved!==null&&ref.current)ref.current.open=saved==='1';}}
   catch { /* Storage can be disabled without affecting the dashboard. */ }
   panelsRestored.current=true;
  },[]);
@@ -160,7 +158,6 @@ export default function FxTracker({initialSnapshot,refreshEnabled}:{initialSnaps
   {snapshot?.markets.some(m=>m.status==='missing')&&<p className={styles.notice}><I18nText>{"Missing instruments: "}</I18nText><I18nText>{snapshot.markets.filter(m=>m.status==='missing').map(m=>m.instrument).join(', ')}</I18nText><I18nText>{". DXY needs all five basket constituents."}</I18nText></p>}
   </div></section>
   <details id="daily-calendar" ref={calendarPanel} className={styles.calendarDisclosure} open onToggle={e=>savePanel('fx-calendar-open',e.currentTarget.open)}><summary><I18nText>{"Economic calendar"}</I18nText></summary><EconomicCalendar embedded version={Date.parse(job?.finishedAt || '') || 0}/></details>
-  <details ref={macroPanel} className={styles.disclosure} onToggle={e=>savePanel('fx-macro-open',e.currentTarget.open)}><summary><span><I18nText>{"Macro Watch"}</I18nText></span></summary><div className={styles.macro}><div><h3><I18nText>{"Policy & regime"}</I18nText></h3><MacroAssessmentLinks versions={snapshot?.macroVersions??[]}/></div><div><h3><I18nText>{"Headlines"}</I18nText></h3><SharedHeadlines version={snapshot?.newsVersion} asOf={snapshot?.observedAt??new Date().toISOString()}/></div></div></details>
 
  </div>;
 }

@@ -1,0 +1,563 @@
+{
+  "recordedAt": "2026-10-16",
+  "purpose": "Public native page metadata excerpts; parser regression only, never live scoring input.",
+  "pages": {
+    "cpi-index": {
+      "PageBlocks": [
+        {
+          "Thumbnails": [
+            {
+              "PageLink": "/information-releases/consumers-price-index-june-2026-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8301",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Consumers price index: June 2026 quarter",
+                "DateFormat": "F Y",
+                "DateString": "21 July 2026",
+                "PublicationDate": "2026-07-21 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/consumers-price-index-march-2026-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8240",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Consumers price index: March 2026 quarter",
+                "DateFormat": "F Y",
+                "DateString": "21 April 2026",
+                "PublicationDate": "2026-04-21 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/consumers-price-index-december-2025-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8167",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Consumers price index: December 2025 quarter",
+                "DateFormat": "F Y",
+                "DateString": "23 January 2026",
+                "PublicationDate": "2026-01-23 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/consumers-price-index-september-2025-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8086",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Consumers price index: September 2025 quarter",
+                "DateFormat": "F Y",
+                "DateString": "20 October 2025",
+                "PublicationDate": "2025-10-20 10:45:00"
+              }
+            }
+          ]
+        }
+      ],
+      "FeaturedMedia": {
+        "ClassName": "IndicatorBlock",
+        "LastEdited": "2026-07-21 10:45:16",
+        "Created": "2018-05-03 12:09:49",
+        "AvailableGlobally": 1,
+        "VirtualLookupTitle": "Consumers price index (CPI) indicator (Indicator Block #13812)",
+        "Columns": 0,
+        "AllowEmbargoedEditing": 0,
+        "Version": 159,
+        "Title": "Consumers price index (CPI) indicator",
+        "ShowTitle": 0,
+        "Sort": 1,
+        "WorkflowDefinitionID": 1,
+        "PublishJobID": 0,
+        "UnPublishJobID": 0,
+        "TopPageID": 13809,
+        "ParentID": 910,
+        "ID": 13812,
+        "RecordClassName": "Stats\\IndicatorBlock",
+        "Name": "Consumers price index",
+        "Value": "+4.1%",
+        "Period": "June 2026 year",
+        "NextUpdatedTitle": "Next update",
+        "NextUpdatedDate": "22 October 2026",
+        "LastUpdatedTitle": "Updated",
+        "LastUpdatedDate": "21 July 2026",
+        "IndicatorDescription": "Annual change",
+        "BGColor": "blueBG",
+        "IndicatorIcon": "cpi-icon"
+      }
+    },
+    "gdp-index": {
+      "PageBlocks": [
+        {
+          "Thumbnails": [
+            {
+              "PageLink": "/information-releases/gross-domestic-product-june-2026-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8351",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Gross domestic product: June 2026 quarter",
+                "DateFormat": "F Y",
+                "DateString": "17 September 2026",
+                "PublicationDate": "2026-09-17 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/gross-domestic-product-march-2026-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8285",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Gross domestic product: March 2026 quarter ",
+                "DateFormat": "F Y",
+                "DateString": "18 June 2026",
+                "PublicationDate": "2026-06-18 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/gross-domestic-product-december-2025-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8217",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Gross domestic product: December 2025 quarter",
+                "DateFormat": "F Y",
+                "DateString": "19 March 2026",
+                "PublicationDate": "2026-03-19 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/gross-domestic-product-september-2025-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8155",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Gross domestic product: September 2025 quarter",
+                "DateFormat": "F Y",
+                "DateString": "18 December 2025",
+                "PublicationDate": "2025-12-18 10:45:00"
+              }
+            }
+          ]
+        }
+      ],
+      "FeaturedMedia": {
+        "ClassName": "IndicatorBlock",
+        "LastEdited": "2026-09-17 10:45:17",
+        "Created": "2018-05-03 16:37:14",
+        "AvailableGlobally": 1,
+        "VirtualLookupTitle": "Indicator block \u2013 gross domestic product (GDP) (Indicator Block #13833)",
+        "Columns": 0,
+        "DesiredPublishDate": "2024-06-20 10:46:00",
+        "AllowEmbargoedEditing": 0,
+        "Version": 150,
+        "Title": "Indicator block \u2013 gross domestic product (GDP)",
+        "ShowTitle": 0,
+        "Sort": 3,
+        "WorkflowDefinitionID": 1,
+        "PublishJobID": 0,
+        "UnPublishJobID": 0,
+        "TopPageID": 13827,
+        "ParentID": 911,
+        "ID": 13833,
+        "RecordClassName": "Stats\\IndicatorBlock",
+        "Name": "Gross domestic product",
+        "Value": "0.2%",
+        "Period": "June 2026 quarter",
+        "Value2": "1.7%",
+        "Period2": "June 2026 year",
+        "Value3": "$455 billion ",
+        "Period3": "June 2026 year",
+        "NextUpdatedTitle": "Next update",
+        "NextUpdatedDate": "17 December 2026",
+        "LastUpdatedTitle": "Updated",
+        "LastUpdatedDate": "17 September 2026",
+        "IndicatorDescription": "Quarterly growth",
+        "IndicatorDescription2": "Annual growth",
+        "IndicatorDescription3": "Size of the economy in current prices",
+        "BGColor": "greenBG",
+        "IndicatorIcon": "gdp-icon"
+      }
+    },
+    "labour-index": {
+      "PageBlocks": [
+        {
+          "Thumbnails": [
+            {
+              "PageLink": "/information-releases/labour-market-statistics-june-2026-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8307",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Labour market statistics: June 2026 quarter",
+                "DateFormat": "F Y",
+                "DateString": "5 August 2026",
+                "PublicationDate": "2026-08-05 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/labour-market-statistics-march-2026-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8250",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Labour market statistics: March 2026 quarter",
+                "DateFormat": "F Y",
+                "DateString": "6 May 2026",
+                "PublicationDate": "2026-05-06 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/labour-market-statistics-december-2025-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8177",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Labour market statistics: December 2025 quarter",
+                "DateFormat": "F Y",
+                "DateString": "4 February 2026",
+                "PublicationDate": "2026-02-04 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/labour-market-statistics-september-2025-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8101",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Labour market statistics: September 2025 quarter",
+                "DateFormat": "F Y",
+                "DateString": "5 November 2025",
+                "PublicationDate": "2025-11-05 10:45:00"
+              }
+            }
+          ]
+        }
+      ],
+      "FeaturedMedia": {
+        "ClassName": "IndicatorBlock",
+        "LastEdited": "2026-08-05 10:45:16",
+        "Created": "2018-05-07 09:14:26",
+        "AvailableGlobally": 1,
+        "VirtualLookupTitle": "Indicator block \u2013 total unemployment rate (Indicator Block #13889)",
+        "Columns": 0,
+        "DesiredPublishDate": "2025-02-05 10:46:00",
+        "AllowEmbargoedEditing": 0,
+        "Version": 163,
+        "Title": "Indicator block \u2013 total unemployment rate",
+        "ShowTitle": 0,
+        "Sort": 1,
+        "WorkflowDefinitionID": 1,
+        "PublishJobID": 0,
+        "UnPublishJobID": 0,
+        "TopPageID": 13883,
+        "ParentID": 912,
+        "ID": 13889,
+        "RecordClassName": "Stats\\IndicatorBlock",
+        "Name": "Unemployment rate ",
+        "Value": "5.6%",
+        "Period": "June 2026 quarter",
+        "Value2": "+0.2pp",
+        "Period2": "June 2026 quarter",
+        "Value3": "171,000",
+        "Period3": "June 2026 quarter",
+        "NextUpdatedTitle": "Next update",
+        "NextUpdatedDate": "4 November 2026",
+        "LastUpdatedTitle": "Last updated",
+        "LastUpdatedDate": "5 August 2026",
+        "IndicatorDescription": "Quarterly",
+        "IndicatorDescription2": "Quarterly change, percentage points",
+        "IndicatorDescription3": "Number of unemployed people",
+        "BGColor": "blueBG",
+        "IndicatorIcon": "unemployment-icon"
+      }
+    },
+    "bop-index": {
+      "PageBlocks": [
+        {
+          "Thumbnails": [
+            {
+              "PageLink": "/information-releases/balance-of-payments-and-international-investment-position-year-ended-31-march-2026/",
+              "DateTaxonomyTerm": {
+                "ID": "8358",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Balance of payments and international investment position: Year ended 31 March 2026",
+                "DateFormat": "F Y",
+                "DateString": "30 September 2026",
+                "PublicationDate": "2026-09-30 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/balance-of-payments-and-international-investment-position-june-2026-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8350",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Balance of payments and international investment position: June 2026 quarter",
+                "DateFormat": "F Y",
+                "DateString": "16 September 2026",
+                "PublicationDate": "2026-09-16 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/balance-of-payments-and-international-investment-position-march-2026-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8284",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Balance of payments and international investment position: March 2026 quarter",
+                "DateFormat": "F Y",
+                "DateString": "17 June 2026",
+                "PublicationDate": "2026-06-17 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/balance-of-payments-and-international-investment-position-december-2025-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8216",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Balance of payments and international investment position: December 2025 quarter",
+                "DateFormat": "F Y",
+                "DateString": "18 March 2026",
+                "PublicationDate": "2026-03-18 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/balance-of-payments-and-international-investment-position-year-ended-31-march-2026/",
+              "DateTaxonomyTerm": {
+                "ID": "8358",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Balance of payments and international investment position: Year ended 31 March 2026",
+                "DateFormat": "F Y",
+                "DateString": "30 September 2026",
+                "PublicationDate": "2026-09-30 10:45:00"
+              }
+            },
+            {
+              "PageLink": "/information-releases/balance-of-payments-and-international-investment-position-june-2026-quarter/",
+              "DateTaxonomyTerm": {
+                "ID": "8350",
+                "ClassName": "DateTaxonomyTerm",
+                "Date": null,
+                "DisplayName": "Balance of payments and international investment position: June 2026 quarter",
+                "DateFormat": "F Y",
+                "DateString": "16 September 2026",
+                "PublicationDate": "2026-09-16 10:45:00"
+              }
+            }
+          ]
+        }
+      ],
+      "FeaturedMedia": {
+        "ClassName": "SilverStripe\\Assets\\Image",
+        "LastEdited": "2022-06-03 22:07:59",
+        "Created": "2017-08-25 15:05:57",
+        "Version": 1,
+        "ShowInSearch": 1,
+        "CanViewType": "Inherit",
+        "CanEditType": "Inherit",
+        "Name": "calculator-accounting.jpg",
+        "Title": "calculator accounting",
+        "ParentID": 75,
+        "OwnerID": 31,
+        "FileHash": "e4be44b62162e93a0ac36b2b929d692e88e79d22",
+        "FileFilename": "Uploads/news-story-thumbnails/calculator-accounting.jpg",
+        "ID": 1682,
+        "RecordClassName": "SilverStripe\\Assets\\Image",
+        "File": {},
+        "DocumentLink": "/assets/Uploads/news-story-thumbnails/calculator-accounting.jpg"
+      }
+    },
+    "cpi-release": {
+      "PageBlocks": [
+        {
+          "Documents": [
+            {
+              "FileName": "consumers-price-index-june-2026-quarter.xlsx",
+              "DocumentLink": "/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter.xlsx",
+              "DocumentSize": "208 KB"
+            },
+            {
+              "FileName": "consumers-price-index-june-2026-quarter-infoshare-data.csv",
+              "DocumentLink": "/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter-infoshare-data.csv",
+              "DocumentSize": "163 KB"
+            },
+            {
+              "FileName": "consumers-price-index-june-2026-quarter-seasonally-adjusted.csv",
+              "DocumentLink": "/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter-seasonally-adjusted.csv",
+              "DocumentSize": "1.9 MB"
+            },
+            {
+              "FileName": "consumers-price-index-june-2026-quarter-index-numbers.csv",
+              "DocumentLink": "/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter-index-numbers.csv",
+              "DocumentSize": "2.8 MB"
+            },
+            {
+              "FileName": "consumers-price-index-june-2026-quarter-tradeables-and-non-tradeables.csv",
+              "DocumentLink": "/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter-tradeables-and-non-tradeables.csv",
+              "DocumentSize": "2.4 MB"
+            },
+            {
+              "FileName": "consumers-price-index-june-2026-quarter-central-and-local-government-charges.xlsx",
+              "DocumentLink": "/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter-central-and-local-government-charges.xlsx",
+              "DocumentSize": "32 KB"
+            },
+            {
+              "FileName": "consumers-price-index-june-2026-quarter-summary-diagram.pdf",
+              "DocumentLink": "/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter-summary-diagram.pdf",
+              "DocumentSize": "251 KB"
+            },
+            {
+              "FileName": "consumers-price-index-june-2026-quarter-selected-classes-summary.pdf",
+              "DocumentLink": "/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter-selected-classes-summary.pdf",
+              "DocumentSize": "212 KB"
+            }
+          ]
+        }
+      ],
+      "PageLink": "/information-releases/consumers-price-index-june-2026-quarter/",
+      "DateTaxonomyTerm": {
+        "ID": "8301",
+        "ClassName": "DateTaxonomyTerm",
+        "Date": null,
+        "DisplayName": "Consumers price index: June 2026 quarter",
+        "DateFormat": "F Y",
+        "DateString": "21 July 2026",
+        "PublicationDate": "2026-07-21 10:45:00"
+      },
+      "Title": "Consumers price index: June 2026 quarter"
+    },
+    "gdp-release": {
+      "PageBlocks": [
+        {
+          "Documents": [
+            {
+              "FileName": "gross-domestic-product-june-2026-quarter.xlsx",
+              "DocumentLink": "/assets/Uploads/Gross-domestic-product/Gross-domestic-product-June-2026-quarter/Download-data/gross-domestic-product-june-2026-quarter.xlsx",
+              "DocumentSize": "279 KB"
+            },
+            {
+              "FileName": "gross-domestic-product-june-2026-quarter.csv",
+              "DocumentLink": "/assets/Uploads/Gross-domestic-product/Gross-domestic-product-June-2026-quarter/Download-data/gross-domestic-product-june-2026-quarter.csv",
+              "DocumentSize": "20 MB"
+            },
+            {
+              "FileName": "gross-domestic-product-june-2026-quarter-current-price-income-and-expenditure.xlsx",
+              "DocumentLink": "/assets/Uploads/Gross-domestic-product/Gross-domestic-product-June-2026-quarter/Download-data/gross-domestic-product-june-2026-quarter-current-price-income-and-expenditure.xlsx",
+              "DocumentSize": "49 KB"
+            },
+            {
+              "FileName": "gross-domestic-product-june-2026-quarter-supplementary-tables.xlsx",
+              "DocumentLink": "/assets/Uploads/Gross-domestic-product/Gross-domestic-product-June-2026-quarter/Download-data/gross-domestic-product-june-2026-quarter-supplementary-tables.xlsx",
+              "DocumentSize": "333 KB"
+            },
+            {
+              "FileName": "gross-domestic-product-june-2026-quarter-visualisation.csv",
+              "DocumentLink": "/assets/Uploads/Gross-domestic-product/Gross-domestic-product-June-2026-quarter/Download-data/gross-domestic-product-june-2026-quarter-visualisation.csv",
+              "DocumentSize": "781 KB"
+            }
+          ]
+        }
+      ],
+      "PageLink": "/information-releases/gross-domestic-product-june-2026-quarter/",
+      "DateTaxonomyTerm": {
+        "ID": "8351",
+        "ClassName": "DateTaxonomyTerm",
+        "Date": null,
+        "DisplayName": "Gross domestic product: June 2026 quarter",
+        "DateFormat": "F Y",
+        "DateString": "17 September 2026",
+        "PublicationDate": "2026-09-17 10:45:00"
+      },
+      "Title": "Gross domestic product: June 2026 quarter"
+    },
+    "labour-release": {
+      "PageBlocks": [
+        {
+          "Documents": [
+            {
+              "FileName": "labour-market-statistics-june-2026-quarter.zip",
+              "DocumentLink": "/assets/Uploads/Labour-market-statistics/Labour-market-statistics-June-2026-quarter/Download-data/labour-market-statistics-june-2026-quarter.zip",
+              "DocumentSize": "18 MB"
+            },
+            {
+              "FileName": "household-labour-force-survey-june-2026-quarter.xlsx",
+              "DocumentLink": "/assets/Uploads/Labour-market-statistics/Labour-market-statistics-June-2026-quarter/Download-data/household-labour-force-survey-june-2026-quarter.xlsx",
+              "DocumentSize": "263 KB"
+            },
+            {
+              "FileName": "labour-cost-index-salary-and-wage-rates-june-2026-quarter.xlsx",
+              "DocumentLink": "/assets/Uploads/Labour-market-statistics/Labour-market-statistics-June-2026-quarter/Download-data/labour-cost-index-salary-and-wage-rates-june-2026-quarter.xlsx",
+              "DocumentSize": "359 KB"
+            },
+            {
+              "FileName": "quarterly-employment-survey-june-2026-quarter.xlsx",
+              "DocumentLink": "/assets/Uploads/Labour-market-statistics/Labour-market-statistics-June-2026-quarter/Download-data/quarterly-employment-survey-june-2026-quarter.xlsx",
+              "DocumentSize": "122 KB"
+            },
+            {
+              "FileName": "labour-market-statistics-june-2026-quarter-summary-diagrams.pdf",
+              "DocumentLink": "/assets/Uploads/Labour-market-statistics/Labour-market-statistics-June-2026-quarter/Download-data/labour-market-statistics-june-2026-quarter-summary-diagrams.pdf",
+              "DocumentSize": "1.1 MB"
+            }
+          ]
+        }
+      ],
+      "PageLink": "/information-releases/labour-market-statistics-june-2026-quarter/",
+      "DateTaxonomyTerm": {
+        "ID": "8307",
+        "ClassName": "DateTaxonomyTerm",
+        "Date": null,
+        "DisplayName": "Labour market statistics: June 2026 quarter",
+        "DateFormat": "F Y",
+        "DateString": "5 August 2026",
+        "PublicationDate": "2026-08-05 10:45:00"
+      },
+      "Title": "Labour market statistics: June 2026 quarter"
+    },
+    "bop-release": {
+      "PageBlocks": [
+        {
+          "Documents": [
+            {
+              "FileName": "balance-of-payments-and-international-investment-position-june-2026-quarter.xlsx",
+              "DocumentLink": "/assets/Uploads/Balance-of-payments/Balance-of-payments-and-international-investment-position-June-2026-quarter/Download-data/balance-of-payments-and-international-investment-position-june-2026-quarter.xlsx",
+              "DocumentSize": "223 KB"
+            },
+            {
+              "FileName": "balance-of-payments-and-international-investment-position-june-2026-quarter.csv",
+              "DocumentLink": "/assets/Uploads/Balance-of-payments/Balance-of-payments-and-international-investment-position-June-2026-quarter/Download-data/balance-of-payments-and-international-investment-position-june-2026-quarter.csv",
+              "DocumentSize": "32 MB"
+            },
+            {
+              "FileName": "balance-of-payments-and-international-investment-position-june-2026-quarter-annual-revisions.xlsx",
+              "DocumentLink": "/assets/Uploads/Balance-of-payments/Balance-of-payments-and-international-investment-position-June-2026-quarter/Download-data/balance-of-payments-and-international-investment-position-june-2026-quarter-annual-revisions.xlsx",
+              "DocumentSize": "51 KB"
+            },
+            {
+              "FileName": "balance-of-payments-and-international-investment-position-june-2026-quarter-revisions-to-march-2026-quarter.xlsx",
+              "DocumentLink": "/assets/Uploads/Balance-of-payments/Balance-of-payments-and-international-investment-position-June-2026-quarter/Download-data/balance-of-payments-and-international-investment-position-june-2026-quarter-revisions-to-march-2026-quarter.xlsx",
+              "DocumentSize": "31 KB"
+            }
+          ]
+        }
+      ],
+      "PageLink": "/information-releases/balance-of-payments-and-international-investment-position-june-2026-quarter/",
+      "DateTaxonomyTerm": {
+        "ID": "8350",
+        "ClassName": "DateTaxonomyTerm",
+        "Date": null,
+        "DisplayName": "Balance of payments and international investment position: June 2026 quarter",
+        "DateFormat": "F Y",
+        "DateString": "16 September 2026",
+        "PublicationDate": "2026-09-16 10:45:00"
+      },
+      "Title": "Balance of payments and international investment position: June 2026 quarter"
+    }
+  }
+}

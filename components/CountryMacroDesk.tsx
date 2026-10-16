@@ -1,24 +1,12 @@
 "use client";
 import I18nText from "@/components/I18nText";
 import {useLanguage} from "@/components/LanguageProvider";
-import type {Language} from '@/lib/i18n';
+import {formatMacroValue as formatValue,macroPeriodLabel} from '@/lib/market/macro-series';
 
 import { useEffect, useMemo, useState } from "react";
 import type { MacroDesk, MacroPoint, MacroSeries } from "@/lib/macro";
 import { topMetrics, type MetricDefinition } from "@/data/metrics";
 
-function formatValue(value: number, unit: string,locale:Language) {
-  const format=(digits:number)=>value.toLocaleString(locale==='ru'?'ru-RU':'en-GB',{minimumFractionDigits:digits,maximumFractionDigits:digits,useGrouping:unit==='bn USD'});
-  if (unit === "percent" || unit === "percent per annum") return `${format(2)}%`;
-  if (unit === "index") return format(1);
-  if (unit === "USD per local currency") return `$${format(value < 0.01 ? 6 : 4)}`;
-  if (unit === "local currency per USD") return format(value >= 100 ? 2 : 4);
-  if (unit === "bn USD") return `$${format(0)}${locale==='ru'?' млрд':'bn'}`;
-  if (unit.includes("billions")) return `${value.toLocaleString(undefined, { maximumFractionDigits: 0 })} ${unit.replace("billions of ", "bn ")}`;
-  return value.toLocaleString(undefined, { maximumFractionDigits: 0 });
-}
-
-function formatDate(value: string) { return new Date(`${value}T00:00:00Z`).toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" }).toUpperCase(); }
 
 function Sparkline({ points }: { points: MacroPoint[] }) {
  const {t}=useLanguage();
@@ -91,10 +79,10 @@ function SeriesCard({ definition, series, country }: { definition: MetricDefinit
   return <article className="live-series-card" data-series={series.slug}>
     <div className="series-heading"><p><I18nText>{label}</I18nText></p><h2><I18nText>{isInflation ? series.change !== undefined ? formatValue(series.change,'percent',locale) : "—" : formatValue(displayLatest, displayUnit,locale)}</I18nText></h2></div>
     <dl className="series-meta">
-      <div><dt><I18nText>{series.fxQuote?"D1 PRICE DATE":series.referenceBasis==="effective-date"?"EFFECTIVE FROM":"PERIOD"}</I18nText></dt><dd><I18nText>{series.fxQuote?new Date(`${series.latest.date}T12:00:00Z`).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}):series.frequency==="annual"?series.latest.date.slice(0,4):series.frequency==="quarterly"?`Q${Math.floor((Number(series.latest.date.slice(5,7))-1)/3)+1} ${series.latest.date.slice(0,4)}`:series.frequency==="daily"?new Date(`${series.latest.date}T12:00:00Z`).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}):formatDate(series.latest.date)}</I18nText></dd></div>
+      <div><dt><I18nText>{series.fxQuote?"D1 PRICE DATE":series.referenceBasis==="effective-date"?"EFFECTIVE FROM":"PERIOD"}</I18nText></dt><dd><I18nText>{series.fxQuote?new Date(`${series.latest.date}T12:00:00Z`).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}):macroPeriodLabel(series)}</I18nText></dd></div>
       <div><dt><I18nText>{"SOURCE"}</I18nText></dt><dd title={t(series.sourceName)}><I18nText>{series.sourceName.replace("Reserve Bank of Australia Statistical Tables", "RBA").replace("European Central Bank", "ECB").replace("Federal Reserve Economic Data", "FRED").replace("World Bank World Development Indicators", "World Bank").replace("Eurostat Data API", "Eurostat").replace("Twelve Data daily OHLC", "Twelve Data · D1")}</I18nText></dd></div>
     </dl>
-    <details className="macro-source-details"><summary><I18nText>{series.freshness.replace("ANNUAL BASELINE", "ANNUAL REFERENCE")}</I18nText></summary><p><I18nText>{series.name}</I18nText></p>{isInflation&&series.change===undefined&&<p><I18nText>{"Yearly comparison unavailable."}</I18nText></p>}<p><I18nText>{series.health?.reason ?? (series.fxQuote ? "Shared Daily market quote." : "Saved observations.")}</I18nText></p>{series.health?.collectionStatus==="failed"&&<p><I18nText>{series.health.collectionReason}</I18nText></p>}<p><I18nText>{"Checked: "}</I18nText><I18nText>{series.health?.checkedAt ? new Date(series.health.checkedAt).toLocaleString("en-GB", {timeZone:"Europe/Warsaw"}) : series.fxQuote?.updatedAt ? new Date(series.fxQuote.updatedAt).toLocaleString("en-GB", {timeZone:"Europe/Warsaw"}) : "Unknown"}</I18nText></p>{series.health?.sourceUpdatedAt&&<p><I18nText>{"Source update: "}</I18nText><I18nText>{series.health.sourceUpdatedAt}</I18nText></p>}</details>
+    <details className="macro-source-details"><summary><I18nText>{series.freshness.replace("ANNUAL BASELINE", "ANNUAL REFERENCE")}</I18nText></summary><p><I18nText>{series.name}</I18nText></p><p><I18nText>{"Source unit"}</I18nText>: {series.unit}</p>{isInflation&&series.change===undefined&&<p><I18nText>{"Yearly comparison unavailable."}</I18nText></p>}<p><I18nText>{series.health?.reason ?? (series.fxQuote ? "Shared Daily market quote." : "Saved observations.")}</I18nText></p>{series.health?.collectionStatus==="failed"&&<p><I18nText>{series.health.collectionReason}</I18nText></p>}<p><I18nText>{"Checked: "}</I18nText><I18nText>{series.health?.checkedAt ? new Date(series.health.checkedAt).toLocaleString("en-GB", {timeZone:"Europe/Warsaw"}) : series.fxQuote?.updatedAt ? new Date(series.fxQuote.updatedAt).toLocaleString("en-GB", {timeZone:"Europe/Warsaw"}) : "Unknown"}</I18nText></p>{series.health?.sourceUpdatedAt&&<p><I18nText>{"Source update: "}</I18nText><I18nText>{series.health.sourceUpdatedAt}</I18nText></p>}</details>
     <div className="series-chart"><div className="series-chart-controls" aria-label={t(`${label} chart range`)}>{([20, 5, 1] as const).map((years) => <button type="button" key={years} className={range === years ? "is-active" : ""} aria-pressed={range===years} onClick={() => setRange(years)}><I18nText>{years}</I18nText><I18nText>{"Y"}</I18nText></button>)}</div><Sparkline points={displayPoints} />{series.fxQuote?.historySource&&<p className="series-source-note"><I18nText>{"History: "}</I18nText><I18nText>{series.fxQuote.historySource}</I18nText><I18nText>{" · Daily from "}</I18nText><I18nText>{series.fxQuote.dailyFrom}</I18nText></p>}</div>
   </article>;
 }

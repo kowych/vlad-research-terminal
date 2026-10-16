@@ -52,3 +52,6 @@ next-env.d.ts
 
 # Local reproducible research runs
 /reports/bias/
+
+# Retained local research runs contain large reproducibility bundles.
+/reports/fundamental-pairs/

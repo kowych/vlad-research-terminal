@@ -61,3 +61,40 @@ test('D1 history rejects a touched weekly zone before H4 history starts',()=>{
  const p=detectPoi([bar(t+22*day,4*hour,25,21,23)], [...d,olderTouch],new Date(t+22*day+hour).toISOString()).find(p=>p.id===fresh.id);
  assert(p.retired);assert.equal(p.touchAt,olderTouch.start);assert(p.fill>0&&p.fill<1);
 });
+
+test('bearish FVG mirrors bullish bounds; equality is a touch, not a new gap',()=>{
+ const mirror=b=>({...b,open:30-b.open,high:30-b.low,low:30-b.high,close:30-b.close});
+ const up=[bar(t,4*hour,12,8),bar(t+4*hour,4*hour,15,9,14),{...bar(t+8*hour,4*hour,18,14,16),open:15}];
+ const down=up.map(mirror),p=detectPoi(down,[],new Date(t+12*hour).toISOString()).find(p=>p.kind==='fvg-down');
+ assert.deepEqual([p.low,p.high],[16,18]);
+ const touch=mirror({...bar(t+12*hour,4*hour,17,14,16),open:16,availableAt:new Date(t+13*hour).toISOString()});
+ const touched=detectPoi([...down,touch],[],new Date(t+13*hour).toISOString()).find(q=>q.id===p.id);assert(touched.retired);assert.equal(touched.fill,0);
+ up[2].low=12;assert(!detectPoi(up,[],new Date(t+12*hour).toISOString()).some(p=>p.kind==='fvg-up'));
+});
+test('a missing lifecycle interval makes an otherwise untaken point ineligible',()=>{
+ const d=[bar(t,day,12,8),bar(t+day,day,15,5),bar(t+2*day,day,13,7)];
+ const h=[bar(t+3*day+4*hour,4*hour,13,8,10)];
+ const points=detectPoi(h,d,new Date(t+3*day+8*hour).toISOString());
+ assert(points.filter(p=>!p.retired).every(p=>p.lifecycleCoverage==='gap'));
+ const restored=detectPoi([bar(t+3*day,4*hour,13,8,10),...h],d,new Date(t+3*day+8*hour).toISOString());
+ assert(restored.filter(p=>!p.retired).every(p=>p.lifecycleCoverage==='complete'));
+});
+test('closed D1 bridges old H4 gaps but cannot disambiguate an intraday formation day',()=>{
+ const h=[bar(t,4*hour,12,8),bar(t+4*hour,4*hour,15,9,14),{...bar(t+8*hour,4*hour,18,14,16),open:15}];
+ const d=[{...bar(t,day,18,8,16),open:10},{...bar(t+day,day,19,15,17),open:16}];
+ const p=detectPoi(h,d,new Date(t+2*day).toISOString()).find(p=>p.kind==='fvg-up'&&p.formedAt===h[1].start);
+ assert(!p.retired);assert.equal(p.lifecycleCoverage,'gap');
+ const complete=[...h,...[12,16,20].map(i=>({...bar(t+i*hour,4*hour,19,15,17),open:16}))];
+ const covered=detectPoi(complete,d,new Date(t+2*day).toISOString()).find(q=>q.id===p.id);
+ assert.equal(covered.lifecycleCoverage,'complete');
+});
+test('weekend closure is not a missing weekday and weekly helpers reject future-known/invalid days',()=>{
+ const fri=Date.parse('2026-10-09T00:00Z'),d=[bar(fri-2*day,day,12,8),bar(fri-day,day,15,5),bar(fri,day,13,7)];
+ const mon=bar(fri+3*day,4*hour,13,8,10);const p=detectPoi([mon],d,new Date(fri+3*day+4*hour).toISOString());assert(p.every(p=>p.lifecycleCoverage==='complete'));
+ const week=Array.from({length:5},(_,i)=>bar(t+i*day,day));week[4].availableAt=new Date(t+8*day).toISOString();assert.equal(weeklyBars(week,new Date(t+7*day).toISOString()).length,0);
+ week[4].availableAt=week[4].end;week[4].end=new Date(t+6*day).toISOString();assert.equal(weeklyBars(week,new Date(t+7*day).toISOString()).length,0);
+});
+test('ATR and observed lifecycle reject malformed duration/clock rows',()=>{
+ const h=Array.from({length:16},(_,i)=>bar(t+i*4*hour,4*hour));const clean=poiAtr(h,at);
+ assert.equal(poiAtr([...h,{...h.at(-1),end:h.at(-1).start,high:100}],at),clean);
+});

@@ -1,0 +1,188 @@
+{
+  "analyst": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "factor": {
+              "type": "string",
+              "enum": [
+                "policy",
+                "activity",
+                "external",
+                "risk"
+              ]
+            },
+            "support": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "enum": [
+                -2,
+                -1,
+                0,
+                1,
+                2,
+                null
+              ]
+            },
+            "mechanism": {
+              "type": "string"
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "invalidation": {
+              "type": "string"
+            },
+            "contraryEvidenceIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "evidenceIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "quotes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "unit": {
+                    "type": "string"
+                  },
+                  "period": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value",
+                  "unit",
+                  "period"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "factor",
+            "support",
+            "mechanism",
+            "assumptions",
+            "invalidation",
+            "contraryEvidenceIds",
+            "evidenceIds",
+            "quotes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "claims"
+    ],
+    "additionalProperties": false
+  },
+  "verifier": {
+    "type": "object",
+    "properties": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "accept",
+          "request_changes",
+          "insufficient_evidence"
+        ]
+      },
+      "rubricAccepted": {
+        "type": "boolean"
+      },
+      "claimReviews": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "claimId": {
+              "type": "string"
+            },
+            "disposition": {
+              "type": "string",
+              "enum": [
+                "supported",
+                "conditional",
+                "unsupported",
+                "contradicted",
+                "insufficient_evidence"
+              ]
+            },
+            "evidenceIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reason": {
+              "type": "string"
+            },
+            "requiredLabel": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "claimId",
+            "disposition",
+            "evidenceIds",
+            "reason",
+            "requiredLabel"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "omittedContradictions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "missingEvidence": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "decision",
+      "rubricAccepted",
+      "claimReviews",
+      "omittedContradictions",
+      "missingEvidence"
+    ],
+    "additionalProperties": false
+  }
+}

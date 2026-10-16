@@ -9,12 +9,12 @@ import {CALENDAR_ZONE,calendarDayClosed,calendarRange,impactLevel,localDay} from
 import {resultContract} from '@/lib/calendar/result-contracts';
 import styles from './EconomicCalendar.module.css';
 import SectionToolbar from './SectionToolbar';
-export default function EconomicCalendar({currency,version=0,embedded=false}:{currency?:string;version?:number;embedded?:boolean}) {
+export default function EconomicCalendar({currency,version=0,embedded=false,initial}:{currency?:string;version?:number;embedded?:boolean;initial?:SharedCalendar}) {
  const {t}=useLanguage();
  const [refreshState,setRefreshState]=useState<{status:string;enabled:boolean;cooling:boolean;nextAllowedAt:string|null;errorCode:string|null;resultsErrorCode:string|null}>();
  const [requesting,setRequesting]=useState(false);const [refreshError,setRefreshError]=useState(false);
  const [refreshVersion,setRefreshVersion]=useState(0);const inFlight=useRef(false);
- const [data,setData]=useState<SharedCalendar>();const [error,setError]=useState(false);
+ const [data,setData]=useState<SharedCalendar|undefined>(initial);const [error,setError]=useState(false);
  const [period,setPeriod]=useState<'day'|'week'|'month'>('week');const [moving,setMoving]=useState(true);
  const [selected,setSelected]=useState('all');const [dayOverrides,setDayOverrides]=useState<Map<string,boolean>>(new Map());
  useEffect(()=>{

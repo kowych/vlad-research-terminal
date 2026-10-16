@@ -1,0 +1,93 @@
+{
+  "version": "fundamental-pair-study-v1",
+  "status": "exploratory-policy-component-only",
+  "currencies": [
+    "USD",
+    "EUR",
+    "GBP",
+    "NZD",
+    "JPY",
+    "AUD",
+    "CAD"
+  ],
+  "primaryPeriod": [
+    "2023-01",
+    "2025-12"
+  ],
+  "referencePeriod": [
+    "2018-01",
+    "2022-12"
+  ],
+  "horizons": {
+    "day": 1,
+    "three-day": 3,
+    "week": 5,
+    "month": "next-month-first-reference",
+    "quarter": "three-months-first-reference"
+  },
+  "primaryHorizon": "three-day",
+  "policyLagCalendarDays": 14,
+  "sensitivityLagCalendarDays": 1,
+  "changeLookbackMonths": 6,
+  "momentumLookbackMonths": 3,
+  "levelThresholdPp": 1.0,
+  "changeThresholdPp": 0.5,
+  "rules": [
+    "score",
+    "level",
+    "change",
+    "agreement",
+    "momentum"
+  ],
+  "primaryRule": "score",
+  "primarySubset": "all-21-pairs",
+  "bootstrap": {
+    "replicates": 2000,
+    "blockMonths": 6,
+    "seed": 16102026
+  },
+  "fitting": "none; fixed rules and thresholds before outcome extraction",
+  "inference": "exploratory; current-vintage policy history; chronological comparison is not an untouched holdout",
+  "euroRate": "ECB deposit facility throughout; BIS XM splice excluded",
+  "policyUnit": "percentage points per year; no invented composite 0-10 scores",
+  "outcome": "signed log spot-reference return; no financing, spread, execution or portfolio P/L",
+  "pairOrientation": "base alphabetically before quote; one orientation per unordered pair; quote units per base",
+  "decision": "No composite-rating validation claim; inspect consistency across years, pairs, lags and momentum controls.",
+  "monetaryMethod": {
+    "version": "monetary-support-v1",
+    "scope": "monetary-policy-only",
+    "scoreMin": 0,
+    "scoreMax": 10,
+    "center": 5,
+    "levelCoefficient": 1.5,
+    "changeCoefficient": 0.5,
+    "changeLookbackMonths": 6,
+    "minimumHistoryMonths": 12,
+    "maximumReferenceAgeDays": 10,
+    "maximumCheckAgeHours": 24,
+    "gapThreshold": 1,
+    "publicationMaxAgeHours": 24,
+    "status": "experimental",
+    "factorsExcluded": [
+      "inflation-adjusted-rates",
+      "expected-policy-path",
+      "activity",
+      "external-position",
+      "risk"
+    ],
+    "universe": [
+      "us",
+      "euro-area",
+      "gb",
+      "nz",
+      "jp",
+      "au",
+      "ca"
+    ],
+    "formula": "clip(5 + 1.5*(rate - peer median rate) + 0.5*(six-month rate change - peer median change), 0, 10)",
+    "interpretation": "Relative policy support. No probability, total fundamental score or validated pair forecast."
+  },
+  "policyContinuity": {
+    "EUR": "effective-until-next-published-change"
+  }
+}

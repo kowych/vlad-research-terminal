@@ -1,0 +1,40 @@
+{
+  "version": "currency-economies-v1",
+  "economies": [
+    {
+      "slug": "us",
+      "name": "United States",
+      "currency": "USD"
+    },
+    {
+      "slug": "euro-area",
+      "name": "Euro area",
+      "currency": "EUR"
+    },
+    {
+      "slug": "gb",
+      "name": "United Kingdom",
+      "currency": "GBP"
+    },
+    {
+      "slug": "nz",
+      "name": "New Zealand",
+      "currency": "NZD"
+    },
+    {
+      "slug": "jp",
+      "name": "Japan",
+      "currency": "JPY"
+    },
+    {
+      "slug": "au",
+      "name": "Australia",
+      "currency": "AUD"
+    },
+    {
+      "slug": "ca",
+      "name": "Canada",
+      "currency": "CAD"
+    }
+  ]
+}

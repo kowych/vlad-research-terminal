@@ -1,0 +1,1 @@
+Original public ABS release workbooks captured on 2026-10-16. `pages.json` retains native release metadata and file-link excerpts; it contains no live inputs. The GDP reference-year sentence is retained from the release body. Tests use fixed dates. Workbook bytes and displayed precision remain unchanged. Liability-position values retain the publisher sign.

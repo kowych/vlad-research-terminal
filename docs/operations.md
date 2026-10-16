@@ -256,3 +256,94 @@ The UI Refresh Data button POSTs `scope=all`: existing prices, POI checks, then 
 `lib/market/red-news.ts` is the explicit High-impact consumer-inflation/PCE, US-NFP and rate-decision allowlist. It controls Daily veto and POI news labels. PPI/GDP/retail/ADP/ordinary jobs, speeches/minutes/conferences and regional CPI stay context. Extend aliases only when the provider title/meaning is verified. Existing holding window/data-coverage checks remain. `data/price-location.json` versions detector rules separately from unchanged `seriesSelectionPolicy=price-location-v1`; no catalogue/schema migration or repeated backfill is needed for this delivery.
 
 New publications use context-v10 / daily-news-data-v3 / price-location-v2; saved old contexts/Positions remain exact. Private pre-change backup `backups/2026-10-15T16-11-27.202Z-b5390d7e.dump` and manifest restored identically into retained `research_restore_1792081063415_e23651eb`. Working refresh202/202 succeeded; all33 file purposes and acceptance artifacts are in the migration ledger.
+
+
+## Fundamental source inventory — 2026-10-15
+
+```bash
+npm run fundamental:audit
+node tests/market/fundamental-audit.integration.mjs
+```
+
+Audit prints JSON from one repeatable-read READ ONLY transaction over existing USD/EUR-country facts and shared identity/calendar/news metadata. No provider calls, publication, acquisition-state writes or private Position content. Redirect stdout to a new local file to retain a snapshot. Database errors suppress connection details. No historical-cutoff option: current registry/checkpoints do not have complete historical vintages. Internal period gaps, repeated versions and missing publisher times do not establish release readiness or currency scores.
+
+The integration check uses connection-local temporary tables; public tables are untouched. `check` includes it; `check:fast` includes the four unit tests. The dated source contracts, shared-network map and pending data gates are in [the source audit](fundamental-source-audit-2026-10-15.md). No migration or recovery action is needed for this audit-only delivery.
+
+
+## Shared economy identities and pilot facts — migration050
+
+After verified backup, apply `database/migrations/050_shared_economies.sql` additively to an existing database. Fresh `schema.sql` plus `seed.sql` includes the same model and deferred membership registration. Doctor now checks its five tables. Existing country/source/observation UUIDs and saved contexts stay unchanged; inactive membership-only countries are not enabled desks. Do not substitute the euro-area economy ID for a national country ID.
+
+```bash
+npm run macro:refresh -- --economy us --plan
+npm run macro:refresh -- --economy euro-area --plan
+npm run macro:refresh -- --economy us
+npm run macro:refresh -- --economy euro-area
+```
+
+These use the existing macro singleton, per-dataset locks/checkpoints and FRED environment-key fallback. Scope selects shared datasets, not exclusive write ownership: US WDI groups can contain other countries, and ECB MRO is fetched once for old national bindings plus the canonical union. Bootstrap of missing new series can check a healthy cooled-down dataset once; failure backoff remains. First pilot requests about 10 years; repeat requests use existing overlap/cooldown. No `--force` or permanent scheduler was added.
+
+`macro_dataset_snapshots` retains normalized-response hashes/bodies and safe source URLs. New observation payloads pin snapshot IDs and source definitions; no inferred release instant is assigned. A date-only Eurostat dataset update and FRED local acquisition date are not official publication times. Current source-series definition/checkpoint metadata is not a full historical registry.
+
+Open `/macro/economies/us` or `/macro/economies/euro-area`; APIs use `/api/macro/economies/<slug>`. Reads share existing observations/news publication/FF calendar and do not acquire or publish. The profiles show native facts; no scores or reviewed AI conclusions. `releaseReadiness=not-verified` remains deliberate until release-aware contracts pass. Source response snapshots, case evidence and instrument-context snapshots are separate version types.
+
+Working bootstrap added 10 series/7, 984 observations/14 source-response snapshots with 0 failures; repeat added 0 observations. There remain 21 active desks; 17 inactive country identities supply complete union membership. Pre-change fresh backup `backups/2026-10-15T20-02-50.279Z-fd97949b.dump` restored 71 identical tables into `research_restore_1792094610567_1949c706`. Final `backups/2026-10-15T20-07-17.033Z-77ee52a7.dump` restored 76 identical tables with valid constraints; exact restore ID is in the ledger. No automatic rollback over working data.
+
+
+## Currency-support ranking — migration051
+
+Apply051 additively after a verified backup. It adds five immutable research/cost tables and changes no original rows. Doctor checks their presence. `/macro/rankings` and `/api/macro/rankings` are read-only; missing checks produce no rank or score. Existing globe/country navigation and Positions remain unchanged.
+
+See [ranking method](fundamental-ranking-method.md) for the fixed rubric, exact CLI, provenance and all limitations. Model connection is configured in an ignored mode0600 `.env.openai.local`; source configuration now enables a standing USD 0.25 limit per UTC day and per run under the owner’s later budget instruction. `fundamental:agents -- --plan` shows safe configuration only; `--check-connection` reads model metadata without generation. The later owner reply authorizes at most USD 1 for one run after readiness checks. Use `--preflight UUID --max-usd 1`, then `--run UUID --max-usd 1` only for that ready packet; that separate exception is never applied automatically. The later standing budget is USD 0.25 per UTC day and per run. The one-run allowance is unused because current source contracts remain incomplete. Do not add a scheduler or a hidden API call to GET/Refresh.
+
+The existing coordinator uses exact shared-calendar release hints to check healthy cooled-down datasets sooner. Failure backoff remains; missing calendars do not imply freshness. Official release readiness is still unverified. No real scores, analyst conclusions or ranking publication were generated in this delivery. Recovery/check details: latest migration-ledger entry.
+
+
+Development UI acceptance uses `http://localhost:3000/macro/rankings`. The local dev server logged a rejected 127.0.0.1 HMR origin during browser verification. Its process was restarted without manually removing cache/source files; canonical localhost passed actual hydration/language/clock controls. No allowedDevOrigins/security setting was changed. Production preview acceptance remains separate from the local dev-origin policy.
+
+
+One-run operational checkpoint2026-10-15: preflight checks both economies, evidence fingerprint and cutoff before any provider request or reservation. Run-bound reservations prevent duplicate role/economy attempts and allowance changes, including after a failure or UTC-day change. A rejected attempt is not automatically retried. Latest packet `a912b944-539c-4647-983e-a0885eba1c50` was withheld; 0 provider calls/0 spend events. The due FF check succeeded with 111 events/0 schedule revisions/7 results. Official-release and external-position gates remain open. No config/secret/schema change or scheduler. Acceptance and all file purposes are in the latest [migration ledger](fx-tracker-migration.md#one-run-allowance-and-current-ranking-preflight--2026-10-15).
+
+
+Standing-budget update2026-10-15: enabled=true/dailyUsd=0.25/runUsd=0.25. `fundamental:agents -- --plan` confirms the effective settings without generation. Normal `--run UUID` uses these limits; the separate approved one-run exception requires its explicit flag. Whole-comparison readiness and the existing locked cost ledger remain mandatory. No scheduler or paid run was started by changing the budget. Earlier zero-budget checkpoints are historical.
+
+
+## Seven-currency ranking scope — 2026-10-15
+
+`/macro/rankings` now uses `currency-support-v2`: USD/EUR/GBP/NZD/JPY/AUD/CAD. Profile slugs are us/euro-area/gb/nz/jp/au/ca. All reuse existing shared identities and observations; no migration or collection is required for this delivery. V1 and retained packets are unchanged. New-country critical contracts remain unverified, so current scores/paid analysis remain withheld. Existing country-scoped refresh commands retain their scopes; this change does not add adapters or extend the `--economy` collector CLI beyond its existing US/euro-area contract.
+
+Default budget stays USD 0.25 per UTC day and per run. Seven economies imply at most14 separate analyst/verifier slots, subject to readiness, price/input and cost gates; no promise that all requests fit the budget. The USD 1 exception is still explicit/unused. Do not increase limits or start a scheduler implicitly. Full tests/build and working read-only/API/preservation acceptance passed. Coverage and source priorities: [method](fundamental-ranking-method.md#seven-currency-scope--2026-10-15).
+
+## Official statistics and release checks — 2026-10-16
+
+Migrations052–055 add the shared release-check table and native source contracts. Apply in order; repeated ordered application preserves retained checks. New selectors use existing locks/cooldown/backoff:
+
+```sh
+npm run macro:refresh -- --economy gb --source ons --plan
+npm run macro:refresh -- --economy ca --source statcan --plan
+npm run macro:refresh -- --economy nz --source stats-nz --plan
+npm run macro:refresh -- --economy jp --source statistics-bureau-japan --plan
+npm run macro:refresh -- --economy au --source abs --plan
+```
+
+`--plan` is read-only. Removing it starts collection. Publisher checks expire within 24 hours or at the known next release date, whichever is earlier. Date-only schedules expire conservatively at local midnight. They cannot certify an unchanged previous edition after that date. Failed acquisition preserves last-good data.
+
+Ranking profiles: `/macro/economies/{us,euro-area,gb,nz,jp,au,ca}`; board: `/macro/rankings`. Latest retained preflight run `0a7bdc36-32de-44fb-bf96-be0a65024fb3` is blocked by source readiness. Re-prepare when its fingerprint changes or its one-hour window expires. No paid run is authorized by a successful connection or by this blocked packet. Keep the standing $0.25 caps; the unused $1 exception remains explicit and one-off. Backups, release limitations and current evidence: [source intake report](fundamental-source-intake-2026-10-16.md).
+
+
+## Dynamic currency-strength clarification — 2026-10-16
+
+Each ranking-economy profile now has “Observation history” with 1Y/2Y/3Y controls. The read-only API is `/api/macro/economies/{economy}/history?months=36`; allowed windows are12/24/36. Unknown/duplicate options return400; unknown economy404; unavailable database503. It does not collect data, queue jobs or call AI.
+
+The reader selects latest known vintages at one repeatable-read cutoff. It includes completed reporting periods overlapping the window, preserves native values/IDs/times and labels current-definition unit fallbacks. Current-history analysis is not an as-released backtest. Actual source coverage can be shorter than the selected window.
+
+Current ranking packets include `history-context-gap`. Resolve it only when frozen temporal inputs/calculation lineage are implemented and reviewed; the UI viewer alone is insufficient. `currency-regime-*-v2-draft.md` files are inactive; CLI prompt constants and paid workflow are unchanged. [Full contract and implementation boundary](fundamental-dynamic-strength.md).
+
+## Monetary pilot · 2026-10-16
+
+- `npm run macro:refresh -- --source bis-policy-rates`:due shared BIS collection. ECB deposit-facility history remains in its existing collector.
+- `npm run monetary:support -- --plan`:read-only source/calculation/budget preflight.
+- `npm run monetary:support -- --run`:explicit two-context review and monetary-only publication; standing$0.25/day UTC/run cap. No automatic retries or scheduler. Unchanged evidence needs no repeat model call.
+- `npm run fundamental:backtest -- --output NEW_DIRECTORY`:read-only shared-data export and offline policy experiment. Never overwrite an earlier run. Saved source/code hashes and observation IDs permit offline replay.
+
+Migrations056–057 add the benchmark identity and immutable raw agent outputs. Existing full-ranking and pinned Position data remain separate. Monetary publications expire after24hours; changed evidence or stale/failed sources withhold numbers. A source reference date is not proof of a later policy decision. Profile history UI is removed; diagnostic history endpoints remain. [Test and limits](fundamental-pair-backtest-2026-10-16.md).

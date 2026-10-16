@@ -1,7 +1,7 @@
 import {readFeedHealth,feedCountryCoverage} from '@/lib/news/feed-health.server';
 import {readNewsContext} from '@/lib/news/context.server';
 import {countryNews,newsCoverage} from '@/lib/news/context';
-import {annualIndexPoints,previousYear} from '@/lib/market/macro-series';
+import {annualIndexPoints,previousYear,inflationValueKind} from '@/lib/market/macro-series';
 import {readMacroVersions} from '@/lib/market/macro-regime.server';
 import {readMarketPrices} from '@/lib/market/prices.server';
 import {macroFxSeries} from '@/lib/market/macro-fx';
@@ -39,16 +39,17 @@ export async function GET(_request: Request, context: RouteContext<"/api/macro/[
   for (const row of rows) grouped.set(row.slug, [...(grouped.get(row.slug) ?? []), row]);
   let series:MacroSeries[] = [...grouped.entries()].map(([slug, values]) => {
     const latest = toPoint(values[0]);
-    const isInflationIndex = ["cpi", "core-cpi"].includes(slug) && values[0].unit === "index";
-    const isInflationRate = ["cpi", "core-cpi", "inflation-cpi-annual"].includes(slug) && values[0].unit === "percent";
+    const isInflation=["cpi", "core-cpi", "inflation-cpi-annual"].includes(slug);
+    const inflationKind=inflationValueKind(slug,values[0].unit);
+    const isInflationIndex=inflationKind==='index',isInflationRate=inflationKind==='yearly-rate';
     const annualDate=previousYear(latest.date);
     const comparison = isInflationIndex ? values.find(v=>v.period_start===annualDate) : values[1];
     const rawPoints = values.slice(0, historyLimits[slug] ?? 60).reverse().map(toPoint);
     const points = isInflationIndex
       ? annualIndexPoints(rawPoints)
       : rawPoints;
-    return { slug, name: values[0].name, unit: slug === "gdp-current-usd" ? "bn USD" : values[0].unit, sourceName: values[0].source_name, frequency:values[0].frequency, referenceBasis:referenceBasis(values[0]), freshness: healthForRow(values[0]).status, health: healthForRow(values[0]), latest, asOfDate: values[0].as_of_date, ingestedAt: values[0].ingested_at,
-      change: isInflationRate ? latest.value : comparison ? isInflationIndex ? ((latest.value / Number(comparison.value)) - 1) * 100 : latest.value - Number(comparison.value) : undefined,
+    return { slug, name: values[0].name, unit: slug === "gdp-current-usd" ? "bn USD" : values[0].unit, sourceName: values[0].source_name, frequency:values[0].frequency, referenceBasis:referenceBasis(values[0]), periodEnd:values[0].period_end,freshness: healthForRow(values[0]).status, health: healthForRow(values[0]), latest, asOfDate: values[0].as_of_date, ingestedAt: values[0].ingested_at,
+      change: isInflation&&inflationKind===null ? undefined : isInflationRate ? latest.value : comparison ? isInflationIndex ? ((latest.value / Number(comparison.value)) - 1) * 100 : latest.value - Number(comparison.value) : undefined,
       points,
     } satisfies MacroSeries;
   });

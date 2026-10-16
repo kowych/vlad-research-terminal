@@ -26,7 +26,12 @@
     "macro:refresh": "node scripts/macro-worker.mjs",
     "poi:refresh": "node scripts/poi-refresh.mjs",
     "h1:backtest": "node scripts/h1-backtest.mjs",
-    "bias:backtest": "node scripts/bias-backtest.mjs"
+    "bias:backtest": "node scripts/bias-backtest.mjs",
+    "fundamental:audit": "node scripts/fundamental-audit.mjs",
+    "fundamental:ranking": "node scripts/fundamental-ranking.mjs",
+    "fundamental:agents": "node scripts/fundamental-agents.mjs",
+    "fundamental:backtest": "node scripts/fundamental-pair-backtest.mjs",
+    "monetary:support": "node scripts/monetary-support.mjs"
   },
   "dependencies": {
     "@types/pg": "^8.23.1",

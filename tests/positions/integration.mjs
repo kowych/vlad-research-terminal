@@ -21,6 +21,7 @@ for(const instrument of catalog.instruments){const id=(await client.query('inser
 for(const series of catalog.series)await client.query('insert into market_price_series select $1,id,$2,$3,$4 from market_instruments where slug=$5',[series.id,series.selectionPolicy,series.kind,series,series.instrumentId]);
 
 for(const name of ['029_fx_tracker_cache.sql','031_shared_ff_calendar.sql','032_ff_calendar_refresh.sql','033_ff_calendar_results.sql','034_calendar_release_periods.sql','035_positions_dashboards.sql','036_owner_sessions.sql','037_instrument_context.sql','049_price_location.sql','038_position_instrument_labels.sql','040_macro_context_versions.sql','041_news_context_versions.sql'])await client.query(readFileSync(`database/migrations/${name}`,'utf8'));
+for(const table of ['countries','sources','indicators','source_series','observations','macro_series_refresh_state','economies','economy_source_series','fundamental_ranking_publications','macro_dataset_snapshots'])await client.query(`create table ${table} (like public.${table} including all)`);
 client.release();
 globalThis.__positionsQuery=(text,values)=>pool.query(text,values);
 globalThis.__positionsTransaction=async work=>{const c=await pool.connect();try{await c.query('begin');const out=await work(c);await c.query('commit');return out;}catch(e){await c.query('rollback');throw e;}finally{c.release();}};
@@ -80,9 +81,33 @@ try{
  await pool.query("insert into macro_context_versions(id,country_iso2,fingerprint,rule_version,as_of,published_at,payload) values($1,'US',$2,'us-macro-context-v1',clock_timestamp()-interval '2 seconds',clock_timestamp()-interval '1 second',$3)",[macroId,macroId,macroPayload]);
  const newsId=randomUUID(),newsThread=randomUUID();const newsFixture={rules:'shared-news-evidence-v2',health:[],truncated:false,limitations:['fixture'],events:[{id:newsThread,title:'Isolated official policy statement',eventType:'policy',materiality:4,score:4,impactScope:'direct',countryIso2:['US'],countryScopes:{US:'direct'},sourceName:'Fixture official',sourceCount:1,originalUrl:'https://example.com/policy',verification:'OFFICIAL',relevance:'MARKET_MOVING',occurredAt:new Date(Date.now()-3600000).toISOString(),assessmentAt:new Date(Date.now()-1800000).toISOString(),inputs:[{articleId:randomUUID(),rawId:randomUUID(),sourceId:randomUUID(),source:'Fixture official',sourceType:'official',url:'https://example.com/policy',publishedAt:new Date(Date.now()-3600000).toISOString(),retrievedAt:new Date(Date.now()-2000000).toISOString(),normalizedAt:new Date(Date.now()-1900000).toISOString()}],indicators:['policy-rate'],instrumentIds:[],clusterIds:[randomUUID()],scoreReasons:['Fixture'],reactions:[]}]};
  await pool.query("insert into news_context_versions(id,fingerprint,rule_version,as_of,published_at,payload) values($1,$2,'shared-news-evidence-v2',clock_timestamp()-interval '2 seconds',clock_timestamp()-interval '1 second',$3)",[newsId,newsId,newsFixture]);
+
+ // Reviewed score fixtures use the same collection/publication reader as production.
+ const monetary=await import(moduleUrl(new URL('../../lib/research/monetary-support.server.ts',import.meta.url)));
+ const {calendarMonthShift}=await import(moduleUrl(new URL('../../lib/research/fundamental-pair-study.mjs',import.meta.url)));
+ const seedAt=new Date(),today=seedAt.toISOString().slice(0,10);
+ await pool.query("insert into sources(slug,name,tier,source_type,base_url) values('bis-policy-rates','Synthetic BIS',1,'official','https://example.com/bis'),('ecb-data-portal','Synthetic ECB',1,'official','https://example.com/ecb')");
+ await pool.query("insert into indicators(slug,name,category,unit,frequency) values('policy-benchmark-rate','Synthetic rate','policy','percent per annum','daily')");
+ const identities=JSON.parse(readFileSync('data/currency-economies.json','utf8')).economies;
+ for(const [index,e] of identities.entries()){
+  let country=null;
+  if(e.slug!=='euro-area')country=(await pool.query('insert into countries(iso2,iso3,name,currency_code) values($1,$2,$3,$4) returning id',[e.slug.toUpperCase(),e.currency,e.name,e.currency])).rows[0].id;
+  const economy=(await pool.query('insert into economies(slug,name,kind,country_id,currency_code) values($1,$2,$3,$4,$5) returning id',[e.slug,e.name,country?'country':'currency-union',country,e.currency])).rows[0].id;
+  const sid=(await pool.query("insert into source_series(source_id,indicator_id,country_id,external_id,unit,frequency) select s.id,i.id,$1,$2,'percent per annum','daily' from sources s,indicators i where s.slug=$3 and i.slug='policy-benchmark-rate' returning id",[country,e.currency==='EUR'?'FM.B.U2.EUR.4F.KR.DFR.LEV':'D.'+e.slug.toUpperCase(),e.currency==='EUR'?'ecb-data-portal':'bis-policy-rates'])).rows[0].id;
+  await pool.query('insert into economy_source_series(economy_id,source_series_id) values($1,$2)',[economy,sid]);
+  await pool.query("insert into macro_series_refresh_state(source_series_id,dataset_key,status,checked_at) values($1,$2,'updated',$3)",[sid,'fixture:'+e.currency,seedAt]);
+  const snapshot=(await pool.query("insert into macro_dataset_snapshots(dataset_key,source_url,content_hash,payload,known_at) values($1,'https://example.com',$2,'{}',$3) returning id",['fixture:'+e.currency,String(index).repeat(64),seedAt])).rows[0].id;
+  for(const [j,date] of [today,calendarMonthShift(today,-6),calendarMonthShift(today,-12)].entries())await pool.query('insert into observations(source_series_id,period_start,period_end,value,ingested_at,raw_payload) values($1,$2,$2,$3,$4,$5)',[sid,date,1+index*.5-j*.25,seedAt,{snapshotIds:[snapshot]}]);
+ }
+ const mc=await pool.connect();let monetaryPacket;
+ try{monetaryPacket=await monetary.collectMonetaryPacket(mc,new Date());}finally{mc.release();}
+ assert.deepEqual(monetaryPacket.issues,[]);
+ const scorePayload={kind:'monetary-support',fingerprint:monetaryPacket.fingerprint,methodHash:monetaryPacket.methodHash,rows:monetaryPacket.rows};
+ const scorePublication=(await pool.query('insert into fundamental_ranking_publications(run_id,content_hash,payload) values($1,$2,$3) returning id',[randomUUID(),monetary.monetaryHash(scorePayload),scorePayload])).rows[0].id;
+ await delay(2);
  const asOf=new Date();const first=await contexts.resolveTrackerContext(asOf);const again=await contexts.resolveTrackerContext(asOf);assert.equal(first.version.id,again.version.id);assert.equal(first.snapshot.macroVersions[0].id,macroId);assert.equal(first.snapshot.newsReasons['eur-usd'].versionId,newsId);assert.equal(first.snapshot.newsReasons['eur-usd'].items[0].id,newsThread);
  assert.equal((await contexts.resolveTrackerContext(new Date(asOf.getTime()+1))).version.id,first.version.id,'Unchanged facts reuse the version despite age counters');
- assert.equal(first.version.ruleVersion,'tracker-legacy-v1/context-v10');assert.equal(first.snapshot.dailyRisk['eur-usd'].rules,'daily-news-data-v3');assert(Date.parse(first.snapshot.dailyRisk['eur-usd'].until)<=asOf.getTime()+72*3600000);assert(first.snapshot.dailyRisk['eur-usd'].flatAt);
+ assert.equal(first.version.ruleVersion,'tracker-legacy-v1/context-v11');assert.equal(first.snapshot.dailyRisk['eur-usd'].rules,'daily-news-data-v3');assert(Date.parse(first.snapshot.dailyRisk['eur-usd'].until)<=asOf.getTime()+72*3600000);assert(first.snapshot.dailyRisk['eur-usd'].flatAt);
  const simultaneous=await Promise.all([contexts.resolveTrackerContext(asOf),contexts.resolveTrackerContext(asOf)]);assert.equal(simultaneous[0].version.id,simultaneous[1].version.id);
  const priceReader=await import(moduleUrl(new URL('../../lib/market/prices.server.ts',import.meta.url)));
  const contextCount=(await pool.query('select count(*)::int n from instrument_context_versions')).rows[0].n;
@@ -96,6 +121,15 @@ try{
  const retained=await contexts.readContextVersion(first.version.id);assert.deepEqual(analyseTracker(retained.payload.input,retained.asOf),retained.payload.analysis,'Retained manifest replays exactly');
  assert.deepEqual(first.snapshot.assessment,analyseTracker(snapshotInput(first.snapshot),first.snapshot.observedAt),'Frozen engine remains unchanged');
  assert.equal(first.snapshot.calendarReasons['eur-usd'].items[0].revisionId,calendarRevision);assert.equal(first.snapshot.calendarReasons['eur-usd'].items[0].status,'result-unavailable');
+ assert.equal(first.snapshot.currencyBias['eur-usd'].status,'available');assert.equal(first.snapshot.currencyBias['eur-usd'].publicationId,scorePublication);
+ assert.deepEqual(retained.manifest.currencyScores.rows,monetaryPacket.rows);
+ const originalBias=JSON.stringify(retained.payload.currencyBias);
+ const nextScorePayload={...scorePayload,fixtureReview:'new independent review'};
+ const nextScorePublication=(await pool.query('insert into fundamental_ranking_publications(run_id,content_hash,payload) values($1,$2,$3) returning id',[randomUUID(),monetary.monetaryHash(nextScorePayload),nextScorePayload])).rows[0].id;
+ await delay(2);
+ const newPolicy=await contexts.resolveTrackerContext();assert.notEqual(newPolicy.version.id,first.version.id);assert.equal(newPolicy.snapshot.currencyBias['eur-usd'].publicationId,nextScorePublication);
+ assert.equal(JSON.stringify((await contexts.readContextVersion(first.version.id)).payload.currencyBias),originalBias,'A new publication cannot change a retained policy comparison');
+ assert.equal((await contexts.resolveTrackerContext(asOf)).version.id,first.version.id,'Historical policy binding excludes a later publication');
  const old=JSON.stringify(retained);
  const oldBar=(await pool.query("select payload from fx_tracker_cache where key='market:EUR/USD'")).rows[0].payload;
  const revised={...oldBar,bars:oldBar.bars.map((b,i)=>i===0?{...b,high:Number(b.high)+1,close:Number(b.close)+0.2}:b)};
@@ -112,6 +146,7 @@ try{
  const concurrent=await Promise.all([createDashboard(input),createDashboard(input)]);assert.equal(concurrent[0].slug,concurrent[1].slug);
  const {slug}=concurrent[0];let d=await readDashboard(slug);assert.equal(d.dashboard.version,1);assert.equal(d.snapshots.length,1);assert.equal(d.dashboard.status,'waiting');assert.equal(d.snapshots[0].payload.contextVersion.id,first.version.id,'Save pins the displayed version');
  await assert.rejects(createDashboard({...input,content:{title:'different'}}),/different content/);
+ assert.deepEqual(d.snapshots[0].payload.currencyBias,retained.payload.currencyBias['eur-usd'],'Save pins the original reviewed policy comparison, not the newer publication');
  assert.deepEqual(d.snapshots[0].payload.priceLocation,retained.payload.priceLocation.rows.find(r=>r.instrumentId==='eur-usd'),'Save pins the exact original POI row');
  assert.deepEqual(d.snapshots[0].payload.h1Watch,retained.payload.h1Watch['eur-usd'],'Save pins the original H1 inputs, clock and decision');
  assert.deepEqual(d.snapshots[0].payload.dailyRisk,retained.payload.dailyRisk['eur-usd'],'Save pins the original news/data screen, including its clock');

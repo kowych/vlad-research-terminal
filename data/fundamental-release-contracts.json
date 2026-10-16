@@ -1,0 +1,278 @@
+{
+  "version": "fundamental-release-watch-v1",
+  "purpose": "Exact shared-calendar triggers for acquisition only. FF timing does not certify official release readiness.",
+  "entries": [
+    {
+      "dataset": "fred:CPIAUCSL",
+      "currency": "USD",
+      "titles": [
+        "CPI m/m",
+        "CPI y/y"
+      ]
+    },
+    {
+      "dataset": "fred:CPILFESL",
+      "currency": "USD",
+      "titles": [
+        "Core CPI m/m",
+        "Core CPI y/y"
+      ]
+    },
+    {
+      "dataset": "fred:PCEPI",
+      "currency": "USD",
+      "titles": [
+        "PCE Price Index m/m",
+        "Core PCE Price Index m/m"
+      ]
+    },
+    {
+      "dataset": "fred:PCEPILFE",
+      "currency": "USD",
+      "titles": [
+        "Core PCE Price Index m/m"
+      ]
+    },
+    {
+      "dataset": "fred:UNRATE",
+      "currency": "USD",
+      "titles": [
+        "Unemployment Rate"
+      ]
+    },
+    {
+      "dataset": "fred:PAYEMS",
+      "currency": "USD",
+      "titles": [
+        "Non-Farm Employment Change"
+      ]
+    },
+    {
+      "dataset": "fred:A191RL1Q225SBEA",
+      "currency": "USD",
+      "titles": [
+        "Advance GDP q/q",
+        "Prelim GDP q/q",
+        "Final GDP q/q"
+      ]
+    },
+    {
+      "dataset": "fred:GDPC1",
+      "currency": "USD",
+      "titles": [
+        "Advance GDP q/q",
+        "Prelim GDP q/q",
+        "Final GDP q/q"
+      ]
+    },
+    {
+      "dataset": "fred:DFEDTARL",
+      "currency": "USD",
+      "titles": [
+        "Federal Funds Rate"
+      ]
+    },
+    {
+      "dataset": "fred:DFEDTARU",
+      "currency": "USD",
+      "titles": [
+        "Federal Funds Rate"
+      ]
+    },
+    {
+      "dataset": "ecb:dfr",
+      "currency": "EUR",
+      "titles": [
+        "Deposit Facility Rate",
+        "Main Refinancing Rate"
+      ]
+    },
+    {
+      "dataset": "ecb:mro",
+      "currency": "EUR",
+      "titles": [
+        "Main Refinancing Rate"
+      ]
+    },
+    {
+      "dataset": "eurostat:EA21:prc_hicp_minr:TOTAL:RCH_A:EA21",
+      "currency": "EUR",
+      "titles": [
+        "CPI Flash Estimate y/y",
+        "Final CPI y/y"
+      ]
+    },
+    {
+      "dataset": "eurostat:EA21:prc_hicp_minr:TOT_X_NRG_FOOD:RCH_A:EA21",
+      "currency": "EUR",
+      "titles": [
+        "Core CPI Flash Estimate y/y",
+        "Final Core CPI y/y"
+      ]
+    },
+    {
+      "dataset": "eurostat:EA21:une_rt_m:SA:TOTAL:PC_ACT:EA21",
+      "currency": "EUR",
+      "titles": [
+        "Unemployment Rate"
+      ]
+    },
+    {
+      "dataset": "eurostat:EA21:namq_10_gdp:CLV_PCH_PRE:SCA:B1GQ:EA21",
+      "currency": "EUR",
+      "titles": [
+        "Flash GDP q/q",
+        "Prelim Flash GDP q/q",
+        "Revised GDP q/q"
+      ]
+    },
+    {
+      "dataset": "ons:D7G7:MM23",
+      "currency": "GBP",
+      "titles": [
+        "CPI y/y"
+      ]
+    },
+    {
+      "dataset": "ons:DKO8:MM23",
+      "currency": "GBP",
+      "titles": [
+        "Core CPI y/y"
+      ]
+    },
+    {
+      "dataset": "ons:IHYQ:QNA",
+      "currency": "GBP",
+      "titles": [
+        "Prelim GDP q/q",
+        "Final GDP q/q"
+      ]
+    },
+    {
+      "dataset": "ons:YBHA:QNA",
+      "currency": "GBP",
+      "titles": [
+        "Prelim GDP q/q",
+        "Final GDP q/q"
+      ]
+    },
+    {
+      "dataset": "ons:MGSX:LMS",
+      "currency": "GBP",
+      "titles": [
+        "Unemployment Rate"
+      ]
+    },
+    {
+      "dataset": "ons:HBOP:PNBP",
+      "currency": "GBP",
+      "titles": [
+        "Current Account"
+      ]
+    },
+    {
+      "dataset": "ons:HBQC:PNBP",
+      "currency": "GBP",
+      "titles": [
+        "Current Account"
+      ]
+    },
+    {
+      "dataset": "boe:bank-rate",
+      "currency": "GBP",
+      "titles": [
+        "Official Bank Rate"
+      ]
+    },
+    {
+      "dataset": "statcan:18100004",
+      "currency": "CAD",
+      "titles": [
+        "CPI m/m",
+        "CPI y/y"
+      ]
+    },
+    {
+      "dataset": "statcan:14100287",
+      "currency": "CAD",
+      "titles": [
+        "Employment Change",
+        "Unemployment Rate"
+      ]
+    },
+    {
+      "dataset": "statcan:36100104",
+      "currency": "CAD",
+      "titles": [
+        "GDP q/q",
+        "GDP Annualized q/q"
+      ]
+    },
+    {
+      "dataset": "statcan:36100018",
+      "currency": "CAD",
+      "titles": [
+        "Current Account"
+      ]
+    },
+    {
+      "dataset": "boc:V39079",
+      "currency": "CAD",
+      "titles": [
+        "Overnight Rate"
+      ]
+    },
+    {
+      "dataset": "boc:CPI_TRIM",
+      "currency": "CAD",
+      "titles": [
+        "Trimmed CPI y/y"
+      ]
+    },
+    {
+      "dataset": "statsnz:cpi",
+      "currency": "NZD",
+      "titles": [
+        "CPI q/q",
+        "CPI y/y"
+      ]
+    },
+    {
+      "dataset": "statsnz:gdp",
+      "currency": "NZD",
+      "titles": [
+        "GDP q/q"
+      ]
+    },
+    {
+      "dataset": "statsnz:nominal",
+      "currency": "NZD",
+      "titles": [
+        "GDP q/q"
+      ]
+    },
+    {
+      "dataset": "statsnz:labour",
+      "currency": "NZD",
+      "titles": [
+        "Employment Change q/q",
+        "Unemployment Rate"
+      ]
+    },
+    {
+      "dataset": "statsnz:bop",
+      "currency": "NZD",
+      "titles": [
+        "Current Account"
+      ]
+    },
+    {
+      "dataset": "abs:labour",
+      "currency": "AUD",
+      "titles": [
+        "Employment Change",
+        "Unemployment Rate"
+      ]
+    }
+  ]
+}

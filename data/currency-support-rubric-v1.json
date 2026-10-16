@@ -1,0 +1,69 @@
+{
+  "version": "currency-support-v1",
+  "status": "pilot",
+  "purpose": "Fundamental currency support, not economic health or a return forecast",
+  "horizon": "one-to-three-months",
+  "universe": [
+    "us",
+    "euro-area"
+  ],
+  "anchors": [
+    {
+      "support": -2,
+      "score": 0,
+      "label": "Strong headwind"
+    },
+    {
+      "support": -1,
+      "score": 2.5,
+      "label": "Headwind"
+    },
+    {
+      "support": 0,
+      "score": 5,
+      "label": "Balanced evidence"
+    },
+    {
+      "support": 1,
+      "score": 7.5,
+      "label": "Support"
+    },
+    {
+      "support": 2,
+      "score": 10,
+      "label": "Strong support"
+    }
+  ],
+  "factors": [
+    {
+      "id": "policy",
+      "name": "Policy and expectations",
+      "weight": 40
+    },
+    {
+      "id": "activity",
+      "name": "Growth and labour",
+      "weight": 25
+    },
+    {
+      "id": "external",
+      "name": "External position",
+      "weight": 15
+    },
+    {
+      "id": "risk",
+      "name": "Risk and geopolitical channels",
+      "weight": 20
+    }
+  ],
+  "rules": [
+    "All four factors require separate review. Missing is not neutral.",
+    "No reweighting when a factor is missing.",
+    "Inflation informs policy; no separate inflation bonus.",
+    "Higher rates or growth do not automatically imply currency support.",
+    "No surprise or pricing claim without saved pre-release expectations.",
+    "Do not count one mechanism twice across factors.",
+    "Same cutoff, fixed weights, one decimal; equal displayed scores share rank.",
+    "No claim of validated weights, profit probability or trade signal."
+  ]
+}

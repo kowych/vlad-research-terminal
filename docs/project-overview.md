@@ -1,8 +1,8 @@
 # Muklanovich Research — Project Overview and Roadmap
 
-Updated: 2026-10-15 · Europe/Warsaw
+Updated: 2026-10-16 · Europe/Warsaw
 Owner: Vlad Muklanovich  
-Status: unified24market Daily list and untouched-only Screening filter delivered; manual news refresh, ENG/RU, country-data refresh and shared freshness are delivered; active local development; shared prices/calendar, retained macro/news context, reliable news acquisition and the Essential/Context quality delivery are implemented. Full claim/case timelines, directed country relationships, AI and installed scheduling remain future work.
+Status: seven policy-only scores in Macro below the calendar. Pair contexts retain those scores; full fundamentals remain withheld. Daily/instrument cleanup and POI lifecycle guards verified. AI cap:$0.25/day UTC/run.
 
 This document is the primary living project memory and working document, as explicitly designated by Vlad on 2026-10-05. Read it before project work and update it after each meaningful task. It holds current implementation status, decisions, open questions, future ideas and the next actions. It is also the consolidated current-state handoff. It supersedes obsolete pending-work statements in early migration plans. Detailed implementation history and per-step file accounting remain in [fx-tracker-migration.md](fx-tracker-migration.md). Verification claims below refer to recorded checks, not tests rerun merely to write this document. Runtime data and source coverage can change after the verification date.
 
@@ -35,8 +35,8 @@ Interface supports ENG/RU; source/user content and project documentation retain 
 | Section | Current role | Intended development |
 |---|---|---|
 | Research | Research catalogue and article/detail pages | Retain a place for long-form analysis |
-| Macro | Country registry/globe, country metrics, source coverage, news/research tape and common FF calendar | Shared country/currency context and evidence for Daily and Positions |
-| Daily | One market-card list with Screening/state filters, calendar and Macro Watch | Fewer charts to review, with source/time/news context |
+| Macro | Country registry/globe, country metrics, coverage, news, shared calendar and currency rankings | Shared country/currency context and evidence for Daily and Positions |
+| Daily | One market-card list with Screening/state filters, calendar and separate technical/policy bias | Fewer charts to review, with source/time/news context |
 | Positions | Persistent PostgreSQL dashboards, status filters, editor, follow-ups and attachments | Persistent user-owned instrument dashboards with waiting / active / completed workflow |
 | About | Project information | Supporting content |
 
@@ -149,6 +149,8 @@ Prefer official/first-party data for macro observations and attributable evidenc
 Preserve provenance, reference/observation dates, vintages and availability. No fabricated missing values, unjustified LIVE labels, unexplained combined score or trading recommendation presented as an established fact. Active Positions show signed price returns from optional entry prices and shared Daily quotes; this is not broker monetary P/L. Do not make expensive providers a required solution or reshape the product into a generic retail trading dashboard. Preserve the user's saved thesis independently of live updates, and make historical analysis respect information availability.
 
 ### AI after reliable facts
+
+**Owner requirement,2026-10-15:** dependable morning research assistance is the product goal. Separate validated facts, deterministic calculations and conditional interpretation. An analyst proposal must pass an independent agent review with a dedicated prompt/context and original evidence, plus deterministic publication checks. Show specific missing/stale/conflicting inputs and withhold affected conclusions. Agreement does not guarantee truth; certainty of future prices is not promised. Model/API selection and budget remain open. Draft prompt contracts are in `docs/prompts/`; they are not running agents. Trading returns/strategy validation are optional separate work, not mandatory readiness for this assistant.
 
 AI should later reason over persisted releases, expectations, revisions, prices and relevant news. Its output is an attributed interpretation or scenario, not canonical source data. Historical analysis must use information available at the time, with references to the input revisions. This capability is a goal, not an implemented feature.
 
@@ -372,7 +374,7 @@ Steps:
 
 ### Stage 6 — Evidence-backed monetary-regime view
 
-**New owner proposal — 2026-10-15; awaiting approval:** extend the shared evidence into economy profiles, AI interpretation and relative currency-support/bias assessments. Detailed staged [Fundamental Currency Analyzer plan](fundamental-currency-analyzer-plan.md). Start USD/EUR, then eight currencies; source freshness and trading usefulness are separate acceptance gates. This is planning, not implemented ranking.
+**Owner approved staged work — 2026-10-15; first source audit delivered:** extend the shared evidence into economy profiles, AI interpretation and relative currency-support/bias assessments. Detailed staged [Fundamental Currency Analyzer plan](fundamental-currency-analyzer-plan.md). Start USD/EUR, then eight currencies; source freshness and trading usefulness are separate acceptance gates. This is planning, not implemented ranking.
 
 **Current delivery (2026-10-06):** a retained US descriptive view is implemented: core inflation YoY, unemployment and effective federal funds rate changes over three months. Growth, financial conditions, other countries and validated forecasting remain outside this first release.
 
@@ -511,7 +513,25 @@ New thoughts about the project's future belong here. Do not silently promote an 
 
 ### Current working checkpoint
 
-- Awaiting owner approval,2026-10-15: detailed [fundamental currency analyzer plan](fundamental-currency-analyzer-plan.md). Official macro facts + geopolitical evidence → cited AI interpretation → traceable currency scores/relative pair bias → separate H4+ technical review. USD/EUR pilot, proposed eight-currency expansion, release-aware refresh, historical-vintage checks and prospective usefulness validation. Planning/research only; do not implement before explicit approval.
+- Latest,2026-10-16:rankings now follow the Macro calendar, using shared section styles. `/macro/rankings` redirects to `/macro#currency-rankings`. Removed calculator, scale/method boilerplate, incomplete full-ranking panel, Daily news/Macro Watch/Check data/new-cross prices, and instrument retention disclosures. Instrument grids/fonts and FX precision are consistent. Shared calendar starts with server-loaded evidence to prevent an anchor shift. Economy profiles, euro-area identity/member desks, retained URLs and Positions remain.
+- Context-v11 binds the reviewed policy publication, original score inputs and per-pair base-minus-quote comparison. Technical and policy directions stay separate; conflicts are explicit. The original technical engine is unchanged. Missing/expired/unscored currencies have no policy direction. Saves and exports retain the displayed binding. No combined forecast or calibrated trade rule is claimed.
+- Full assessment packets now bind saved critical-series history up to 36 months; the runtime packet has4,947 observation entries including latest facts. This uses existing observations, not new ingestion or point-in-time backfill. Minimum-year/reference/unit checks retain short/gapped histories and uncontracted policy continuity as gaps. Expectations, comparable external calculations, some release proofs and current risk review still block full scores. Existing budget/input preflights remain.
+- POI-v3 excludes points with unverified weekday lifecycle coverage from Screening; closed D1 can cover older H4 gaps, but cannot disambiguate an intraday formation day. Strict D1 swings, closed H4/D1/W1 creation, first-touch FVG retirement and 0.25 ATR H4 threshold remain. Conflicting source timestamps quarantine all alternatives; aware timestamps convert to UTC and subsecond bars are rejected. Provider UTC sessions are still not verified as New York chart sessions.
+- Verification:246 Node / 156 Python, PostgreSQL,21 process checks and production build passed. Final calendar/locale8tests, lint/types, updated isolated build and live six-pair Daily/instrument/export equality passed. Preserved original observations, ranking publication, all saved contexts and Positions/owner rows; no new model calls. Ordinary calendar refresh checked 111 events and saved four release results; calendar freshness now passes. Complete changed-file purposes and evidence are in the latest migration ledger.
+
+- Freshness/scoring gap,2026-10-16:Australia's15October labour release is in shared Macro, but was ingested about32hours late. Unemployment4.7%SA; employment−39,300m/m. AUD7.8was published afterwards using rates alone, so this release and policy-expectation changes are excluded. Treat it only as the monetary component. Add this case to future HTF acceptance; no automatic score deduction from one monthly release. [Evidence](fundamental-ranking-method.md#australia-labour-release-versus-rating--2026-10-16).
+
+- Owner clarification and audit,2026-10-16:rating is broad HTF currency support, not daily analysis. Current seven nominal-policy inputs match central-bank publications; arithmetic scores are unchanged. The method is legitimate only as a limited monetary pilot. Its three-date calculation and uncalibrated coefficients do not provide a full macro-strength assessment. The short-horizon primary test is not decisive for this purpose; the existing quarter test has only12starting dates and wide uncertainty. Broader factors and1/3/6-month validation are proposals. [Audit](fundamental-ranking-method.md#htf-purpose-and-method-audit--2026-10-16). No app/data/model changes or paid calls.
+
+- Latest,2026-10-16: seven reviewed **monetary-only** scores at `/macro/rankings`; any two currencies can be compared. AUD7.8, USD6.6, GBP6.3, NZD5.0, EUR4.6, CAD4.0, JPY2.8. Fixed rate-level/change rule; source dates remain explicit. Full fundamental scores are still withheld. Profile history viewer removed; diagnostic API retained.21-pair2023–2025 test:three-session hit50.9%, AUD/NZD56.7%; uncertainty includes50%. No stable edge established. [Test](fundamental-pair-backtest-2026-10-16.md). Six model calls cost$0.062965 total, including rejected attempts, within$0.25.234Node/154Python, SQL/process checks and production build passed. Prior308,629observations,243series and all Positions/contexts preserved. Final83-table backup restores identically. Next:complete as-released fundamentals/expectations/risk contracts and validate the full rating. Latest ledger lists every file.
+
+- Delivered, 2026-10-15: pilot currency-support ranking 0–10 with fixed factor weights, exact evidence/review bindings, immutable history and `/macro/rankings`. The owner selected currency support, not economic health, as the primary ranking. Known releases now advance healthy macro collection without bypassing failed-source backoff. Current USD/EUR scores remain withheld: official-release, external-position and current risk/review gates are open. OpenAI authentication/model visibility passed; owner authorized connection only, with generation disabled and zero budgets. See [method and limits](fundamental-ranking-method.md). Verification and every changed file are in the latest migration-ledger entry. Next: authoritative release/version contracts and comparable external evidence, then an independently adjudicated review benchmark before paid activation.
+
+- Delivered, 2026-10-15: shared economy/currency identities and first USD/EUR facts. Euro area is a separate union with 21 dated memberships and `/macro/economies/euro-area`; its future globe selection must retain country desks. Migration050 and shared macro adapters added 10 series / 7,984 observations / 14 response snapshots. Existing observations/series are exact; 64 original tables, including Positions/news/calendar/contexts, are unchanged. Active desks remain 21. Full 183 Node / 105 Python / DB / process / build plus working country parity and 76-table recovery passed. Next: release-aware freshness/observation release clocks, then bounded analyst/verifier integration. No current release-readiness or AI score is claimed.
+
+- Owner clarification,2026-10-15: build a dependable morning research/work assistant. Every material fact-to-economic inference requires separate agent review with its own prompt/context and original evidence; deterministic data/citation checks still govern publication. Prepared analyst/verifier prompt specifications, not active API agents. Missing/conflicting inputs suspend affected conclusions; model agreement is not proof. Trading profitability is optional separate research, not this feature's readiness gate. Shared source/economy work remains next.
+
+- Approved and started,2026-10-15: owner requested checkpoint commit, then the fundamental analyzer. Commit `0ca699c` preserves prior terminal work. Delivered [USD/EUR audit](fundamental-source-audit-2026-10-15.md), 67-series CSV and `fundamental:audit` read-only command with cutoff tests. Missing euro-area scope, policy targets/DFR/PCE, release clocks, vintage and expectations contracts prevent scoring. Next: shared economy identities and existing macro-adapter extensions, then release-aware checks. No second macro/news store, AI calls or paid service.
 
 - Future intent recorded,2026-10-15: pair follow-ups, owner-defined zones and zone-entry reminders. Deferred; no implementation or monitoring started.
 
@@ -1221,3 +1241,92 @@ All33 source/test/document file purposes and retained proofs: [migration ledger]
 Removed the owner-listed explanatory text: snapshot-age/Refresh prices lines, news-window/Friday/setup boilerplate, global calendar-coverage prompt, persistent success notice, Markets heading, news-check timestamp and Methodology. POI summary count/rules prose is also removed from the shared detail component; shared news components omit generic coverage paragraphs. Cards retain concise risk badges, actual release names/times, technical values, POI tags and links. Active refresh progress and actual failures remain brief.
 
 Verification: targeted ESLint/TypeScript passed. Working Daily expanded all24 cards with zero listed English/Russian strings, switched Screening/All, and showed no horizontal overflow at1280px/390px. Browser language/viewport restored. UI-only change; no new tests/full build/provider acquisition were needed. All nine changed file purposes and screenshots: [ledger](fx-tracker-migration.md#daily-copy-cleanup--2026-10-15).
+
+
+## Fundamental analyzer — USD/EUR audit, 2026-10-15
+
+Owner approved work after saving the existing terminal changes in `0ca699c`. Added `fundamental:audit`, a shared-store read-only inventory, 67-series CSV and [source/network audit](fundamental-source-audit-2026-10-15.md). One repeatable-read snapshot has 141,207 numeric observation versions, no exact publisher instants, incomplete calendar period evidence and no euro-area aggregate identity. Six public Eurostat/ECB probes passed; EA21 national/aggregate distinctions, estimated HICP flags, SAAR/q/q, DFF/target and MRO/DFR contracts are explicit. The October2025 CPI/unemployment gaps are publisher-confirmed and remain gaps.
+
+The command performs no collection/publication, reads no Position content and rolls back. Cutoff tests cover future availability/publication/vintage, revisions and invalid values. Full Stage1 readiness is not passed: missing critical inputs, historical-vintage access and release lag remain. Next: additive shared economy identities, then existing-adapter coverage and release-aware checks. No scores, AI/provider spend, operational schema/data/UI changes, installed scheduling, push or deployment. Verification and complete file accounting: migration ledger.
+
+
+## Research-assistant reliability — owner clarification, 2026-10-15
+
+Updated the analyzer plan around dependable daily research, with checked provenance/release freshness and explicit uncertainty. Prepared separate [analyst](prompts/fundamental-analyst-v1.md) and [verifier](prompts/fundamental-verifier-v1.md) prompt contracts. They require exact evidence/candidate hashes, per-claim decisions, conditional mechanisms/contradictions, independent context and deterministic publication controls. No active agents, API calls or model/budget selection. The former mandatory trading-utility gate is superseded by research reliability and morning-usefulness acceptance; earlier study outcomes remain historical records.
+
+Next remains shared economy identities and official USD/EUR data readiness. Runtime/schema/UI/Positions remain unchanged. Documentation checks/file accounting: migration ledger.
+
+
+## Shared economies and official USD/EUR facts — delivered 2026-10-15
+
+Added shared ISO currency/economy identities, country membership periods and source-series links in PostgreSQL050. Euro area is a separate currency union, not a synthetic country or an average of four desks. Existing 193 source-series UUIDs and all 295, 759 original observations retain identical contents. Seventeen additional country identities are inactive structural records for the full 21-member union; original 21 active desks stay unchanged. Existing country/globe/Positions routes and saved contexts are preserved. A stable union ID and `/macro/economies/euro-area` prepare future explicit globe selection; no country click was redirected and the globe component was not changed.
+
+The existing macro coordinator now includes Fed target bounds, headline/core PCE, four EA21 Eurostat aggregates and canonical ECB DFR/MRO. Real working bootstrap: 10 new series, 7, 984 observations, 14 immutable normalized-response snapshots; 0 failures. One shared ECB MRO fetch updates its old national bindings and new union binding; four national series were unchanged. Repeated scoped commands added 0 observations. Shared current-model links do not copy data into a parallel analyzer store. Source response URLs exclude credentials; source/vintage/publication/first-known times stay distinct.
+
+Added read-only Macro economy API/pages for US and euro area with exact observation IDs, native units, source definitions/status and shared FF calendar. US GDP SAAR and EUR q/q remain distinct; core/headline SA index values are not mislabelled as released YoY rates. Estimated HICP flags remain visible. API returns `releaseReadiness=not-verified` and no interpretation. These are fact profiles, not finished morning readiness or active AI analysis.
+
+Acceptance: full 183 Node/105 Python, SQL/DB, 21 market/10 news process cases and isolated production build passed on a restored copy; final source/SQL and fresh-bootstrap tests plus lint/types/build passed. Working fast checks and 21 country/Coverage parity passed. Browser checked ENG/RU, 390 px/1280 px, source disclosure, memberships and working 3000 route without horizontal overflow. Both pre-change copies restored 71 tables; final backup restored 76 identical tables/valid constraints. 64 original tables and all prior observations/series/countries are unchanged. Complete source paths, commands, recovery and limits: migration ledger/operations. No AI/model/provider spend, rule change, installed scheduler, file deletion/move/rename, commit/push or deployment.
+
+
+## Currency-support ranking pilot — 2026-10-15
+
+pilot currency-support ranking 0–10 with fixed factor weights, exact evidence/review bindings, immutable history and `/macro/rankings`. The owner selected currency support, not economic health, as the primary ranking. Known releases now advance healthy macro collection without bypassing failed-source backoff. Current USD/EUR scores remain withheld: official-release, external-position and current risk/review gates are open. OpenAI authentication/model visibility passed; owner authorized connection only, with generation disabled and zero budgets. See [method and limits](fundamental-ranking-method.md). Verification and every changed file are in the latest migration-ledger entry. Next: authoritative release/version contracts and comparable external evidence, then an independently adjudicated review benchmark before paid activation.
+
+
+Existing country/globe routes, Positions, saved contexts, source UUIDs and observation history remain unchanged. The ranking reader uses one shared cutoff and shows unavailable scores with specific reasons. Pilot weights (policy40/activity25/external15/risk20) and the horizon are explicit design choices; they are not validated coefficients. Missing factors do not become neutral or change weights. Separate prompts/API contexts, typed number/citation checks, retained failed reviews and gated publication are implemented. Automated agents are connected but disabled by the owner’s zero-budget setting; no live economic judgement or real score has been generated. Existing analyst/verifier specifications remain historical design context; new support-specific prompts match the implemented schema.
+
+
+## One-run allowance and current ranking readiness — 2026-10-15
+
+Owner authorized at most USD 1 for one current comparison after data checks. Recurring generation stays disabled; no new permission is needed for this allowance. Implemented explicit run-bound CLI allowance/preflight, whole-universe readiness before provider I/O, stable grant/role/economy reservations and duplicate-attempt protection. The existing daily/per-run lock and unknown-usage holds remain; a UTC-day change does not replenish the run. Default config/key/schema were not edited.
+
+Two fresh working preflights abstained before any model request. The due shared FF check succeeded:111 events,0 schedule revisions,7 results,0 unmatched. Latest packet `a912b944-539c-4647-983e-a0885eba1c50`,23:13 Warsaw, has only official-release and external-position readiness codes for USD/euro area. Current scores are still unavailable. The official-current success path and external data contracts are unfinished implementation, not a problem solved by payment. Model quality and pilot weights are not declared validated.
+
+Next: official source release/version proof → comparable BEA/ECB external position → histories/policy/risk evidence → first four-call comparison within the unused USD 1 allowance → reviewer/weight/morning-cycle validation and unchanged-evidence reuse. Then currency expansion and explicit euro-area globe selection. [Detailed order and acceptance](fundamental-ranking-method.md#one-run-attempt-and-remaining-work--2026-10-15).
+
+Acceptance:204 Node tests plus fast Python/lint/types passed; targeted PostgreSQL cases passed on a restored copy, including concurrent duplicate attempts, grant/universe mismatch, retained unknown usage and a previous-day reservation. No new paid requests, scheduler, commit/push/deployment, deletion/move/rename or Position rewrite. Working snapshots: each preflight changed only its retained-run table; the free calendar check changed seven expected calendar tables (five append archives/links and two health records). All 73 other public tables retain their initial digests. Full build/process suite was not rerun for this CLI/budget increment. All14 source/document paths and private proofs: latest migration ledger.
+
+
+## Standing AI budget — owner change, 2026-10-15
+
+Owner set a permanent application budget of USD 0.25. Config now has enabled=true, dailyUsd=0.25 and runUsd=0.25. The daily counter uses UTC; reservations and known/unknown usage continue to count. This supersedes the zero recurring-budget statements in earlier checkpoints. The previously approved one-run USD 1 allowance remains a separate explicit exception, with no automatic use. No scheduler or paid analysis was started. Current source-readiness and separate-review publication gates still apply.
+
+Verified the effective CLI configuration and working read-only ranking API; both use the enabled config. Eleven mocked agent/preflight tests passed. No source/model/rate/key/schema/data changes beyond this configuration and documentation. Complete eight-file accounting: latest migration ledger.
+
+
+## Seven-currency ranking scope — 2026-10-15
+
+Owner requested GBP, NZD, JPY, AUD and CAD. All seven currency rows/profile routes now work in `/macro/rankings` and `/macro/economies/{slug}`. Reuse existing country/economy/source identities; no schema/data migration or acquisition. Saved series:US19, euro area6, GB8, NZ7, JP13, AU13, CA7. These counts include annual/FX/legacy facts and do not imply ranking readiness.
+
+Added `currency-support-v2` with the expanded universe; v1 JSON, prior packets and exact weights/anchors/horizon are preserved. New currencies have explicit unverified source-contract gates; annual data, FX, a call-rate average or a monthly target row cannot certify required current policy/statistics. US/euro-area critical selection now checks exact source/series/indicator/frequency and includes payroll readiness. Shared calendar evidence covers all seven currencies, with known-time/revision controls. Current comparison still requires all members; no partial weights/neutral missing scores. Budget remains USD 0.25 per UTC day/per run, plus the separate unused USD 1 exception; expansion does not authorize a higher budget. No AI call/scheduler.
+
+Verified210 Node/109 Python, PostgreSQL/process checks and exact isolated production build `research-check-build-EcCSvG`; final sequential-reader PostgreSQL passed. All81 working public tables retain prior digests. All seven APIs/pages return200 with unchanged prior facts; three old research runs and0candidates/reviews/publications/spend events remain. English/Russian names, profile navigation/GBP calendar and translated NZD gaps passed at1280px without overflow; original locale restored. Source gaps and native-data work remain; no current real score is claimed. [Coverage/next work](fundamental-ranking-method.md#seven-currency-scope--2026-10-15); all19 file purposes and proof paths: latest migration ledger.
+
+## Official statistics and release checks — 2026-10-16
+
+Added 40 shared source series and 4,876 observations for GBP, CAD, NZD, JPY and AUD. The archive now holds 308,619 observations. Thirty-eight series have bound publisher-edition checks. New data feeds the existing Macro store, country desks and ranking packets. JPY additions cover CPI; broader Japanese activity and external accounts still need native contracts. No current score is published.
+
+Release checks bind exact observations, source definitions and retained response snapshots. Full units, growth basis, rolling periods and liability signs stay explicit. Country cards preserve fractional percentages and published annual inflation. Lossless source/edition defaults keep all 168 current evidence items within the model request limit. Facts and original news are preserved by a reconstruction hash check.
+
+Verified 221 Node/150 Python tests, PostgreSQL, 21 process checks and an isolated production build. All 303,743 preceding observations, 203 source-series rows, identities and three old packets match the pre-intake restore. Positions and unrelated tables retain their digests. Final backup restores all 82 public tables identically. Budget remains $0.25 per UTC day/run; no AI request or spend event. The separate first-run $1 allowance is unused.
+
+Next: native policy targets/decisions/guidance; remaining US/euro-area release proofs and Japanese inputs; comparable external histories and typed calculations; fresh calendar/risk review; evaluated analyst/verifier pilot. RBNZ public requests returned HTTP403. Details, limits and proofs: [source intake report](fundamental-source-intake-2026-10-16.md). Every touched file and purpose: latest migration ledger.
+
+
+## Dynamic currency-strength clarification — 2026-10-16
+
+Owner clarified the requested metric through JPY funding/carry and BOJ tightening: a dynamic index of fundamental currency strength, with a current level, direction of change and reviewed explanations. Default evidence context is 36 months, selectable 12/24/36. A weak currency can already be improving. A price response is a separate observation; a hike alone does not establish falling USDJPY. The existing pilot horizon/weights remain historical records pending a new method version.
+
+Implemented read-only source history in each seven-currency profile and `/api/macro/economies/{economy}/history?months=12|24|36`. Original values/IDs, known/publication/vintage times and native unit lineage are retained. Completed reporting periods overlapping the window are included; incomplete/future data and silent truncation are excluded. Coverage is explicit. The ranking now has a hard `history-context-gap`: exposing history does not yet bind it to the model input or produce dynamic scores.
+
+Verified 223 Node/150 Python tests, PostgreSQL boundary/API/read-only checks, process cases and production build `research-check-build-Ep1UXT`; all seven live history APIs200. Prior observations, source ownership, snapshots, assessments and pinned contexts were preserved against the pre-increment restore. A concurrent existing refresh advanced operational caches/archives; it was not rolled back. No paid call, new assessment preparation, schema change or scheduler. Budget remains $0.25 per UTC day/run.
+
+Next: fill required historical gaps; verified policy targets/paths and relative comparisons; frozen temporal inputs and typed calculations; calibrated dynamic method and published trajectory; independently reviewed price attribution. New v2 prompt files are inactive drafts. [Definition, example and limits](fundamental-dynamic-strength.md). All files/purposes and private proof paths: latest migration ledger.
+
+## Monetary pilot and pair-bias test · 2026-10-16
+
+Shared Macro now includes six BIS policy benchmark histories and an ECB effective-event backfill. Target midpoints, native targets, call-rate averages and the ECB deposit facility keep separate identities. New benchmark data do not clear full-ranking readiness gates.
+
+The monetary pilot uses common seven-currency medians, a fixed0–10 formula and exact source IDs. Host arithmetic and separate model review govern publication. New facts, failed/stale checks or publication expiry suspend the affected board until explicit review. Page reads never call providers or models. `monetary:support --run` is explicit; no scheduler. Raw structured outputs are retained before validation. The first failed output predates that retention fix; its usage remains in the ledger.
+
+Interpretation and validation limits:[dynamic contract](fundamental-dynamic-strength.md), [test](fundamental-pair-backtest-2026-10-16.md). No full fundamental score, causal FX attribution, validated pair signal or automated trading is delivered. Current pending gaps remain visible under one collapsed control.
