@@ -1,0 +1,31 @@
+{
+  "version": "fundamental-htf-study-v1",
+  "scope": "existing-monetary-score-only",
+  "inputDirectory": "reports/fundamental-pairs/2026-10-16-v2",
+  "inputSha256": "a9a4ae88078cb86bda975af9da11da081766d96189094d685781b6cea48a18e6",
+  "currencies": ["USD", "EUR", "GBP", "NZD", "JPY", "AUD", "CAD"],
+  "referencePeriod": ["2018-01", "2022-12"],
+  "primaryPeriod": ["2023-01", "2025-12"],
+  "horizonsMonths": [1, 3, 6],
+  "entry": "first common ECB reference; non-overlapping January-anchored windows per horizon",
+  "policyLagCalendarDays": 14,
+  "sensitivityLagCalendarDays": 1,
+  "scoreChangeMonths": 6,
+  "levelThreshold": 1,
+  "changeThreshold": 0.5,
+  "returnZeroTolerancePct": 1e-10,
+  "momentumMonths": 3,
+  "maximumFxAgeDays": 10,
+  "rules": {
+    "pair": ["level", "gap-change"],
+    "currency": ["level", "score-change"]
+  },
+  "currencyOutcome": "mean log return versus each of the other six currencies; equal geometric basket",
+  "controls": "sign of policy-rate differential and prior three-month price momentum; compare only matched non-neutral dates",
+  "bootstrap": {"replicates": 2000, "blockCalendarMonths": 6, "minimumDecisionDates": 12, "seed": 17102026},
+  "missing": "no interpolation, zero fill, pair subset or neutral replacement; retain explicit skips",
+  "availability": "current-vintage reconstruction; reference cutoffs and assumed lag are not historical publication proof",
+  "inference": "exploratory extension on previously inspected history; no untouched holdout, parameter fitting or multiplicity-adjusted discovery claim",
+  "outcome": "direction and signed log spot return; no carry, costs, execution or portfolio P/L",
+  "prospective": "No future results yet. This offline run does not install a collector or scheduler."
+}

@@ -1,0 +1,153 @@
+{
+  "sourceId": "8f361304-411b-41f7-8741-eeae21384352",
+  "valid": [
+    {
+      "id": "eur-usd",
+      "errors": []
+    },
+    {
+      "id": "nzd-usd",
+      "errors": []
+    },
+    {
+      "id": "usd-pln",
+      "errors": []
+    },
+    {
+      "id": "usd-jpy",
+      "errors": []
+    },
+    {
+      "id": "eur-chf",
+      "errors": []
+    }
+  ],
+  "invalid": [
+    {
+      "id": "usd-cad",
+      "errors": [
+        "usd-cad:unsupported-price-thesis"
+      ]
+    },
+    {
+      "id": "usd-chf",
+      "errors": [
+        "usd-chf:invalidation-direction"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "kind": "retained-analyst-review",
+      "pairs": [
+        "eur-usd",
+        "nzd-usd"
+      ],
+      "created": true,
+      "id": "af17ec75-8393-44e7-ae75-4b45882321ba",
+      "status": "reviewed",
+      "reason": "",
+      "accepted": 2,
+      "reused": 0,
+      "attempted": 2,
+      "remaining": 0,
+      "blocked": [],
+      "runs": [
+        {
+          "id": "af17ec75-8393-44e7-ae75-4b45882321ba",
+          "status": "reviewed",
+          "accepted": 2
+        }
+      ]
+    },
+    {
+      "kind": "retained-analyst-review",
+      "pairs": [
+        "usd-pln",
+        "usd-jpy"
+      ],
+      "created": true,
+      "id": "3d076752-a204-4425-b2dc-ceedf8192087",
+      "status": "partial",
+      "reason": "",
+      "accepted": 1,
+      "reused": 0,
+      "attempted": 2,
+      "remaining": 0,
+      "blocked": [],
+      "runs": [
+        {
+          "id": "3d076752-a204-4425-b2dc-ceedf8192087",
+          "status": "partial",
+          "accepted": 1
+        }
+      ]
+    },
+    {
+      "kind": "retained-analyst-review",
+      "pairs": [
+        "eur-chf"
+      ],
+      "created": true,
+      "id": "3cf088cf-0848-4df0-873b-44ef2a36c0e4",
+      "status": "reviewed",
+      "reason": "",
+      "accepted": 1,
+      "reused": 0,
+      "attempted": 1,
+      "remaining": 0,
+      "blocked": [],
+      "runs": [
+        {
+          "id": "3cf088cf-0848-4df0-873b-44ef2a36c0e4",
+          "status": "reviewed",
+          "accepted": 1
+        }
+      ]
+    },
+    {
+      "kind": "single-pair-correction",
+      "pairs": [
+        "usd-cad"
+      ],
+      "created": true,
+      "id": "29ae3a9b-0442-4bf4-a180-31760e5cf81a",
+      "status": "reviewed",
+      "reason": "",
+      "accepted": 1,
+      "reused": 0,
+      "attempted": 1,
+      "remaining": 0,
+      "blocked": [],
+      "runs": [
+        {
+          "id": "29ae3a9b-0442-4bf4-a180-31760e5cf81a",
+          "status": "reviewed",
+          "accepted": 1
+        }
+      ]
+    },
+    {
+      "kind": "single-pair-correction",
+      "pairs": [
+        "usd-chf"
+      ],
+      "created": true,
+      "id": "77e85b13-834a-47a0-8202-d96699f12a3d",
+      "status": "reviewed",
+      "reason": "",
+      "accepted": 1,
+      "reused": 0,
+      "attempted": 1,
+      "remaining": 0,
+      "blocked": [],
+      "runs": [
+        {
+          "id": "77e85b13-834a-47a0-8202-d96699f12a3d",
+          "status": "reviewed",
+          "accepted": 1
+        }
+      ]
+    }
+  ]
+}

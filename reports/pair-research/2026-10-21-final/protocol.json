@@ -1,0 +1,16 @@
+{
+  "version": "live-pair-study-v1",
+  "horizon": 20,
+  "sampling": "First published reviewed/partial result per pair, UTC day and model/prompt/method cohort. Neutral/withheld locks the sample; no later favourable replacement.",
+  "entry": "First native H4 boundary strictly after publication, phase bound to the frozen source interval. Legacy rows without that interval cannot supply a return.",
+  "exit": "Close of20 consecutive weekday native D1 sessions; Sunday entry counts Monday first. Missing bars are not interpolated.",
+  "controls": [
+    "Frozen monetary direction",
+    "Frozen closed-D1 MA20 side"
+  ],
+  "withdrawals": "Keep original published outcomes and flag subsequent withdrawals; never erase them.",
+  "limits": "Diagnostic spot returns; no spread, swaps, slippage or executable-fill claim. Currency/pair dependence and overlapping horizons are not independent samples. Separate method cohorts; no performance claim from tiny/development samples.",
+  "modelCalls": 0,
+  "providerCalls": 0,
+  "productionWrites": 0
+}

@@ -65,6 +65,18 @@ try {
   assert.equal(national.facts.length,1);
   assert.equal(await readEconomyProfile('../US'),null);
   assert.equal((await db.query('select count(*)::int n from observations')).rows[0].n,before);
+  const at=new Date(),released=new Date(at.getTime()-60000).toISOString();
+  const revised=(await db.query(`insert into observations(source_series_id,period_start,value,as_of_date,ingested_at,published_at,raw_payload)
+   values($1,'2026-09-01',3.1,$2,$3,$4,'{"unit":"native percent, SA","sourceMetadata":{"publicationPrecision":"minute"}}') returning id`,[aggregate,at.toISOString().slice(0,10),at.toISOString(),released])).rows[0].id;
+  const updated=await readEconomyProfile('euro-area',at),fact=updated.facts[0];
+  assert.equal(fact.observationId,revised);assert.equal(fact.unit,'native percent, SA');
+  assert.equal(fact.lineage.retainedVersions,2);assert.equal(fact.lineage.distinctValues,2);
+  assert.equal(fact.lineage.firstObservation.id,known);assert.equal(Date.parse(fact.lineage.firstSameValueAvailableAt),at.getTime());
+  const {sourceTiming}=await import(moduleUrl(new URL('../../lib/research/source-provenance.ts',import.meta.url)));
+  assert.equal(sourceTiming(fact).selectedVersionDelaySeconds,60);assert.equal(sourceTiming(fact).firstObservationDelaySeconds,null);
+  const prior=await readEconomyProfile('euro-area',new Date(at.getTime()-1));
+  assert.equal(prior.facts[0].observationId,known);assert.equal(prior.facts[0].lineage.retainedVersions,1);
+  assert.equal(prior.facts[0].lineage.distinctValues,1);
   await db.query("insert into macro_dataset_snapshots(dataset_key,source_url,content_hash,payload) values('fixture','https://example.com','hash','{}')");
   await assert.rejects(db.query("update macro_dataset_snapshots set content_hash='changed'"),/immutable/);
   console.log('PASS shared economy identities,21/20members,idempotent migration,preserved national series,scope constraints,read-only/as-of profiles. Retained schema: '+schema);

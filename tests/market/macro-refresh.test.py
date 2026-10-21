@@ -49,6 +49,9 @@ class Contracts(unittest.TestCase):
    self.assertEqual(result['planned'][0]['dataset'],'sbj:cpi-japan');fetch.assert_not_called()
    with self.assertRaises(ValueError):w.cycle(ReadOnly(),source='unknown-source',plan=True)
    with self.assertRaises(ValueError):w.cycle(ReadOnly(),economy='us',source='statistics-bureau-japan',plan=True)
+   result=w.cycle(ReadOnly(),economy='jp',dataset='esri:nominal-gdp',plan=True);self.assertEqual(result['series'],1)
+   self.assertEqual(result['datasetScope'],'esri:nominal-gdp')
+   with self.assertRaises(ValueError):w.cycle(ReadOnly(),economy='us',dataset='esri:nominal-gdp',plan=True)
 
 @unittest.skipUnless(os.environ.get('CALENDAR_TEST_DATABASE_URL'),'isolated PostgreSQL requires full gate')
 class Database(unittest.TestCase):
@@ -71,6 +74,22 @@ class Database(unittest.TestCase):
   cls.gb=a.Spec('GB','bank-of-england','policy-rate','fixture-gb','Rate','percent','daily','fixture:shared')
   cls.us=a.Spec('US','fred','policy-rate','fixture-us','Rate','percent','daily','fixture:shared')
   print('Retained macro acceptance schema: '+cls.schema)
+ def test_curve_revision_versions_an_unchanged_node(self):
+  import psycopg
+  from dataclasses import replace
+  today=datetime.now(timezone.utc).date()
+  spec=replace(self.gb,external='fixture-curve',metadata={'definitionContract':'boe-sonia-zero-v1'})
+  with psycopg.connect(self.url) as db:
+   sid=w.series_id(db,replace(spec,metadata=None))
+   point=lambda h:a.Point(today.isoformat(),today.isoformat(),Decimal('4'),today.isoformat(),metadata={'curveContentHash':h})
+   self.assertEqual(w.append_points(db,sid,spec,[point('a'*64)],today),1)
+   # Same transaction => identical now(). Make UUID order explicitly disagree
+   # with revision order, so A -> B -> A cannot pass by chance.
+   db.execute("update observations set id='ffffffff-ffff-ffff-ffff-ffffffffffff' where source_series_id=%s and revision_no=0",(sid,))
+   self.assertEqual(w.append_points(db,sid,spec,[point('a'*64)],today),0)
+   self.assertEqual(w.append_points(db,sid,spec,[point('b'*64)],today),1)
+   self.assertEqual(w.append_points(db,sid,spec,[point('a'*64)],today),1)
+   self.assertEqual(db.execute('select count(*),count(distinct value) from observations where source_series_id=%s',(sid,)).fetchone(),(3,1))
  def test_cycle_revision_reversion_partial_failure_and_read_only_plan(self):
   import psycopg
   today=datetime.now(timezone.utc).date();point=lambda v:a.Point(today.isoformat(),today.isoformat(),Decimal(v),today.isoformat())

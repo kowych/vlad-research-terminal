@@ -1,10 +1,11 @@
 import { refreshAllowed } from "@/lib/fx-tracker/refresh-access";
 import { latestRefreshJob, startRefreshJob } from "@/lib/fx-tracker/repository.server";
+import {latestPairResearchStatus} from '@/lib/research/pair-research-store.server';
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "no-store" };
 export async function GET() {
-  try { return Response.json({ job: await latestRefreshJob() }, { headers }); }
+  try { return Response.json({ job: await latestRefreshJob(), research: await latestPairResearchStatus() }, { headers }); }
   catch { return Response.json({ status: "unavailable", message: "Refresh status is unavailable." }, { status: 503, headers }); }
 }
 export async function POST(request: Request) {

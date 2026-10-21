@@ -1,0 +1,326 @@
+{
+  "cutoff": "2026-10-21T16:07:50.922Z",
+  "session": "fx-h4-sydney07-v1",
+  "pairs": [
+    {
+      "pair": "eur-usd",
+      "ma20": 1.125981,
+      "previousNativeMa20": 1.125981,
+      "maDifference": 0.0,
+      "slope": -0.006407000000000274,
+      "er10": 0.06954835134386256,
+      "completeSessions": 281,
+      "matchingNativeDays": 280,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "gbp-usd",
+      "ma20": 1.325083,
+      "previousNativeMa20": 1.325083,
+      "maDifference": 0.0,
+      "slope": -0.001827499999999871,
+      "er10": 0.2185177320025471,
+      "completeSessions": 280,
+      "matchingNativeDays": 278,
+      "differingNativeDates": [
+        "2026-04-29",
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "nzd-usd",
+      "ma20": 0.5630005,
+      "previousNativeMa20": 0.5630005,
+      "maDifference": 0.0,
+      "slope": -0.002066499999999971,
+      "er10": 0.27141482194418404,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "aud-usd",
+      "ma20": 0.6976755,
+      "previousNativeMa20": 0.6976755,
+      "maDifference": 0.0,
+      "slope": -0.003705999999999987,
+      "er10": 0.07120500782472808,
+      "completeSessions": 277,
+      "matchingNativeDays": 275,
+      "differingNativeDates": [
+        "2026-04-29",
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "usd-cad",
+      "ma20": 1.4195035,
+      "previousNativeMa20": 1.4195035,
+      "maDifference": 0.0,
+      "slope": 0.0033214999999999772,
+      "er10": 0.3656429942418446,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "usd-pln",
+      "ma20": 3.8856569999999997,
+      "previousNativeMa20": 3.8856569999999997,
+      "maDifference": 0.0,
+      "slope": 0.024780499999999872,
+      "er10": 0.02118455372479213,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "usd-jpy",
+      "ma20": 158.05670800000001,
+      "previousNativeMa20": 158.05670800000001,
+      "maDifference": 0.0,
+      "slope": 0.3623685000000023,
+      "er10": 0.03731145185972198,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "usd-chf",
+      "ma20": 0.8302775,
+      "previousNativeMa20": 0.8302775,
+      "maDifference": 0.0,
+      "slope": 0.0011584999999999512,
+      "er10": 0.2287883790029724,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "eur-jpy",
+      "ma20": 177.963979,
+      "previousNativeMa20": 177.963979,
+      "maDifference": 0.0,
+      "slope": -0.5970970000000193,
+      "er10": 0.07166276814810703,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "eur-chf",
+      "ma20": 0.9348559999999999,
+      "previousNativeMa20": 0.9348559999999999,
+      "maDifference": 0.0,
+      "slope": -0.003975000000000173,
+      "er10": 0.5641756988020594,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "eur-cad",
+      "ma20": 1.598292,
+      "previousNativeMa20": 1.598292,
+      "maDifference": 0.0,
+      "slope": -0.005254000000000092,
+      "er10": 0.6286842904892118,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "eur-nzd",
+      "ma20": 1.999991,
+      "previousNativeMa20": 1.999991,
+      "maDifference": 0.0,
+      "slope": -0.0040119999999999045,
+      "er10": 0.6668493150684882,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "aud-nzd",
+      "ma20": 1.239229,
+      "previousNativeMa20": 1.239229,
+      "maDifference": 0.0,
+      "slope": -0.0020175000000002274,
+      "er10": 0.27186198691254637,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    },
+    {
+      "pair": "aud-jpy",
+      "ma20": 110.270938,
+      "previousNativeMa20": 110.270938,
+      "maDifference": 0.0,
+      "slope": -0.327960499999989,
+      "er10": 0.0822323789413237,
+      "completeSessions": 275,
+      "matchingNativeDays": 274,
+      "differingNativeDates": [
+        "2026-10-05"
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "currency": "USD",
+      "rate": 3.875,
+      "change6m": 0.25,
+      "score": 6.6875
+    },
+    {
+      "currency": "EUR",
+      "rate": 2.5,
+      "change6m": 0.5,
+      "score": 4.75
+    },
+    {
+      "currency": "GBP",
+      "rate": 3.75,
+      "change6m": 0,
+      "score": 6.375
+    },
+    {
+      "currency": "NZD",
+      "rate": 2.75,
+      "change6m": 0.5,
+      "score": 5.125
+    },
+    {
+      "currency": "JPY",
+      "rate": 1.25,
+      "change6m": 0.5,
+      "score": 2.875
+    },
+    {
+      "currency": "AUD",
+      "rate": 4.6,
+      "change6m": 0.5,
+      "score": 7.8999999999999995
+    },
+    {
+      "currency": "CAD",
+      "rate": 2.25,
+      "change6m": 0,
+      "score": 4.125
+    },
+    {
+      "currency": "CHF",
+      "rate": 0,
+      "change6m": 0,
+      "score": 0.75
+    },
+    {
+      "currency": "PLN",
+      "rate": 3.75,
+      "change6m": 0,
+      "score": 6.375
+    }
+  ],
+  "gaps": [
+    {
+      "pair": "eur-usd",
+      "gap": -1.9375,
+      "direction": "short"
+    },
+    {
+      "pair": "gbp-usd",
+      "gap": -0.3125,
+      "direction": "neutral"
+    },
+    {
+      "pair": "nzd-usd",
+      "gap": -1.5625,
+      "direction": "short"
+    },
+    {
+      "pair": "aud-usd",
+      "gap": 1.2124999999999995,
+      "direction": "long"
+    },
+    {
+      "pair": "usd-cad",
+      "gap": 2.5625,
+      "direction": "long"
+    },
+    {
+      "pair": "usd-pln",
+      "gap": 0.3125,
+      "direction": "neutral"
+    },
+    {
+      "pair": "usd-jpy",
+      "gap": 3.8125,
+      "direction": "long"
+    },
+    {
+      "pair": "usd-chf",
+      "gap": 5.9375,
+      "direction": "long"
+    },
+    {
+      "pair": "eur-jpy",
+      "gap": 1.875,
+      "direction": "long"
+    },
+    {
+      "pair": "eur-chf",
+      "gap": 4.0,
+      "direction": "long"
+    },
+    {
+      "pair": "eur-cad",
+      "gap": 0.625,
+      "direction": "neutral"
+    },
+    {
+      "pair": "eur-nzd",
+      "gap": -0.375,
+      "direction": "neutral"
+    },
+    {
+      "pair": "aud-nzd",
+      "gap": 2.7749999999999995,
+      "direction": "long"
+    },
+    {
+      "pair": "aud-jpy",
+      "gap": 5.0249999999999995,
+      "direction": "long"
+    }
+  ],
+  "verified": {
+    "ma20": 14,
+    "slope": 14,
+    "er10": 14,
+    "scores": 9,
+    "pairGaps": 14
+  },
+  "limits": "Research Sydney07 clock reconstructed from six H4. Native daily discrepancies remain; not a verified broker/New York session. Missing days are not interpolated."
+}

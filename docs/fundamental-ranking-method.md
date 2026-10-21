@@ -1,10 +1,10 @@
 # Fundamental currency ranking
 
-Status:seven reviewed policy-only scores in Macro below the calendar; full fundamental scores remain withheld. Standing budget:USD0.25 per UTC day/run. The separate USD1 exception is unused.
+Status:nine calculated monetary scores in Macro below the calendar; full fundamental scores remain withheld. Standing budget:USD0.25 per UTC day/run. The separate USD1 exception is unused.
 
 ## Meaning and scale
 
-Rank economies by fundamental support for their currencies over a one-to-three-month research horizon. Economic health is an input, not the target score. A rate level, inflation release or GDP change alone does not establish a currency direction. The current v2 universe is USD, EUR, GBP, NZD, JPY, AUD and CAD. EUR uses the separate euro-area economy; member-country desks retain their identities. The v1 two-economy rubric remains archived unchanged.
+Rank economies by fundamental support for their currencies over a one-to-three-month research horizon. Economic health is an input, not the target score. A rate level, inflation release or GDP change alone does not establish a currency direction. The full-fundamental v2 rubric covers USD, EUR, GBP, NZD, JPY, AUD and CAD. The active monetary v4 calculation covers all9 currencies, including CHF/PLN. Every level term uses observed policy; available forwards remain separate. The v3 mixed-horizon method remains archived. EUR uses the separate euro-area economy; member-country desks retain their identities. The v1 two-economy rubric remains archived unchanged.
 
 | Factor | Weight | Required judgement |
 |---|---:|---|
@@ -164,3 +164,49 @@ Full scoring still needs verified policy guidance/expectations, typed comparable
 Trade consideration:score ordering supplies a research hypothesis. Technical/policy conflicts remain explicit. AUD crosses also require the 15 October labour release in the broader review; JPY comparisons require the BOJ tightening path. No entry or expected return is established by these scores.
 
 POI-v3:untouched FVGs and untaken swings need lifecycle coverage after confirmation. Missing weekday intervals withhold a point from Screening; closed D1 can bridge older coverage, while H4 must resolve an intraday formation day's remainder. Creation still requires closed, adjacent H4/D1/W1 bars; D1 swing extremes are strict with one closed neighbour on each side. FVG boundary/partial touches, including observed forming H4, retire the zone. Weekly bars require all five provider days; source session alignment remains a documented limitation. Geometry tests do not certify every provider quote or resolve the separate NZD H1 anomaly.
+
+## Calculation and review lifecycle · 2026-10-17
+
+The rates-only table is deterministic arithmetic on source-gated observations. It remains available after daily rolling reference IDs change or model review expires. It does not become a full fundamental assessment. No formula/weight/rounding or source freshness rule changed.
+
+Review remains separate: only the exact current evidence fingerprint/method and an unexpired24h publication authorize policy interpretation. Changed inputs never borrow earlier approval. Without approval, shared pairs show numeric scores/gap with no inferred Long/Short or Neutral. Old publications and pinned Positions keep their original evidence. Numeric recalculation requires no model request; explicit review uses the existing bounded two-context command. [Checks and all file purposes](fx-tracker-migration.md#rating-calculation-and-review-lifecycle--2026-10-17).
+
+
+## Monthly score delta and timing check — 2026-10-19
+
+Macro shows Δ1m and Δ6m. Both are score differences; expanded source details retain the separate6-month rate change in percentage points. Δ1m reconstructs the score at one month earlier from rates at1m/7m, uses the full peer set and rounds only the resulting difference. Partial monthly history returns unavailable, not zero. The display extension does not change the reviewed core packet, formula, fingerprint or policy direction.
+
+The later1/3/6-month tests are complete; they supersede the earlier statement that six-month results did not exist. An official-date audit of56 disputed transitions supports the conservative previous-completed-day reconstruction. Its primary pair-gap-change direction is52.6/52.0/61.0%; only6 six-month dates, no stable incremental edge. Full historical vintages/intraday availability remain unverified. [Audit, definitions and acceptance](fundamental-pair-backtest-2026-10-16.md#policy-date-check-and-monthly-delta--completed-2026-10-19).
+
+
+## Magnitude/filter validation — 2026-10-19
+
+Completed the all-month1/3m extension and fixed retained-trade filter comparison. Larger gaps show a positive3m association in2023–2025 but almost none in2018–2022; primary intervals include zero. Existing change alignment slightly improves recorded mean R/fill while rejecting many positive fills. These are exploratory observations and filled-record reweighting, not a calibrated forecast or full strategy replay. No score, pair-bias rule or live filter changed. [Protocol/results/limits](fundamental-pair-backtest-2026-10-16.md#magnitude-and-fixed-trade-filter--2026-10-19). Next factor requires a validated relative2Y repricing panel; US2Y alone does not cover seven currencies.
+
+
+## Direction-filter entry test — 2026-10-19
+
+Completed separate H4 FVG first-return and D1 swing-rejection tests using only the sign of the current score gap, without a gap/change threshold. H1-supported nine-pair cohort: FVG gross mean0.0067R→0.0267R after alignment; swing0.0307R→0.0080R. FVG improvement interval includes deterioration; modeled spread and remaining order ambiguity do not establish a positive edge. Current-vintage clocks, source/session limits and known-path selection remain explicit. No live filter, weights, score or pair-bias contract changed. [Rules/results/verification](fundamental-pair-backtest-2026-10-16.md#currency-direction-with-fvgswing-entries--2026-10-19).
+
+
+## AUD source repair and expected-rate plan — 2026-10-20
+
+Current arithmetic is unchanged. AUD now pins RBA's native daily target `FIRMMCRTD` from F1 for every reference; five other non-EUR currencies retain BIS daily histories, and EUR retains ECB DFR effective-date history. The separate monthly RBA target and interbank fixing do not substitute. Native percentages map identically to canonical percent per annum. All selected original IDs remain in the evidence packet; source change invalidates prior interpretation approval. No paid re-review ran.
+
+All seven live scores and1m deltas calculate after2,530 new RBA observations. AUD's latest numeric date is16October, not its19October edition/acquisition date. Existing10-day reference and24-hour check gates remain. This does not establish the current release status of every other bank.
+
+Expected-rate ingestion/scoring remains proposed. [Implementation plan](fundamental-currency-analyzer-plan.md#market-implied-rates--implementation-plan-2026-10-20): validate source access first, use the shared store, standardize forward windows/basis, publish separate context, assess usefulness before choosing composite weights. Current scores contain no expectations.
+
+
+## GBP expectations pilot — 2026-10-20
+
+`rate-expectations-v1` adds a separate GBP6×9m forward calculation from BoE SONIA OIS zero nodes, plus rolling/same-window/roll-down changes over5/20 retained curve dates. Fixed ACT/365F0.5–0.75-year window; simple annualized output; native continuous rates; versioned linear log-discount interpolation, no extrapolation. Current data16October2026. Raw revised history does not prove original availability. Only GBP is supported; no cross-currency expectation comparison, policy-target projection, probability or score contribution.
+
+Existing rate-only inputs/formula remain unchanged. Live board is blocked by NZD's older BIS references; normal direct RBNZ requests return403. GBP OIS intake neither caused nor clears that gate. [Calculation/data boundaries](fundamental-currency-analyzer-plan.md#gbp-pilot-checkpoint--2026-10-20).
+
+
+## Monetary v3 — 2026-10-21
+
+`monetary-support-v3.json` and `monetary-economies.json` use9 currencies in one common median. Formula coefficients remain1.5 for level and0.5 for six-month policy change, centered at5 and clipped to0–10. Observed6×9m forwards exist for GBP/USD/EUR/JPY; AUD/NZD/CAD/CHF/PLN retain observed policy baselines. These are distinct evidence types, not synthetic expected rates.
+
+New CHF/PLN rows reuse dated BIS history and the same freshness/provenance gates. Absolute scores change with the expanded peer median; all11 old pair gaps remain unchanged at12:33UTC. Three CHF/PLN pairs gain numeric comparisons. Current rows are calculated; old publications do not authorize the changed method. Review scripts/prompts use the declared universe and independent calls, within the existing budget. Full-fundamental weights/universe and original v1/v2 configs are unchanged. [Audit](../reports/pair-data-standard-2026-10-21.json).

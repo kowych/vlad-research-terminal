@@ -8,7 +8,7 @@ export function moduleUrl(url) {
  if(url.pathname.endsWith('.json'))code=`export default ${readFileSync(url,'utf8')};`;
  else code=ts.transpileModule(readFileSync(url,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
  code=code.replace(/from (["'])(\.[^"']+)\1/g,(_,quote,spec)=>{
-  const path= /\.(json|js|ts)$/.test(spec)?spec:spec.endsWith('/calculations')?`${spec}.js`:`${spec}.ts`;
+  const path= /\.(json|js|mjs|ts)$/.test(spec)?spec:spec.endsWith('/calculations')?`${spec}.js`:`${spec}.ts`;
   return `from ${quote}${moduleUrl(new URL(path,url))}${quote}`;
  });
  const result=`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;cache.set(url.href,result);return result;

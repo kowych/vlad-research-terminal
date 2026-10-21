@@ -1,0 +1,145 @@
+AUDIT CHECK tests/market/economies.integration.mjs
+PASS shared economy identities,21/20members,idempotent migration,preserved national series,scope constraints,read-only/as-of profiles. Retained schema: economy_accept_185529208c8c49cbbe6150f05440fcad
+AUDIT CHECK tests/market/economy-history.integration.mjs
+PASS history: windows, immutable revisions, publication/known/vintage cutoff, partial-period withholding, native units, strict API and read-only access. Retained schema: history_accept_9cfac73a0dcd4c7c87816e97a8a8fcc0
+AUDIT CHECK tests/market/monetary-support.integration.mjs
+PASS monetary SQL: monthly score arithmetic, missing/future monthly history and unchanged core approval; live arithmetic without review, expiry/date rollover, real rate changes, numeric-only pairs, zero-write reads, failed/stale sources, future revisions and immutable publications/agent output. Retained monetary_accept_fcd5b003724446f0be9b30716043f472
+AUDIT CHECK tests/market/rate-expectations.integration.mjs
+PASS OIS SQL: idempotent identity migration; Macro/research observation parity; zero-write reads; coherent curve revisions; future cutoffs; failed sources. Retained ois_accept_07abcb52285044f68cae66a2eae11d3a
+AUDIT CHECK tests/market/pair-research.integration.mjs
+Pair SQL: shared-budget race, unknown spend, immutable inputs/results, current/previous and known-at checks pass. Schema retained: pair_research_accept_451e0673fde44014b1a2e5fc51cedafd
+AUDIT CHECK tests/market/currency-ranking.integration.mjs
+PASS ranking migration idempotence, common-cutoff packet, zero-write GET, idempotent candidate, retained failed review, abstention, changed evidence and immutable history. Retained schema: ranking_accept_6a50e5f1609a4abe8270ce3b826c38a5
+AUDIT CHECK tests/market/fundamental-audit.integration.mjs
+PASS fundamental audit: immutable revision selection, availability/publisher/vintage cutoff, invalid values; public data untouched.
+AUDIT CHECK tests/market/macro-regime.integration.mjs
+Macro acceptance passed: read-only compute, explicit idempotent publication, exact version replay, as-of availability, revision isolation and immutable evidence. Retained schema: macro_accept_97149c11be6d453ab17f88a66139cc6a
+AUDIT CHECK tests/market/macro-reader.integration.mjs
+PASS 21 country/Coverage source, period and freshness parity; no observations, refreshes, contexts or Positions written.
+AUDIT CHECK tests/market/macro-native.integration.mjs
+PASS native country API: published YoY levels, exact rolling window, fractional GDP/labour values, retained index YoY and withheld unknown rate basis. Retained schema: native_macro_accept_7067409218b64a42a3753f2ccd45cceb
+AUDIT CHECK tests/market/price-location.integration.mjs
+PASS POI PostgreSQL: as-of availability, interval revisions, unchanged-bar deduplication, source identity, D1 isolation and immutable history. Retained poi_test_f57e83c0475e40f9afc4eec51f5ed374
+AUDIT CHECK tests/market/news-context.integration.mjs
+News acceptance passed: read-only computation, explicit publication, raw/article/thread identities, scope, known cutoffs, deduplication, immutable retained classifications and revision isolation. Retained schema: news_accept_5a824cfd1c8d41c1b398a429ba47dd0e
+AUDIT CHECK tests/market/news-timelines.integration.mjs
+PASS timeline acceptance: fresh 66-table schema, 4 distinct occurrences/2 cases, supported exact evidence, same-origin duplicates, disputed accounts, immutable history/as-of, correction, retry, failure and pure reads. Retained schema: timeline_accept_9a6e3822d4714f318f121fb9c9571972
+AUDIT CHECK tests/market/world-news.integration.mjs
+PASS World saved-revision/country/search/unknown-date/future-cutoff/topic/read-only acceptance in world_news_accept_ba527b7284cd4a9fa9678369bff837a8
+AUDIT CHECK tests/market/news-refresh.integration.mjs
+PASS status GET reads without queueing or mutating
+PASS cross-origin acquisition is denied
+PASS concurrent starts share one persisted job and fixture cycle
+PASS source cooldown suppresses duplicate provider cycles
+PASS partial feed failure retains the last successful check
+PASS pipeline failure preserves previous source success
+PASS missing runtime finishes visibly without losing data
+PASS existing CLI cycle prevents overlapping UI collection
+PASS abandoned job is reported without a GET write
+PASS empty source universe cannot create a false successful refresh
+PASS 10 news refresh cases; fixture providers only; retained news_refresh_accept_6809765f0db54ec0bbf67f9eb525a2ee and /var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/news-refresh-40THJp
+AUDIT CHECK tests/fx-tracker/lifecycle.integration.mjs
+PASS cold start without source/cache returns explicit missing data
+PASS GET has no source import; explicit ingestion publishes all 17 canonical markets
+PASS concurrent requests share one job and real worker completes
+PASS Daily job also checks country data through the real coordinator
+PASS second Daily refresh respects country cooldown without provider calls or duplicates
+PASS country-source failure is visible while prices and last-good country data remain
+PASS automatic price-gap scope does not collect country data
+PASS invalid scope is rejected before creating a job
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'partial'
+- 'succeeded'
+
+    at file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/fx-tracker/lifecycle.integration.mjs:140:89
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'partial',
+  expected: 'succeeded',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0
+AUDIT CHECK production-build
+▲ Next.js 16.3.4 (webpack)
+✓ Running next.config.ts took 10ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 5.0s
+  Running TypeScript ...
+  Finished TypeScript in 2.0s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/31) ...
+  Generating static pages using 9 workers (7/31) 
+  Generating static pages using 9 workers (15/31) 
+  Generating static pages using 9 workers (23/31) 
+✓ Generating static pages using 9 workers (31/31) in 90ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /about
+├ ƒ /api/calendar
+├ ƒ /api/calendar/refresh
+├ ƒ /api/coverage
+├ ƒ /api/fx-tracker
+├ ƒ /api/fx-tracker/refresh
+├ ƒ /api/fx-tracker/research
+├ ƒ /api/instruments/[instrument]
+├ ƒ /api/instruments/[instrument]/evidence
+├ ƒ /api/macro/[country]
+├ ƒ /api/macro/economies/[economy]
+├ ƒ /api/macro/economies/[economy]/history
+├ ƒ /api/macro/rankings
+├ ƒ /api/macro/sources
+├ ƒ /api/market/prices
+├ ƒ /api/news-coverage
+├ ƒ /api/news/cases/[slug]
+├ ƒ /api/news/countries/[country]
+├ ƒ /api/news/events/[id]
+├ ƒ /api/news/refresh
+├ ƒ /api/news/world
+├ ƒ /api/owner/login
+├ ƒ /api/owner/logout
+├ ƒ /api/position-files/[id]
+├ ƒ /api/positions
+├ ƒ /api/positions/[slug]
+├ ƒ /api/positions/[slug]/attachments
+├ ƒ /api/risk-signals
+├ ƒ /calendar
+├ ƒ /calendar/[occurrenceId]
+├ ƒ /daily
+├ ● /daily/[slug]
+├ ƒ /instruments/[instrument]
+├ ƒ /macro
+├ ƒ /macro/[country]
+├ ƒ /macro/[country]/assessments/[id]
+├ ƒ /macro/cases/[slug]
+├ ƒ /macro/coverage
+├ ƒ /macro/economies/[economy]
+├ ƒ /macro/events/[id]
+├ ƒ /macro/news/[id]
+├ ƒ /macro/rankings
+├ ƒ /macro/world
+├ ƒ /owner
+├ ƒ /positions
+├ ƒ /positions/[slug]
+├ ƒ /positions/new
+├ ƒ /research
+└ ● /research/[slug]
+
+
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+AUDIT RESULTS {"results":[{"name":"tests/market/economies.integration.mjs","exitCode":0},{"name":"tests/market/economy-history.integration.mjs","exitCode":0},{"name":"tests/market/monetary-support.integration.mjs","exitCode":0},{"name":"tests/market/rate-expectations.integration.mjs","exitCode":0},{"name":"tests/market/pair-research.integration.mjs","exitCode":0},{"name":"tests/market/currency-ranking.integration.mjs","exitCode":0},{"name":"tests/market/fundamental-audit.integration.mjs","exitCode":0},{"name":"tests/market/macro-regime.integration.mjs","exitCode":0},{"name":"tests/market/macro-reader.integration.mjs","exitCode":0},{"name":"tests/market/macro-native.integration.mjs","exitCode":0},{"name":"tests/market/price-location.integration.mjs","exitCode":0},{"name":"tests/market/news-context.integration.mjs","exitCode":0},{"name":"tests/market/news-timelines.integration.mjs","exitCode":0},{"name":"tests/market/world-news.integration.mjs","exitCode":0},{"name":"tests/market/news-refresh.integration.mjs","exitCode":0},{"name":"tests/fx-tracker/lifecycle.integration.mjs","exitCode":1},{"name":"production-build","exitCode":0}],"build":"/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/fx-independent-audit-build-L7V3si"}

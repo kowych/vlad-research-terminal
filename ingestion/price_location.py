@@ -66,6 +66,9 @@ def refresh(conn,mc,heartbeat,pilot=False,force=False):
     now=datetime.now(UTC);items=[x for x in POLICY['instruments'] if not pilot or x['id'] in ['eur-usd','eur-jpy']]
     total=len(items)*2;completed=0;failed=[];success=0;updated=0
     for tf in ['D1','H4']:
+        # D1 uses the UTC date boundary; H4 supplies the live quote. A late-session
+        # D1 request can otherwise include the provider's next labelled day.
+        request_end=now.replace(hour=0,minute=0,second=0,microsecond=0) if tf=='D1' else now
         years=POLICY['d1Years'] if tf=='D1' else POLICY['h4Years'];target=now.replace(year=now.year-years,hour=0,minute=0,second=0,microsecond=0)
         for offset in range(0,len(items),8):
             batch=items[offset:offset+8];heartbeat('Checking '+tf,completed,failed,total)
@@ -75,11 +78,11 @@ def refresh(conn,mc,heartbeat,pilot=False,force=False):
                 known=conn.execute("select min(bar_start),max(bar_start) from market_interval_bar_revisions where series_slug=%s",(s['id'],)).fetchone()
                 # A restart resumes the missing older window; complete history only asks a short overlap.
                 if not force and known[0] and known[0]<=target+timedelta(days=4):
-                    latest=conn.execute("select generated_at from fx_tracker_cache where key=%s",('poi:'+item['id']+':'+tf,)).fetchone()
-                    if tf=='D1' and latest and latest[0].date()==now.date():completed+=1;success+=1;continue
-                    pending[item['id']]={'start':max(target,known[1]-timedelta(days=7)),'end':now,'item':item,'ok':True}
+                    latest=conn.execute("select generated_at,jsonb_array_length(coalesce(payload->'rejected','[]'::jsonb)) from fx_tracker_cache where key=%s",('poi:'+item['id']+':'+tf,)).fetchone()
+                    if tf=='D1' and latest and latest[0].date()==now.date() and latest[1]==0:completed+=1;success+=1;continue
+                    pending[item['id']]={'start':max(target,known[1]-timedelta(days=7)),'end':request_end,'item':item,'ok':True}
                 else:
-                    pending[item['id']]={'start':target,'end':known[0]-timedelta(seconds=1) if known[0] and not force else now,'item':item,'ok':True}
+                    pending[item['id']]={'start':target,'end':known[0]-timedelta(seconds=1) if known[0] and not force else request_end,'item':item,'ok':True}
             # Per-symbol pagination makes no completeness claim from requested outputsize.
             rounds=0
             while pending and rounds<8:

@@ -57,6 +57,7 @@ RESEARCH_SIGNAL_TERMS = ("oil", "crude", "gas", "lng", "energy", "shipping", "ho
 RESEARCH_SIGNAL_SOURCES = frozenset({"federal-reserve-board", "ecb-communications", "bank-of-canada-communications", "reserve-bank-australia-communications", "eu-council-communications", "us-eia-energy", "federal-register-risk"})
 RESEARCH_MACRO_SOURCES = OFFICIAL_MACRO_RELEASE_SOURCES | frozenset({"bbc-news-local"})
 SOURCE_COUNTRIES = {
+    "ons": ("GB",),
     "us-treasury-reviewed": ("US",),
     "uk-government-sanctions": ("GB",),
     "us-bls-releases": ("US",),

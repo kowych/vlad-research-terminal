@@ -16,4 +16,13 @@ async function failed(phase='Daily runtime unavailable'){
  finally{await db.end();}
 }
 child.once('error',async()=>{await failed();process.exitCode=1;});
-child.once('exit',async(code,signal)=>{if(code!==0)await failed(signal?'Daily refresh interrupted':'Daily runtime unavailable');process.exitCode=code??1;});
+child.once('exit',async(code,signal)=>{
+ if(code!==0)await failed(signal?'Daily refresh interrupted':'Daily runtime unavailable');
+ // Only the explicit full refresh starts paid research; recovery/H4 polling never do.
+ if(code===0&&args[1]==='--all-data'){
+  const research=spawn(process.execPath,['scripts/daily-pair-research.mjs','--job',args[0]],{cwd:process.cwd(),env:{...process.env},stdio:'inherit'});
+  for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>research.kill(signal));
+  await new Promise(resolve=>{research.once('error',resolve);research.once('exit',resolve);});
+ }
+ process.exitCode=code??1;
+});

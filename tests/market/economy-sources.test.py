@@ -14,13 +14,23 @@ class Contracts(unittest.TestCase):
 
     def test_union_is_separate_and_policy_datasets_are_shared(self):
         specs = self.specs()
-        union = [s for s in specs if s.economy=='euro-area']
-        self.assertEqual(len(union),6)
+        union = [s for s in specs if s.economy=='euro-area' and s.indicator!='ois-discount-factor']
+        self.assertEqual(len(union),9)
         self.assertTrue(all(s.country is None for s in union))
         self.assertEqual({s.geography for s in union},{'EA21','U2'})
         self.assertEqual(len([s for s in specs if s.dataset=='ecb:mro']),5)
-        self.assertEqual(len([s for s in specs if s.source=='fred']),14)
-        self.assertFalse(any(s.economy for s in a.registry({'GB':'GBR'})))
+        self.assertEqual(len([s for s in specs if s.source=='fred']),17)
+        self.assertFalse(any(s.economy=='euro-area' and s.indicator!='ois-discount-factor' for s in a.registry({'GB':'GBR'})))
+
+    def test_chf_pln_have_policy_and_comparable_macro_contracts(self):
+        specs=a.registry({'CH':'CHE','PL':'POL'})
+        for country in ['CH','PL']:
+            self.assertTrue(any(s.country==country and s.source=='bis-policy-rates' and s.external=='D.'+country for s in specs))
+            for indicator in ['cpi','core-cpi','real-gdp-growth','unemployment-rate']:
+                self.assertTrue(any(s.country==country and s.indicator==indicator for s in specs))
+        ch=next(s for s in specs if s.country=='CH' and s.indicator=='unemployment-rate')
+        self.assertEqual(ch.frequency,'quarterly')
+        self.assertEqual(ch.definition.parameters['age'],'Y15-74')
 
     def test_target_and_effective_rate_have_distinct_identities(self):
         keys={s.external:s.indicator for s in self.specs()}

@@ -9,7 +9,7 @@ const old=JSON.parse(await readFile(new URL('../../data/currency-support-rubric-
 const cutoff='2026-10-15T12:00:00Z';
 const fact=(externalId,indicator,frequency='monthly')=>({seriesId:externalId,sourceSlug:'fred',externalId,indicator,frequency,name:externalId,period:'2026-09-01',checkedAt:'2026-10-15T10:00:00Z',errorCode:null});
 const usFacts=()=>[
- fact('CPIAUCSL','cpi'),fact('CPILFESL','core-cpi'),fact('PCEPI','pce-index'),fact('PCEPILFE','core-pce-index'),fact('UNRATE','unemployment-rate'),fact('PAYEMS','nonfarm-payrolls'),fact('A191RL1Q225SBEA','real-gdp-growth','quarterly'),fact('DFEDTARL','policy-target-lower','daily'),fact('DFEDTARU','policy-target-upper','daily'),
+ fact('CPIAUCSL','cpi'),fact('CPILFESL','core-cpi'),fact('PCEPI','pce-index'),fact('PCEPILFE','core-pce-index'),fact('UNRATE','unemployment-rate'),fact('PAYEMS','nonfarm-payrolls'),fact('A191RL1Q225SBEA','real-gdp-growth','quarterly'),fact('DFEDTARL','policy-target-lower','daily'),fact('DFEDTARU','policy-target-upper','daily'),fact('GDP','nominal-gdp-level','quarterly'),fact('IEABC','current-account-balance','quarterly'),fact('IIPUSNETIQ','net-international-investment-position','quarterly'),
 ];
 test('seven requested currencies share one identity registry and a new rubric version',()=>{
  assert.deepEqual(registry.economies.map(e=>e.currency),['USD','EUR','GBP','NZD','JPY','AUD','CAD']);
@@ -33,7 +33,7 @@ test('annual backdrop, FX and effective overnight rates cannot complete a new po
  ])assert.ok(economySourceReadiness(slug,currency,facts,cutoff,[]).some(i=>i.code==='source-contract-gap'));
 });
 test('US critical checks include payrolls and exact source/indicator/frequency identity',()=>{
- const base=usFacts();assert.equal(economySourceReadiness('us','USD',base,cutoff,[]).length,9);
+ const base=usFacts();assert.equal(economySourceReadiness('us','USD',base,cutoff,[]).length,12);
  assert.ok(economySourceReadiness('us','USD',base,cutoff,[]).every(i=>i.code==='official-release-unverified'));
  const missing=economySourceReadiness('us','USD',base.filter(f=>f.externalId!=='PAYEMS'),cutoff,[]);assert.ok(missing.some(i=>i.code==='missing-series'&&i.detail==='fred:PAYEMS'));
  for(const change of [{sourceSlug:'other'},{indicator:'inflation-cpi-annual'},{frequency:'annual'}]){

@@ -7,6 +7,7 @@ import aiConfig from '@/data/fundamental-ai-config.json';
 import {budgetEnabled} from './fundamental-ai';
 import type {ReleaseWatch} from './release-readiness';
 import {readEconomyHistoryFromClient} from './economy-history.server';
+import {calculateExternalPosition,type ExternalPosition} from './external-position';
 import {historyGap,type RankingHistory} from './ranking-history';
 import {requiredSeries,economySourceReadiness} from './currency-source-readiness';
 import {readMonetaryBoardFromClient,type MonetaryBoard} from './monetary-support.server';
@@ -31,6 +32,7 @@ export async function collectRankingPacket(client:PoolClient,at=new Date()):Prom
   const {rows:[news]}=await client.query<{id:string;publishedAt:string;payload:{truncated?:boolean;events:{id:string;inputs:{revisionId?:string|null}[]}[]}}>(`select id::text,published_at::text "publishedAt",payload from news_context_versions
     where as_of<=$1 and published_at<=$1 order by published_at desc,id desc limit 1`,[cutoff]);
   const history:RankingHistory={version:'ranking-history-v1',months:36,basis:'latest-known-vintage',series:[]};
+  const externalPositions:ExternalPosition[]=[];
   const evidence:Evidence[]=[],readiness:Record<string,ReadinessIssue[]>={};
   for(let i=0;i<rubric.universe.length;i++){
     const slug=rubric.universe[i],profile=profiles[i];readiness[slug]=[];
@@ -57,7 +59,8 @@ export async function collectRankingPacket(client:PoolClient,at=new Date()):Prom
       }
     }
     if(historical.length!==contracts.length)readiness[slug].push({code:'history-context-gap',detail:'Required historical series are missing.'});
-    readiness[slug].push({code:'external-position-gap',detail:'Comparable external-position inputs and basis still require review.'});
+    const external=calculateExternalPosition(slug,historical,cutoff);externalPositions.push(external);
+    readiness[slug].push({code:'external-position-gap',detail:external.status==='blocked'?external.issues.join(' '):'Native-basis external calculations are retained; cross-economy comparability still requires review.'});
   }
   // Retain original publisher revision payloads, not the analyst summary, for separate review.
   const requestedNewsIds=[...new Set((news?.payload.events??[]).flatMap(e=>e.inputs.map(i=>i.revisionId).filter((id):id is string=>!!id)))].sort();
@@ -70,8 +73,8 @@ export async function collectRankingPacket(client:PoolClient,at=new Date()):Prom
     for(const r of rows)evidence.push({id:r.id,economies:[...rubric.universe],kind:'news',availableAt:r.knownAt,payload:r.payload});
   }
   evidence.sort((a,b)=>a.id.localeCompare(b.id));
-  const state={profiles:profiles.map(p=>p?{slug:p.slug,facts:p.facts.map(fact=>Object.fromEntries(Object.entries(fact).filter(([key])=>!['checkedAt','nextCheckAt','collectionStatus'].includes(key)))),members:p.members}:null),events,calendar,newsVersion:news?.id??null,history,historicalEvidence:evidence.filter(e=>(e.payload as {historical?:boolean})?.historical),readiness};
-  return {version:'currency-evidence-v1',history,cutoff,rubricHash,universe:[...rubric.universe],evidence,readiness,fingerprint:hash(state)};
+  const state={externalPositions,profiles:profiles.map(p=>p?{slug:p.slug,facts:p.facts.map(fact=>Object.fromEntries(Object.entries(fact).filter(([key])=>!['checkedAt','nextCheckAt','collectionStatus'].includes(key)))),members:p.members}:null),events,calendar,newsVersion:news?.id??null,history,historicalEvidence:evidence.filter(e=>(e.payload as {historical?:boolean})?.historical),readiness};
+  return {version:'currency-evidence-v1',externalPositions,history,cutoff,rubricHash,universe:[...rubric.universe],evidence,readiness,fingerprint:hash(state)};
 }
 export async function readRankingPacket(){return databaseTransaction(async client=>{
   await client.query('set transaction isolation level repeatable read read only');return collectRankingPacket(client);

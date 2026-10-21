@@ -19,7 +19,7 @@ try{
  const published=mode[0]==='--run'?await databaseTransaction(c=>api.readMonetaryBoardFromClient(c)):null;
  if(published?.status==='reviewed'){console.log(JSON.stringify({unchanged:true,publication:published.publicationId,modelCalls:0}));}
  else if(mode[0]==='--run'){
-  if(packet.issues.length||packet.rows.length!==7)throw Error('Policy source gates failed.');
+  if(packet.issues.length||packet.rows.length!==packet.universe.length)throw Error('Policy source gates failed.');
   // Preflight both bounded requests. Model calls reserve against all existing daily spend atomically.
   const worstReview=requestBound(config,structuredRequest(config,verifierPrompt,{packet,candidate:'x'.repeat(10000)},verifierSchema));
   if(analystBound+worstReview>Math.floor(config.runUsd*1e6))throw Error('Two-call maximum exceeds standing budget.');

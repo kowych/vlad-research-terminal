@@ -22,8 +22,20 @@ class Connection:
 class PoiTests(unittest.TestCase):
  def test_detector_version_does_not_change_source_series_identity(self):
   self.assertNotEqual(poi.POLICY['version'],poi.POLICY['seriesSelectionPolicy'])
-  self.assertEqual(len(poi.SERIES),28)
+  self.assertEqual(len(poi.SERIES),30)
   self.assertEqual(poi.SERIES[('eur-jpy','H4')]['id'],'eur-jpy.twelvedata.poi.h4.v1')
+ def test_current_day_quarantine_is_rechecked_instead_of_treated_as_clean(self):
+  now=datetime.now(UTC)
+  class Cached(Connection):
+   def __init__(self,rejected):super().__init__();self.rejected=rejected
+   def execute(self,sql,params=()):
+    if 'select min(bar_start)' in sql:return Result((now.replace(year=now.year-6),now-timedelta(days=1)))
+    return Result((now,self.rejected))
+  for rejected in (0,1):
+   calls=[]
+   def fetch(mc,batch,tf,start,end):calls.append(tf);return {},now
+   with patch.object(poi,'fetch_page',side_effect=fetch):poi.refresh(Cached(rejected),SimpleNamespace(),lambda *a:None,pilot=True)
+   self.assertEqual('D1' in calls,bool(rejected))
  def test_native_h4_phase_is_not_forced_to_midnight_utc(self):
   t=datetime(2026,10,15,13,tzinfo=UTC);bars=poi.normalise([row(t)],'H4',t+timedelta(hours=1));self.assertEqual(bars[0]['end'],'2026-10-15T17:00:00+00:00')
  def test_invalid_ohlc_is_quarantined_and_good_values_unchanged(self):
@@ -35,7 +47,10 @@ class PoiTests(unittest.TestCase):
   t=datetime(2026,10,17,tzinfo=UTC);self.assertEqual(poi.normalise([row(t)],'D1',t+timedelta(days=1)),[])
  def test_only_supported_higher_intervals_are_requested_and_provider_failures_are_explicit(self):
   calls=[];heart=[]
-  def fetch(mc,batch,tf,start,end):calls.append(tf);return {},datetime.now(UTC)
+  def fetch(mc,batch,tf,start,end):
+   calls.append(tf)
+   if tf=='D1':self.assertEqual((end.hour,end.minute,end.second,end.microsecond),(0,0,0,0))
+   return {},datetime.now(UTC)
   with patch.object(poi,'fetch_page',side_effect=fetch):
    result=poi.refresh(Connection(),SimpleNamespace(),lambda *a:heart.append(a),pilot=True)
   self.assertEqual(set(calls),{'D1','H4'});self.assertEqual(result['total'],4);self.assertEqual(len(result['failed']),4);self.assertEqual(result['success'],0)

@@ -1,0 +1,1298 @@
+[
+  {
+    "runId": "3a057415-8af9-4fec-a5c5-bcb306c66746",
+    "pair": "gbp-usd",
+    "cohort": "b58e0438221a2cdd9a0208d50ebdec881d8c988d4e28f2d9a6831986bb7b996a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:23:19.712568+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": "long"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "3a057415-8af9-4fec-a5c5-bcb306c66746",
+    "pair": "eur-cad",
+    "cohort": "b58e0438221a2cdd9a0208d50ebdec881d8c988d4e28f2d9a6831986bb7b996a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:23:19.712568+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "neutral",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "3a057415-8af9-4fec-a5c5-bcb306c66746",
+    "pair": "aud-nzd",
+    "cohort": "b58e0438221a2cdd9a0208d50ebdec881d8c988d4e28f2d9a6831986bb7b996a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:23:19.712568+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "1f4f7ad5-031c-4c68-92e1-4098c1a75c01",
+    "pair": "gbp-usd",
+    "cohort": "fdb47083b2c58e38377f7e1eb0ee768ab4052d2b83935a57ba5f972b692b4471",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:25:25.269764+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": "long"
+    },
+    "modelState": "neutral",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "1f4f7ad5-031c-4c68-92e1-4098c1a75c01",
+    "pair": "eur-cad",
+    "cohort": "fdb47083b2c58e38377f7e1eb0ee768ab4052d2b83935a57ba5f972b692b4471",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:25:25.269764+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "neutral",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "1f4f7ad5-031c-4c68-92e1-4098c1a75c01",
+    "pair": "aud-nzd",
+    "cohort": "fdb47083b2c58e38377f7e1eb0ee768ab4052d2b83935a57ba5f972b692b4471",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:25:25.269764+00",
+    "entryAt": null,
+    "directions": {
+      "model": "long",
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "long",
+    "withdrawnAt": "2026-10-20 15:28:50.48437+00",
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "eur-usd",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "short",
+      "d1-ma20": "short"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "gbp-usd",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": "long",
+      "monetary": null,
+      "d1-ma20": "long"
+    },
+    "modelState": "long",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "nzd-usd",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "short",
+      "d1-ma20": "long"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "aud-usd",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "usd-cad",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "usd-pln",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    },
+    "modelState": "unknown",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "usd-jpy",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": "long",
+      "monetary": "long",
+      "d1-ma20": "long"
+    },
+    "modelState": "long",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "usd-chf",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "eur-jpy",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "eur-chf",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "eur-cad",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "eur-nzd",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "aud-nzd",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "8f2ed992-aacc-4e6f-a5db-6654341f14b9",
+    "pair": "aud-jpy",
+    "cohort": "f048bd45b68fd50481e34ba24c8ffd291af7a41ce47d7d9539d1f0d2b8fb8a7a",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:34:19.28205+00",
+    "entryAt": null,
+    "directions": {
+      "model": "long",
+      "monetary": "long",
+      "d1-ma20": "long"
+    },
+    "modelState": "long",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "380ecc7a-c007-432c-a3bb-c213f79e27e0",
+    "pair": "eur-usd",
+    "cohort": "9b7996b4d6580271b65770c7b0461b3c1322ca01caec302f0d267d57cfbd2e5b",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:36:37.303659+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "short",
+      "d1-ma20": "short"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "380ecc7a-c007-432c-a3bb-c213f79e27e0",
+    "pair": "nzd-usd",
+    "cohort": "9b7996b4d6580271b65770c7b0461b3c1322ca01caec302f0d267d57cfbd2e5b",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:36:37.303659+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "short",
+      "d1-ma20": "long"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "380ecc7a-c007-432c-a3bb-c213f79e27e0",
+    "pair": "eur-cad",
+    "cohort": "9b7996b4d6580271b65770c7b0461b3c1322ca01caec302f0d267d57cfbd2e5b",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:36:37.303659+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "380ecc7a-c007-432c-a3bb-c213f79e27e0",
+    "pair": "eur-nzd",
+    "cohort": "9b7996b4d6580271b65770c7b0461b3c1322ca01caec302f0d267d57cfbd2e5b",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:36:37.303659+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "380ecc7a-c007-432c-a3bb-c213f79e27e0",
+    "pair": "aud-nzd",
+    "cohort": "9b7996b4d6580271b65770c7b0461b3c1322ca01caec302f0d267d57cfbd2e5b",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:36:37.303659+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "d7af1454-c0de-4509-afd9-4ead05fcb294",
+    "pair": "eur-usd",
+    "cohort": "b3daa24440d4dfb524bb177c38e1c6eb7b312c921c9f79da02591780e1e01cec",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:45:11.594127+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "short",
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "d7af1454-c0de-4509-afd9-4ead05fcb294",
+    "pair": "nzd-usd",
+    "cohort": "b3daa24440d4dfb524bb177c38e1c6eb7b312c921c9f79da02591780e1e01cec",
+    "versioned": false,
+    "date": "2026-10-20",
+    "publishedAt": "2026-10-20 15:45:11.594127+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "short",
+      "d1-ma20": "long"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "eur-usd",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "short",
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "gbp-usd",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "long",
+      "monetary": null,
+      "d1-ma20": "long"
+    },
+    "modelState": "long",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "nzd-usd",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "short",
+      "d1-ma20": "long"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "aud-usd",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "long",
+      "monetary": null,
+      "d1-ma20": "long"
+    },
+    "modelState": "long",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "usd-cad",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "usd-pln",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": "long"
+    },
+    "modelState": "withheld",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "usd-jpy",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "long",
+      "monetary": "long",
+      "d1-ma20": "long"
+    },
+    "modelState": "long",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "usd-chf",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "eur-jpy",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "eur-chf",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "eur-cad",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "eur-nzd",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "aud-nzd",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "short",
+      "monetary": "long",
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+    "pair": "aud-jpy",
+    "cohort": "d75e85dcdaea2ead7fa762197295ccd40bac8616c96f9b1ce029d679479b0dae",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:04:49.341543+00",
+    "entryAt": null,
+    "directions": {
+      "model": "long",
+      "monetary": "long",
+      "d1-ma20": "long"
+    },
+    "modelState": "long",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "c2be1de2-7016-4d32-b906-e97080742fe6",
+    "pair": "nzd-usd",
+    "cohort": "a596a7b08089479724d72bfcdfecaa5bda4f49bacc09b721dd7d2805e5dfe1b3",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:11:24.477398+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": "short",
+      "d1-ma20": "long"
+    },
+    "modelState": "neutral",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "e4da3e19-2c69-4a73-8154-6d9ec0315e22",
+    "pair": "usd-pln",
+    "cohort": "a596a7b08089479724d72bfcdfecaa5bda4f49bacc09b721dd7d2805e5dfe1b3",
+    "versioned": false,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:11:27.315606+00",
+    "entryAt": null,
+    "directions": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": "long"
+    },
+    "modelState": "neutral",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "unverified-entry-clock",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "56510c9b-f57e-44f2-9921-3fc3c2ed3596",
+    "pair": "gbp-usd",
+    "cohort": "69e2ff6afb8241dfb4da4dcddfce6764d029312a1e24e9d0802538a752ef9c57",
+    "versioned": true,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:23:10.444759+00",
+    "entryAt": "2026-10-21T12:00:00.000Z",
+    "directions": {
+      "model": "long",
+      "monetary": null,
+      "d1-ma20": "long"
+    },
+    "modelState": "long",
+    "withdrawnAt": "2026-10-21 11:27:00.650034+00",
+    "horizon": 20,
+    "status": "pending-entry",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "56510c9b-f57e-44f2-9921-3fc3c2ed3596",
+    "pair": "usd-chf",
+    "cohort": "69e2ff6afb8241dfb4da4dcddfce6764d029312a1e24e9d0802538a752ef9c57",
+    "versioned": true,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:23:10.444759+00",
+    "entryAt": "2026-10-21T12:00:00.000Z",
+    "directions": {
+      "model": "short",
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "pending-entry",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "56510c9b-f57e-44f2-9921-3fc3c2ed3596",
+    "pair": "eur-chf",
+    "cohort": "69e2ff6afb8241dfb4da4dcddfce6764d029312a1e24e9d0802538a752ef9c57",
+    "versioned": true,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:23:10.444759+00",
+    "entryAt": "2026-10-21T12:00:00.000Z",
+    "directions": {
+      "model": "short",
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": "2026-10-21 11:27:00.654842+00",
+    "horizon": 20,
+    "status": "pending-entry",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "966182ce-31c0-4edf-8a8c-3a582d8eb157",
+    "pair": "gbp-usd",
+    "cohort": "ac9854af5d091d18907b38cf0141f0bd902bacbd13b68fe8a7f366d90fd49599",
+    "versioned": true,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:27:09.678274+00",
+    "entryAt": "2026-10-21T12:00:00.000Z",
+    "directions": {
+      "model": "long",
+      "monetary": null,
+      "d1-ma20": "long"
+    },
+    "modelState": "long",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "pending-entry",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  },
+  {
+    "runId": "966182ce-31c0-4edf-8a8c-3a582d8eb157",
+    "pair": "eur-chf",
+    "cohort": "ac9854af5d091d18907b38cf0141f0bd902bacbd13b68fe8a7f366d90fd49599",
+    "versioned": true,
+    "date": "2026-10-21",
+    "publishedAt": "2026-10-21 11:27:09.678274+00",
+    "entryAt": "2026-10-21T12:00:00.000Z",
+    "directions": {
+      "model": "short",
+      "monetary": null,
+      "d1-ma20": "short"
+    },
+    "modelState": "short",
+    "withdrawnAt": null,
+    "horizon": 20,
+    "status": "pending-entry",
+    "entry": null,
+    "exit": null,
+    "exitAt": null,
+    "rawLogReturnPct": null,
+    "returns": {
+      "model": null,
+      "monetary": null,
+      "d1-ma20": null
+    }
+  }
+]

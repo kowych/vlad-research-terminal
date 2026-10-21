@@ -1,0 +1,162 @@
+{
+  "version": "fx-pair-data-v2",
+  "cutoff": "2026-10-21T16:07:50.922Z",
+  "pairs": [
+    {
+      "id": "eur-usd",
+      "status": "ready",
+      "missing": [],
+      "stale": [],
+      "optionalMissing": [
+        "policy-news:EUR"
+      ]
+    },
+    {
+      "id": "gbp-usd",
+      "status": "ready",
+      "missing": [],
+      "stale": [],
+      "optionalMissing": []
+    },
+    {
+      "id": "nzd-usd",
+      "status": "partial",
+      "missing": [],
+      "stale": [
+        "macro:NZD:inflation-yoy",
+        "macro:NZD:core-inflation-yoy"
+      ],
+      "optionalMissing": [
+        "forwards:NZD",
+        "policy-news:NZD"
+      ]
+    },
+    {
+      "id": "aud-usd",
+      "status": "partial",
+      "missing": [],
+      "stale": [
+        "macro:AUD:inflation-yoy",
+        "macro:AUD:core-inflation-yoy",
+        "macro:AUD:gdp-qoq",
+        "macro:AUD:unemployment-rate"
+      ],
+      "optionalMissing": [
+        "forwards:AUD",
+        "policy-news:AUD"
+      ]
+    },
+    {
+      "id": "usd-cad",
+      "status": "ready",
+      "missing": [],
+      "stale": [],
+      "optionalMissing": [
+        "forwards:CAD"
+      ]
+    },
+    {
+      "id": "usd-pln",
+      "status": "ready",
+      "missing": [],
+      "stale": [],
+      "optionalMissing": [
+        "forwards:PLN",
+        "policy-news:PLN"
+      ]
+    },
+    {
+      "id": "usd-jpy",
+      "status": "ready",
+      "missing": [],
+      "stale": [],
+      "optionalMissing": []
+    },
+    {
+      "id": "usd-chf",
+      "status": "ready",
+      "missing": [],
+      "stale": [],
+      "optionalMissing": [
+        "forwards:CHF"
+      ]
+    },
+    {
+      "id": "eur-jpy",
+      "status": "ready",
+      "missing": [],
+      "stale": [],
+      "optionalMissing": [
+        "policy-news:EUR"
+      ]
+    },
+    {
+      "id": "eur-chf",
+      "status": "ready",
+      "missing": [],
+      "stale": [],
+      "optionalMissing": [
+        "policy-news:EUR",
+        "forwards:CHF"
+      ]
+    },
+    {
+      "id": "eur-cad",
+      "status": "ready",
+      "missing": [],
+      "stale": [],
+      "optionalMissing": [
+        "policy-news:EUR",
+        "forwards:CAD"
+      ]
+    },
+    {
+      "id": "eur-nzd",
+      "status": "partial",
+      "missing": [],
+      "stale": [
+        "macro:NZD:inflation-yoy",
+        "macro:NZD:core-inflation-yoy"
+      ],
+      "optionalMissing": [
+        "policy-news:EUR",
+        "forwards:NZD",
+        "policy-news:NZD"
+      ]
+    },
+    {
+      "id": "aud-nzd",
+      "status": "partial",
+      "missing": [],
+      "stale": [
+        "macro:AUD:inflation-yoy",
+        "macro:AUD:core-inflation-yoy",
+        "macro:AUD:gdp-qoq",
+        "macro:AUD:unemployment-rate",
+        "macro:NZD:inflation-yoy",
+        "macro:NZD:core-inflation-yoy"
+      ],
+      "optionalMissing": [
+        "forwards:AUD",
+        "policy-news:AUD",
+        "forwards:NZD",
+        "policy-news:NZD"
+      ]
+    },
+    {
+      "id": "aud-jpy",
+      "status": "partial",
+      "missing": [],
+      "stale": [
+        "macro:AUD:inflation-yoy",
+        "macro:AUD:core-inflation-yoy",
+        "macro:AUD:gdp-qoq",
+        "macro:AUD:unemployment-rate"
+      ],
+      "optionalMissing": [
+        "forwards:AUD",
+        "policy-news:AUD"
+      ]
+    }
+  ]
+}

@@ -9,9 +9,9 @@ const calendar=(events=[],extra={})=>({events,hasMore:false,coverage:{status:'pa
 const market=(instrumentId='eur-usd',extra={})=>({instrumentId,seriesId:'s-'+instrumentId,generatedAt:hours(-.1),identityValid:true,bars:[{datetime:'2026-10-12'}],latestBarDate:'2026-10-12',quality:{eligible:true,reasons:[],referenceAt:hours(-.1)},...extra});
 const snapshot=(markets=[market()],derivedSeries=[])=>({markets,derivedSeries});
 const assess=(events=[],id='eur-usd',s=snapshot(),c=calendar(events),exit)=>assessDailyRisk(id,s,c,at,exit);
-test('October 14 CPI stays a veto in a stale calendar, for FX and gold',()=>{
+test('October 14 CPI remains a veto in a retained current-week schedule, for FX and gold',()=>{
  const c=calendar([event('cpi',{providerTimestamp:'2026-10-14T12:30:00Z'})]);c.coverage.acquiredAt=c.coverage.availableAt='2026-10-12T16:30:00Z';
- for(const id of ['eur-usd','xau-usd']){const r=assessDailyRisk(id,snapshot([market(id)]),c,'2026-10-14T11:30:00Z');assert.equal(r.state,'skip');assert.equal(r.calendarStatus,'stale');assert.equal(r.events[0].title,'CPI');assert(dailyRiskReasons(r).includes('Refresh calendar'));}
+ for(const id of ['eur-usd','xau-usd']){const r=assessDailyRisk(id,snapshot([market(id)]),c,'2026-10-14T11:30:00Z');assert.equal(r.state,'skip');assert.equal(r.calendarStatus,'current');assert.equal(r.events[0].title,'CPI');assert(!dailyRiskReasons(r).includes('Refresh calendar'));}
 });
 test('full 72-hour selection precedes display limits; explicit earlier exit narrows veto',()=>{
  assert.equal(assess([event('tomorrow',{providerTimestamp:hours(30)})]).state,'skip');
@@ -96,4 +96,12 @@ test('minor uses its native H4 snapshot for data checks and both currencies for 
  const r=assessDailyRisk('eur-jpy',snapshot([]),calendar([event('rate',{currency:'JPY',title:'BOJ Policy Rate'})]),at,undefined,poi);assert.equal(r.state,'skip');assert(!r.reasons.includes('missing-data'));
  assert.equal(assessDailyRisk('eur-jpy',snapshot([]),calendar(),at,undefined,poi).state,'review');
  assert.equal(assessDailyRisk('eur-jpy',snapshot([]),calendar(),at,undefined,{...poi,state:'missing'}).state,'check-data');
+});
+
+test('current-week schedule remains usable after six hours; last week never clears today',()=>{
+ const c=calendar();c.coverage.acquiredAt=c.coverage.availableAt='2026-10-11T10:00:00Z';c.coverage.scheduleWeeks[0].acquiredAt=c.coverage.scheduleWeeks[0].availableAt='2026-10-11T10:00:00Z';
+ assert.equal(assess([], 'eur-usd',snapshot(),c).calendarStatus,'current');
+ c.coverage.scheduleWeeks[0].fromDate='2026-10-04';c.coverage.scheduleWeeks[0].toDate='2026-10-11';
+ assert.equal(assess([], 'eur-usd',snapshot(),c).calendarStatus,'stale');
+ assert.equal(assess([], 'eur-usd',snapshot(),c).state,'check-data');
 });

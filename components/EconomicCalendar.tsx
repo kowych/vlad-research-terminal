@@ -6,8 +6,8 @@ import Link from "next/link";
 import {useEffect,useMemo,useRef,useState} from 'react';
 import type {SharedCalendar} from '@/lib/calendar/service.server';
 import {CALENDAR_ZONE,calendarDayClosed,calendarRange,impactLevel,localDay} from '@/lib/calendar/view';
-import {resultContract} from '@/lib/calendar/result-contracts';
 import styles from './EconomicCalendar.module.css';
+import {hasCurrentSchedule} from '@/lib/calendar/schedule';
 import SectionToolbar from './SectionToolbar';
 export default function EconomicCalendar({currency,version=0,embedded=false,initial}:{currency?:string;version?:number;embedded?:boolean;initial?:SharedCalendar}) {
  const {t}=useLanguage();
@@ -44,25 +44,25 @@ export default function EconomicCalendar({currency,version=0,embedded=false,init
  },[data,period,moving,selected,currency]);
  const isClosed=(day:string)=>calendarDayClosed(day,data?.asOf??new Date(),dayOverrides.get(day));
  const count=days.reduce((sum,[,events])=>sum+events.length,0);
- const age=data?.coverage.sourceAgeSeconds;
+ const oldWeek=!!data&&!hasCurrentSchedule(data.coverage.scheduleWeeks??[],data.asOf);
  return <section className={`${styles.calendar} economic-calendar`} aria-label={t("Economic calendar")}>
-  <SectionToolbar title={embedded?undefined:'ECONOMIC CALENDAR'} actions={
+  <SectionToolbar title={embedded?undefined:'ECONOMIC CALENDAR'} controlActions={
    <button type="button" onClick={refresh} disabled={!refreshState?.enabled||requesting||busy||cooling} title={t(cooling&&!busy?'Calendar checks are limited to once per hour; provider failures may extend the wait.':undefined)}><I18nText>{requesting||busy?'Updating calendar…':cooling?'Refresh on cooldown':'Refresh calendar'}</I18nText></button>
-  } meta={<><span><I18nText>{data?`${count} EVENTS · ${period.toUpperCase()}`:'LOADING'}</I18nText></span><p><I18nText>{"Forex Factory · Warsaw time · "}</I18nText><Link href="/calendar"><I18nText>{"Release archive"}</I18nText></Link></p></>}>
+  } meta={<span><I18nText>{data?`${count} EVENTS · ${period.toUpperCase()}`:'LOADING'}</I18nText></span>}>
    <div role="group" aria-label={t('Calendar period')}>{(['day','week','month'] as const).map(p=><button type="button" key={p} onClick={()=>setPeriod(p)} aria-pressed={period===p}><I18nText>{p.toUpperCase()}</I18nText></button>)}</div>
    <div role="group" aria-label={t('Calendar impact')}><button type="button" onClick={()=>setMoving(false)} aria-pressed={!moving}><I18nText>{"ALL EVENTS"}</I18nText></button><button type="button" onClick={()=>setMoving(true)} aria-pressed={moving}><I18nText>{"MARKET MOVING"}</I18nText></button></div>
-   {!currency&&<label className={styles.currencyFilter}><span><I18nText>{"CURRENCY"}</I18nText></span><select value={selected} onChange={e=>setSelected(e.target.value)}><option value="all"><I18nText>{"ALL CURRENCIES"}</I18nText></option>{['USD','EUR','GBP','JPY','CHF','CAD','AUD','NZD','CNY','All'].map(c=><option key={c} value={c}><I18nText>{c.toUpperCase()}</I18nText></option>)}</select></label>}
+   {!currency&&<label className={styles.currencyFilter}><span><I18nText>{"CURRENCY"}</I18nText></span><select value={selected} onChange={e=>setSelected(e.target.value)}><option value="all"><I18nText>{"ALL CURRENCIES"}</I18nText></option>{['USD','EUR','GBP','JPY','CHF','CAD','AUD','NZD','CNY'].map(c=><option key={c} value={c}><I18nText>{c.toUpperCase()}</I18nText></option>)}</select></label>}
   </SectionToolbar>
   {(refreshError||refreshState?.status==='failed')&&<p className={styles.notice} role="status"><I18nText>{"Calendar refresh unavailable. Saved events are retained."}</I18nText></p>}
   {refreshState?.resultsErrorCode&&<p className={styles.notice} role="status"><I18nText>{"Release results update unavailable. Saved values are retained."}</I18nText></p>}
   {error&&<p className={styles.notice}><I18nText>{"Calendar update unavailable. Showing the last loaded data."}</I18nText></p>}
-  {!!age&&age>21600&&<p className={styles.notice}><I18nText>{"Saved calendar is older than six hours."}</I18nText></p>}
+  {oldWeek&&<p className={styles.notice}><I18nText>{"Current week is not loaded."}</I18nText></p>}
   {data?.hasMore&&<p className={styles.notice}><I18nText>{"Some archived events exceed the read limit."}</I18nText></p>}
   {data&&!count&&<p className={styles.notice}><I18nText>{"No saved events match this period and filter. Coverage is limited to the archived FF export."}</I18nText></p>}
   {days.map(([day,events])=><section key={day}><button className={styles.day} aria-expanded={!isClosed(day)} onClick={()=>setDayOverrides(previous=>{const next=new Map(previous);next.set(day,!calendarDayClosed(day,data?.asOf??new Date(),previous.get(day)));return next;})}><span><I18nText>{new Date(`${day}T12:00:00Z`).toLocaleDateString('en-GB',{timeZone:CALENDAR_ZONE,weekday:'short',day:'2-digit',month:'short'}).toUpperCase()}</I18nText></span><span><I18nText>{`${events.length} EVENTS`}</I18nText>{" · "}<I18nText>{isClosed(day)?'+':'−'}</I18nText></span></button>{!isClosed(day)&&events.map(e=><div className={styles.row} key={e.occurrenceId} data-occurrence-id={e.occurrenceId} data-revision-id={e.revisionId}>
    <span className={styles.dots} role="img" aria-label={t(`${e.impact} impact`)} title={t(`${e.impact} impact`)}>{[1,2,3].map(n=><i key={n} className={n<=impactLevel(e.impact)?styles.filled:undefined}/>)}</span>
    <strong className={styles.currency}><I18nText>{e.currency.toUpperCase()}</I18nText></strong><time className={styles.time} title={t("Time from FF export; not verified")}><I18nText>{new Date(e.providerTimestamp).toLocaleTimeString('en-GB',{timeZone:CALENDAR_ZONE,hour:'2-digit',minute:'2-digit',hourCycle:'h23'})}</I18nText><small><I18nText>{"EST."}</I18nText></small></time>
-   <div className={styles.event}><Link href={`/calendar/${e.occurrenceId}`}><I18nText>{e.title}</I18nText></Link><small><I18nText>{"Actual "}</I18nText>{e.result?<a href={e.result.sourceUrl} target="_blank" rel="noreferrer" title={t("Reported by Forex Factory")}><I18nText>{e.actual}</I18nText></a>:e.actual??'—'}<I18nText>{" · "}</I18nText><span title={t(e.result?.forecastQuality==='post-release-report'?'Forecast reported after release; no earlier saved expectation':e.result?'Expectation saved before scheduled release':undefined)}><I18nText>{"Forecast "}</I18nText><I18nText>{e.forecast??'—'}</I18nText></span><I18nText>{" · Previous "}</I18nText><I18nText>{e.previous??'—'}</I18nText>{e.result?.revisedPrevious&&<span title={t(`Previously reported: ${e.result.reportedPrevious??'unknown'}`)}><I18nText>{" (revised)"}</I18nText></span>}</small></div><span className={styles.status}><I18nText>{e.result?'Reported':!resultContract(e.currency,e.title)?'Schedule only':e.elapsedByProviderTimestamp?'Not reported':'Upcoming'}</I18nText></span>
+   <div className={styles.event}><Link href={`/calendar/${e.occurrenceId}`}><I18nText>{e.title}</I18nText></Link><small><I18nText>{"Actual "}</I18nText>{e.result?<a href={e.result.sourceUrl} target="_blank" rel="noreferrer" title={t("Reported by Forex Factory")}><I18nText>{e.actual}</I18nText></a>:e.actual??'—'}<I18nText>{" · "}</I18nText><span title={t(e.result?.forecastQuality==='post-release-report'?'Forecast reported after release; no earlier saved expectation':e.result?'Expectation saved before scheduled release':undefined)}><I18nText>{"Forecast "}</I18nText><I18nText>{e.forecast??'—'}</I18nText></span><I18nText>{" · Previous "}</I18nText><I18nText>{e.previous??'—'}</I18nText>{e.result?.revisedPrevious&&<span title={t(`Previously reported: ${e.result.reportedPrevious??'unknown'}`)}><I18nText>{" (revised)"}</I18nText></span>}</small></div>
   </div>)}</section>)}
  </section>;
 }

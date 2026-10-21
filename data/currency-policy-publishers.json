@@ -1,0 +1,70 @@
+{
+  "USD": {
+    "sources": [
+      "federal-reserve-board"
+    ],
+    "hosts": [
+      "federalreserve.gov"
+    ]
+  },
+  "EUR": {
+    "sources": [
+      "ecb-communications"
+    ],
+    "hosts": [
+      "ecb.europa.eu"
+    ]
+  },
+  "GBP": {
+    "sources": [
+      "bank-of-england-communications"
+    ],
+    "hosts": [
+      "bankofengland.co.uk"
+    ]
+  },
+  "JPY": {
+    "sources": [
+      "bank-of-japan-communications"
+    ],
+    "hosts": [
+      "boj.or.jp"
+    ]
+  },
+  "AUD": {
+    "sources": [
+      "reserve-bank-australia-communications"
+    ],
+    "hosts": [
+      "rba.gov.au"
+    ]
+  },
+  "CAD": {
+    "sources": [
+      "bank-of-canada-communications"
+    ],
+    "hosts": [
+      "bankofcanada.ca"
+    ]
+  },
+  "CHF": {
+    "sources": [
+      "swiss-national-bank-communications"
+    ],
+    "hosts": [
+      "snb.ch"
+    ]
+  },
+  "NZD": {
+    "sources": [],
+    "hosts": [
+      "rbnz.govt.nz"
+    ]
+  },
+  "PLN": {
+    "sources": [],
+    "hosts": [
+      "nbp.pl"
+    ]
+  }
+}

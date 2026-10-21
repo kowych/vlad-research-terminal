@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';import {test} from 'node:test';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
+const {researchView}=await import(moduleUrl(new URL('../../lib/research/pair-research-view.ts',import.meta.url)));
+const row=(priceBias,monetary,current=true)=>({current,entry:'wait',analysis:{id:'gbp-usd',priceBias,monetary,summary:{en:'Price is above MA20.',ru:'Цена выше MA20.'}}});
+test('common sense: neutral rates and absent entry do not flip a reviewed price Long',()=>{const v=researchView(row('long','neutral'),'en');assert.equal(v.label,'Long');assert.equal(v.reason,'Price is above MA20.');});
+test('common sense: opposing rates stay visible without reversing price direction',()=>{const v=researchView(row('short','long'),'ru');assert.equal(v.label,'Short');assert.match(v.reason,/Ставки против/);});
+test('common sense: stale, neutral and missing research are not fabricated signals',()=>{assert.equal(researchView(row('long','long',false),'en').previous,true);assert.equal(researchView(row('neutral','long'),'en').label,'Neutral');assert.equal(researchView(undefined,'ru').label,'Unavailable');assert.equal(researchView(row('unknown','long'),'en').label,'Unavailable');});
+
+test('typed conclusions retain the decisive counter in the compact reason',()=>{const r=row('long','neutral');r.analysis.claimCodes={summary:['price-above-ma'],counter:['ma-falling']};r.analysis.counter={en:'MA20 is falling.',ru:'MA20 снижается.'};assert.equal(researchView(r,'en').reason,'Price is above MA20. MA20 is falling.');assert.equal(researchView(r,'ru').reason,'Цена выше MA20. MA20 снижается.');});

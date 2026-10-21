@@ -1,0 +1,12 @@
+{
+  "completedAt": "2026-10-21T16:57:45.266808+00:00",
+  "modelCalls": 0,
+  "providerCalls": 0,
+  "runtimeChange": "visible suffix removal only",
+  "artifacts": {
+    "daily-no-previous.png": "10a8517789112d09ea030f3eedc0f146b1c1bc4c906e8cf34f13b4c1abc2ad73",
+    "findings.json": "2218c3c9402d01ff8e115db1a9ce9f27421b8f4887133744f9e4e17e0475e7aa",
+    "status.json": "6021c687c7fa1f7e1023faa26185aaca1b742809072ff75413535d2190216d1a",
+    "tests.log": "956f0e9da3318c924813694f32526a8f8d434934136693e7205cbee460335f45"
+  }
+}

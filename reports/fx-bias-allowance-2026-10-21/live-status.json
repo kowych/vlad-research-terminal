@@ -1,0 +1,3922 @@
+{
+  "cutoff": "2026-10-21T16:34:05.699Z",
+  "contextId": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+  "effectiveDailyLimitUsd": 0.5,
+  "standingDailyLimitUsd": 0.25,
+  "contractHash": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+  "remainingUsd": 0.186803,
+  "spentOrHeldUsd": 0.313197,
+  "pairs": [
+    {
+      "id": "eur-usd",
+      "current": true,
+      "runId": "af17ec75-8393-44e7-ae75-4b45882321ba",
+      "bias": "short",
+      "summary": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+      "counter": "Фундаментальные данные неполны. На закрытом H4 нет направленного сигнала.",
+      "scope": "price-and-monetary",
+      "cutoff": "2026-10-21T16:29:18.876Z",
+      "publishedAt": "2026-10-21T16:31:51.224Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.064035
+    },
+    {
+      "id": "gbp-usd",
+      "current": true,
+      "runId": "a3dd882d-50f5-4804-909a-a80c78dc6bc2",
+      "bias": "long",
+      "summary": "Цена выше MA20. Закрытый D1 выше MA20.",
+      "counter": "MA20 снижается. Фундаментальные данные неполны.",
+      "scope": "price-and-monetary",
+      "cutoff": "2026-10-21T16:10:52.930Z",
+      "publishedAt": "2026-10-21T16:11:13.154Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.065145
+    },
+    {
+      "id": "nzd-usd",
+      "current": true,
+      "runId": "af17ec75-8393-44e7-ae75-4b45882321ba",
+      "bias": "short",
+      "summary": "MA20 снижается. Закрытый D1 выше MA20.",
+      "counter": "Фундаментальные данные неполны. Цена выше MA20.",
+      "scope": "price-only",
+      "cutoff": "2026-10-21T16:29:18.876Z",
+      "publishedAt": "2026-10-21T16:31:51.224Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.062106
+    },
+    {
+      "id": "aud-usd",
+      "current": true,
+      "runId": "a2d55457-47ce-4b30-82c0-2c05d9b919d1",
+      "bias": "long",
+      "summary": "Цена выше MA20. Закрытый D1 выше MA20.",
+      "counter": "MA20 снижается. Фундаментальные данные неполны.",
+      "scope": "price-only",
+      "cutoff": "2026-10-21T16:13:11.965Z",
+      "publishedAt": "2026-10-21T16:13:23.024Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.062543
+    },
+    {
+      "id": "usd-cad",
+      "current": true,
+      "runId": "29ae3a9b-0442-4bf4-a180-31760e5cf81a",
+      "bias": "neutral",
+      "summary": "Структура D1 смешанная. Ставки в пользу базовой валюты.",
+      "counter": "Цена ниже MA20. Фундаментальные данные неполны.",
+      "scope": "price-and-monetary",
+      "cutoff": "2026-10-21T16:32:00.191Z",
+      "publishedAt": "2026-10-21T16:32:12.029Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.064153
+    },
+    {
+      "id": "usd-pln",
+      "current": true,
+      "runId": "7dc5af43-a02f-431c-90d3-7891f34331ad",
+      "bias": "neutral",
+      "summary": "Структура D1 смешанная. MA20 растёт.",
+      "counter": "Цена ниже MA20. Закрытый D1 выше MA20.",
+      "scope": "price-and-monetary",
+      "cutoff": "2026-10-21T16:32:57.945Z",
+      "publishedAt": "2026-10-21T16:33:08.767Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.061641
+    },
+    {
+      "id": "usd-jpy",
+      "current": true,
+      "runId": "3d076752-a204-4425-b2dc-ceedf8192087",
+      "bias": "long",
+      "summary": "Цена выше MA20. Структура D1 направлена вверх.",
+      "counter": "Фундаментальные данные неполны. На закрытом H4 бычий паттерн.",
+      "scope": "price-and-monetary",
+      "cutoff": "2026-10-21T16:29:18.876Z",
+      "publishedAt": "2026-10-21T16:31:56.700Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.064881
+    },
+    {
+      "id": "usd-chf",
+      "current": true,
+      "runId": "77e85b13-834a-47a0-8202-d96699f12a3d",
+      "bias": "short",
+      "summary": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+      "counter": "Ставки в пользу базовой валюты. На закрытом H4 бычий паттерн.",
+      "scope": "price-and-monetary",
+      "cutoff": "2026-10-21T16:32:12.037Z",
+      "publishedAt": "2026-10-21T16:32:23.255Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.063793
+    },
+    {
+      "id": "eur-jpy",
+      "current": true,
+      "runId": "74f4d144-b654-4e57-82ed-f4de3ced848a",
+      "bias": "short",
+      "summary": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+      "counter": "Ставки в пользу базовой валюты. Фундаментальные данные неполны.",
+      "scope": "price-and-monetary",
+      "cutoff": "2026-10-21T16:13:11.965Z",
+      "publishedAt": "2026-10-21T16:13:29.441Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.064061
+    },
+    {
+      "id": "eur-chf",
+      "current": true,
+      "runId": "3cf088cf-0848-4df0-873b-44ef2a36c0e4",
+      "bias": "short",
+      "summary": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+      "counter": "Ставки в пользу базовой валюты. Фундаментальные данные неполны.",
+      "scope": "price-and-monetary",
+      "cutoff": "2026-10-21T16:29:18.876Z",
+      "publishedAt": "2026-10-21T16:32:00.182Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.062894
+    },
+    {
+      "id": "eur-cad",
+      "current": true,
+      "runId": "68a4cdf6-d6b6-476d-843e-65f6278abab8",
+      "bias": "short",
+      "summary": "Цена ниже MA20. Структура D1 направлена вниз.",
+      "counter": "Значимого перевеса по ставкам нет. Фундаментальные данные неполны.",
+      "scope": "price-and-monetary",
+      "cutoff": "2026-10-21T16:10:52.930Z",
+      "publishedAt": "2026-10-21T16:11:06.733Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.063282
+    },
+    {
+      "id": "eur-nzd",
+      "current": true,
+      "runId": "2d8c193b-e431-4402-85c7-833ba2417da7",
+      "bias": "short",
+      "summary": "Цена ниже MA20. Структура D1 направлена вниз.",
+      "counter": "Фундаментальные данные неполны.",
+      "scope": "price-only",
+      "cutoff": "2026-10-21T16:13:11.965Z",
+      "publishedAt": "2026-10-21T16:13:33.976Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.061263
+    },
+    {
+      "id": "aud-nzd",
+      "current": true,
+      "runId": "7266fc90-16ba-4570-a193-1413456074a7",
+      "bias": "short",
+      "summary": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+      "counter": "Фундаментальные данные неполны.",
+      "scope": "price-only",
+      "cutoff": "2026-10-21T16:28:27.959Z",
+      "publishedAt": "2026-10-21T16:28:38.709Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.060248
+    },
+    {
+      "id": "aud-jpy",
+      "current": true,
+      "runId": "a2d55457-47ce-4b30-82c0-2c05d9b919d1",
+      "bias": "long",
+      "summary": "Цена выше MA20. Закрытый D1 выше MA20.",
+      "counter": "MA20 снижается. Фундаментальные данные неполны.",
+      "scope": "price-only",
+      "cutoff": "2026-10-21T16:13:11.965Z",
+      "publishedAt": "2026-10-21T16:13:23.024Z",
+      "validatedAt": "2026-10-21T16:34:00.618Z",
+      "boundUsd": 0.062565
+    }
+  ],
+  "runs": [
+    {
+      "id": "68a4cdf6-d6b6-476d-843e-65f6278abab8",
+      "status": "partial",
+      "reason": "review-withheld-some-pairs",
+      "created_at": "2026-10-21 16:10:57.381246+00",
+      "finished_at": "2026-10-21 16:11:06.733259+00",
+      "cutoff": "2026-10-21T16:10:52.930Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "eur-cad",
+          "entry": "wait",
+          "symbol": "EUR/CAD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "neutral",
+          "evidenceIds": [
+            "calendar:eur-cad",
+            "comparison:eur-cad",
+            "expectations:CAD",
+            "expectations:EUR",
+            "limits:eur-cad",
+            "macro-coverage:CAD",
+            "macro-coverage:EUR",
+            "macro:CAD:core-inflation-yoy",
+            "macro:CAD:gdp-qoq",
+            "macro:CAD:inflation-yoy",
+            "macro:CAD:policy-rate",
+            "macro:CAD:unemployment-rate",
+            "macro:EUR:core-inflation-yoy",
+            "macro:EUR:gdp-qoq",
+            "macro:EUR:inflation-yoy",
+            "macro:EUR:policy-rate",
+            "macro:EUR:unemployment-rate",
+            "policy-coverage:CAD",
+            "policy-coverage:EUR",
+            "policy:CAD:35ad8f10-f1ac-4d8f-be08-a587a35aec3c",
+            "policy:CAD:6e0203e6-c128-4093-8cd9-d3754364de1f",
+            "price:eur-cad",
+            "rates:CAD",
+            "rates:EUR",
+            "structure:eur-cad"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "policy-news:EUR",
+              "forwards:CAD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "short"
+          ]
+        },
+        {
+          "id": "aud-nzd",
+          "entry": "wait",
+          "symbol": "AUD/NZD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:aud-nzd",
+            "comparison:aud-nzd",
+            "expectations:AUD",
+            "expectations:NZD",
+            "limits:aud-nzd",
+            "macro-coverage:AUD",
+            "macro-coverage:NZD",
+            "macro:AUD:core-inflation-yoy",
+            "macro:AUD:gdp-qoq",
+            "macro:AUD:inflation-yoy",
+            "macro:AUD:policy-rate",
+            "macro:AUD:unemployment-rate",
+            "macro:NZD:core-inflation-yoy",
+            "macro:NZD:gdp-qoq",
+            "macro:NZD:inflation-yoy",
+            "macro:NZD:policy-rate",
+            "macro:NZD:unemployment-rate",
+            "policy-coverage:AUD",
+            "policy-coverage:NZD",
+            "price:aud-nzd",
+            "rates:AUD",
+            "rates:NZD",
+            "structure:aud-nzd"
+          ],
+          "dataCoverage": {
+            "stale": [
+              "macro:AUD:inflation-yoy",
+              "macro:AUD:core-inflation-yoy",
+              "macro:AUD:gdp-qoq",
+              "macro:AUD:unemployment-rate",
+              "macro:NZD:inflation-yoy",
+              "macro:NZD:core-inflation-yoy"
+            ],
+            "status": "partial",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:AUD",
+              "policy-news:AUD",
+              "forwards:NZD",
+              "policy-news:NZD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "eur-cad",
+            "counter": {
+              "claimIds": [
+                "rates-neutral",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-down"
+              ]
+            },
+            "monetary": "neutral",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          },
+          {
+            "id": "aud-nzd",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-down"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "eur-cad",
+            "issues": [],
+            "reason": "Short is supported by price below the D1 MA20 and a falling MA20.",
+            "warnings": [
+              "partial-fundamentals",
+              "news-incomplete",
+              "positioning-missing"
+            ],
+            "evidenceIds": [
+              "price:eur-cad",
+              "structure:eur-cad",
+              "comparison:eur-cad",
+              "limits:eur-cad"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "eur-cad",
+          "scope": "price-and-monetary",
+          "counter": {
+            "en": "There is no qualifying rate advantage. Fundamental coverage is incomplete.",
+            "ru": "Значимого перевеса по ставкам нет. Фундаментальные данные неполны.",
+            "evidenceIds": [
+              "comparison:eur-cad",
+              "limits:eur-cad"
+            ]
+          },
+          "summary": {
+            "en": "Price is below MA20. D1 structure points down.",
+            "ru": "Цена ниже MA20. Структура D1 направлена вниз.",
+            "evidenceIds": [
+              "price:eur-cad",
+              "structure:eur-cad"
+            ]
+          },
+          "monetary": "neutral",
+          "priceBias": "short",
+          "claimCodes": {
+            "counter": [
+              "rates-neutral",
+              "fundamentals-limited"
+            ],
+            "summary": [
+              "price-below-ma",
+              "d1-down"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bullish structure.",
+            "ru": "На D1 формируется бычья структура.",
+            "evidenceIds": [
+              "structure:eur-cad"
+            ]
+          },
+          "invalidationCode": "d1-turns-bullish"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "04c59d7e-d964-410e-9bc8-d07ee107ccbe",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_04bc6d317b251956016ad8e412a13087d283d2e926f63e9f8b",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 3000
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "e328d498-247c-4706-a5e3-e03d9121a7bb",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_0cb2154c4d4c3e4a016ad8e417e4a887d2b68cf86f6555b356",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1500
+        }
+      }
+    },
+    {
+      "id": "a3dd882d-50f5-4804-909a-a80c78dc6bc2",
+      "status": "reviewed",
+      "reason": "",
+      "created_at": "2026-10-21 16:11:06.759118+00",
+      "finished_at": "2026-10-21 16:11:13.154294+00",
+      "cutoff": "2026-10-21T16:10:52.930Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "gbp-usd",
+          "entry": "wait",
+          "symbol": "GBP/USD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "current-complete-news"
+          ],
+          "monetary": "neutral",
+          "evidenceIds": [
+            "calendar:gbp-usd",
+            "comparison:gbp-usd",
+            "expectations:GBP",
+            "expectations:USD",
+            "limits:gbp-usd",
+            "macro-coverage:GBP",
+            "macro-coverage:USD",
+            "macro:GBP:core-inflation-yoy",
+            "macro:GBP:gdp-qoq",
+            "macro:GBP:inflation-yoy",
+            "macro:GBP:policy-rate",
+            "macro:GBP:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:GBP",
+            "policy-coverage:USD",
+            "policy:GBP:7113b5d5-37fc-4603-8c5c-c6af691c4469",
+            "policy:GBP:b1ca99e9-0b2e-4030-b850-04167e4d1a2c",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:gbp-usd",
+            "rates:GBP",
+            "rates:USD",
+            "structure:gbp-usd"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": []
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "gbp-usd",
+            "counter": {
+              "claimIds": [
+                "ma-falling",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-above-ma",
+                "d1-above-ma"
+              ]
+            },
+            "monetary": "neutral",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "gbp-usd",
+            "issues": [],
+            "reason": "Price is above the closed D1 SMA20 and the D1 close is also above it, while monetary comparison is neutral.",
+            "warnings": [
+              "partial-fundamentals",
+              "news-incomplete",
+              "positioning-missing"
+            ],
+            "evidenceIds": [
+              "price:gbp-usd",
+              "structure:gbp-usd",
+              "comparison:gbp-usd",
+              "limits:gbp-usd"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "gbp-usd",
+          "scope": "price-and-monetary",
+          "counter": {
+            "en": "MA20 is falling. Fundamental coverage is incomplete.",
+            "ru": "MA20 снижается. Фундаментальные данные неполны.",
+            "evidenceIds": [
+              "structure:gbp-usd",
+              "limits:gbp-usd"
+            ]
+          },
+          "summary": {
+            "en": "Price is above MA20. Closed D1 is above MA20.",
+            "ru": "Цена выше MA20. Закрытый D1 выше MA20.",
+            "evidenceIds": [
+              "price:gbp-usd",
+              "structure:gbp-usd"
+            ]
+          },
+          "monetary": "neutral",
+          "priceBias": "long",
+          "claimCodes": {
+            "counter": [
+              "ma-falling",
+              "fundamentals-limited"
+            ],
+            "summary": [
+              "price-above-ma",
+              "d1-above-ma"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bearish structure.",
+            "ru": "На D1 формируется медвежья структура.",
+            "evidenceIds": [
+              "structure:gbp-usd"
+            ]
+          },
+          "invalidationCode": "d1-turns-bearish"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "56caaa68-1bc5-4fcd-862e-8a25f74afc4a",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_00a79bcb88745939016ad8e41b097087d29433710365f976e3",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 2500
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "a73453bd-accb-4afb-af4a-8f3373d13ae1",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_068a743dec96bc91016ad8e41d876887d2b82096f05d191959",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1250
+        }
+      }
+    },
+    {
+      "id": "a2d55457-47ce-4b30-82c0-2c05d9b919d1",
+      "status": "reviewed",
+      "reason": "",
+      "created_at": "2026-10-21 16:13:16.451754+00",
+      "finished_at": "2026-10-21 16:13:23.0241+00",
+      "cutoff": "2026-10-21T16:13:11.965Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "aud-usd",
+          "entry": "wait",
+          "symbol": "AUD/USD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:aud-usd",
+            "comparison:aud-usd",
+            "expectations:AUD",
+            "expectations:USD",
+            "limits:aud-usd",
+            "macro-coverage:AUD",
+            "macro-coverage:USD",
+            "macro:AUD:core-inflation-yoy",
+            "macro:AUD:gdp-qoq",
+            "macro:AUD:inflation-yoy",
+            "macro:AUD:policy-rate",
+            "macro:AUD:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:AUD",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:aud-usd",
+            "rates:AUD",
+            "rates:USD",
+            "structure:aud-usd"
+          ],
+          "dataCoverage": {
+            "stale": [
+              "macro:AUD:inflation-yoy",
+              "macro:AUD:core-inflation-yoy",
+              "macro:AUD:gdp-qoq",
+              "macro:AUD:unemployment-rate"
+            ],
+            "status": "partial",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:AUD",
+              "policy-news:AUD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "aud-jpy",
+          "entry": "wait",
+          "symbol": "AUD/JPY",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:aud-jpy",
+            "comparison:aud-jpy",
+            "expectations:AUD",
+            "expectations:JPY",
+            "limits:aud-jpy",
+            "macro-coverage:AUD",
+            "macro-coverage:JPY",
+            "macro:AUD:core-inflation-yoy",
+            "macro:AUD:gdp-qoq",
+            "macro:AUD:inflation-yoy",
+            "macro:AUD:policy-rate",
+            "macro:AUD:unemployment-rate",
+            "macro:JPY:core-inflation-yoy",
+            "macro:JPY:gdp-qoq",
+            "macro:JPY:inflation-yoy",
+            "macro:JPY:policy-rate",
+            "macro:JPY:unemployment-rate",
+            "policy-coverage:AUD",
+            "policy-coverage:JPY",
+            "policy:JPY:5239e6ad-99e6-486b-a5a9-4cbdadefe549",
+            "policy:JPY:b2127655-ef36-4b5d-b2aa-09a9961ead8d",
+            "price:aud-jpy",
+            "rates:AUD",
+            "rates:JPY",
+            "structure:aud-jpy"
+          ],
+          "dataCoverage": {
+            "stale": [
+              "macro:AUD:inflation-yoy",
+              "macro:AUD:core-inflation-yoy",
+              "macro:AUD:gdp-qoq",
+              "macro:AUD:unemployment-rate"
+            ],
+            "status": "partial",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:AUD",
+              "policy-news:AUD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "aud-usd",
+            "counter": {
+              "claimIds": [
+                "ma-falling",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-above-ma",
+                "d1-above-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "aud-jpy",
+            "counter": {
+              "claimIds": [
+                "ma-falling",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-above-ma",
+                "d1-above-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "aud-usd",
+            "issues": [],
+            "reason": "Price is above the closed D1 SMA20 and the slope is falling, so long is only a technical bias.",
+            "warnings": [
+              "partial-fundamentals",
+              "news-incomplete",
+              "positioning-missing"
+            ],
+            "evidenceIds": [
+              "price:aud-usd",
+              "structure:aud-usd",
+              "limits:aud-usd",
+              "comparison:aud-usd"
+            ]
+          },
+          {
+            "id": "aud-jpy",
+            "issues": [],
+            "reason": "Price is above the closed D1 SMA20 and the slope is falling, so long is only a technical bias.",
+            "warnings": [
+              "partial-fundamentals",
+              "news-incomplete",
+              "positioning-missing"
+            ],
+            "evidenceIds": [
+              "price:aud-jpy",
+              "structure:aud-jpy",
+              "limits:aud-jpy",
+              "comparison:aud-jpy"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "aud-usd",
+          "scope": "price-only",
+          "counter": {
+            "en": "MA20 is falling. Fundamental coverage is incomplete.",
+            "ru": "MA20 снижается. Фундаментальные данные неполны.",
+            "evidenceIds": [
+              "structure:aud-usd",
+              "limits:aud-usd"
+            ]
+          },
+          "summary": {
+            "en": "Price is above MA20. Closed D1 is above MA20.",
+            "ru": "Цена выше MA20. Закрытый D1 выше MA20.",
+            "evidenceIds": [
+              "price:aud-usd",
+              "structure:aud-usd"
+            ]
+          },
+          "monetary": "long",
+          "priceBias": "long",
+          "claimCodes": {
+            "counter": [
+              "ma-falling",
+              "fundamentals-limited"
+            ],
+            "summary": [
+              "price-above-ma",
+              "d1-above-ma"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bearish structure.",
+            "ru": "На D1 формируется медвежья структура.",
+            "evidenceIds": [
+              "structure:aud-usd"
+            ]
+          },
+          "invalidationCode": "d1-turns-bearish"
+        },
+        {
+          "id": "aud-jpy",
+          "scope": "price-only",
+          "counter": {
+            "en": "MA20 is falling. Fundamental coverage is incomplete.",
+            "ru": "MA20 снижается. Фундаментальные данные неполны.",
+            "evidenceIds": [
+              "structure:aud-jpy",
+              "limits:aud-jpy"
+            ]
+          },
+          "summary": {
+            "en": "Price is above MA20. Closed D1 is above MA20.",
+            "ru": "Цена выше MA20. Закрытый D1 выше MA20.",
+            "evidenceIds": [
+              "price:aud-jpy",
+              "structure:aud-jpy"
+            ]
+          },
+          "monetary": "long",
+          "priceBias": "long",
+          "claimCodes": {
+            "counter": [
+              "ma-falling",
+              "fundamentals-limited"
+            ],
+            "summary": [
+              "price-above-ma",
+              "d1-above-ma"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bearish structure.",
+            "ru": "На D1 формируется медвежья структура.",
+            "evidenceIds": [
+              "structure:aud-jpy"
+            ]
+          },
+          "invalidationCode": "d1-turns-bearish"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "714e073a-0ddc-40ea-b436-6333bb506d54",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_05392597509fb756016ad8e49ce44c87d2b44f0440b0905662",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 3000
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "5e861d2a-da41-435f-9167-1ae5fb2a92dd",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_052ec457ded27a56016ad8e49fad3887d286220f1318e8201e",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1500
+        }
+      }
+    },
+    {
+      "id": "74f4d144-b654-4e57-82ed-f4de3ced848a",
+      "status": "reviewed",
+      "reason": "",
+      "created_at": "2026-10-21 16:13:23.099682+00",
+      "finished_at": "2026-10-21 16:13:29.441058+00",
+      "cutoff": "2026-10-21T16:13:11.965Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "eur-jpy",
+          "entry": "wait",
+          "symbol": "EUR/JPY",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:eur-jpy",
+            "comparison:eur-jpy",
+            "expectations:EUR",
+            "expectations:JPY",
+            "limits:eur-jpy",
+            "macro-coverage:EUR",
+            "macro-coverage:JPY",
+            "macro:EUR:core-inflation-yoy",
+            "macro:EUR:gdp-qoq",
+            "macro:EUR:inflation-yoy",
+            "macro:EUR:policy-rate",
+            "macro:EUR:unemployment-rate",
+            "macro:JPY:core-inflation-yoy",
+            "macro:JPY:gdp-qoq",
+            "macro:JPY:inflation-yoy",
+            "macro:JPY:policy-rate",
+            "macro:JPY:unemployment-rate",
+            "policy-coverage:EUR",
+            "policy-coverage:JPY",
+            "policy:JPY:5239e6ad-99e6-486b-a5a9-4cbdadefe549",
+            "policy:JPY:b2127655-ef36-4b5d-b2aa-09a9961ead8d",
+            "price:eur-jpy",
+            "rates:EUR",
+            "rates:JPY",
+            "structure:eur-jpy"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "policy-news:EUR"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "eur-jpy",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "eur-jpy",
+            "issues": [],
+            "reason": "Technical price evidence is bearish enough for short despite a long monetary tilt.",
+            "warnings": [
+              "mixed-price-evidence",
+              "horizon-unvalidated"
+            ],
+            "evidenceIds": [
+              "price:eur-jpy",
+              "structure:eur-jpy",
+              "rates:EUR",
+              "rates:JPY",
+              "comparison:eur-jpy"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "eur-jpy",
+          "scope": "price-and-monetary",
+          "counter": {
+            "en": "Rates favour the base currency. Fundamental coverage is incomplete.",
+            "ru": "Ставки в пользу базовой валюты. Фундаментальные данные неполны.",
+            "evidenceIds": [
+              "comparison:eur-jpy",
+              "limits:eur-jpy"
+            ]
+          },
+          "summary": {
+            "en": "Price is below MA20. Closed D1 is below MA20.",
+            "ru": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+            "evidenceIds": [
+              "price:eur-jpy",
+              "structure:eur-jpy"
+            ]
+          },
+          "monetary": "long",
+          "priceBias": "short",
+          "claimCodes": {
+            "counter": [
+              "rates-long",
+              "fundamentals-limited"
+            ],
+            "summary": [
+              "price-below-ma",
+              "d1-below-ma"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bullish structure.",
+            "ru": "На D1 формируется бычья структура.",
+            "evidenceIds": [
+              "structure:eur-jpy"
+            ]
+          },
+          "invalidationCode": "d1-turns-bullish"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "3c4e6fb0-21a2-4e7d-a805-92cbebcb333b",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_0fa8d575482ee016016ad8e4a3ad2c87d287a7fd303701420e",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 2500
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "bf80daa3-4bcc-49de-8fcf-94d4f8991167",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_0e7ad98b242b67e8016ad8e4a6319087d285390cf8dad12ffe",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1250
+        }
+      }
+    },
+    {
+      "id": "2d8c193b-e431-4402-85c7-833ba2417da7",
+      "status": "reviewed",
+      "reason": "",
+      "created_at": "2026-10-21 16:13:29.508187+00",
+      "finished_at": "2026-10-21 16:13:33.976965+00",
+      "cutoff": "2026-10-21T16:13:11.965Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "eur-nzd",
+          "entry": "wait",
+          "symbol": "EUR/NZD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "neutral",
+          "evidenceIds": [
+            "calendar:eur-nzd",
+            "comparison:eur-nzd",
+            "expectations:EUR",
+            "expectations:NZD",
+            "limits:eur-nzd",
+            "macro-coverage:EUR",
+            "macro-coverage:NZD",
+            "macro:EUR:core-inflation-yoy",
+            "macro:EUR:gdp-qoq",
+            "macro:EUR:inflation-yoy",
+            "macro:EUR:policy-rate",
+            "macro:EUR:unemployment-rate",
+            "macro:NZD:core-inflation-yoy",
+            "macro:NZD:gdp-qoq",
+            "macro:NZD:inflation-yoy",
+            "macro:NZD:policy-rate",
+            "macro:NZD:unemployment-rate",
+            "policy-coverage:EUR",
+            "policy-coverage:NZD",
+            "price:eur-nzd",
+            "rates:EUR",
+            "rates:NZD",
+            "structure:eur-nzd"
+          ],
+          "dataCoverage": {
+            "stale": [
+              "macro:NZD:inflation-yoy",
+              "macro:NZD:core-inflation-yoy"
+            ],
+            "status": "partial",
+            "missing": [],
+            "optionalMissing": [
+              "policy-news:EUR",
+              "forwards:NZD",
+              "policy-news:NZD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "eur-nzd",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-down"
+              ]
+            },
+            "monetary": "neutral",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "eur-nzd",
+            "issues": [],
+            "reason": "Price is below the D1 MA20 and the D1 structure remains short, while fundamentals are only partial.",
+            "warnings": [
+              "partial-fundamentals",
+              "news-incomplete",
+              "positioning-missing",
+              "horizon-unvalidated"
+            ],
+            "evidenceIds": [
+              "price:eur-nzd",
+              "structure:eur-nzd",
+              "limits:eur-nzd",
+              "comparison:eur-nzd"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "eur-nzd",
+          "scope": "price-only",
+          "counter": {
+            "en": "Fundamental coverage is incomplete.",
+            "ru": "Фундаментальные данные неполны.",
+            "evidenceIds": [
+              "limits:eur-nzd"
+            ]
+          },
+          "summary": {
+            "en": "Price is below MA20. D1 structure points down.",
+            "ru": "Цена ниже MA20. Структура D1 направлена вниз.",
+            "evidenceIds": [
+              "price:eur-nzd",
+              "structure:eur-nzd"
+            ]
+          },
+          "monetary": "neutral",
+          "priceBias": "short",
+          "claimCodes": {
+            "counter": [
+              "fundamentals-limited"
+            ],
+            "summary": [
+              "price-below-ma",
+              "d1-down"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bullish structure.",
+            "ru": "На D1 формируется бычья структура.",
+            "evidenceIds": [
+              "structure:eur-nzd"
+            ]
+          },
+          "invalidationCode": "d1-turns-bullish"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "1a17ce1d-0368-4e95-a7b0-c2a524457d20",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_0a24ccf1b489a4dc016ad8e4a9bf6887d2baf966dd2e5d2e13",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 2500
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "d45edc0e-4e9d-44eb-a3bf-5c76a2922f73",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_0ee1851caae619d7016ad8e4ac1a0887d2a56a00d021d6924a",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1250
+        }
+      }
+    },
+    {
+      "id": "9d49e8c3-646e-4195-8c41-745f4aae3b16",
+      "status": "budget",
+      "reason": "daily-budget-reached",
+      "created_at": "2026-10-21 16:13:34.04358+00",
+      "finished_at": "2026-10-21 16:13:34.04358+00",
+      "cutoff": "2026-10-21T16:13:11.965Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "eur-usd",
+          "entry": "wait",
+          "symbol": "EUR/USD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "current-complete-news"
+          ],
+          "monetary": "short",
+          "evidenceIds": [
+            "calendar:eur-usd",
+            "comparison:eur-usd",
+            "expectations:EUR",
+            "expectations:USD",
+            "limits:eur-usd",
+            "macro-coverage:EUR",
+            "macro-coverage:USD",
+            "macro:EUR:core-inflation-yoy",
+            "macro:EUR:gdp-qoq",
+            "macro:EUR:inflation-yoy",
+            "macro:EUR:policy-rate",
+            "macro:EUR:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:EUR",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:eur-usd",
+            "rates:EUR",
+            "rates:USD",
+            "structure:eur-usd"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "policy-news:EUR"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "nzd-usd",
+          "entry": "wait",
+          "symbol": "NZD/USD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "short",
+          "evidenceIds": [
+            "calendar:nzd-usd",
+            "comparison:nzd-usd",
+            "expectations:NZD",
+            "expectations:USD",
+            "limits:nzd-usd",
+            "macro-coverage:NZD",
+            "macro-coverage:USD",
+            "macro:NZD:core-inflation-yoy",
+            "macro:NZD:gdp-qoq",
+            "macro:NZD:inflation-yoy",
+            "macro:NZD:policy-rate",
+            "macro:NZD:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:NZD",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:nzd-usd",
+            "rates:NZD",
+            "rates:USD",
+            "structure:nzd-usd"
+          ],
+          "dataCoverage": {
+            "stale": [
+              "macro:NZD:inflation-yoy",
+              "macro:NZD:core-inflation-yoy"
+            ],
+            "status": "partial",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:NZD",
+              "policy-news:NZD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "short"
+          ]
+        },
+        {
+          "id": "usd-cad",
+          "entry": "wait",
+          "symbol": "USD/CAD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:usd-cad",
+            "comparison:usd-cad",
+            "expectations:CAD",
+            "expectations:USD",
+            "limits:usd-cad",
+            "macro-coverage:CAD",
+            "macro-coverage:USD",
+            "macro:CAD:core-inflation-yoy",
+            "macro:CAD:gdp-qoq",
+            "macro:CAD:inflation-yoy",
+            "macro:CAD:policy-rate",
+            "macro:CAD:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:CAD",
+            "policy-coverage:USD",
+            "policy:CAD:35ad8f10-f1ac-4d8f-be08-a587a35aec3c",
+            "policy:CAD:6e0203e6-c128-4093-8cd9-d3754364de1f",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-cad",
+            "rates:CAD",
+            "rates:USD",
+            "structure:usd-cad"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:CAD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "usd-pln",
+          "entry": "wait",
+          "symbol": "USD/PLN",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "neutral",
+          "evidenceIds": [
+            "calendar:usd-pln",
+            "comparison:usd-pln",
+            "expectations:PLN",
+            "expectations:USD",
+            "limits:usd-pln",
+            "macro-coverage:PLN",
+            "macro-coverage:USD",
+            "macro:PLN:core-inflation-yoy",
+            "macro:PLN:gdp-qoq",
+            "macro:PLN:inflation-yoy",
+            "macro:PLN:policy-rate",
+            "macro:PLN:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:PLN",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-pln",
+            "rates:PLN",
+            "rates:USD",
+            "structure:usd-pln"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:PLN",
+              "policy-news:PLN"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "usd-jpy",
+          "entry": "wait",
+          "symbol": "USD/JPY",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:usd-jpy",
+            "comparison:usd-jpy",
+            "expectations:JPY",
+            "expectations:USD",
+            "limits:usd-jpy",
+            "macro-coverage:JPY",
+            "macro-coverage:USD",
+            "macro:JPY:core-inflation-yoy",
+            "macro:JPY:gdp-qoq",
+            "macro:JPY:inflation-yoy",
+            "macro:JPY:policy-rate",
+            "macro:JPY:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:JPY",
+            "policy-coverage:USD",
+            "policy:JPY:5239e6ad-99e6-486b-a5a9-4cbdadefe549",
+            "policy:JPY:b2127655-ef36-4b5d-b2aa-09a9961ead8d",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-jpy",
+            "rates:JPY",
+            "rates:USD",
+            "structure:usd-jpy"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": []
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long"
+          ]
+        },
+        {
+          "id": "usd-chf",
+          "entry": "wait",
+          "symbol": "USD/CHF",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:usd-chf",
+            "comparison:usd-chf",
+            "expectations:CHF",
+            "expectations:USD",
+            "limits:usd-chf",
+            "macro-coverage:CHF",
+            "macro-coverage:USD",
+            "macro:CHF:core-inflation-yoy",
+            "macro:CHF:gdp-qoq",
+            "macro:CHF:inflation-yoy",
+            "macro:CHF:policy-rate",
+            "macro:CHF:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:CHF",
+            "policy-coverage:USD",
+            "policy:CHF:5b221c28-cc7b-4409-95b8-3f3d1ca0f549",
+            "policy:CHF:eeb310a7-ae4e-4ddc-9778-233d0cf9420c",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-chf",
+            "rates:CHF",
+            "rates:USD",
+            "structure:usd-chf"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:CHF"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "eur-chf",
+          "entry": "wait",
+          "symbol": "EUR/CHF",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:eur-chf",
+            "comparison:eur-chf",
+            "expectations:CHF",
+            "expectations:EUR",
+            "limits:eur-chf",
+            "macro-coverage:CHF",
+            "macro-coverage:EUR",
+            "macro:CHF:core-inflation-yoy",
+            "macro:CHF:gdp-qoq",
+            "macro:CHF:inflation-yoy",
+            "macro:CHF:policy-rate",
+            "macro:CHF:unemployment-rate",
+            "macro:EUR:core-inflation-yoy",
+            "macro:EUR:gdp-qoq",
+            "macro:EUR:inflation-yoy",
+            "macro:EUR:policy-rate",
+            "macro:EUR:unemployment-rate",
+            "policy-coverage:CHF",
+            "policy-coverage:EUR",
+            "policy:CHF:5b221c28-cc7b-4409-95b8-3f3d1ca0f549",
+            "policy:CHF:eeb310a7-ae4e-4ddc-9778-233d0cf9420c",
+            "price:eur-chf",
+            "rates:CHF",
+            "rates:EUR",
+            "structure:eur-chf"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "policy-news:EUR",
+              "forwards:CHF"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "short"
+          ]
+        }
+      ],
+      "analyst": null,
+      "verifier": null,
+      "accepted": [],
+      "invocations": {}
+    },
+    {
+      "id": "7266fc90-16ba-4570-a193-1413456074a7",
+      "status": "reviewed",
+      "reason": "",
+      "created_at": "2026-10-21 16:28:33.049788+00",
+      "finished_at": "2026-10-21 16:28:38.70914+00",
+      "cutoff": "2026-10-21T16:28:27.959Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "aud-nzd",
+          "entry": "wait",
+          "symbol": "AUD/NZD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:aud-nzd",
+            "comparison:aud-nzd",
+            "expectations:AUD",
+            "expectations:NZD",
+            "limits:aud-nzd",
+            "macro-coverage:AUD",
+            "macro-coverage:NZD",
+            "macro:AUD:core-inflation-yoy",
+            "macro:AUD:gdp-qoq",
+            "macro:AUD:inflation-yoy",
+            "macro:AUD:policy-rate",
+            "macro:AUD:unemployment-rate",
+            "macro:NZD:core-inflation-yoy",
+            "macro:NZD:gdp-qoq",
+            "macro:NZD:inflation-yoy",
+            "macro:NZD:policy-rate",
+            "macro:NZD:unemployment-rate",
+            "policy-coverage:AUD",
+            "policy-coverage:NZD",
+            "price:aud-nzd",
+            "rates:AUD",
+            "rates:NZD",
+            "structure:aud-nzd"
+          ],
+          "dataCoverage": {
+            "stale": [
+              "macro:AUD:inflation-yoy",
+              "macro:AUD:core-inflation-yoy",
+              "macro:AUD:gdp-qoq",
+              "macro:AUD:unemployment-rate",
+              "macro:NZD:inflation-yoy",
+              "macro:NZD:core-inflation-yoy"
+            ],
+            "status": "partial",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:AUD",
+              "policy-news:AUD",
+              "forwards:NZD",
+              "policy-news:NZD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "aud-nzd",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "aud-nzd",
+            "issues": [],
+            "reason": "Price is below the closed D1 SMA20 and the D1 average is falling, so short is supported despite limited macro/news coverage and conflicting monetary bias.",
+            "warnings": [
+              "partial-fundamentals",
+              "news-incomplete",
+              "positioning-missing",
+              "mixed-price-evidence"
+            ],
+            "evidenceIds": [
+              "price:aud-nzd",
+              "structure:aud-nzd",
+              "comparison:aud-nzd",
+              "limits:aud-nzd",
+              "policy-coverage:AUD"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "aud-nzd",
+          "scope": "price-only",
+          "counter": {
+            "en": "Fundamental coverage is incomplete.",
+            "ru": "Фундаментальные данные неполны.",
+            "evidenceIds": [
+              "limits:aud-nzd"
+            ]
+          },
+          "summary": {
+            "en": "Price is below MA20. Closed D1 is below MA20.",
+            "ru": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+            "evidenceIds": [
+              "price:aud-nzd",
+              "structure:aud-nzd"
+            ]
+          },
+          "monetary": "long",
+          "priceBias": "short",
+          "claimCodes": {
+            "counter": [
+              "fundamentals-limited"
+            ],
+            "summary": [
+              "price-below-ma",
+              "d1-below-ma"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bullish structure.",
+            "ru": "На D1 формируется бычья структура.",
+            "evidenceIds": [
+              "structure:aud-nzd"
+            ]
+          },
+          "invalidationCode": "d1-turns-bullish"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "8105ca06-9385-4a38-815f-03697595d477",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_0ecf9219e7fc09da016ad8e8315c5887d28ffc76b94c6199af",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 2500
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "b5631704-9976-4755-8ee4-aa1bccf97732",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_05dc99de2d9fa3cd016ad8e833d29487d293fb93bbd44ebb29",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1250
+        }
+      }
+    },
+    {
+      "id": "8f361304-411b-41f7-8741-eeae21384352",
+      "status": "failed",
+      "reason": "analysis-unavailable",
+      "created_at": "2026-10-21 16:29:24.538928+00",
+      "finished_at": "2026-10-21 16:29:44.298611+00",
+      "cutoff": "2026-10-21T16:29:18.876Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "eur-usd",
+          "entry": "wait",
+          "symbol": "EUR/USD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "current-complete-news"
+          ],
+          "monetary": "short",
+          "evidenceIds": [
+            "calendar:eur-usd",
+            "comparison:eur-usd",
+            "expectations:EUR",
+            "expectations:USD",
+            "limits:eur-usd",
+            "macro-coverage:EUR",
+            "macro-coverage:USD",
+            "macro:EUR:core-inflation-yoy",
+            "macro:EUR:gdp-qoq",
+            "macro:EUR:inflation-yoy",
+            "macro:EUR:policy-rate",
+            "macro:EUR:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:EUR",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:eur-usd",
+            "rates:EUR",
+            "rates:USD",
+            "structure:eur-usd"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "policy-news:EUR"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "nzd-usd",
+          "entry": "wait",
+          "symbol": "NZD/USD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "short",
+          "evidenceIds": [
+            "calendar:nzd-usd",
+            "comparison:nzd-usd",
+            "expectations:NZD",
+            "expectations:USD",
+            "limits:nzd-usd",
+            "macro-coverage:NZD",
+            "macro-coverage:USD",
+            "macro:NZD:core-inflation-yoy",
+            "macro:NZD:gdp-qoq",
+            "macro:NZD:inflation-yoy",
+            "macro:NZD:policy-rate",
+            "macro:NZD:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:NZD",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:nzd-usd",
+            "rates:NZD",
+            "rates:USD",
+            "structure:nzd-usd"
+          ],
+          "dataCoverage": {
+            "stale": [
+              "macro:NZD:inflation-yoy",
+              "macro:NZD:core-inflation-yoy"
+            ],
+            "status": "partial",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:NZD",
+              "policy-news:NZD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "short"
+          ]
+        },
+        {
+          "id": "usd-cad",
+          "entry": "wait",
+          "symbol": "USD/CAD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:usd-cad",
+            "comparison:usd-cad",
+            "expectations:CAD",
+            "expectations:USD",
+            "limits:usd-cad",
+            "macro-coverage:CAD",
+            "macro-coverage:USD",
+            "macro:CAD:core-inflation-yoy",
+            "macro:CAD:gdp-qoq",
+            "macro:CAD:inflation-yoy",
+            "macro:CAD:policy-rate",
+            "macro:CAD:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:CAD",
+            "policy-coverage:USD",
+            "policy:CAD:35ad8f10-f1ac-4d8f-be08-a587a35aec3c",
+            "policy:CAD:6e0203e6-c128-4093-8cd9-d3754364de1f",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-cad",
+            "rates:CAD",
+            "rates:USD",
+            "structure:usd-cad"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:CAD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "usd-pln",
+          "entry": "wait",
+          "symbol": "USD/PLN",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "neutral",
+          "evidenceIds": [
+            "calendar:usd-pln",
+            "comparison:usd-pln",
+            "expectations:PLN",
+            "expectations:USD",
+            "limits:usd-pln",
+            "macro-coverage:PLN",
+            "macro-coverage:USD",
+            "macro:PLN:core-inflation-yoy",
+            "macro:PLN:gdp-qoq",
+            "macro:PLN:inflation-yoy",
+            "macro:PLN:policy-rate",
+            "macro:PLN:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:PLN",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-pln",
+            "rates:PLN",
+            "rates:USD",
+            "structure:usd-pln"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:PLN",
+              "policy-news:PLN"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "usd-jpy",
+          "entry": "wait",
+          "symbol": "USD/JPY",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:usd-jpy",
+            "comparison:usd-jpy",
+            "expectations:JPY",
+            "expectations:USD",
+            "limits:usd-jpy",
+            "macro-coverage:JPY",
+            "macro-coverage:USD",
+            "macro:JPY:core-inflation-yoy",
+            "macro:JPY:gdp-qoq",
+            "macro:JPY:inflation-yoy",
+            "macro:JPY:policy-rate",
+            "macro:JPY:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:JPY",
+            "policy-coverage:USD",
+            "policy:JPY:5239e6ad-99e6-486b-a5a9-4cbdadefe549",
+            "policy:JPY:b2127655-ef36-4b5d-b2aa-09a9961ead8d",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-jpy",
+            "rates:JPY",
+            "rates:USD",
+            "structure:usd-jpy"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": []
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long"
+          ]
+        },
+        {
+          "id": "usd-chf",
+          "entry": "wait",
+          "symbol": "USD/CHF",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:usd-chf",
+            "comparison:usd-chf",
+            "expectations:CHF",
+            "expectations:USD",
+            "limits:usd-chf",
+            "macro-coverage:CHF",
+            "macro-coverage:USD",
+            "macro:CHF:core-inflation-yoy",
+            "macro:CHF:gdp-qoq",
+            "macro:CHF:inflation-yoy",
+            "macro:CHF:policy-rate",
+            "macro:CHF:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:CHF",
+            "policy-coverage:USD",
+            "policy:CHF:5b221c28-cc7b-4409-95b8-3f3d1ca0f549",
+            "policy:CHF:eeb310a7-ae4e-4ddc-9778-233d0cf9420c",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-chf",
+            "rates:CHF",
+            "rates:USD",
+            "structure:usd-chf"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:CHF"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "eur-chf",
+          "entry": "wait",
+          "symbol": "EUR/CHF",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:eur-chf",
+            "comparison:eur-chf",
+            "expectations:CHF",
+            "expectations:EUR",
+            "limits:eur-chf",
+            "macro-coverage:CHF",
+            "macro-coverage:EUR",
+            "macro:CHF:core-inflation-yoy",
+            "macro:CHF:gdp-qoq",
+            "macro:CHF:inflation-yoy",
+            "macro:CHF:policy-rate",
+            "macro:CHF:unemployment-rate",
+            "macro:EUR:core-inflation-yoy",
+            "macro:EUR:gdp-qoq",
+            "macro:EUR:inflation-yoy",
+            "macro:EUR:policy-rate",
+            "macro:EUR:unemployment-rate",
+            "policy-coverage:CHF",
+            "policy-coverage:EUR",
+            "policy:CHF:5b221c28-cc7b-4409-95b8-3f3d1ca0f549",
+            "policy:CHF:eeb310a7-ae4e-4ddc-9778-233d0cf9420c",
+            "price:eur-chf",
+            "rates:CHF",
+            "rates:EUR",
+            "structure:eur-chf"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "policy-news:EUR",
+              "forwards:CHF"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "eur-usd",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "h4-neutral"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "short",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          },
+          {
+            "id": "nzd-usd",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "price-above-ma"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "ma-falling",
+                "d1-above-ma"
+              ]
+            },
+            "monetary": "short",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          },
+          {
+            "id": "usd-cad",
+            "counter": {
+              "claimIds": [
+                "price-below-ma",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "rates-long",
+                "h4-bullish"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "usd-pln",
+            "counter": {
+              "claimIds": [
+                "price-below-ma",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "d1-above-ma",
+                "ma-rising"
+              ]
+            },
+            "monetary": "neutral",
+            "priceBias": "neutral",
+            "invalidationCode": "d1-state-changes"
+          },
+          {
+            "id": "usd-jpy",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "h4-bullish"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-above-ma",
+                "d1-up"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "usd-chf",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "eur-chf",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          }
+        ]
+      },
+      "verifier": null,
+      "accepted": [],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "24a9f973-dc3f-437c-8a5e-f77158858436",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_0bf8e68d203b6496016ad8e864d1fc87d2bf1ddeac6afe7125",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 5500
+        }
+      }
+    },
+    {
+      "id": "af17ec75-8393-44e7-ae75-4b45882321ba",
+      "status": "reviewed",
+      "reason": "",
+      "created_at": "2026-10-21 16:31:44.485403+00",
+      "finished_at": "2026-10-21 16:31:51.224196+00",
+      "cutoff": "2026-10-21T16:29:18.876Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "eur-usd",
+          "entry": "wait",
+          "symbol": "EUR/USD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "current-complete-news"
+          ],
+          "monetary": "short",
+          "evidenceIds": [
+            "calendar:eur-usd",
+            "comparison:eur-usd",
+            "expectations:EUR",
+            "expectations:USD",
+            "limits:eur-usd",
+            "macro-coverage:EUR",
+            "macro-coverage:USD",
+            "macro:EUR:core-inflation-yoy",
+            "macro:EUR:gdp-qoq",
+            "macro:EUR:inflation-yoy",
+            "macro:EUR:policy-rate",
+            "macro:EUR:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:EUR",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:eur-usd",
+            "rates:EUR",
+            "rates:USD",
+            "structure:eur-usd"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "policy-news:EUR"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "nzd-usd",
+          "entry": "wait",
+          "symbol": "NZD/USD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "short",
+          "evidenceIds": [
+            "calendar:nzd-usd",
+            "comparison:nzd-usd",
+            "expectations:NZD",
+            "expectations:USD",
+            "limits:nzd-usd",
+            "macro-coverage:NZD",
+            "macro-coverage:USD",
+            "macro:NZD:core-inflation-yoy",
+            "macro:NZD:gdp-qoq",
+            "macro:NZD:inflation-yoy",
+            "macro:NZD:policy-rate",
+            "macro:NZD:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:NZD",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:nzd-usd",
+            "rates:NZD",
+            "rates:USD",
+            "structure:nzd-usd"
+          ],
+          "dataCoverage": {
+            "stale": [
+              "macro:NZD:inflation-yoy",
+              "macro:NZD:core-inflation-yoy"
+            ],
+            "status": "partial",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:NZD",
+              "policy-news:NZD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "eur-usd",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "h4-neutral"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "short",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          },
+          {
+            "id": "nzd-usd",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "price-above-ma"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "ma-falling",
+                "d1-above-ma"
+              ]
+            },
+            "monetary": "short",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          },
+          {
+            "id": "usd-cad",
+            "counter": {
+              "claimIds": [
+                "price-below-ma",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "rates-long",
+                "h4-bullish"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "usd-pln",
+            "counter": {
+              "claimIds": [
+                "price-below-ma",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "d1-above-ma",
+                "ma-rising"
+              ]
+            },
+            "monetary": "neutral",
+            "priceBias": "neutral",
+            "invalidationCode": "d1-state-changes"
+          },
+          {
+            "id": "usd-jpy",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "h4-bullish"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-above-ma",
+                "d1-up"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "usd-chf",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "eur-chf",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "eur-usd",
+            "issues": [],
+            "reason": "Short bias is supported by monetary and price evidence, with the D1 and live price both below the 20-day average.",
+            "warnings": [
+              "partial-fundamentals"
+            ],
+            "evidenceIds": [
+              "comparison:eur-usd",
+              "limits:eur-usd",
+              "price:eur-usd",
+              "structure:eur-usd",
+              "rates:EUR"
+            ]
+          },
+          {
+            "id": "nzd-usd",
+            "issues": [],
+            "reason": "Short bias is supported by monetary evidence, but the live and closed D1 price sit above the 20-day average.",
+            "warnings": [
+              "partial-fundamentals",
+              "mixed-price-evidence"
+            ],
+            "evidenceIds": [
+              "comparison:nzd-usd",
+              "limits:nzd-usd",
+              "price:nzd-usd",
+              "structure:nzd-usd",
+              "rates:NZD"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "eur-usd",
+          "scope": "price-and-monetary",
+          "counter": {
+            "en": "Fundamental coverage is incomplete. Closed H4 has no directional trigger.",
+            "ru": "Фундаментальные данные неполны. На закрытом H4 нет направленного сигнала.",
+            "evidenceIds": [
+              "limits:eur-usd",
+              "structure:eur-usd"
+            ]
+          },
+          "summary": {
+            "en": "Price is below MA20. Closed D1 is below MA20.",
+            "ru": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+            "evidenceIds": [
+              "price:eur-usd",
+              "structure:eur-usd"
+            ]
+          },
+          "monetary": "short",
+          "priceBias": "short",
+          "claimCodes": {
+            "counter": [
+              "fundamentals-limited",
+              "h4-neutral"
+            ],
+            "summary": [
+              "price-below-ma",
+              "d1-below-ma"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bullish structure.",
+            "ru": "На D1 формируется бычья структура.",
+            "evidenceIds": [
+              "structure:eur-usd"
+            ]
+          },
+          "invalidationCode": "d1-turns-bullish"
+        },
+        {
+          "id": "nzd-usd",
+          "scope": "price-only",
+          "counter": {
+            "en": "Fundamental coverage is incomplete. Price is above MA20.",
+            "ru": "Фундаментальные данные неполны. Цена выше MA20.",
+            "evidenceIds": [
+              "limits:nzd-usd",
+              "price:nzd-usd"
+            ]
+          },
+          "summary": {
+            "en": "MA20 is falling. Closed D1 is above MA20.",
+            "ru": "MA20 снижается. Закрытый D1 выше MA20.",
+            "evidenceIds": [
+              "structure:nzd-usd"
+            ]
+          },
+          "monetary": "short",
+          "priceBias": "short",
+          "claimCodes": {
+            "counter": [
+              "fundamentals-limited",
+              "price-above-ma"
+            ],
+            "summary": [
+              "ma-falling",
+              "d1-above-ma"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bullish structure.",
+            "ru": "На D1 формируется бычья структура.",
+            "evidenceIds": [
+              "structure:nzd-usd"
+            ]
+          },
+          "invalidationCode": "d1-turns-bullish"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "24a9f973-dc3f-437c-8a5e-f77158858436",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_0bf8e68d203b6496016ad8e864d1fc87d2bf1ddeac6afe7125",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 3000
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "e519be11-86e9-4306-b581-24c4bac96196",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_0646c45b582b33b0016ad8e8f0d57887d291aba8af82d3de33",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1500
+        }
+      }
+    },
+    {
+      "id": "3d076752-a204-4425-b2dc-ceedf8192087",
+      "status": "partial",
+      "reason": "review-withheld-some-pairs",
+      "created_at": "2026-10-21 16:31:51.284194+00",
+      "finished_at": "2026-10-21 16:31:56.700133+00",
+      "cutoff": "2026-10-21T16:29:18.876Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "usd-pln",
+          "entry": "wait",
+          "symbol": "USD/PLN",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "neutral",
+          "evidenceIds": [
+            "calendar:usd-pln",
+            "comparison:usd-pln",
+            "expectations:PLN",
+            "expectations:USD",
+            "limits:usd-pln",
+            "macro-coverage:PLN",
+            "macro-coverage:USD",
+            "macro:PLN:core-inflation-yoy",
+            "macro:PLN:gdp-qoq",
+            "macro:PLN:inflation-yoy",
+            "macro:PLN:policy-rate",
+            "macro:PLN:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:PLN",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-pln",
+            "rates:PLN",
+            "rates:USD",
+            "structure:usd-pln"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:PLN",
+              "policy-news:PLN"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        },
+        {
+          "id": "usd-jpy",
+          "entry": "wait",
+          "symbol": "USD/JPY",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:usd-jpy",
+            "comparison:usd-jpy",
+            "expectations:JPY",
+            "expectations:USD",
+            "limits:usd-jpy",
+            "macro-coverage:JPY",
+            "macro-coverage:USD",
+            "macro:JPY:core-inflation-yoy",
+            "macro:JPY:gdp-qoq",
+            "macro:JPY:inflation-yoy",
+            "macro:JPY:policy-rate",
+            "macro:JPY:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:JPY",
+            "policy-coverage:USD",
+            "policy:JPY:5239e6ad-99e6-486b-a5a9-4cbdadefe549",
+            "policy:JPY:b2127655-ef36-4b5d-b2aa-09a9961ead8d",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-jpy",
+            "rates:JPY",
+            "rates:USD",
+            "structure:usd-jpy"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": []
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "eur-usd",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "h4-neutral"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "short",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          },
+          {
+            "id": "nzd-usd",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "price-above-ma"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "ma-falling",
+                "d1-above-ma"
+              ]
+            },
+            "monetary": "short",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          },
+          {
+            "id": "usd-cad",
+            "counter": {
+              "claimIds": [
+                "price-below-ma",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "rates-long",
+                "h4-bullish"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "usd-pln",
+            "counter": {
+              "claimIds": [
+                "price-below-ma",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "d1-above-ma",
+                "ma-rising"
+              ]
+            },
+            "monetary": "neutral",
+            "priceBias": "neutral",
+            "invalidationCode": "d1-state-changes"
+          },
+          {
+            "id": "usd-jpy",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "h4-bullish"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-above-ma",
+                "d1-up"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "usd-chf",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "eur-chf",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "usd-pln",
+            "issues": [
+              "contradicted"
+            ],
+            "reason": "Price evidence is mixed and the pair remains under-limited research scope.",
+            "warnings": [
+              "partial-fundamentals",
+              "news-incomplete",
+              "positioning-missing",
+              "mixed-price-evidence"
+            ],
+            "evidenceIds": [
+              "comparison:usd-pln",
+              "price:usd-pln",
+              "structure:usd-pln",
+              "limits:usd-pln"
+            ]
+          },
+          {
+            "id": "usd-jpy",
+            "issues": [],
+            "reason": "The long bias is supported by both monetary and price evidence.",
+            "warnings": [
+              "partial-fundamentals",
+              "news-incomplete",
+              "positioning-missing"
+            ],
+            "evidenceIds": [
+              "comparison:usd-jpy",
+              "price:usd-jpy",
+              "structure:usd-jpy",
+              "rates:JPY",
+              "rates:USD"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "usd-jpy",
+          "scope": "price-and-monetary",
+          "counter": {
+            "en": "Fundamental coverage is incomplete. Closed H4 has a bullish pattern.",
+            "ru": "Фундаментальные данные неполны. На закрытом H4 бычий паттерн.",
+            "evidenceIds": [
+              "limits:usd-jpy",
+              "structure:usd-jpy"
+            ]
+          },
+          "summary": {
+            "en": "Price is above MA20. D1 structure points up.",
+            "ru": "Цена выше MA20. Структура D1 направлена вверх.",
+            "evidenceIds": [
+              "price:usd-jpy",
+              "structure:usd-jpy"
+            ]
+          },
+          "monetary": "long",
+          "priceBias": "long",
+          "claimCodes": {
+            "counter": [
+              "fundamentals-limited",
+              "h4-bullish"
+            ],
+            "summary": [
+              "price-above-ma",
+              "d1-up"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bearish structure.",
+            "ru": "На D1 формируется медвежья структура.",
+            "evidenceIds": [
+              "structure:usd-jpy"
+            ]
+          },
+          "invalidationCode": "d1-turns-bearish"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "24a9f973-dc3f-437c-8a5e-f77158858436",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_0bf8e68d203b6496016ad8e864d1fc87d2bf1ddeac6afe7125",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 3000
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "99862dab-c1bd-4dcf-8360-af0c8f74c70a",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_0123626df75f8b04016ad8e8f779ec87d2bf7c743f6e7e1f32",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1500
+        }
+      }
+    },
+    {
+      "id": "3cf088cf-0848-4df0-873b-44ef2a36c0e4",
+      "status": "reviewed",
+      "reason": "",
+      "created_at": "2026-10-21 16:31:56.758209+00",
+      "finished_at": "2026-10-21 16:32:00.182647+00",
+      "cutoff": "2026-10-21T16:29:18.876Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "eur-chf",
+          "entry": "wait",
+          "symbol": "EUR/CHF",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:eur-chf",
+            "comparison:eur-chf",
+            "expectations:CHF",
+            "expectations:EUR",
+            "limits:eur-chf",
+            "macro-coverage:CHF",
+            "macro-coverage:EUR",
+            "macro:CHF:core-inflation-yoy",
+            "macro:CHF:gdp-qoq",
+            "macro:CHF:inflation-yoy",
+            "macro:CHF:policy-rate",
+            "macro:CHF:unemployment-rate",
+            "macro:EUR:core-inflation-yoy",
+            "macro:EUR:gdp-qoq",
+            "macro:EUR:inflation-yoy",
+            "macro:EUR:policy-rate",
+            "macro:EUR:unemployment-rate",
+            "policy-coverage:CHF",
+            "policy-coverage:EUR",
+            "policy:CHF:5b221c28-cc7b-4409-95b8-3f3d1ca0f549",
+            "policy:CHF:eeb310a7-ae4e-4ddc-9778-233d0cf9420c",
+            "price:eur-chf",
+            "rates:CHF",
+            "rates:EUR",
+            "structure:eur-chf"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "policy-news:EUR",
+              "forwards:CHF"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "eur-usd",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "h4-neutral"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "short",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          },
+          {
+            "id": "nzd-usd",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "price-above-ma"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "ma-falling",
+                "d1-above-ma"
+              ]
+            },
+            "monetary": "short",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          },
+          {
+            "id": "usd-cad",
+            "counter": {
+              "claimIds": [
+                "price-below-ma",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "rates-long",
+                "h4-bullish"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "usd-pln",
+            "counter": {
+              "claimIds": [
+                "price-below-ma",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "d1-above-ma",
+                "ma-rising"
+              ]
+            },
+            "monetary": "neutral",
+            "priceBias": "neutral",
+            "invalidationCode": "d1-state-changes"
+          },
+          {
+            "id": "usd-jpy",
+            "counter": {
+              "claimIds": [
+                "fundamentals-limited",
+                "h4-bullish"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-above-ma",
+                "d1-up"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "long",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "usd-chf",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bearish"
+          },
+          {
+            "id": "eur-chf",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "eur-chf",
+            "issues": [],
+            "reason": "Price is below the D1 SMA20 while monetary support remains long.",
+            "warnings": [],
+            "evidenceIds": [
+              "price:eur-chf",
+              "structure:eur-chf",
+              "comparison:eur-chf",
+              "rates:EUR",
+              "rates:CHF"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "eur-chf",
+          "scope": "price-and-monetary",
+          "counter": {
+            "en": "Rates favour the base currency. Fundamental coverage is incomplete.",
+            "ru": "Ставки в пользу базовой валюты. Фундаментальные данные неполны.",
+            "evidenceIds": [
+              "comparison:eur-chf",
+              "limits:eur-chf"
+            ]
+          },
+          "summary": {
+            "en": "Price is below MA20. Closed D1 is below MA20.",
+            "ru": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+            "evidenceIds": [
+              "price:eur-chf",
+              "structure:eur-chf"
+            ]
+          },
+          "monetary": "long",
+          "priceBias": "short",
+          "claimCodes": {
+            "counter": [
+              "rates-long",
+              "fundamentals-limited"
+            ],
+            "summary": [
+              "price-below-ma",
+              "d1-below-ma"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bullish structure.",
+            "ru": "На D1 формируется бычья структура.",
+            "evidenceIds": [
+              "structure:eur-chf"
+            ]
+          },
+          "invalidationCode": "d1-turns-bullish"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "24a9f973-dc3f-437c-8a5e-f77158858436",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_0bf8e68d203b6496016ad8e864d1fc87d2bf1ddeac6afe7125",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 2500
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "8c0d8a01-edd5-41c1-81b2-31864698b22b",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_01691c337b152a66016ad8e8fcf0e487d29871782d3226bdff",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1250
+        }
+      }
+    },
+    {
+      "id": "29ae3a9b-0442-4bf4-a180-31760e5cf81a",
+      "status": "reviewed",
+      "reason": "",
+      "created_at": "2026-10-21 16:32:05.30834+00",
+      "finished_at": "2026-10-21 16:32:12.029595+00",
+      "cutoff": "2026-10-21T16:32:00.191Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "usd-cad",
+          "entry": "wait",
+          "symbol": "USD/CAD",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:usd-cad",
+            "comparison:usd-cad",
+            "expectations:CAD",
+            "expectations:USD",
+            "limits:usd-cad",
+            "macro-coverage:CAD",
+            "macro-coverage:USD",
+            "macro:CAD:core-inflation-yoy",
+            "macro:CAD:gdp-qoq",
+            "macro:CAD:inflation-yoy",
+            "macro:CAD:policy-rate",
+            "macro:CAD:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:CAD",
+            "policy-coverage:USD",
+            "policy:CAD:35ad8f10-f1ac-4d8f-be08-a587a35aec3c",
+            "policy:CAD:6e0203e6-c128-4093-8cd9-d3754364de1f",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-cad",
+            "rates:CAD",
+            "rates:USD",
+            "structure:usd-cad"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:CAD"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "usd-cad",
+            "counter": {
+              "claimIds": [
+                "price-below-ma",
+                "fundamentals-limited"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "d1-mixed",
+                "rates-long"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "neutral",
+            "invalidationCode": "d1-state-changes"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "usd-cad",
+            "issues": [],
+            "reason": "Price evidence is mixed while monetary evidence favors USD, so neutral is acceptable.",
+            "warnings": [
+              "partial-fundamentals",
+              "news-incomplete",
+              "positioning-missing",
+              "horizon-unvalidated",
+              "mixed-price-evidence"
+            ],
+            "evidenceIds": [
+              "comparison:usd-cad",
+              "price:usd-cad",
+              "structure:usd-cad",
+              "rates:CAD",
+              "rates:USD"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "usd-cad",
+          "scope": "price-and-monetary",
+          "counter": {
+            "en": "Price is below MA20. Fundamental coverage is incomplete.",
+            "ru": "Цена ниже MA20. Фундаментальные данные неполны.",
+            "evidenceIds": [
+              "price:usd-cad",
+              "limits:usd-cad"
+            ]
+          },
+          "summary": {
+            "en": "D1 structure is mixed. Rates favour the base currency.",
+            "ru": "Структура D1 смешанная. Ставки в пользу базовой валюты.",
+            "evidenceIds": [
+              "structure:usd-cad",
+              "comparison:usd-cad"
+            ]
+          },
+          "monetary": "long",
+          "priceBias": "neutral",
+          "claimCodes": {
+            "counter": [
+              "price-below-ma",
+              "fundamentals-limited"
+            ],
+            "summary": [
+              "d1-mixed",
+              "rates-long"
+            ]
+          },
+          "invalidation": {
+            "en": "The closed D1 structure changes.",
+            "ru": "Меняется структура закрытой D1.",
+            "evidenceIds": [
+              "structure:usd-cad"
+            ]
+          },
+          "invalidationCode": "d1-state-changes"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "9e1b7f9b-3687-4ce2-91e2-d0cb788d41c3",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_0c2876600907c005016ad8e9058c7887d283b6fe25e31c8d18",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 2500
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "29c28163-51d4-4da4-98a8-a39206093138",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_06766092ed7f44c1016ad8e909441487d292255e0f1e52680b",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1250
+        }
+      }
+    },
+    {
+      "id": "77e85b13-834a-47a0-8202-d96699f12a3d",
+      "status": "reviewed",
+      "reason": "",
+      "created_at": "2026-10-21 16:32:17.050016+00",
+      "finished_at": "2026-10-21 16:32:23.25583+00",
+      "cutoff": "2026-10-21T16:32:12.037Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "usd-chf",
+          "entry": "wait",
+          "symbol": "USD/CHF",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "long",
+          "evidenceIds": [
+            "calendar:usd-chf",
+            "comparison:usd-chf",
+            "expectations:CHF",
+            "expectations:USD",
+            "limits:usd-chf",
+            "macro-coverage:CHF",
+            "macro-coverage:USD",
+            "macro:CHF:core-inflation-yoy",
+            "macro:CHF:gdp-qoq",
+            "macro:CHF:inflation-yoy",
+            "macro:CHF:policy-rate",
+            "macro:CHF:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:CHF",
+            "policy-coverage:USD",
+            "policy:CHF:5b221c28-cc7b-4409-95b8-3f3d1ca0f549",
+            "policy:CHF:eeb310a7-ae4e-4ddc-9778-233d0cf9420c",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-chf",
+            "rates:CHF",
+            "rates:USD",
+            "structure:usd-chf"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:CHF"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "usd-chf",
+            "counter": {
+              "claimIds": [
+                "rates-long",
+                "h4-bullish"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-below-ma"
+              ]
+            },
+            "monetary": "long",
+            "priceBias": "short",
+            "invalidationCode": "d1-turns-bullish"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "usd-chf",
+            "issues": [],
+            "reason": "Price sits below the closed D1 SMA20 and the monetary comparison is long for USD.",
+            "warnings": [
+              "mixed-price-evidence"
+            ],
+            "evidenceIds": [
+              "price:usd-chf",
+              "structure:usd-chf",
+              "comparison:usd-chf",
+              "rates:USD",
+              "rates:CHF"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "usd-chf",
+          "scope": "price-and-monetary",
+          "counter": {
+            "en": "Rates favour the base currency. Closed H4 has a bullish pattern.",
+            "ru": "Ставки в пользу базовой валюты. На закрытом H4 бычий паттерн.",
+            "evidenceIds": [
+              "comparison:usd-chf",
+              "structure:usd-chf"
+            ]
+          },
+          "summary": {
+            "en": "Price is below MA20. Closed D1 is below MA20.",
+            "ru": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+            "evidenceIds": [
+              "price:usd-chf",
+              "structure:usd-chf"
+            ]
+          },
+          "monetary": "long",
+          "priceBias": "short",
+          "claimCodes": {
+            "counter": [
+              "rates-long",
+              "h4-bullish"
+            ],
+            "summary": [
+              "price-below-ma",
+              "d1-below-ma"
+            ]
+          },
+          "invalidation": {
+            "en": "D1 forms a bullish structure.",
+            "ru": "На D1 формируется бычья структура.",
+            "evidenceIds": [
+              "structure:usd-chf"
+            ]
+          },
+          "invalidationCode": "d1-turns-bullish"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "8489d60e-6deb-456f-abcd-da85ddc1c825",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_0667a0104fb12c16016ad8e911430887d2b9ee482d21fb6326",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 2500
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "1714736c-90f9-4af0-b30d-ddb50823d8da",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_02929ce9ab1ddb92016ad8e914883c87d2ad6f19fe24eec28e",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1250
+        }
+      }
+    },
+    {
+      "id": "7dc5af43-a02f-431c-90d3-7891f34331ad",
+      "status": "reviewed",
+      "reason": "",
+      "created_at": "2026-10-21 16:33:03.033266+00",
+      "finished_at": "2026-10-21 16:33:08.767528+00",
+      "cutoff": "2026-10-21T16:32:57.945Z",
+      "contract": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "pairs": [
+        {
+          "id": "usd-pln",
+          "entry": "wait",
+          "symbol": "USD/PLN",
+          "missing": [
+            "full-fundamentals",
+            "geopolitical-clearance",
+            "positioning",
+            "latest-macro-release-verification",
+            "comparable-forwards",
+            "current-complete-news"
+          ],
+          "monetary": "neutral",
+          "evidenceIds": [
+            "calendar:usd-pln",
+            "comparison:usd-pln",
+            "expectations:PLN",
+            "expectations:USD",
+            "limits:usd-pln",
+            "macro-coverage:PLN",
+            "macro-coverage:USD",
+            "macro:PLN:core-inflation-yoy",
+            "macro:PLN:gdp-qoq",
+            "macro:PLN:inflation-yoy",
+            "macro:PLN:policy-rate",
+            "macro:PLN:unemployment-rate",
+            "macro:USD:core-inflation-yoy",
+            "macro:USD:gdp-qoq",
+            "macro:USD:inflation-yoy",
+            "macro:USD:policy-rate",
+            "macro:USD:unemployment-rate",
+            "policy-coverage:PLN",
+            "policy-coverage:USD",
+            "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+            "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+            "price:usd-pln",
+            "rates:PLN",
+            "rates:USD",
+            "structure:usd-pln"
+          ],
+          "dataCoverage": {
+            "stale": [],
+            "status": "ready",
+            "missing": [],
+            "optionalMissing": [
+              "forwards:PLN",
+              "policy-news:PLN"
+            ]
+          },
+          "marketCurrent": true,
+          "allowedPriceBias": [
+            "neutral",
+            "unknown",
+            "long",
+            "short"
+          ]
+        }
+      ],
+      "analyst": {
+        "pairs": [
+          {
+            "id": "usd-pln",
+            "counter": {
+              "claimIds": [
+                "price-below-ma",
+                "d1-above-ma"
+              ]
+            },
+            "summary": {
+              "claimIds": [
+                "d1-mixed",
+                "ma-rising"
+              ]
+            },
+            "monetary": "neutral",
+            "priceBias": "neutral",
+            "invalidationCode": "d1-state-changes"
+          }
+        ]
+      },
+      "verifier": {
+        "pairs": [
+          {
+            "id": "usd-pln",
+            "issues": [],
+            "reason": "Mixed D1 price evidence supports a neutral bias.",
+            "warnings": [
+              "mixed-price-evidence"
+            ],
+            "evidenceIds": [
+              "price:usd-pln",
+              "structure:usd-pln"
+            ]
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "id": "usd-pln",
+          "scope": "price-and-monetary",
+          "counter": {
+            "en": "Price is below MA20. Closed D1 is above MA20.",
+            "ru": "Цена ниже MA20. Закрытый D1 выше MA20.",
+            "evidenceIds": [
+              "price:usd-pln",
+              "structure:usd-pln"
+            ]
+          },
+          "summary": {
+            "en": "D1 structure is mixed. MA20 is rising.",
+            "ru": "Структура D1 смешанная. MA20 растёт.",
+            "evidenceIds": [
+              "structure:usd-pln"
+            ]
+          },
+          "monetary": "neutral",
+          "priceBias": "neutral",
+          "claimCodes": {
+            "counter": [
+              "price-below-ma",
+              "d1-above-ma"
+            ],
+            "summary": [
+              "d1-mixed",
+              "ma-rising"
+            ]
+          },
+          "invalidation": {
+            "en": "The closed D1 structure changes.",
+            "ru": "Меняется структура закрытой D1.",
+            "evidenceIds": [
+              "structure:usd-pln"
+            ]
+          },
+          "invalidationCode": "d1-state-changes"
+        }
+      ],
+      "invocations": {
+        "analyst": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "421873f5-8fc5-46b7-ae24-1b85f9245ded",
+          "promptHash": "66eff549b89c724edb464255692e5cd9de261e129bda66a3833d6fdf15ad2bf5",
+          "invocationId": "resp_0c28ce9a0f687dfe016ad8e93f50bc87d283d0eb8eab2c9a93",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 2500
+        },
+        "verifier": {
+          "model": "gpt-5.4-mini-2026-03-17",
+          "contextId": "aa6ccaba-c580-4c98-99f5-c9c9faaabc49",
+          "promptHash": "bf9ec0429f0b3c5caf545e9831be57fe5e12c99085b721614ca89167c26b4a06",
+          "invocationId": "resp_0a27642b59d8a616016ad8e941d3fc87d2bd33e489df9d1597",
+          "reasoningEffort": "low",
+          "outputTokenLimit": 1250
+        }
+      }
+    }
+  ]
+}

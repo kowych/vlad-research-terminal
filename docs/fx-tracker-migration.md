@@ -2804,3 +2804,1269 @@ Every changed application/vault file and purpose:
 | `tests/positions/integration.mjs` | Verify real score publication binding, later publication isolation and pinned saves. |
 
 Calendar outcome:ordinary refresh checked 111 events, appended no event revisions and saved four release results. The current full-rating packet no longer has a calendar-freshness gap; official-release, source/history, external-position and risk-review gates remain. Final live binding/preservation checks passed after this refresh.
+
+
+## Comparable tools research and proposed roadmap — 2026-10-16
+
+Read-only first-party web research: Financial Source, FindBias, Forex Fundamentals, Macrotome, BearPaws, Macro Terminal, Koyfin, MacroMicro and Macrosynergy; FRED/ALFRED for vintage boundaries. Product features are publisher claims; no subscription, authenticated product test, copied score or independent vendor-performance reproduction. Ordinary ForexFundys/MacroBrainFX fetches failed, so they are only unverified leads. The report links each material finding.
+
+Proposed six stages: reliable source inputs; broader HTF model; separate analysis/verification; HTF usefulness validation; one minimal research workflow; controlled operation/expansion. Corrected the active analyzer plan's obsolete holding-period sentence. Existing historical records remain. No app code/data, ratings, model/budget, dependency, schema, scheduler, provider collection, commit/push or deployment change. No tests run for documentation-only work; checked local links/file accounting and diff whitespace.
+
+Every file touched:
+
+| File | Purpose |
+|---|---|
+| `docs/research-terminal-comparison-2026-10-16.md` | Source-linked comparison, limits, proposed stages and acceptance criteria. |
+| `docs/fundamental-currency-analyzer-plan.md` | Correct current status/HTF scope and link the proposed next stages. |
+| `docs/project-overview.md` | Record research outcome and proposal status in primary memory. |
+| `docs/fx-tracker-migration.md` | Record scope, verification and file purposes. |
+| Vault:`trading/projects/Trading Desk — Terminal Migration.md` | Link the research and proposed priorities from the existing project. |
+| Vault:`log.md` | Append the research task record. |
+
+## Reliable source inputs — 2026-10-16
+
+Owner approved starting roadmap stage1 within the current architecture. Extended shared economy facts, source coordinator and ranking readers; added read-only `/api/macro/sources` and `fundamental:sources`. Source/dataset/series/observation/check/snapshot identities, history gaps, publication/known/check clocks, latest-reference lineage and actual score inputs share the existing database. A registered failing series remains identifiable even without a numeric observation. Observation-native units take precedence over mutable current definitions.
+
+Stats NZ CPI reads33 published quarterly annual changes from workbook table1 and cross-checks its latest value/reference against the same release CSV. Header/basket/change-basis/display-format, duplicates, continuity, minimum13-quarter history, file identity/hash, release-clock and latest-edition checks fail closed. Publication/knowledge retain current-edition/local-acquisition clocks, not invented historical availability. Thirty-two periods were added. The first intake copied the current CSV's FINAL flag to earlier periods;32 append-only corrections now leave those historical flags unknown. Only the CSV's latest reference is FINAL. Original records remain. The upgraded history contract triggers one healthy bootstrap through existing cadence/locks; failure backoff remains. Repeat cycle:10 skipped,0 observations.
+
+Live:seven profiles200; source API200/no-store and rejects query parameters; NZ's36-month packet has11 completed quarters and no history gap. AUD labour remains included in the full assessment packet and excluded from the existing policy score; measured first delay114,835.99seconds (~31h54m). Date-only/unknown/invalid clocks return no invented delay. Version counts are not counts of economic revisions; backfill delay is not a measured live SLA. No current checkpoint is claimed to reconstruct historical source health.
+
+Current policy publication `f65e0cb0-028b-49f7-a786-d0c298264cbd` remains reviewed and unchanged. Full ranking still refuses remaining native/release/policy/history/external/risk gaps; calendar and risk review are currently stale. UK public OIS files are a candidate, not an ingested/validated seven-currency expectations feed. No score/formula/UI, Positions, old context, schema/dependency, budget, model, scheduler, commit/push or deployment change. Existing research-document edits were preserved.
+
+Verification:final249 Node/157 Python, PostgreSQL integration,21process cases, lint/types and isolated production build `research-check-build-8UB11Z`. Native cutoff/revision tests exclude future-known/publication/vintage rows; API/CLI reads create no analysis or provider requests. All325,188 previous observations,154 old contexts, original publication and complete owner/Positions contents remain exact. Archive now325,252 observations. Model ledger remains6calls/$0.062965. Before backup:`2026-10-16T15-37-58.479Z-80cbdb13.dump`. Final:`2026-10-16T15-42-43.311Z-10bb3ed8.dump`,83tables restored with identical digests/validated constraints into separate `research_restore_1792165398935_7f1620d2`. No working restore or history deletion. Private proofs:`/private/tmp/reliable-inputs-20261016/` (`live.json`, `live.log`, `preserved-after.json`, `full-check-final.log`, `cpi-final-tests.log`, `nz-noop.log`, `restore.log`).
+
+Stage1 remains open: native Japanese activity/external accounts; remaining publisher editions/policy continuity/guidance; typed comparable external calculations; tested market-expectations access; fresh calendar/risk review; provider OHLC/session identity and the retained NZD H1 anomaly. No gate was cleared by a data count alone.
+
+Every file touched in this increment:
+
+| File | Purpose |
+|---|---|
+| `ingestion/stats_nz.py` | Same-release CPI history, semantic/continuity checks, latest-only FINAL and versioned history contract. |
+| `ingestion/macro_refresh.py` | Recognize an unmet history contract using the existing healthy-bootstrap path. |
+| `lib/market/economies.server.ts` | Native observation units and cutoff-safe latest-reference revision/acquisition lineage. |
+| `lib/research/source-provenance.ts` | Typed lineage and precision-aware acquisition delays. |
+| `lib/research/source-audit.server.ts` | Join required sources, packet coverage, exact policy input IDs and missing-observation failures. |
+| `app/api/macro/sources/route.ts` | Read-only uncached backend access; bounded failure response and strict query contract. |
+| `scripts/fundamental-sources.mjs` | Read-only operator command; suppress connection details on failure. |
+| `package.json` | Register `fundamental:sources`. |
+| `tests/market/source-provenance.test.mjs` | Clock precision/refusal, availability versus score use and failing empty series. |
+| `tests/market/economies.integration.mjs` | Observation-native units, first acquisition, revision counts and known-time cutoff. |
+| `tests/market/currency-ranking.integration.mjs` | Seven-economy diagnostic/API and no analysis writes on GET. |
+| `tests/market/stats-nz.test.py` | History semantics, same-edition cross-check, unknown historical flags, continuity and one-off contract upgrade. |
+| `tests/market/fixtures/stats-nz/consumers-price-index-june-2026-quarter.xlsx` | Exact official workbook for offline contract tests. |
+| `docs/operations.md` | Command/API use, clock/lineage semantics and coordinator behaviour. |
+| `docs/fundamental-source-intake-2026-10-16.md` | Delivered data, access research, limits, corrections and verification. |
+| `docs/fundamental-currency-analyzer-plan.md` | Record approved stage1 progress and remove the obsolete one-point NZ CPI gap. |
+| `docs/project-overview.md` | Current implementation/checkpoint and remaining work. |
+| `docs/fx-tracker-migration.md` | This scope/check/preservation/file ledger. |
+| Vault:`trading/projects/Trading Desk — Terminal Migration.md` | Update the existing project with the backend increment and next gaps. |
+| Vault:`log.md` | Append the implementation record. |
+
+## Typed external input calculations — 2026-10-16
+
+Continued approved source-reliability work within the existing coordinator/store/readers. Added `external-position-v1` to full packets and the existing source-status API. Four economies calculate trailing-four-quarter current account / nominal GDP and quarter-end NIIP / trailing-year GDP. Every input retains observation/series/source IDs, native numeric strings/units, reference/publication/known/vintage clocks and explicit multiplier. Exact integer fractions precede output rounding; CAD SAAR GDP is divided by4 and AUD liabilities are negated only in the derived result. Raw source values are unchanged.
+
+The existing Australian NSA current account cannot be mixed with SA GDP. Added separate official SA series `A3535187L`, original `530204.xlsx`, through the existing ABS external dataset. Intake:38 observations added, two old series unchanged, seven other ABS series skipped, no failures. Total325,290 observations. Old NSA series and native liability sign remain. Native flow adjustments match inside each supported economy; NZ is NSA and the other three SA. No new schema, data owner, dependency, job or UI.
+
+Live GBP/NZD/AUD/CAD results cover July2025–June2026 flows and30June2026 positions. NZ's reconstructed ratios reconcile with its published one-decimal ratios. USD/EUR/JPY return a specific unverified-native-contract refusal. Missing/duplicate quarters, unit/identity/frequency mismatch, mismatched latest references, unknown observation-unit lineage, future knowledge/publication/vintage, publication after local knowledge, nonpositive GDP and unreconciled/unexpected-precision published ratios block output. No interpolation, old-quarter fallback, proxy GDP or neutral score.
+
+Calculations are arithmetic on native current-vintage evidence, not reviewed economic interpretations, policy-score contributions or seven-economy harmonization. The external comparability gate remains for all seven; other release/policy/history/risk/expectations gates remain. No paid/model call, budget/weight/formula, commit/push/deploy or scheduler change. Existing uncommitted work preserved.
+
+Verification:256 Node/157 Python, PostgreSQL,21process checks, lint/types and isolated production build `research-check-build-81gCru`. Integration verifies original calculation IDs/values/units, packet inclusion and fingerprint immunity to a future-known GDP revision. Lossless model transport retains calculations and rejects tampering; input/cost preflights remain unchanged. Four live API results match independent Python Decimal calculations; original policy publication `f65e0cb0-028b-49f7-a786-d0c298264cbd` remains reviewed. All325,252 prior observations,154 old contexts and complete Positions/owner contents are exact. Existing application activity appended one context; it was retained. Model ledger remains6calls/$0.062965.
+
+Before backup:`2026-10-16T16-01-19.124Z-6c8906dc.dump`. Final:`2026-10-16T16-05-55.158Z-e3878ed0.dump`,83public tables restored with identical row/content digests and validated constraints into separate `research_restore_1792166793998_d3a48888`. Working database untouched by restore. An initial verify command used a placeholder filename and stopped at a missing manifest without creating a restore; the actual archive then passed. No file/history deletion. Private proofs:`/private/tmp/external-inputs-20261016/` (`full-check-final.log`, `au-refresh.log`, `live.json`, `independent.json`, `preserved-after.json`, `restore.log`).
+
+Next: native USD/EUR/JPY external inputs, remaining official editions/policy continuity/guidance and expectations access, seven-economy comparison review, current risk evidence and provider-price/session checks. Source acquisition alone does not authorize a score or economic inference.
+
+Every file touched in this increment:
+
+| File | Purpose |
+|---|---|
+| `ingestion/abs_statistics.py` | Add the separate native SA current-account series to existing intake. |
+| `lib/research/external-position.ts` | Versioned contracts, exact arithmetic, temporal/unit/window checks and original-input lineage. |
+| `lib/research/currency-ranking.server.ts` | Bind calculations into the common packet/fingerprint; retain specific comparison refusals. |
+| `lib/research/currency-ranking.ts` | Add an optional calculation field without changing old retained packets. |
+| `lib/research/currency-source-readiness.ts` | Include the new exact native series in required source/history selection. |
+| `lib/research/source-audit.server.ts` | Expose the packet's own calculations through the existing read-only API/CLI. |
+| `tests/market/external-position.test.mjs` | Check flows/stocks, SAAR/sign transforms, numeric fidelity, refusals and published reconciliation. |
+| `tests/market/abs-statistics.test.py` | Verify the new native value/unit and shared-storage/cadence counts. |
+| `tests/market/currency-ranking.integration.mjs` | Verify known-then input binding, future revision isolation and diagnostic result states. |
+| `tests/market/fundamental-model-input.test.mjs` | Verify lossless calculation transport and tamper detection. |
+| `tests/market/fixtures/abs/530204.xlsx` | Exact official workbook for offline definition/storage tests. |
+| `tests/market/fixtures/abs/README.md` | Publisher/file attribution, native-series distinction and SHA256. |
+| `docs/operations.md` | Existing API field, calculation semantics and scoped collection command. |
+| `docs/fundamental-source-intake-2026-10-16.md` | Source-linked definitions, actual ratios, scope, checks and remaining gaps. |
+| `docs/project-overview.md` | Current checkpoint and confirmed next gaps. |
+| `docs/fx-tracker-migration.md` | This scope/check/preservation/file ledger. |
+| Vault:`trading/projects/Trading Desk — Terminal Migration.md` | Record delivered backend arithmetic and limits in the existing project. |
+| Vault:`log.md` | Append the implementation record. |
+
+## Native USD, EA21 and JPY inputs — 2026-10-17
+
+Continued approved stage1 within shared Macro acquisition/storage/readers. Added9 native series/427 observations: USD117, EA21116, JPY194. Total325,717 observations/259 series and ownership links/83 public tables. Migration058 registers only the official ESRI source. Dataset-scoped plans/collection reuse existing locks, freshness, backoff and storage. No parallel data store, new UI, dependency or scheduler.
+
+USD uses BEA/FRED native GDP billion-unit SAAR conversion1000/4, quarterly CA and quarter-end NIIP. FRED metadata/date labels are checked; update time is not a certified BEA publication instant. Japan uses linked original nominal GDP, native monthly NSA CA and quarterly net assets. Explicit multipliers1000/100/1000 preserve raw numbers. Twelve monthly flows end at the GDP/NIIP quarter; later July/August observations stay saved and named in source coverage. Japanese publication instants remain null and history is locally acquired current-vintage data.
+
+Euro area stays the separate fixed-EA21 identity `3a42fefa-17b0-43d4-aabe-2d9f28695007`; country desks remain. Union CA uses `bop_eu6_q`, NIIP `bop_iip6_q`, S1/S1 and EXT_EA21. GDP/CA reach2026Q2, actual NIIP endsQ1. Empty Q2 categories do not become observations. The calculation refuses different latest quarters, without EA20 substitution, zero fill or Q1 fallback. [Source identities/results/limits](fundamental-source-intake-2026-10-16.md#native-usd-ea21-and-jpy-inputs--2026-10-17).
+
+Six economies now calculate. All exact observation IDs, values, units, periods and cutoff bindings pass live API checks. Independent Python Decimal reconstruction matches all six, including USD -2.966060% CA/GDP and -70.552780% NIIP/GDP; JPY5.264671%/82.698478%. The original GBP/NZD/AUD/CAD results are unchanged. These are native arithmetic inputs, not reviewed claims, scores or evidence of predictive edge. Full external/release/policy/expectations/risk gates remain.
+
+The policy board was already pending at baseline because source checks aged. Original monetary publication `f65e0cb0-028b-49f7-a786-d0c298264cbd` is exact and retained; no reapproval/publication or model request occurred. Previous6 model calls still total$0.062965. All325,290 old observations,165 original contexts and complete Positions/owner rows are exact. Normal application activity appended8 contexts. No commit/push/deploy or file/history deletion. Earlier unrelated changes remain.
+
+Verification:259 Node/167 Python, PostgreSQL contracts,21 process checks, lint/types and isolated production build `research-check-build-D5euDM`. Migration058 replayed twice on the isolated restore. New Japan storage test ingests194 native observations and then skips unchanged data without refetching. Seven live profiles, shared source API, six independent calculations and retained-row hashes pass. Final formatting only removes a trailing blank line. A private helper initially shadowed Python's math module and reapplied a source patch; corrected before working intake, then math contracts and independent live arithmetic passed.
+
+Before backup:`2026-10-17T09-17-22.053Z-2c97a23d.dump`. Final:`2026-10-17T09-19-09.550Z-5ac29cc4.dump`;83 public tables restore with identical row/content digests and validated constraints into `research_restore_1792228788323_7af118a1`. Recovery did not target the working database. Private proofs:`/private/tmp/external-core-20261017/`: `intake.log`, `full-check.log`, `live.json`, `independent.json`, `preserved-after.json`, `state.json`, backup/restore logs.
+
+Next: remaining publisher-edition/policy/guidance checks, native Japanese activity/labour, comparable external definitions and expectations access; then current risk evidence and a separately reviewed full assessment. EUR waits for matching NIIP data. No data count clears these gates.
+
+Every file touched in this increment:
+
+| File | Purpose |
+|---|---|
+| `ingestion/economy_definitions.py` | Pin USD GDP/CA/NIIP metadata and fixed-EA21 union dimensions. |
+| `ingestion/macro_adapters.py` | Register/dispatch Japan external data and verify FRED metadata/reference labels. |
+| `ingestion/japan_external.py` | Resolve original ESRI GDP and native BoJ monthly CA/quarterly NIIP, preserving scale and clocks. |
+| `ingestion/macro_refresh.py` | Select one registered dataset through existing coordination; reject incompatible scopes before writes. |
+| `database/migrations/058_japan_external.sql` | Idempotently register the official ESRI source; reuse all existing tables. |
+| `database/schema.sql` | Include migration058 in fresh initialization. |
+| `scripts/macro-worker.mjs` | Accept bounded --dataset scope in the existing command. |
+| `lib/research/currency-source-readiness.ts` | Bind nine exact native series into common assessment/history selection. |
+| `lib/research/external-position.ts` | Add USD/EA21/JPY contracts, explicit scales, monthly annual window and source coverage. |
+| `tests/market/external-position.test.mjs` | Check USD scaling, JPY monthly alignment/gaps and EA21 quarter/composition refusals. |
+| `tests/market/currency-source-readiness.test.mjs` | Update expected USD native source coverage. |
+| `tests/market/economy-sources.test.py` | Update source/union registry counts. |
+| `tests/market/macro-refresh.test.py` | Verify read-only dataset planning and pre-write scope rejection. |
+| `tests/market/japan-external.test.py` | Offline native definition/file refusals and isolated shared intake/idempotence/clock checks. |
+| `tests/market/external-core.test.py` | Offline FRED metadata/scale/date and EA21 sector/counterparty/composition checks. |
+| `scripts/check.mjs` | Run the two native-input suites in the existing quality gate. |
+| `tests/market/fixtures/japan-external/gaku-mg2622.csv` | Original official GDP table for offline parsing. |
+| `tests/market/fixtures/japan-external/qiip_q_en.zip` | Original official quarterly NIIP archive. |
+| `tests/market/fixtures/japan-external/bp_m_en.zip` | Derived monthly header/NSA target/SA neighbour fixture; not the full original archive. |
+| `tests/market/fixtures/japan-external/pages.json` | Bounded original index/file links, including the rejected nearby table. |
+| `tests/market/fixtures/japan-external/README.md` | Attribute sources and distinguish original files from excerpts. |
+| `tests/market/fixtures/external-core/ea21-gdp.json` | Official EA21 nominal original quarterly GDP response. |
+| `tests/market/fixtures/external-core/ea21-account.json` | Official union-only current-account response. |
+| `tests/market/fixtures/external-core/ea21-position.json` | Official NIIP response with the latest numeric-quarter lag. |
+| `tests/market/fixtures/external-core/fred-GDP.json` | Official GDP metadata contract. |
+| `tests/market/fixtures/external-core/fred-IEABC.json` | Official current-account metadata contract. |
+| `tests/market/fixtures/external-core/fred-IIPUSNETIQ.json` | Official NIIP metadata contract. |
+| `tests/market/fixtures/external-core/fred-obs-GDP.json` | Official GDP dates/native values. |
+| `tests/market/fixtures/external-core/fred-obs-IEABC.json` | Official current-account dates/native values. |
+| `tests/market/fixtures/external-core/fred-obs-IIPUSNETIQ.json` | Official NIIP dates/native values. |
+| `tests/market/fixtures/external-core/README.md` | Attribute native responses and state credential/definition limits. |
+| `docs/operations.md` | Document dataset scoping, native transforms, coverage and clock limits. |
+| `docs/fundamental-source-intake-2026-10-16.md` | Record actual intake/results, original sources and remaining gates. |
+| `docs/fundamental-currency-analyzer-plan.md` | Update current withheld status and remaining source work. |
+| `docs/project-overview.md` | Update primary memory and current checkpoint. |
+| `docs/fx-tracker-migration.md` | Record scope, verification, preservation, recovery and this file list. |
+| `Vault: trading/projects/Trading Desk — Terminal Migration.md` | Update the existing project with delivered native inputs and remaining gaps. |
+| `Vault: log.md` | Append this implementation record. |
+
+## Rating visibility audit — 2026-10-17
+
+Read-only working-state diagnosis at09:34UTC. All monetary source gates pass. Retained publication `f65e0cb0-028b-49f7-a786-d0c298264cbd` is19.93hours old, below its24h limit; method matches. Six currencies select17April/17October historical observations instead of16April/16October when rolling references advance one day. Values, rate changes and all seven scores remain unchanged; EUR evidence itself is unchanged. Semantic deep comparison excludes JSON key-order artefacts. The exact packet fingerprint differs, withholding every board row. The UI collapses every pending cause to `Review required`; no automatic review worker is installed. This diagnosis supersedes the earlier assumption that source-check age explained the current empty board. Future publication expiry remains a separate gate.
+
+No fix, source collection, model request or publication was performed during this diagnostic question. Broader external inputs remain arithmetic evidence, outside the rates-only method. Required follow-up: explicit pending reasons and a reviewed renewal/equivalence policy that preserves exact old evidence and never silently labels an old assessment current. No gate relaxation is approved by this finding. Proof:`/private/tmp/monetary-status-20261017/check.json`.
+
+Files touched: `docs/project-overview.md` corrects current status and records the finding; `docs/fx-tracker-migration.md` records evidence and unresolved follow-up; vault `log.md` appends the diagnostic query. No runtime file changed.
+
+## Macro section order — 2026-10-17
+
+Owner requested globe → economic calendar → currency strength → news. Moved the existing news component after rankings in `app/macro/page.tsx`. No label/style/data/review-policy change. ESLint, TypeScript and live200 HTML section-order checks passed. No new test file for this reversible composition change.
+
+Files: `app/macro/page.tsx` reorders sections; `docs/project-overview.md` records current layout; `docs/fx-tracker-migration.md` records scope/checks; vault `log.md` appends the task.
+
+## Rating calculation and review lifecycle — 2026-10-17
+
+Fixed the user-reported empty Rates only table. The old reader required an exact24h reviewed publication to return any rows. Rolling six/twelve-month dates selected new observation IDs despite identical values, so the full fingerprint changed and seven valid arithmetic rows disappeared. The UI hid the reason behind Review required. The earlier source-age explanation was incorrect for the diagnosed cutoff; source gates passed and the publication was under24h old.
+
+Current checked-source arithmetic and interpretation now have separate lifecycles. The board returns `reviewed`, `calculated` or `pending`; the first two always use the current selected observations, not old published rows. Only genuine source/history failures block numerical output. Missing/changed/expired model review is recorded independently with original publication/time. Exact fingerprint, method, source health and24h approval lifetime remain mandatory for interpretation. No semantic-equivalence shortcut, old-ID relabelling or expiry extension. No formula, coefficient, rounding, freshness threshold, provider or schema change.
+
+Currency-pair-policy-v2 carries current base/quote numbers, raw-score gap and actual evidence IDs even without review. That state has no policy Long/Short/Neutral or publication ID; UI shows Rate scores. Exact reviewed input restores the existing conditional policy comparison. Technical rules are unchanged. Context-v12 retains the distinction in Daily/instrument/Position captures; older contexts and Positions remain immutable. Full-fundamental ratings and external-data comparability gates remain separate and unrelaxed.
+
+Before any paid work, live Macro rendered7 calculated rows, all source observation bindings matched the packet, and an independent Decimal calculation reproduced all scores/change columns using the host's half-toward-positive-infinity rounding. The current explicit two-context review then passed: publication `2a36a362-b0b6-4cbb-90dc-22bfec3830fc`, run `cdeb4a83-cb6f-4980-887a-a8b76c6072e2`,17October09:41:22UTC. Two calls cost$0.021078 under the standing$0.25 UTC-day/run caps. Total retained usage8calls/$0.084043. Original publication `f65e0cb0-028b-49f7-a786-d0c298264cbd` stays exact. No automatic paid call, retry, scheduler or price/config/prompt change was added. GET remains read-only.
+
+Current scores remain AUD7.8, USD6.6, GBP6.3, NZD5.0, EUR4.6, CAD4.0, JPY2.8. They use rates and their relative change only. New activity/external evidence is not silently included. Current-vintage history is not a point-in-time forecast validation. Source references/collection checks do not certify every central-bank latest-release contract. Existing source refresh still supplies due checks; provider unavailability remains a real block.
+
+Verification:260 Node/167 Python, isolated PostgreSQL,21 tracker process cases, lint/types and isolated production build `research-check-build-Cb6DIC`. Regressions cover absent review, expiry, rolling IDs with equal values, actual changed rates/peer scores, future-known evidence, stale/failed sources, zero-write reads, current numeric pair binding and immutable publication/raw agent output. Live ENG/RU Macro renders7 rows; source/ranking APIs, current shared context and AUD/NZD instrument agree. Before approval, numeric-only pairs had no inferred direction; afterward reviewed pair context was restored. No repeated full gate was needed after documentation-only edits.
+
+All325,717 preceding observations,173 original contexts, original publication and complete Positions/owner rows retain their hashes. Normal page use may append current contexts; no prior capture changed. Pre-change backup:`2026-10-17T09-38-06.036Z-e4a0e44e.dump`. Final:`2026-10-17T09-42-00.893Z-9587f97a.dump`;83 public tables restore identically with validated constraints into `research_restore_1792230160480_a5812781`. Restore did not touch the working database. No deletion/move/rename, commit/push/deployment or dependency change. Existing unrelated changes remain.
+
+Private proofs:`/private/tmp/monetary-renewal-20261017/`: `full-check.log`, calculated `live.json`, `independent.json`, `review-plan.log`, `review-run.log`, `reviewed-live.json`, `preserved-after.json`, backup/restore logs. The first private Decimal check used a different negative-half rounding convention; corrected to match the unchanged host convention before recording a pass.
+
+Every file touched:
+
+| File | Purpose |
+|---|---|
+| `lib/research/monetary-support.server.ts` | Separate checked live arithmetic from exact-input interpretation review; retain prior review metadata. |
+| `components/MonetaryRankings.tsx` | Render calculated or reviewed numbers; group genuine source failures by reason/currency. |
+| `lib/market/currency-bias.ts` | Version2 numeric pair comparisons without unreviewed direction/publication binding. |
+| `components/CurrencyPairBias.tsx` | Show numeric Rate scores separately from reviewed Policy bias; no invented Neutral. |
+| `lib/research/source-audit.server.ts` | Expose separate review status alongside actual current score inputs. |
+| `lib/market/context-contract.ts` | Version12 retained context semantics; old captures remain unchanged. |
+| `lib/i18n-ru.ts` | Translate numeric comparison and specific source failure labels. |
+| `tests/market/currency-bias.test.mjs` | Verify live numeric gap/evidence with absent policy approval. |
+| `tests/market/source-provenance.test.mjs` | Verify source-audit score/review separation and exact current inputs. |
+| `tests/market/monetary-support.integration.mjs` | Regress missing/expired review, next-day IDs, real changes, read-only behavior, stale sources and immutable history. |
+| `tests/positions/integration.mjs` | Check the new context version while preserving retained replay/Positions coverage. |
+| `docs/project-overview.md` | Update primary current state and verified checkpoint. |
+| `docs/operations.md` | Document states, explicit review command, source gates and cost controls. |
+| `docs/fundamental-ranking-method.md` | Separate deterministic score availability from inference approval. |
+| `docs/fundamental-currency-analyzer-plan.md` | Record repaired availability and remaining full-factor work. |
+| `docs/fx-tracker-migration.md` | Record this implementation, evidence, recovery and file list. |
+| `Vault: trading/projects/Trading Desk — Terminal Migration.md` | Update the existing project with the completed lifecycle fix and limits. |
+| `Vault: log.md` | Append the task record. |
+
+## Collapsed Macro sections — 2026-10-17
+
+Calendar, currency rankings and world news now start closed in native details/summary wrappers. Existing heading typography, order and IDs remain. Clicking a heading or using the keyboard toggles only that section. No stored expansion preference or anchor auto-open. Embedded toolbars omit duplicate headings; filters, refresh controls, retained data and existing polling remain. Daily's calendar is unchanged. No backend/model/source change.
+
+Verified lint, TypeScript, whitespace, live reload at `/macro#currency-rankings` (all3 closed), independent expansion/collapse, all7 rating rows, calendar controls/news content and Enter-to-collapse. No new test suite for this reversible UI change. Screenshot:`/private/tmp/macro-collapse-20261017/macro-collapsed.png`.
+
+Files/purposes:
+
+| File | Purpose |
+|---|---|
+| `app/macro/page.tsx` | Wrap the three existing sections; preserve globe/order/anchors. |
+| `components/MacroSection.tsx` | Shared native, initially closed section heading/control. |
+| `components/MacroSection.module.css` | Match existing toolbar typography, focus and compact disclosure indicators. |
+| `components/GlobalMacroCalendar.tsx` | Reuse existing embedded calendar header mode. |
+| `components/CurrencyRankings.tsx` | Embedded toolbar and single outer anchor ID. |
+| `components/GlobalRiskTape.tsx` | Embedded toolbar without duplicate news heading. |
+| `docs/project-overview.md` | Current UI checkpoint. |
+| `docs/fx-tracker-migration.md` | This scope/check/file ledger. |
+| Vault:`log.md` | Task record. |
+
+## Navigation and page layout cleanup — 2026-10-17
+
+Header/footer order is now Daily → Macro → Positions → Research → About. Removed the requested five main-page numbers/kickers and the decorative numbered globe kicker. PageHeader's number is optional; meaningful article/status/country metadata remains available. Main titles, useful descriptions, routes and page contents remain.
+
+Positions listing width now matches the common80rem shell; its header divider spans that width. Editor/detail widths and owner access remain. Daily's existing Refresh Data control shares the5D strength toolbar instead of occupying a separate row. Existing callback, job state and disabled rules remain. Its calendar reuses Macro disclosure heading/body classes,3rem separation, typography and indicator; Daily's stored expansion preference is preserved. Macro's three default-closed sections remain.
+
+Verified changed-file ESLint, TypeScript, whitespace and8 existing calendar/locale tests. Live browser checked all five main pages, header/footer order, removed labels, Positions listing/divider width, strength/refresh alignment, calendar title/spacing and retained collapsed Macro sections. No refresh button was pressed. No source/model integration, scoring rule, schema or persistence-code change; no new test suite. No deletion/move/rename, commit/push or deployment. Prior unrelated changes preserved. Proofs:`/private/tmp/layout-cleanup-20261017/`: lint/type/test logs, `daily.png`, `positions.png`.
+
+Files/purposes:
+
+| File | Purpose |
+|---|---|
+| `components/Navbar.tsx` | Apply the requested main navigation order. |
+| `components/Footer.tsx` | Match the same link order in the footer. |
+| `components/PageHeader.tsx` | Allow an omitted number and remove its unused heading gap; preserve supplied factual metadata. |
+| `app/daily/page.tsx` | Remove the02 / DAILY kicker. |
+| `app/macro/page.tsx` | Remove the04 page number; preserve collapsed sections/order. |
+| `app/positions/page.tsx` | Remove03/INSTRUMENT DASHBOARDS and place the divider across the page header. |
+| `app/research/page.tsx` | Remove01/RESEARCH ARCHIVE. |
+| `app/about/page.tsx` | Remove05/CV · DATA · MARKETS. |
+| `components/MacroGlobe.tsx` | Remove the remaining decorative01/map caption. |
+| `app/globals.css` | Align the cleaned Daily title without an empty kicker gap. |
+| `components/Positions.module.css` | Use the shared80rem listing width and full header divider. |
+| `components/FxTracker.tsx` | Move the existing refresh control beside strength; reuse Macro calendar heading/body classes. |
+| `components/FxTracker.module.css` | Align the strength/control row and retain wrapping. |
+| `docs/project-overview.md` | Record current layout and verification. |
+| `docs/fx-tracker-migration.md` | Record this scope/check/file ledger. |
+| `Vault: log.md` | Append the task record. |
+
+## Macro filter-row controls — 2026-10-17
+
+Calendar and news refresh actions now occupy the existing filter rows. SectionToolbar supports control-row actions and omits headers with no title/action, removing empty rows/dividers and their extra top gap. It retains focus, disabled/cooldown state, wrapping and current handlers.
+
+Removed the standalone `ALL` currency option; `ALL CURRENCIES` remains the catch-all, including saved all-currency events. Removed the calendar's Forex Factory/Warsaw/archive caption and the ranking's Rates only caption. These are presentation changes; stored source/time/score definitions remain. Shared calendar views inherit the same controls. Existing event/source warnings and necessary section/row dividers remain.
+
+Verified ESLint, TypeScript, whitespace and8 existing calendar/locale tests. Live Macro checked initial collapsed panels, calendar dropdown without standalone ALL, inline refresh buttons, absent caption/archive link, all7 ranking rows without Rates only and no empty toolbar dividers. No refresh button was pressed. No source/model integration, scoring, schema or persistence-code change. No new tests, deletion/move/rename, commit/push or deployment. Proofs:`/private/tmp/macro-controls-20261017/`: lint/type/test logs, `calendar.png`, `news.png`.
+
+Files/purposes:
+
+| File | Purpose |
+|---|---|
+| `components/SectionToolbar.tsx` | Inline control-row actions; omit empty headers. |
+| `components/SectionToolbar.module.css` | Align actions, preserve disabled/focus/wrap behavior and remove empty-header spacing. |
+| `components/EconomicCalendar.tsx` | Move refresh beside filters; remove standalone ALL and source/archive caption. |
+| `components/GlobalRiskTape.tsx` | Move news refresh beside period/view filters. |
+| `components/CurrencyRankings.tsx` | Remove Rates only caption and its empty toolbar line. |
+| `docs/project-overview.md` | Current UI checkpoint. |
+| `docs/fx-tracker-migration.md` | This scope/check/file ledger. |
+| Vault:`log.md` | Task record. |
+
+## Macro labels and loading speed — 2026-10-17
+
+Removed calendar per-event status badges (Schedule only/Upcoming/Reported/Not reported) and their empty grid column. Schedule, source values and archive links remain. Shared calendar views inherit the presentation change; result contracts/storage remain intact.
+
+Removed globe Full coverage/Gaps/metrics overlay and country coverage numbers/statuses. Label/tooltip accessors supply names only. Registered desks now share a neutral fill plus hover state; country IDs/routes and registry remain. No arbitrary LIVE label replaces missing coverage. The coverage dashboard and country readers retain their existing data/rules.
+
+The main bottleneck was `getCoverageDashboard`:1098ms in a direct read, including all-country macro/price work used only for globe coverage. Macro no longer needs it. Its synchronous shell renders the heading/globe and closed section headers immediately; three Suspense boundaries stream calendar, rankings and news independently through the same uncached readers. A failed ranking read has an explicit unavailable state; failed news initialization falls back to its existing client reader. No gate extension, cached stale assessment or provider/model generation. Disabled the globe's1.2s intro and obsolete post-intro camera timer; initial camera callback remains.
+
+Local development measurements with the same running server (not end-to-end globe/asset-load timings):
+
+| Measurement | Before | After |
+|---|---:|---:|
+| Warm TTFB |952–979ms; median965.5ms|36–46ms; median41ms|
+| Warm full HTML response |956–984ms; median970ms|47–59ms; median56ms|
+| First measured request |1409ms full response|231ms full response|
+
+Before uses the last2 of3 requests; after uses the last3 of4, excluding the first warm-up in each. Responses all200. Payload remains about394KB; this change removes server blocking, not the existing WebGL asset cost. No claim of a40ms complete browser/globe load.
+
+Verification:changed-file ESLint, TypeScript, whitespace,8 calendar/locale tests and isolated production build `macro-speed-build-iCt38D`. A separate production server used a local fake PostgreSQL listener that deliberately never answered:with a5s connection timeout, Macro returned its shell/globe/all section headings in273ms and completed in5231ms with explicit unavailable ratings. Real DB configuration was overridden only for that child; its server/listener were stopped. Working DB was not used by the outage fixture. Live browser verified initial closed panels, globe without coverage overlay and an event row without the former status badge. Routing callbacks/IDs were preserved. No refresh button, paid call, source/score/schema/persistence change, deletion/move/rename, commit/push or deployment.
+
+Proofs:`/private/tmp/macro-speed-20261017/`: `before.json`, `after.json`, `outage.json`, lint/type/test/build logs and `calendar.png`. Performance numbers are local samples, not a production SLA.
+
+Files/purposes:
+
+| File | Purpose |
+|---|---|
+| `app/macro/page.tsx` | Remove coverage dependency; stream independent panels and isolate unavailable initial reads. |
+| `components/MacroGlobe.tsx` | Names-only labels/tooltips, neutral desk styling, no coverage overlay or intro delay. |
+| `components/EconomicCalendar.tsx` | Remove per-event status badges; preserve schedule/results. |
+| `components/EconomicCalendar.module.css` | Remove the unused status column/styles and widen the event area. |
+| `docs/project-overview.md` | Update current globe semantics, implementation and measured checkpoint. |
+| `docs/fx-tracker-migration.md` | This scope/check/performance/file ledger. |
+| Vault:`log.md` | Task record. |
+
+
+## Globe animation restored — 2026-10-17
+
+Restored `animateIn` and the initial camera view after the1.2s intro. Macro keeps independent panel streaming and no blocking all-country coverage read. ESLint, TypeScript and diff checks passed. Visual timing was not rechecked.
+
+Files:
+- `components/MacroGlobe.tsx`:restore intro and camera reset.
+- `docs/project-overview.md`:record current behaviour.
+- `docs/fx-tracker-migration.md`:record change and checks.
+- `/Users/vladmuklanovich/Documents/Brain/log.md`:task record.
+
+
+## Ranking historical-data audit — 2026-10-17
+
+Inventoried saved inputs in a repeatable-read read-only transaction. Six BIS histories begin October2016; ECB deposit-rate events begin April2011. Six same-date non-USD FX legs provide21 pairs over2006–16September2026; the retained study ends June2026.129 economy-linked macro series exist with unequal coverage. Missing historical publication/vintage/expectations proof prevents a strict as-released full-rating test. Two real rating publications date16–17October2026.
+
+Offline replay exactly reproduced both43680-row CSVs and full summaries. Independent Python checked87360 forward/signed returns and score-rule arithmetic/reference cutoffs. Engine/config/input hashes and current method match; exporter hash changed, so it was not rerun. Month/quarter score direction for2023–2025:51.9%/54.9%; descriptive intervals include50%. Larger gaps look better but remain exploratory, with only12 primary quarter dates. No stable predictive edge or causal explanation is established.
+
+[Coverage, pair results and next test](fundamental-pair-backtest-2026-10-16.md#historical-data-audit-and-htf-results--2026-10-17). Retained machine proof includes inventory, replay hashes, pair/bucket metrics and independent checks. Private scripts:`/private/tmp/currency-ranking-audit-20261017/`. No runtime/schema/score/provider/model/publication change.
+
+Files:
+- `docs/fundamental-pair-backtest-2026-10-16.md`:append current inventory, HTF results, limits and next validation.
+- `reports/fundamental-pairs/history-audit-2026-10-17.json`:retain machine-readable evidence.
+- `docs/project-overview.md`:current audit checkpoint.
+- `docs/fx-tracker-migration.md`:change/check/file record.
+- `/Users/vladmuklanovich/Documents/Brain/log.md`:task record.
+
+
+## HTF monetary-ranking study — 2026-10-17
+
+Added an offline extension on the retained shared Macro input packet; no second operational store, source refresh, model, publication, database or live-score change. Existing score/helper remains. Explicit freeze/run commands pin current method, input and code before results. One-/three-/six-month windows do not overlap within each horizon. Pair gap change equals the difference of individual score changes; individual currencies are evaluated against the other six. Matched non-neutral rate/momentum controls, neutral coverage, all pairs/currencies/years and1-day lag sensitivity are retained. No parameter fit.
+
+Primary2023–2025 pair-level direction51.9/54.9/54.3%; pair-gap change54.6/55.5/63.5%. Earlier2018–2022 six-month gap change50%. The primary six-month sample has only6 dates, so its interval is withheld. Main1/3-month hit intervals include50%; improvements over controls are uncertain and lag-sensitive. All1703 main/1707 sensitivity active level directions equal the higher-rate control. No stable edge, causal explanation, full fundamental-score validation or forward results claimed. [Complete report](fundamental-pair-backtest-2026-10-16.md#level-change-and-pair-gap-test--2026-10-17).
+
+Verification:204 market Node tests, including9 new HTF tests; targeted lint/types/diff checks; drift/overwrite guards; independent Python16128-row/192-packet check of original IDs, arithmetic, time selection, outcomes, controls, point summaries and old monthly/quarterly parity. Bootstrap uncertainty has regression checks, not independent Python replication. No UI/build/DB gate was needed for this offline-only change.
+
+The first run counted an unchanged CAD/EUR reference as+2.176e−14% due to leg-log subtraction. Retainedv1/audit.json rejects it. Acceptedv2 uses direct cross ratios and1e−10 percentage-point numerical-zero tolerance, with a regression test. Economic thresholds/weights remain. Private guard proof:`/private/tmp/fundamental-htf-20261017/guards.json`. Original study/source data and unrelated dirty changes remain.
+
+Source/document files:
+- `data/fundamental-htf-study-v1.json`:fixed feature, window, threshold, control and uncertainty rules.
+- `lib/research/fundamental-htf-study.mjs`:isolated study/summary engine reusing the existing score function.
+- `scripts/fundamental-htf-backtest.mjs`:freeze/run, hashes, coverage gates and append-only artifacts.
+- `scripts/fundamental-htf-verify.py`:independent offline arithmetic/provenance verifier.
+- `tests/market/fundamental-htf-study.test.mjs`:forward exclusion, missing data, true6-month exits, baskets, clusters, controls and zero-return regressions. Discovered by the existing check runner.
+- `package.json`:add `fundamental:htf`.
+- `docs/fundamental-pair-backtest-2026-10-16.md`:current results, limits and reproduction.
+- `docs/project-overview.md`:current checkpoint.
+- `docs/fx-tracker-migration.md`:task/evidence/file record.
+- `/Users/vladmuklanovich/Documents/Brain/log.md`:task record.
+
+Retained local artifacts, under `reports/fundamental-pairs/` (Git-ignored):
+- `2026-10-17-htf-v1/protocol.json`:first frozen specification and hashes.
+- `2026-10-17-htf-v1/observations.json`:first main/sensitivity rows, rejected.
+- `2026-10-17-htf-v1/decisions.json`:first original input bindings.
+- `2026-10-17-htf-v1/prices.json`:first retained FX legs.
+- `2026-10-17-htf-v1/skips.json`:first coverage record.
+- `2026-10-17-htf-v1/summary.json`:first metrics, rejected.
+- `2026-10-17-htf-v1/report.md`:first report, rejected by audit.
+- `2026-10-17-htf-v1/completed.json`:first execution/artifact hashes; execution completion does not override rejection.
+- `2026-10-17-htf-v1/audit.json`:explicit rejection and numerical cause.
+- `2026-10-17-htf-v2/protocol.json`:accepted frozen specification/input/code hashes.
+- `2026-10-17-htf-v2/observations.json`:accepted main/sensitivity rows.
+- `2026-10-17-htf-v2/decisions.json`:accepted original evidence and time bindings.
+- `2026-10-17-htf-v2/prices.json`:original same-date FX legs used for outcomes/controls.
+- `2026-10-17-htf-v2/skips.json`:coverage record.
+- `2026-10-17-htf-v2/summary.json`:all accepted scope/year/unit/lag metrics and intervals.
+- `2026-10-17-htf-v2/report.md`:generated tables/method limits.
+- `2026-10-17-htf-v2/completed.json`:accepted execution/artifact hashes.
+- `2026-10-17-htf-v2/verification.json`:independent check results/verifier hash.
+
+No delete/move/rename, new dependency, installed scheduler, commit/push or deployment.
+
+
+## Policy dates and monthly score delta — 2026-10-19
+
+Completed the task begun17October. Source/date audit and UI/SQL/live checks are17October; final production build/documentation19October. No claim of a19October data refresh.
+
+**Audit:**500 differing signal rows/53 shared dates trace to56 transitions and176 current/history boundary effects. Official dated decisions/OCR timeline checked;49 announcements precede the reference day,7 share it. Typed annotations preserve source observation IDs/values, date precision and USD/JPY target normalization.14-day lag excluded already-known/effective changes. Conservative previous-day replay exactly reproduces1-day sensitivity:primary pair-gap change52.6/52.0/61.0% over1/3/6months; three-month mean signed return−0.097%, no stable advantage over matched controls. Only disputed dates verified; original history remains current-vintage, not a complete point-in-time/intraday archive. [Report and source links](fundamental-pair-backtest-2026-10-16.md#policy-date-check-and-monthly-delta--completed-2026-10-19).
+
+**UI/shared reader:**Δ1m uses current raw score minus prior-month score under the same method/universe; prior needs1m/7m rates. Reuses the original SQL reader and snapshot, known/publication/vintage gates, original IDs and snapshots. `MonetaryBoard.monthlyTrend` is separate from the reviewed packet; core fingerprint/three observations/scores/Δ6m/pair policy remain unchanged. Missing monthly inputs produce an em dash and preserve the core table. No extra page descriptions.
+
+**Verification:**208 market Node tests;4 timing guard tests included. Isolated monetary SQL fixture covers nonzero monthly arithmetic, missing peer evidence, future revisions, zero-write reads and retained core approval. Seven17October monthly values independently verified with Decimal; live fingerprint matched the original publication. Lint/types/diff passed. Production build passed in `/private/tmp/ranking-delta-build-Ld4RZk`; logs and private numeric/UI proofs in `/private/tmp/policy-timing-20261017/`. Desktop ENG/light, RU/dark and390px accepted; table cells remain within320px. The320px page has an unrelated363px width outside table bounds; no global layout change claimed. Viewport/language/theme restored.
+
+Files and purpose:
+- `data/policy-timing-review-2026-10-17.json`:56 reviewed research annotations/source URLs, bound to original observations; no operational history overwrite.
+- `lib/research/policy-timing-audit.mjs`:attribute lag-sensitive signals and verify annotation/effective-date bindings.
+- `scripts/policy-timing-audit.mjs`:offline immutable-study/hash checks and exact completed-day replay.
+- `tests/market/policy-timing-audit.test.mjs`:missing/duplicate/mismatched/future/unofficial evidence rejection.
+- `lib/research/monetary-support.server.ts`:shared reference query and separate monthly trend projection.
+- `components/MonetaryRankings.tsx`:Δ1m column with unavailable state.
+- `components/CurrencyRankings.module.css`:five-column desktop/narrow grid.
+- `tests/market/monetary-support.integration.mjs`:monthly arithmetic, source gates and preserved core approval in retained fixture schema `monetary_accept_f6c2915159724625a87993b596f55ba7`.
+- `docs/fundamental-pair-backtest-2026-10-16.md`:audit/results/provenance/limits and monthly acceptance.
+- `docs/fundamental-ranking-method.md`:current monthly-delta contract and completed HTF status.
+- `docs/project-overview.md`:current checkpoint.
+- `docs/fx-tracker-migration.md`:task/evidence/file record.
+- `/Users/vladmuklanovich/Documents/Brain/log.md`:task record.
+
+Retained local artifacts (Git-ignored), under `reports/fundamental-pairs/2026-10-17-policy-timing/`:
+- `cases.json`:changed signals,56 transitions and176 effects.
+- `reviewed-events.json`:exact annotation input.
+- `summary.json`:completed-day metrics by horizon/unit/year.
+- `audit.json`:verification counts, original hashes, effects and limits.
+
+Research artifacts/source observations and unrelated dirty changes remain. No paid/model call, working-data rewrite, migration, installed scheduler, commit/push or deployment.
+
+
+## Ranking objective audit — 2026-10-19
+
+Reassessed the test against the owner's HTF bias/filter goal. Recomputed active direction redundancy and post-hoc JPY-exclusion summaries from the retained8064-row completed-day set; checked the14-day set too. Original observation SHA matches retained completion. Confirmed directional redundancy, negative1/3m primary signed means, limited6m dates, incomplete selection/PIT/trading tests. Reviewed Federal Reserve/BIS primary research; expected-policy co-movement is not assumed predictive.
+
+Files touched:
+- `docs/fundamental-pair-backtest-2026-10-16.md`: findings, exact diagnostics, scope limits and proposed bounded test.
+- `docs/project-overview.md`: current objective checkpoint; narrow the interpretation of prior edge findings.
+- `docs/fx-tracker-migration.md`: verification and file record.
+- `/Users/vladmuklanovich/Documents/Brain/log.md`: append-only task record.
+- `/private/tmp/currency-method-audit-20261019.json`: recomputed counts/means and original observation hash; descriptive, no selected parameters.
+
+No source code, production score, database, UI, paid API, scheduler, commit/push or deployment change. No application tests rerun for this audit/documentation task.
+
+
+## Gap magnitude and fixed-trade filter — 2026-10-19
+
+Executed the approved next test. Froze code/config/input/setup hashes before this extension; retained already-inspected-history warning. All-month1/3m panel:3,948 rows,96 exact policy packets, all quarterly phases, four boundary purges. Primary magnitude correlations are weak positive with intervals spanning zero; large3m gaps reverse between historical periods. Fixed recorded H1 sweep-fill comparison:341 eligible,119 change-aligned; conditional mean0.243R→0.269R while total modeled R falls82.79→32.02. No full strategy, net portfolio or discovery claim.
+
+Read active System3.0, Daily Decision Card, trade/audit hubs and retained H1 source/library. `day` is the signal day. Baseline broker exports are absent. Existing H1 fill log supports a narrow fixed-record comparison; missing unfilled/busy/execution history prevents complete replay. Source files remain unchanged. Read-only DB yield inventory and official access research identify US DGS2 already present; no complete comparable seven-currency2Y/OIS panel. A single relative-yield repricing hypothesis is specified but not run with missing data.
+
+Checks:10 Python guards passed in system and application venv;208 existing market Node tests passed. Independent Node verifier covers all row scores/cutoffs/source IDs, returns, prior-only risk and setup filters, including5,376 original-rule comparisons. Separate independent Node arithmetic covers16 magnitude/selection point-summary groups and6 setup arms. Bootstrap intervals, full original H1 execution and portfolio drawdown were not independently replicated. Frozen hashes verified; targeted ESLint/diff passed. No application build/DB migration required for offline-only code.
+
+Source/document files touched:
+- `data/fundamental-gap-study-v1.json`: fixed protocol, primary metric, bins, thresholds, exclusions and limits.
+- `scripts/fundamental-gap-study.py`: explicit freeze/run/hash verification, monthly panel, clustered descriptive summaries and fixed-fill comparison; no provider/DB/model imports.
+- `scripts/fundamental-gap-verify.mjs`: independent existing-engine score/price/risk/filter parity; no production writes.
+- `tests/market/fundamental-gap-study.test.py`:10 guards for dates, phases/purges, future inputs, missing peers, ties, orientation, short samples and rejected-zero accounting.
+- `scripts/check.mjs`: include the new Python guards in the existing quality gate.
+- `docs/fundamental-pair-backtest-2026-10-16.md`: reproducibility, exact results and limits.
+- `docs/fundamental-source-intake-2026-10-16.md`: actual yield inventory, official source differences/publication lags and next unrun hypothesis.
+- `docs/fundamental-ranking-method.md`: current validation status; no promotion to a forecast.
+- `docs/project-overview.md`: completed checkpoint and next source-data gate.
+- `docs/fx-tracker-migration.md`: evidence/file record.
+- `/Users/vladmuklanovich/Documents/Brain/log.md`: append-only task record.
+
+Retained local run under `reports/fundamental-pairs/2026-10-19-gap-v1/` (Git-ignored): `protocol.json` (frozen hashes/rules), `observations.json` (complete panel), `decisions.json` (original policy evidence), `skips.json` (four purges), `summary.json` (IC/selection/bins/controls/phases), `setup-observations.json` (record-index/source-value bindings and decisions), `setup-summary.json` (exclusions/arms/slippage/pair counts), `report.md` (readable result), `completed.json` (artifact hashes), `verification.json` (independent Node acceptance).
+
+Temporary files under `/private/tmp/fundamental-gap-work-20261019/`: `config.json`, `study.py`, `test_study.py`, `verify.mjs` (initial staged sources); `market-tests.log` (208-test result); `summary-verification.json` (independent point-summary acceptance); `expectations-inventory.json` (read-only source coverage). No original source/log rewrite, file deletion/move/rename, production score/bias/UI change, paid request, worker installation, commit/push or deployment.
+
+
+## Score direction with FVG/swing entries — 2026-10-19
+
+Owner chose separate H4 FVG and D1 swing-rejection entries, structural stops and2R target. Implemented an isolated frozen study using only the sign of the current score gap. Shared DB was read in repeatable-read/read-only mode;85,513 native H4/D1 bars and source/session IDs retained. Eleven supported FX pairs;18 existing H1 files support refinement for nine. No source fetch, paid request or production score/bias/UI/Position write.
+
+Main H4 run:`2026-10-19-poi-v1`,16,300 candidate/delay records. H1 refinement:`2026-10-19-poi-h1-v2`,11,427 parent known-path records. Conservative nine-pair FVG gross mean0.0067R→0.0267R after alignment (5,537→2,813); swing0.0307R→0.0080R (572→279). FVG conditional improvement interval−0.0452 to+0.0817R. Static old-spread diagnostic leaves FVG−0.0312 to+0.0125R across remaining execution bounds; swing−0.1445 to−0.0692R. Not validated edge, broker P/L or complete portfolio replay. No winning pair/year/threshold promoted.
+
+Guarded closed confirmation, first-touch consumption, source anomalies/weekday gaps, actual acquisition versus reconstructed clock, intrabar fill/target order, stop/target bounds, opening-gap slippage, one-H4 delay, Sunday entries and rejected-zero comparison. H1 is used only when four complete source bars aggregate to H4 prices within1e−8 and preserve trigger predicates. No interpolation, correction of outliers or filling prior missing H4 paths.
+
+Checks:220 market Node tests including12 new guards;6 Python resolution guards; targeted ESLint and diff. Independent Python reproduces all11,427 known H4 bounds,769 policy packets/source bindings and formation/direction arithmetic. Independent Node reproduces primary mean arithmetic and adds descriptive absolute/cost intervals. Refined H1 execution has targeted scenario tests, not a second full independent implementation; bootstrap intervals are descriptive. All18 original H1 file hashes unchanged. Frozen accepted artifact hashes verify. No application build or DB fixture required for this offline-only delivery.
+
+Rejected refinement `2026-10-19-poi-h1-v1`: independent parity caught an opening target credited before intrabar limit fill; no H1 summary published. Retained the failed protocol/input/rejection and exact old script. Added a regression test, verified all H4 records and froze correctedv2 before rerunning. No economic parameter changed to improve results.
+
+Source/document files touched:
+- `data/poi-bias-study-v1.json`: fixed signals, directional bias, delays, risk/cost scenarios, source exclusions and inference limits.
+- `lib/research/poi-bias-study.mjs`: causal production-detector replay, execution bounds, source screening and matched/conditional summaries.
+- `scripts/poi-bias-study.mjs`: explicit immutable freeze/run/hash verification using shared exports; no DB/provider/model imports.
+- `tests/market/poi-bias-study.test.mjs`:12 temporal, execution, lifecycle, source and comparison guards.
+- `scripts/poi-bias-resolution.py`: exact-price H1 normalization/refinement, independent H4/score/formation checks and retained uncertainty.
+- `tests/market/poi-bias-resolution.test.py`:6 source-match, rounding, fill ordering and opening-gap scenarios.
+- `scripts/check.mjs`: register the new Python resolution checks in the existing gate; Node tests already auto-discovered.
+- `docs/fundamental-pair-backtest-2026-10-16.md`: exact rules/results, costs, rejected-run disclosure, reproducibility and limitations.
+- `docs/fundamental-ranking-method.md`: current entry-filter validation status; no live rule promotion.
+- `docs/project-overview.md`: completed checkpoint.
+- `docs/fx-tracker-migration.md`: task/evidence/file record.
+- `/Users/vladmuklanovich/Documents/Brain/log.md`: append-only task record.
+
+Retained local artifacts under `reports/fundamental-pairs/` (Git-ignored):
+- `2026-10-19-poi-v1/price-inputs.json` (shared raw bar/session export), `protocol.json` (frozen method/code), `observations.json` (candidate/entry/return evidence), `policy-packets.json` (original rates/IDs), `quality.json` (source/gap/exclusion coverage), `summary.json` (cost/delay/year/pair/conditional replay), `report.md` (readable results), `completed.json` (hashes).
+- `2026-10-19-poi-h1-v1/protocol.json`, `h1-inputs.json.gz`, `rejected.json`: first failed refinement, never accepted.
+- `2026-10-19-poi-h1-v2/protocol.json` (frozen refinement/source hashes), `h1-inputs.json.gz` (normalized immutable H1), `observations.json` (parent-record execution refinement), `summary.json` (cohorts/costs/year/pair/mean-improvement intervals), `base-verification.json` (independent original-H4/score acceptance), `report.md`, `completed.json`. Post-hoc supplements `cost-audit.json` and `source-integrity.json` retain old fixed-spread/absolute-interval evidence and original-source checks; they are separate from the frozen result manifest.
+
+Temporary files under `/private/tmp/fvg-bias-20261019/`: `price-inputs.json`/`inventory.json` (read-only export/coverage); `config.json`, `engine.mjs`, `runner.mjs`, `tests.mjs`, `resolution.py`, `resolution-tests.py` (initial staged drafts); `run.log`, `market-tests.log`, `resolution-run.log`, `resolution-v2-run.log` (run/check results); `lower-timeframe-audit.json` (price parity/source hashes); `resolution-before-fix.py` (exact rejected implementation); `legacy-spreads.json`/`cost-audit.json` (explicit post-hoc cost evidence). No raw edit, deletion/move/rename, source refresh, installed scheduler, live publication, commit/push or deployment.
+
+
+## Expected-rate plan and AUD repair — 2026-10-20
+
+Delivered source repair; expectations implementation remains proposed. Cause: BIS `D.AU` latest numeric date8October crossed the10-day reference limit although its latest acquisition check succeeded. RBA F1 daily target now supplies AUD, with2,530 observations appended through the existing Macro worker. Rate formula/thresholds unchanged; all seven scores and monthly deltas are available. Current board is calculated, review inputs-changed; no AI review/cost. Earlier POI tests describe the chosen mechanical proxy, not an agreed actual trading strategy. Owner stopped further technical tests.
+
+Files touched this task:
+- `ingestion/rba_policy.py`:new strict daily-target definition/parser; no monthly/fixing substitution or invented publication time.
+- `ingestion/macro_adapters.py`:register native series and use shared request/snapshot path.
+- `lib/research/monetary-support.server.ts`:pin daily RBA AUD for every history reference; retain exact source URL/evidence.
+- `components/MonetaryRankings.tsx`:display RBA attribution for native AUD.
+- `lib/market/context.server.ts`:exclude only the nested monthly assessment clock from evidence fingerprints; preserve full saved payload.
+- `tests/market/rba-policy.test.py`:five offline identity/definition/date/value/missing/source-snapshot checks.
+- `tests/market/monetary-support.integration.mjs`:native AUD fixture, ignored BIS series and stale-native refusal; existing review/monthly checks retained.
+- `tests/positions/integration.mjs`:native AUD fixture; unchanged-context and immutable-position acceptance.
+- `scripts/check.mjs`:register RBA guards.
+- `docs/fundamental-currency-analyzer-plan.md`:source matrix, architecture/derived-data contracts, pilot order, scoring boundary and readiness tests.
+- `docs/fundamental-ranking-method.md`:source change and unchanged scoring scope.
+- `docs/operations.md`:scoped daily RBA command and gates.
+- `docs/project-overview.md`:current checkpoint, owner direction and remaining limits.
+- Vault `log.md`:append task record.
+
+Checks:220 market Node tests;5 new RBA,6 source-contract and6 Macro Python tests (SQL enabled on the final run); monetary and Positions/context PostgreSQL acceptance; targeted ESLint, TypeScript and diff whitespace. Two initial monetary fixtures were corrected for automatic economy ownership and same-client transaction visibility; accepted rerun retained as `monetary_accept_697230ce42eb42149faba72052aa4ea8`. Context fingerprint acceptance failed on the pre-existing nested monthly clock; fixed and passed in `positions_accept_2f37e5898e5d4f2e917be3654c41e51e`. Macro SQL fixture:`macro_refresh_accept_0ec0d529d29840d89ecf939b9ad11ce4`. No production build/browser visual claim.
+
+Live proof:`/private/tmp/rates-expectations-20261020/live-board.json`:8 rows,7 monthly deltas,no issues,AUD7.8/4.60%,date16October,sourceRBA. Live `/macro` returned200; retained HTML has RBA/native series and no reference-gap message. Proof files:`macro.html`,`market-tests.log`. Original public source download:`/private/tmp/rba-f1-20261020.csv`. The downloaded RBA OIS columns end1December2022 despite a19October2026 table edition; do not enable them as current expectations.
+
+Pre-intake consistent backup:`backups/2026-10-19T22-07-01.630Z-e0418085.dump` and manifest. No restore performed. Existing data/Positions, BIS and monthly RBA histories preserved; isolated test schemas and earlier artifacts remain. No deletion/move/rename, paid/model call, subscription, recurring worker, commit/push/deployment. Other BIS series can still reach their reference-age limit; native AUD repair does not certify seven-bank policy-release continuity.
+
+
+## GBP OIS backend pilot — 2026-10-20
+
+Delivered the GBP source/calculation substep. Other currencies, two-currency comparison, assessment/UI integration and score changes remain open. Owner stopped technical-entry tests; none resumed.
+
+Files touched:
+- `ingestion/boe_ois.py`:BoE archive/current-workbook source,7 native monthly zero nodes, exact quote/date/cell lineage and coherent curve hashes.
+- `ingestion/macro_adapters.py`:shared registration/fetch;16MiB binary limit only for the exact BoE history archive, existing4MiB elsewhere.
+- `ingestion/macro_refresh.py`:append unchanged OIS siblings when whole-curve content changes; original history preserved.
+- `database/migrations/059_ois_zero_rates.sql`, `database/schema.sql`:one additive indicator identity; no new table or source owner.
+- `data/rate-expectations-v1.json`:frozen pilot window/units/interpolation/coverage/freshness/lookback contract; no scoring weights.
+- `lib/research/rate-expectations.ts`:deterministic forward, rolling delta, same-window repricing, roll-down, source/curve gates and exact arithmetic IDs.
+- `lib/research/rate-expectations.server.ts`:bounded120-day shared-observation reader with revision/knowledge/publication/vintage cutoffs.
+- `lib/research/source-audit.server.ts`:expose the same derived result in the existing source API.
+- `scripts/rate-expectations.mjs`, `package.json`:read-only diagnostic command.
+- `scripts/check.mjs`:register native-source and PostgreSQL acceptance checks.
+- `tests/market/boe-ois.test.py`:8 native/bounds/definition/date/hash/coherence/source-transport guards.
+- `tests/market/rate-expectations.test.mjs`:8 arithmetic, interpolation, decomposition, missing/future/stale/mixed-evidence guards.
+- `tests/market/rate-expectations.integration.mjs`:isolated identity replay, Macro/research IDs, zero-write reads, whole-curve revisions and cutoffs.
+- `tests/market/macro-refresh.test.py`:unchanged-node revision/reversion SQL guard.
+- `tests/market/fixtures/boe-ois/latest.zip`, `README.md`:original340,385-byte public source sample with pinned hash; generated test mutations are explicitly synthetic.
+- `docs/project-overview.md`:current checkpoint and remaining NZD issue.
+- `docs/fundamental-currency-analyzer-plan.md`:implementation status, fixed-year-fraction choice and pending two-currency acceptance.
+- `docs/fundamental-source-intake-2026-10-16.md`:native intake/provenance and source access findings.
+- `docs/fundamental-ranking-method.md`:separate expectations scope; existing ratings unchanged.
+- `docs/operations.md`:shared worker, read-only command/API and recency limits.
+- This ledger and vault `log.md`:task/file/evidence record.
+
+Live result:7 series,5,299 observations,757 curve dates20October2023–16October2026.6×9m simple forward4.63207493048951%.5-date rolling+3.514054bp =same-window+1.716495bp +roll-down+1.797559bp;20-date rolling+3.708634bp =same-window−4.158425bp +roll-down+7.867059bp. These are fitted market-implied period rates, not actual future policy targets/probabilities. The fixed0.5–0.75-year window and linear log-discount interpolation are model choices.5/20 refer to retained curve dates, not certified uninterrupted trading sessions. Historical publisher instants are unknown. No predictive/edge test is claimed.
+
+Verification:full gate293 Node/195 Python, PostgreSQL/process checks, lint/types and isolated production build `research-check-build-6hvZXc`; the final2 extra source guards then passed within an8-test targeted rerun. Independent Python reads original snapshot ZIP/XLSX XML directly and checks all5,299 native numeric/cell/date/snapshot bindings plus Decimal forward/decomposition within1e−9bp. Live source API200 exposes identical values/IDs. Second due worker skips all7 with0 observations.
+
+Retained SQL fixtures:initial `ois_accept_fbc77156b8ad4b29991fb108cb5824ad`; Macro revision `macro_refresh_accept_2673aa124d44498dbc0781afb8fe8858`; full-gate schemas are listed in the proof log. Pre-intake backup `backups/2026-10-20T08-36-07.532Z-2f8096cc.dump` plus manifest; no restore performed. Old328,281 observation IDs/values, unchanged monetary fingerprint and full Positions/publication row digests match preflight. Existing six-factor packets may contain new raw facts but no new assessment/interpretation was published.
+
+Proof root `/private/tmp/boe-ois-pilot-20261020/`:original `latest.zip`,`history.zip`;`before.json`,`preservation.json`;original DB `source-snapshots.json`,`observations.json`;`live-expectations.json`,`source-api.json`;independent `independent-check.py`,`independent-check.json`;`full-check.log`;`bis-nz-check.csv`. Public BIS still ends9October at2.75%. Both ordinary RBNZ decisions HTML and discovered `hb2-daily-close.xlsx` requests returned403; no output file was created for those failed downloads. The NZD reference gate existed before OIS intake and remains. No guessed OCR, weakened freshness threshold, access bypass or manual current-date backfill.
+
+No deletion/move/rename, separate data store/scheduler, paid source/model call, subscription, new UI page, score/bias change, commit/push or deployment. Existing Positions stay pinned; the expectations result is not yet injected into Daily/Position assessments.
+
+
+## Free overnight curves — 2026-10-20
+
+Connected USD/EUR/JPY native discount factors from [Eurex OTC settlement curves](https://www.eurex.com/ec-en/clear/eurex-otc-clear/settlement-prices), valuation19October2026. Original CSV SHA256 `75c37b00ec706a52bf17627386643c54c0d22cf86d5f30271bbda1c90f8d619d`;64,755,779 bytes.27 selected native daily-offset nodes:182,183,213,243,273,274,304,334,365 for USD.FEDFUNDS.1D, EUR.ESTR.1D, JPY.TONAR.1D. Source row, full precision, maturity/date binding and original binary retained in shared Macro snapshots. Zero-rate rows, EURIBOR and USD SOFR cannot substitute. Publication timezone/instant unknown; native23:59 clock retained as text, not invented UTC publication. Reference/collection-age gates do not certify latest publisher release. No historical PIT claim.
+
+Model: standardized fixed0.5→0.75 ACT/365F fractions; linear log-discount interpolation; simple annualization. No native EUR ACT/360 quote claim, target-rate forecast, meeting probability or predictive-edge claim. Current6×9m forwards: USD4.625680683951027%, EUR3.086300792168686%, JPY1.7422134352511724%; GBP legacy output unchanged. New curves have one retained date;5/20-date repricing/roll-down withheld. Same-currency coherent revision hash extends existing source guards. No mixing across currencies or source contracts.
+
+All333,580 pre-existing observation IDs/values unchanged. Original-file SHA/line/quote and snapshot binding independently checked for27 nodes; Decimal forward replay agrees within1e−10 percentage points. Live API matches CLI. Repeat collector skips27/new0.231 market tests;7 Eurex+8 BoE Python tests;7 refresh guards (2 SQL cases skipped in standalone invocation); expanded isolated OIS SQL integration; types/lint pass. SQL fixture retained as `ois_accept_b33f1ccb4e21499b9d91b37ecba0e262`. Production build/visual test not run because this change has no UI. Pre-intake backup `backups/2026-10-20T09-06-19.906Z-9fd75f8f.dump` plus manifest.
+
+AUD/NZD/CAD are not connected. No suitable free source verified. [ASX legacy curve PDF](https://www.asx.com.au/data/trt/ib_expectation_curve_graph.pdf) is30June2023; final-expiry settlements are not a current futures strip. [CME public IRS directory](https://www.cmegroup.com/ftp/irs/) lists AUD/CAD OIS files but ordinary downloads failed transport; NZD IRS is bank-bill based and not OCR OIS. Montréal quotes returned403. JSCC JPY OIS PDF is par rates, not zero rates; Eurex discount factors avoid unverified par bootstrapping. Eurex CB001/CB002 “product and price” reports contain fees and were rejected. LCH public page provides no accessible curve file. No conclusion that free feeds do not exist; access remains unresolved. No subscription, account creation or paid source/model call.
+
+Files touched (application paths relative to repository):
+
+- `ingestion/eurex_ois.py`: dated download discovery, strict native discount-factor parsing and shared evidence.
+- `ingestion/macro_adapters.py`: register source, dispatch existing collector, scoped64MiB binary limit; ordinary4MiB limit retained.
+- `ingestion/macro_refresh.py`: coherent Eurex revision hash through existing append-only writer.
+- `database/migrations/060_eurex_overnight_discounts.sql`, `database/schema.sql`: additive source/indicator only.
+- `data/rate-expectations-discount-v1.json`: frozen source identities, nodes and calculation convention.
+- `lib/research/rate-expectations.ts`: per-currency discount-factor forwards, gaps/freshness/history guards; GBP output retained.
+- `lib/research/rate-expectations.server.ts`: same shared observation reader includes new source identities.
+- `tests/market/eurex-ois.test.py`: native precision/identity/maturity/date/hash/transport/revision checks.
+- `tests/market/fixtures/eurex-ois/discounts.csv`, `README.md`: exact native row excerpt and full-source hash; excerpt line numbers differ.
+- `tests/market/rate-expectations.test.mjs`: extended coverage and independent currency/history/failure arithmetic checks.
+- `tests/market/rate-expectations.integration.mjs`: idempotent source migration and shared SQL/currency isolation.
+- `scripts/check.mjs`: include new source guards in existing gate.
+- `docs/project-overview.md`: current status and verified limits.
+- `docs/fx-tracker-migration.md`: this file ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task record.
+
+Temporary source/proof files and preparation scripts remain under `/private/tmp/multi-currency-rates-20261020/`; no deletion/move/rename. Proofs: `expectations.json`, `api-sources.json`, `independent-forward-check.json`, `db-before.json`, `preservation.json`, `market-tests.log`, `verify.mjs`. Existing downloaded discovery files are retained but are not live inputs. TypeScript may update ignored incremental cache. No score weighting, pair bias, UI, current assessment/publication, scheduler, commit/push or deployment change. Next work: verify free AUD/NZD/CAD access and retain daily editions before evaluating cross-currency repricing or changing ranking weights.
+
+
+## Ranking integration and cleanup — 2026-10-20
+
+Owner closes expectations work after integrating available inputs. `monetary-support-v2` uses valid6×9m forwards for GBP/USD/EUR/JPY as the level term; observed policy levels remain the model baseline for AUD/NZD/CAD. Same1.5/.5 coefficients, common seven-currency median and six-month observed policy-change term. Mixed coverage is explicit in backend methodology/evidence; no forward is fabricated for unsupported currencies. This model has no established predictive edge. Originalv1/backtests remain untouched. Sources must be current; unavailable connected forwards block the board. New evidence/method fingerprints cannot inherit old review. Exact forward IDs reach source audit and pair evidence; unreviewed direction remains withheld.
+
+V2 historical score deltas are not implemented and are hidden. Policy history is retained. UI has one layout with no coverage badges, empty toolbar, unused scope styling or duplicate6m detail. Pending data uses one brief global message; detailed reason remains in API.
+
+234 market tests and20 targeted arithmetic/bias tests pass. Expanded monetary SQL verifies v2 method,4 forward inputs/7 rows, hidden incomparable deltas, new-method review rejection, exact pair lineage and source-failure blocking. OIS SQL and Positions/context integration pass. Types/lint/diff checks pass. Retained acceptance schemas: `monetary_accept_497721b91c6e42f4b1df9ec71c194192`, `ois_accept_2f0453f30b8a4ebb87be667d465d19a5`, `positions_accept_83ababc1564b43bb923238a3444132a9`. Earlier fixture attempts failed identity constraints; corrected fixture uses existing country/economy binding. Failed schemas are retained.
+
+Live Macro/API responds; board still source-blocked by NZD. Repeat public BIS download ends9October2026 at2.75%; direct RBNZ root403. Search-tool official homepage extract also says2.75% but is cached; it was not imported as a fresh policy observation/check. No threshold relaxed, source date advanced or current approval invented. No production DB write, model call, deletion, move/rename, scheduler, commit/push or deployment. Production build/browser visual test not run; active table behavior is checked in isolated SQL and static types.
+
+Files touched:
+
+- `data/monetary-support-v2.json`: versioned mixed-coverage score contract; frozenv1 retained.
+- `lib/research/monetary-expectations.ts`: deterministic combination and source/cutoff guards.
+- `lib/research/monetary-support.server.ts`: common packet/board uses v2 and its fingerprint; incomparable deltas withheld.
+- `lib/market/currency-bias.ts`: exact forward observation IDs in numeric pair evidence.
+- `lib/research/source-audit.server.ts`: current score’s forward inputs in existing audit API.
+- `data/rate-expectations-v1.json`, `data/rate-expectations-discount-v1.json`, `lib/research/rate-expectations.ts`: mark ranking integration enabled.
+- `components/CurrencyRankings.tsx`: remove empty toolbar.
+- `components/MonetaryRankings.tsx`: common compact table, omit unavailable history and duplicate change detail; brief global pending message.
+- `components/CurrencyRankings.module.css`: three-column layout and unused scope-style cleanup.
+- `tests/market/monetary-expectations.test.mjs`: formula, unchanged policy baseline, source failure, cutoff and nonmutation checks.
+- `tests/market/monetary-support.integration.mjs`: full shared-board and pair lineage acceptance.
+- `tests/market/rate-expectations.test.mjs`, `tests/market/rate-expectations.integration.mjs`: updated integration-enabled assertions.
+- `docs/project-overview.md`, `docs/fx-tracker-migration.md`: current checkpoint and this ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task record.
+
+Temporary preparation/proofs retained in `/private/tmp/ranking-final-20261020/`; raw live API, Macro HTML, BIS response and market-test log. Ignored TypeScript incremental cache may update. No further source search or weight tuning scheduled.
+
+
+## NZD source repair — 2026-10-20
+
+Resolved the live ranking blocker with native [RBNZ B2 daily OCR](https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/wholesale-interest-rates), series `INM.DP1.N`, `%pa`→percent per annum identity conversion.2,203 actual daily rows from2018 through19October2026, edition20October; latest2.75%. This is the policy target, not the adjacent overnight deposit/interbank rate, bank-bill rate or swap rate. Original433,824-byte XLSX SHA256 `989c4539899ed7d1c20cd7b22137eb3ab9cbf983730c7124369090452e0769d3` retained in shared immutable snapshots and native fixture. Exact sheet/cell/native value, dates and edition retained; no invented original release timestamp.
+
+Browser opened the publisher's current page and downloaded the workbook. Normal Python shared transport also returns the identical original workbook. Identical ordinary requests intermittently return403; first worker attempt failed, then a bounded single identical public-file retry was added and the source-specific attempt was rescheduled. No cookie/identity change, challenge bypass or alternate access route. Persistent403/401 still fails and retains evidence. One native source/series through the existing Macro collector; no separate store or scheduler.
+
+Monetary reader selects native NZD for every reference after native evidence is known at the cutoff. It never switches back to BIS because the native source is unhealthy. Historical cutoffs before the intake retain BIS. Native daily history supplies current/6m/12m references; no monthly averages, backfilled dates or stale-gate changes. Six-metric/raw Macro source view retains the new observations under the same economy. Existing v2 forward weights/formula/UI layout unchanged; source label now identifies RBNZ in expanded evidence.
+
+Live board: `calculated`,7 rows,0 issues. AUD7.3, USD7.2, GBP7.1, EUR5.0, NZD4.5, CAD3.5, JPY3.0. API and visible Macro table verified; all sections still initially collapsed. Arithmetic is available; no independent narrative review or directional approval was invented. All333,607 previous observation IDs/values unchanged. Independent replay matches every2,203 imported native row/value/cell/date/snapshot and seven score formulas. Repeat worker skips1 series/new0.6 Python source guards and234 market tests pass; SQL checks cover idempotent migration, native pinning, failure blocking and future acquisition cutoffs. Positions/context integration, types/lint/diff checks pass. No production build; browser acceptance confirms the actual table.
+
+Files touched (application-relative):
+
+- `ingestion/rbnz_policy.py`: strict native B2 OCR workbook contract and lineage.
+- `ingestion/macro_adapters.py`: existing registry/dispatch, public host and one bounded identical retry.
+- `database/migrations/061_rbnz_daily_policy.sql`, `database/schema.sql`: additive official-source identity; existing policy indicator reused.
+- `lib/research/monetary-support.server.ts`: cutoff-aware native NZD source pinning for all references.
+- `components/MonetaryRankings.tsx`: correct RBNZ source label in expanded evidence.
+- `tests/market/rbnz-policy.test.py`: real workbook/identity/unit/date/hash/snapshot and bounded-retry guards.
+- `tests/market/fixtures/rbnz-policy/hb2-daily-close.xlsx`, `README.md`: original source and provenance.
+- `tests/market/monetary-support.integration.mjs`: native cutover, historical cutoff and failed-native checks.
+- `scripts/check.mjs`: new source guards in the existing quality gate.
+- `docs/project-overview.md`, `docs/fx-tracker-migration.md`: current checkpoint and this ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task record.
+
+Pre-intake backup `backups/2026-10-20T09-52-18.210Z-54a07fe3.dump` and manifest. Retained SQL schemas: `monetary_accept_c53faf29d3c745059a7266a95b2ec348`, `positions_accept_cb02f2bab1204328b820c1950f7341b1`. Native downloaded file remains `/Users/vladmuklanovich/Downloads/hb2-daily-close.xlsx`; successful Python probe remains `/private/tmp/rbnz-python-download.xlsx`. Preparation/proofs retained under `/private/tmp/nzd-repair-20261020/`: before/preservation, packet/board/source API, exact observations/snapshots, independent-check and market-test log, source/SQL preparation scripts and browser screenshots. Earlier `/private/tmp/rbnz-b2-current.xlsx` download failed403 and created no valid source. Ignored TypeScript incremental cache may update. No deletion, move/rename, paid call, commit/push or deployment.
+
+
+## Daily currency comparison — 2026-10-20
+
+Owner requested relative currency information inside expanded Daily cards. Extended existing `CurrencyBias` with optional comparison metrics; rule `currency-pair-policy-v3`. Ready FX pairs receive base/quote policy rates, six-month policy changes and signed base-minus-quote differences. Both verified6×9m forwards are required for the forward comparison row. Score gap retains the existing unrounded-score arithmetic; display rounding is explicit in the project checkpoint. No unsupported-currency score, unmatched forward comparison or unreviewed trade direction invented.
+
+`CurrencyPairBias detailed` renders one small table inside existing card expansion: scores, rates, rate Δ6m and matched6–9m rates. No coverage badges, new page, API or client-side source fetch. Existing Instrument page keeps compact mode. Comparison payload enters the same context fingerprint; saved Positions remain pinned to their original captures and retain optional-field compatibility. Underlying score formula/source/publication remains unchanged.
+
+235 market tests pass. Added reversed pair/unsupported/pending/matched-forward checks. Monetary SQL and Positions/context acceptance pass, including retained replay and version isolation. Types/lint/diff checks pass. Live API parity independently confirms11 supported FX pairs and4 matched-forward pairs against the same-cutoff Macro board; every displayed input and signed metric agrees. Browser verifies AUD/NZD and EUR/USD/EUR/JPY expansions. Unsupported CHF/PLN and non-FX instruments omit the block. Production build not run; live development render checked. No paid/source call, ingestion, policy/ranking weight change, deletion/move/rename, commit/push or deployment. Derived context reads may append the new context version as designed; original observations/publications and saved Positions are not rewritten.
+
+Files touched:
+
+- `lib/market/currency-bias.ts`: versioned comparison metrics from shared score rows; exact source evidence retained.
+- `components/CurrencyPairBias.tsx`: optional detailed comparison; existing compact mode retained.
+- `components/CurrencyPairBias.module.css`: compact numeric table matching Daily typography.
+- `components/FxTracker.tsx`: enable comparison only inside expanded cards.
+- `lib/i18n-ru.ts`: two brief metric labels.
+- `tests/market/currency-bias.test.mjs`: pair orientation, availability and matched-forward guards.
+- `docs/project-overview.md`, `docs/fx-tracker-migration.md`: current checkpoint and this ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task record.
+
+Evidence retained under `/private/tmp/daily-currency-20261020/`: preparation script, market-test log, Daily/Macro API responses, independent parity proof and browser screenshots. Retained acceptance schemas: `positions_accept_6a771e2cd21141d6816a3dce95d844b0`, `monetary_accept_50e8777c6e68402ea72071eaf4243079`. Ignored TypeScript incremental cache may update. No unrelated files changed.
+
+
+## Score-only Daily and bias options — 2026-10-20
+
+Owner narrowed the Daily comparison to scores and requested options for combining graphical, technical and fundamental analysis. Detailed mode now shows only currency names and scores; removed rates,6m changes, forwards and gap from this view. Shared backend facts, gap arithmetic, compact Instrument page and reviewed-bias behavior remain. Types/lint/diff checks and live browser AUD/NZD verify the change. No additional behavioral tests for this reversible display-only reduction. No DB/model/source/score/combined-bias change.
+
+Discussed strict directional consensus versus hierarchy (fundamental direction; technical state/location/invalidation; closed-candle trigger). Recommended hierarchy is a proposal, not an approved strategy. Existing monetary score excludes geopolitical interpretation. Proposed separate reviewed risk overlay; unknown assessment cannot silently pass as clear. A++ denotes complete agreed conditions, not demonstrated edge/probability. No new thresholds, weights, timeframe selection or automated conclusion implemented.
+
+Files touched:
+
+- `components/CurrencyPairBias.tsx`: score-only detailed presentation.
+- `components/CurrencyPairBias.module.css`: compact score line; unused table styles removed.
+- `docs/project-overview.md`: owner scope and proposed three-layer design.
+- `docs/fx-tracker-migration.md`: this file ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task record.
+
+Preparation script remains `/private/tmp/daily-currency-20261020/score-only.py`; screenshot proof retained in the same folder. Ignored TypeScript incremental cache may update. No deletion/move/rename, paid call, commit/push or deployment.
+
+
+## Daily layered bias — 2026-10-20
+
+Implemented the approved hierarchy in existing context-v13: monetary score direction → closed-D1 technical state/location → closed-H4 candle trigger. Settings/rules are retained in [the methodology](daily-bias-methodology.md). Pullbacks and counter-candles wait; they never invert score direction. Missing/future/gapped data cannot complete a setup. Previous contexts/Positions remain immutable.
+
+Daily expansion shows two scores, direction/state, D1 state, H4 pattern and one reason. Removed duplicate legacy metrics/technical verdict on11 supported FX pairs and duplicate reviewed-policy paragraph from detailed score mode. Unsupported assets keep their existing view. Missing scores on supported FX do not restore the legacy bias.
+
+A++ needs actual reviewed fundamentals, geopolitical clearance and execution checks. These last review publishers are not connected; no review, probability, full-fundamental score or edge is fabricated. Review expiry/evidence binding includes news/calendar revisions; browser freshness removes expired Ready. No new source, API, database schema, scheduler or paid model call.
+
+Checks:245 market tests, TypeScript, scoped ESLint, diff checks and Positions/context acceptance pass. POI SQL acceptance passes after replacing a host-clock-sensitive test boundary with exact archive timestamps. Initial clock-boundary test failure was retained in tool output; production archive gates were unchanged. Native refresh job `559041ec-bb60-42a3-988b-0dfdcc118116` succeeded28/28 with no failures. Existing historical lifecycle gaps/quarantined source rows still make POI partial; Wait remains honest. Live API and browser AUD/NZD verify scores7.3/4.5, Long·Wait, D1 Range and closed-H4 Shooting Star. No production build/remote deploy, deletion/move/rename, commit/push or strategy-rulebook change.
+
+Files touched:
+
+- `data/daily-bias-v1.json`: versioned scope, timeframes, periods, freshness and gates.
+- `lib/market/daily-bias.ts`: causal structure/candle assessment, hierarchical decision and expiry.
+- `lib/market/price-location.ts`: optional typed structure output.
+- `lib/market/price-location.server.ts`: derive structure from the same native-bar query.
+- `lib/market/context-contract.ts`: context-v13 and optional layered assessment fields.
+- `lib/market/context.server.ts`: shared calculation, evidence binding, fingerprint and retained/current contexts.
+- `lib/positions/repository.server.ts`: capture the displayed layered assessment.
+- `app/instruments/[instrument]/page.tsx`: carry the retained assessment into instrument context.
+- `components/FxTracker.tsx`: use the layered view for covered FX; retain unsupported views.
+- `components/DailyPairBias.tsx`: minimal direction/state, layers and reason.
+- `components/DailyPairBias.module.css`: typography, direction colour and wrapping.
+- `components/CurrencyPairBias.tsx`: detailed mode contains scores only.
+- `components/CurrencyPairBias.module.css`: remove unused detailed-policy style.
+- `lib/i18n-ru.ts`: short Russian states/reasons.
+- `tests/market/daily-bias.test.mjs`: orientation, missing/future data, causal zones, review gates, expiry and scope.
+- `tests/market/price-location.integration.mjs`: precise PostgreSQL availability boundaries.
+- `tests/positions/integration.mjs`: context-v13 and pinned layered assessment.
+- `docs/daily-bias-methodology.md`: durable methodology and limitations.
+- `docs/project-overview.md`: implemented state and working checkpoint.
+- `docs/fx-tracker-migration.md`: this ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task record.
+
+Evidence/preparation: `/private/tmp/daily-bias-20261020/` contains implementation scripts, test logs, API snapshots, refresh log and browser screenshot `daily-aud-nzd.png`. Retained SQL schemas: `positions_accept_c4517d074c6f4969913b08008c53aa50`, `poi_test_035642a7860d4598adebfac55e021aa4`. Source refresh appended native revisions through the existing worker; original observations/captures were not rewritten.
+
+
+## Daily bias archive test — 2026-10-20
+
+Owner requested a backtest of the newly integrated mechanism. Read-only archive replay completed; performance validation is **not estimable**. Actual context-v13 exists only20October:8 versions,88 supported pair-state records, all Wait. First directional pair/day sampling yields11 observations on one shared date; all33 horizon rows await a future entry/outcome. No win rate/return is invented. USD/EUR/JPY each have one saved forward date; GBP757. Multi-year native OHLC is not a substitute for missing historical scores or review clearance.
+
+Study freezes code and protocol before its outcome query. Features come from actual saved outputs; assessment/publication cutoffs control next-H4 entry references. Arms share one sampled pair-day. No same-bar fill, automatic2R strategy, older-ranking proxy, clear-risk assumption or historical code-identity claim. Development contexts have no per-context implementation hash. Results are not executable P/L or evidence of edge. See [report](daily-bias-backtest-2026-10-20.md).
+
+253 market tests, scoped ESLint/diff checks pass. Separate Python verifies6 artifact hashes, every frozen source hash,11 unique decisions, publication timing,33 pending horizons and null outcomes. Preliminaryv1/v2 are retained. V2 adds source-code capture, missing-entry classification and a stricter assessment cutoff. Independent Python timing verification then rejectedv2 because JavaScript normalization lost publication microseconds. V3 preserves exact timestamps/order and passes the independent check; no outcome estimate changed. No production source/runtime/UI/database/score/Positions modification, provider collection, model call, scheduler, deletion/move/rename, commit/push or deployment.
+
+Files touched:
+
+- `lib/research/daily-bias-study.mjs`: sampling, timing, outcomes and diagnostic summaries.
+- `scripts/daily-bias-backtest.mjs`: frozen read-only export/replay command.
+- `tests/market/daily-bias-study.test.mjs`:8 checks for timing, deduplication, missing data, signs and absent reviews.
+- `docs/daily-bias-backtest-2026-10-20.md`: findings, limits and reproduction.
+- `docs/project-overview.md`: current validation status/checkpoint.
+- `docs/fx-tracker-migration.md`: this ledger.
+- `reports/daily-bias/2026-10-20-v1/{protocol,inputs,decisions,observations,summary,completed}.json`: preliminary immutable audit artifacts.
+- `reports/daily-bias/2026-10-20-v2/{protocol,implementation,inputs,decisions,observations,summary,completed}.json`: preliminary code/data artifacts; rejected for timestamp precision.
+- `reports/daily-bias/2026-10-20-v3/{protocol,implementation,inputs,decisions,observations,summary,completed}.json`: final frozen source/data audit.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task record.
+
+Temporary preparation/evidence under `/private/tmp/daily-bias-test-20261020/`: `inventory.mjs`, `inventory.json`, `implement.py`, `docs.py`, `run-final.json`, `run-final-v3.json`, `verify.py`, `tests.log`, `tests-final.log`, `tests-final-v3.log`. The current official Eurex page was checked; it exposes the19October edition, while a multi-year public archive remains unverified. No new dataset was imported.
+
+
+## Daily pair audit — 2026-10-20
+
+Owner questioned GBP/USD Short·Wait and requested all available pairs. Audited14 FX pairs/11 scored plus the remaining10 legacy Daily assets. Every score direction independently matches base-minus-quote; GBP gap−0.115409 exactly decomposes into forward+0.009591 and6m policy-change−0.125. Direction labels use zero minimum gap; tiny GBP/USD and AUD/USD gaps are too categorical to imply a meaningful advantage. Current D1/H4 do not provide three-layer agreement. Scores remain calculated/unreviewed; no forecast/edge claim.
+
+Read-only PostgreSQL check finds zero rejected rows in every latest POI batch, but the reader's historical-revision query keeps all14 source-quarantine flags. Recorded as a readiness defect, separate from actual lifecycle gaps, calendar staleness and missing risk/entry reviews. No method/threshold/runtime/source/score/Positions change, test-suite edit, provider collection, paid call, deletion/move/rename, commit/push or deployment. Recommended corrections remain proposals; no parameter chosen to fit GBP price behavior.
+
+Files touched:
+
+- `docs/daily-pair-audit-2026-10-20.md`:14-pair audit, remaining assets, exact GBP decomposition and proposed corrections.
+- `docs/project-overview.md`: audit findings and current checkpoint.
+- `docs/fx-tracker-migration.md`: this ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append audit record.
+
+Temporary evidence under `/private/tmp/daily-pair-audit-20261020/`: `snapshot.json` (Daily16:33Warsaw), `rankings.json` (same unchanged score inputs), `quarantine.mjs`, `quarantine.json`, `report.py`. No new regression tests were needed for this read-only audit. Decimal decomposition/all11 numerical directions and latest-batch quarantine evidence were checked directly.
+
+
+## Daily bias fixes — 2026-10-20
+
+Owner authorized fixes and deployment after the pair audit. Added methodv2/context-v14/pair-policy-v4. The existing monetary config's1-point convention defines the neutral band, applied to unrounded scores before rounded display. Exactly±1 qualifies direction. This is a design convention, not fitted or statistically validated. GBP/USD, AUD/USD and EUR/NZD now show Neutral; all seven currency scores,11 numeric pair gaps and source evidence are unchanged.
+
+POI quarantine now chooses the latest canonical H4/D1 batch by generated/available time at the cutoff, matching archived input selection. Clean replacement clears older quarantine; a late-arriving older batch does not resurrect it. Historical dirty cutoffs remain dirty. No archived row is edited. Real holes/staleness/current quarantine still block. Partial state caused only by unrelated POI lifecycle gaps may proceed to the already-proven selected zone; missing/incomplete zones cannot complete the setup. Distinct Mixed/Pullback/Range reasons replace generic coverage noise. Neutral cards show scores, Neutral·Wait and one reason.
+
+257 market tests, TypeScript, scoped ESLint and diff checks pass. Expanded POI SQL tests dirty→clean replacement, historical replay, late-old arrival and unchanged bar revision counts. Positions/context acceptance passes with pinned v14 assessment and immutable earlier captures. Live11-pair check matches earlier scores/gaps and confirms three Neutrals, no obsolete quarantine and no unreviewed A++. Browser GBP/USD verified; snapshot saved. Archive CLI now follows current context version and its read-only smoke run completes. No provider/model call, source ingestion, ranking coefficient change, new scheduler, deletion/move/rename, commit/push or remote deployment. Running local dev site is updated; no production build.
+
+Files touched:
+
+- `data/daily-bias-v2.json`: neutral band/version; v1 retained.
+- `lib/market/currency-bias.ts`: shared direction rule, optional unrounded gap and pair-policy-v4.
+- `lib/market/daily-bias.ts`: shared neutral decision, selected-zone data gate and precise waiting states.
+- `lib/market/price-location.server.ts`: current cutoff-aware quarantine selection.
+- `lib/market/context-contract.ts`: context-v14.
+- `components/DailyPairBias.tsx`: Mixed state and compact Neutral presentation.
+- `lib/i18n-ru.ts`: two brief Russian labels.
+- `scripts/daily-bias-backtest.mjs`: current context version/config in future runs; frozen earlier studies retained.
+- `tests/market/currency-bias.test.mjs`: raw-gap/rounding/boundary symmetry.
+- `tests/market/daily-bias.test.mjs`: neutral, missing inputs, selected/unrelated coverage and waiting reasons.
+- `tests/market/price-location.integration.mjs`: current/historical quarantine and source revision checks.
+- `tests/positions/integration.mjs`: v14/v2 capture assertions.
+- `docs/daily-bias-methodology.md`: v2 contract and limitations.
+- `docs/project-overview.md`: implemented checkpoint.
+- `docs/fx-tracker-migration.md`: this ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task record.
+
+Evidence under `/private/tmp/daily-bias-fix-20261020/`: `implement.py`, `tests.py`, `docs.py`, `tests.log`, `after.json`, `gbp-usd.png`, `replay.json`, `current-context-replay/{protocol,implementation,inputs,decisions,observations,summary,completed}.json`. SQL schemas retained: `poi_test_75d49b16742341308adf7f2dc0b5599b`, `positions_accept_964af948634b4de387ee114a19f5cc9b`.
+
+
+## GBP/USD interpretation — 2026-10-20
+
+Read-only evaluation of owner’s strong-long thesis. Loaded price is above MA20, but closed-D1 efficiency/MA slope and H4 trigger do not establish a strong confirmed trend. Official BoE/Fed September decisions show tightening concerns on both sides. Monetary Neutral is not a price forecast; separating price bias/monetary agreement is a proposal only. No threshold, score, UI, source collection or runtime change.
+
+Files touched: `docs/project-overview.md` records evidence/proposal; `docs/fx-tracker-migration.md` records this audit; vault `/Users/vladmuklanovich/Documents/Brain/log.md` records the query. Current API snapshot: `/private/tmp/daily-bias-fix-20261020/gbp-opinion.json`. No code tests required.
+
+
+## Model-reviewed Daily research proposal — 2026-10-20
+
+Inspected Refresh worker, shared context, model transport, review and atomic budget. Proposed asynchronous source-bound analysis after explicit refresh, independent review, deterministic evidence checks, versioned persistence and a bounded quality pilot. Existing full-ranking agent requires complete economy packets; reuse infrastructure with a separate pair-research contract. No runtime edits, provider calls or tests; documentation only.
+
+Files touched: `docs/project-overview.md` stores the proposal/checkpoint; `docs/fx-tracker-migration.md` records scope/files; vault `/Users/vladmuklanovich/Documents/Brain/log.md` records the query.
+
+
+## Decision quality and prompt audit — 2026-10-20
+
+Inspected actual analyst/verifier prompts, invocation, budget config and Daily methodology. Recorded current-versus-proposed scope, data comparability limits, research/execution separation, source-bound pair prompt requirements and quality/effectiveness evaluation. Existing prompts/runtime unchanged; no model call or code tests for this documentation task.
+
+Files touched: `docs/project-overview.md` (audit/proposal/checkpoint), `docs/fx-tracker-migration.md` (scope/file ledger), vault `/Users/vladmuklanovich/Documents/Brain/log.md` (query record).
+
+
+## Daily model research — 2026-10-20
+
+Local delivery of `pair-research-v2`; [methodology](pair-research-methodology.md) is the current contract. Explicit full refresh chains price completion to source-bound research. No GET/poll/recovery/H4 paid calls. Shared frozen context, macro/profile facts, exact policy/forward comparisons, available original news excerpts and source limitations feed separate analyst/verifier invocations. Two bilingual claims per pair; host-generated structural invalidation. Current score weights and legacy layered rules unchanged. Model research cannot publish A++ or clear missing risk/execution reviews.
+
+Pilots found two factual errors rejected by the verifier, then an inverted AUD/NZD invalidation falsely accepted. Withdrew that row without editing evidence. Added direction-bound host invalidation, price-only eligible directions, exact-count schemas, per-pair validation and blocking-issues versus warning separation. Later omitted/invalid rows were explicitly continued through new audited runs; no provider retry loop. Latest union covers14 rows, with USD/PLN unknown. GBP/USD price Long, rates Neutral, entry Wait. Data completeness and predictive quality remain limited.
+
+Price refresh job `8354a2ab-b012-44af-89de-9cff5f6d83ea` succeeded28/28.272 market tests, TypeScript/scoped ESLint, research SQL (idempotent migration, atomic cross-feature budget, unknown usage, immutable inputs/results, withdrawal information time) and Positions/context SQL pass. Source scores unchanged; no fake A++. No production build or remote deploy. Live model development spend166006 microusd ($0.166006), under the shared$0.25 cap. Budget-blocked attempts made no model call.
+
+Files touched:
+
+- `lib/research/pair-research.ts`: packet/output contracts, transport view, schema and evidence gates, direction-bound invalidation, per-pair review and atomic two-stage reservation.
+- `lib/research/pair-research.server.ts`: shared fact collection, immutable source runs, deduplication, bounded orchestration and explicit retained-review continuation.
+- `lib/research/pair-research-store.server.ts`: reviewed rows, current/previous status, later macro invalidation and dated withdrawals.
+- `lib/research/fundamental-ai.ts`: allow smaller bounded outputs for the explicit pair-research purpose; same pinned model/prices and shared cap.
+- `lib/fx-tracker/repository.server.ts`: attach reviewed research to Daily snapshots.
+- `lib/market/context-contract.ts`: optional research fields; existing context rule/version unchanged.
+- `lib/market/context.server.ts`: matching reviewed research in current instrument context.
+- `lib/positions/repository.server.ts`: preserve matching research and actual capture availability.
+- `components/PairResearch.tsx`: compact bilingual lean/support/counter/invalidation with dated evidence link.
+- `components/FxTracker.tsx`: expanded-card research, asynchronous review polling and brief failure/budget states.
+- `app/api/fx-tracker/research/route.ts`: read-only retained evidence, with withdrawn rows unavailable.
+- `app/api/fx-tracker/refresh/route.ts`: read-only research progress alongside price-job progress.
+- `app/positions/[slug]/page.tsx`: render retained research in saved/current contexts.
+- `scripts/daily-worker.mjs`: start research only after explicit full price refresh completion.
+- `scripts/daily-pair-research.mjs`: no-call plan, pilot/all/subset and explicit review continuation CLI.
+- `scripts/check.mjs`: research SQL in the full quality gate.
+- `package.json`: `daily:research` command.
+- `database/migrations/062_daily_pair_research.sql`: versioned research runs and immutable withdrawal records.
+- `database/schema.sql`: matching fresh-install schema.
+- `docs/prompts/pair-analyst-v1.md`: partial-evidence, separate-role, bilingual pair prompt.
+- `docs/prompts/pair-verifier-v1.md`: original-source review, blocking issues and limitations.
+- `tests/market/pair-research.test.mjs`:15 regressions for numerical/source/direction/partial-review/budget/refresh contracts.
+- `tests/market/pair-research.integration.mjs`: isolated budget/immutability/withdrawal/known-at checks.
+- `tests/positions/integration.mjs`: isolate new research tables from public rows.
+- `docs/pair-research-methodology.md`: implemented contract, pilot failures, limits and operation.
+- `docs/project-overview.md`: delivered scope/current checkpoint.
+- `docs/fx-tracker-migration.md`: this ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task record.
+
+Generated artifacts: private consistent backup `backups/2026-10-20T15-17-24.892Z-7251ca96.dump` and its `.dump.json` manifest; retained isolated test schemas (latest research `pair_research_accept_aaf57fb74a3749339416ecf4ef3beced`, Positions `positions_accept_bec20a6852524ac9891b5adfe1b34432`). Temporary evidence `/private/tmp/pair-research-20261020/`: staging sources, `install.py`, original/corrected/all/final pilot JSON, final API snapshot, market test log and browser screenshot. Original API credentials stay in ignored local storage and were not printed. No file deletion/move/rename, commit/push or trading-rulebook edit.
+
+
+## Daily source parity and compact cards — 2026-10-21
+
+Delivered locally: bias/reason cards; source parity for9 currencies; asset/state/search filters. No new paid model calls, score changes, fabricated signals, remote deployment or build. Original captures/observations remain intact. New native USD/PLN history is additive. Source acquisition succeeds independently of AI publication; prior model results remain marked previous.
+
+Checks:336 Node tests;38 Python checks (BIS4, economy contracts7, Stats NZ12 including SQL, coordinator5, native prices10), with2 additional coordinator SQL cases skipped. Types/scoped ESLint/diff whitespace pass. Retained SQL schemas: `pair_research_accept_ddeeb4b44381470ca6e007d39cea5855`, `poi_test_c7382bed358d405392f25b3b6c177005`, `statsnz_accept_03c6dfe3b8a1427dab21586fd04e5d6f`. Browser: Forex14, Indices5, Crypto2; combined search and compact Russian GBP/USD verified. Existing risk/entry checks remain separate from HTF bias.
+
+The common-sense audit checks all14 retained accepted outputs against their frozen contracts: no invalid references/orientations/invalidation codes, no forced signal for unknown data;4 monetary disagreements stay visible. Cross-pair directions contain no cycle in this set. It is not expert validation or a profitability test. All45 macro slots exist; national definitions/frequencies and unverified latest releases remain explicit. Forward/news/positioning parity remains incomplete.
+
+Files touched and purpose:
+
+- `components/FxTracker.tsx`: compact expanded cards; asset filters intersect state/search.
+- `components/PairResearch.tsx`: direction/reason, previous marker and date on hover.
+- `lib/research/pair-research-view.ts`: concise presentation; preserve monetary disagreement and abstention.
+- `lib/fx-tracker/presentation.ts`: catalog-based Forex/index/crypto/commodity classification.
+- `lib/i18n-ru.ts`: brief Russian filter/action labels.
+- `data/market-catalog.json`: two additive native USD/PLN series; existing identities retained.
+- `data/price-location.json`: include USD/PLN in native acquisition.
+- `lib/research/currency-research-facts.ts`: common five-field source contracts, deterministic transforms and cutoff/freshness checks.
+- `lib/research/pair-research.server.ts`: all-nine source packets/history; current transaction cutoff; native quote gate.
+- `lib/research/pair-research.ts`: reject stale/invalid/future/quarantined quotes before directional eligibility.
+- `ingestion/bis_policy.py`: CHF/PLN policy benchmarks.
+- `ingestion/macro_adapters.py`: CHF HICP/core/GDP in the existing Eurostat adapter.
+- `ingestion/economy_definitions.py`: Swiss quarterly ILO unemployment, ages15–74, SA.
+- `ingestion/stats_nz.py`: exact native core grouping, published annual changes and release binding.
+- `ingestion/price_location.py`: retry quarantined D1 despite a same-day check; bound D1 acquisition by UTC date.
+- `docs/prompts/pair-analyst-v1.md`: comparable-unit/definition discipline and brief displayed reasons.
+- `docs/prompts/pair-verifier-v1.md`: matching macro comparability/staleness checks.
+- `tests/fx-tracker/presentation.test.mjs`: asset identity and combined filters.
+- `tests/fx-tracker/contracts.test.mjs`: additive catalog size; legacy universe unchanged.
+- `tests/market/currency-research-facts.test.mjs`: all-nine contracts, transforms, exact history, future/unit/staleness failures.
+- `tests/market/pair-research-view.test.mjs`: monetary conflict, neutral rates, missing entries and old/unknown results.
+- `tests/market/pair-research.test.mjs`: invalid/quarantined quote gate.
+- `tests/market/price-location.test.mjs`: additive USD/PLN scope.
+- `tests/market/price-location.test.py`: native identities, quarantined same-day refresh and D1 date boundary.
+- `tests/market/economy-sources.test.py`: CHF/PLN contracts; distinguish macro series from previously added OIS feeds.
+- `tests/market/stats-nz.test.py`: published core basis, wrong grouping/change rejection and expanded SQL batch counts.
+- `reports/daily-sources-2026-10-21.json`: frozen45-field lineage/coverage and14-output consistency audit.
+- `docs/pair-research-methodology.md`: implemented common-source/display/quote rules and remaining limits.
+- `docs/project-overview.md`: current status/checkpoint.
+- `docs/fx-tracker-migration.md`: this ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task record.
+
+Temporary files in `/private/tmp/daily-polish-20261020/`: `source-audit.json` (initial gaps), `plan.json`, `final-plan.json`, `common-sense-audit.json` (read-only snapshots), `node-tests.log` (checks), `daily-final.png` (UI proof); `ui-edit.py`, `sources-edit.py`, `packet-edit.py`, `complete-sources.py`, `fix-types.py`, `nzd-core-edit.py`, `tests-edit.py`, `final-fixes.py`, `currency-research-facts.ts` (edit staging), `refresh-pln.py` (bounded native acquisition). No files deleted/moved/renamed or commit/push.
+
+
+## Daily research rollout and forward evaluation — 2026-10-21
+
+Executed fresh two-stage reviews, targeted explicit repairs, source intake, failure checks and a frozen forward evaluator within the existing architecture. At11:42UTC14 reviewed FX rows match current context. Shared actual day cost:$0.131300/$0.25; compact full-chain reservation:$0.240157. No additional paid calls are needed for verification. Day/context rollover, missing sources and budget stops preserve dated prior results.
+
+Manual GBP/USD Long and AUD/NZD/EUR/JPY/USD/CAD Short checks retain monetary conflicts. Withdrew two false H4-to-D1 claims from run56510c9b-f57e-44f2-9921-3fc3c2ed3596; replacement966182ce-31c0-4edf-8a8c-3a582d8eb157 passes corrected review and host gates. Do not equate two model calls with independent expertise.
+
+Source completion is partial:9 currencies have45 common macro fields;7 publisher groups use existing RSS. Dated policy excerpts exist for5 currencies at cutoff. AUD/EUR lack matching excerpts; NZD/PLN lack verified automated feeds. Comparable forwards remain4/9; CHF/PLN scores, some latest-release proofs and complete news/positioning remain unavailable. RBA next-meeting futures tracking and spot CORRA are not interchangeable with the existing forward contract; neither was substituted.
+
+Checks:352 Node tests;14 Python refresh-worker,2 policy collector and14 RSS tests; TypeScript/scoped ESLint; isolated research SQL `pair_research_accept_56363eada20948939777a92842cef539`; RSS SQL `news_feed_accept_ce0182a5f6ae4c2a876ce3db3e0a036b`. Python independently verifies both artifact manifests, earliest-publication cohort sampling, future-only entries, null unmatured returns and3 retained withdrawn samples. Browser verifies the compact GBP/USD card, Forex filter and search. No production build, full coordinator HTTP acceptance, remote deployment, commit/push or rulebook edit. No file deletion/move/rename.
+
+Files touched and purpose:
+
+- `lib/research/pair-research.ts`: compact model transport, explicit H4 candle scope, single-pair direction schemas and deterministic D1 candle-claim gate.
+- `lib/research/pair-research.server.ts`: shared policy facts, method fingerprint, native source H4 clock, exact budget reason and explicit withheld-subset review.
+- `lib/research/pair-research-store.server.ts`: newly known, dated official policy evidence marks affected older reviews previous.
+- `lib/research/pair-research-view.ts`: brief Russian technical labels; no factual rewrite.
+- `lib/research/currency-policy-context.ts`: shared publisher registry, title/date/host/freshness gates and bounded excerpts. HTTP publisher links are retained as metadata only; no fetch/upgrade.
+- `lib/research/currency-policy-context.server.ts`: shared revision/feed-health reader; no new evidence store.
+- `data/currency-policy-publishers.json`: nine-currency publisher/source registry; unsupported feeds explicit.
+- `ingestion/rss_news.py`: RSS2 Dublin Core publication dates for SNB.
+- `ingestion/currency_policy_news.py`: bounded official collectors through existing RSS cadence/backoff, continuing after a publisher failure.
+- `ingestion/fx_tracker_refresh.py`: explicit full Refresh checks policy publishers after source acquisition and before AI; partial failures retain successful data.
+- `database/migrations/063_currency_policy_news.sql`: additive BoE/SNB metadata sources/feeds; applied locally.
+- `database/seed.sql`: same sources for fresh installs.
+- `docs/prompts/pair-analyst-v1.md`: distinguish supplied H4 candles from D1 structure.
+- `docs/prompts/pair-verifier-v1.md`: exact neutral/invalidation mapping and H4/D1 scope check.
+- `lib/research/pair-research-study.mjs`: immutable live-prediction sampling, source-bound future clock,20-session outcomes and common controls.
+- `scripts/pair-research-outcomes.mjs`: read-only frozen study export, original implementation and artifact hashes.
+- `package.json`: `daily:outcomes` command.
+- `tests/market/pair-research.test.mjs`: compact packet, exact single-pair schema and candle-scope regressions.
+- `tests/market/pair-research.integration.mjs`: isolated shared-news dependencies for research SQL acceptance.
+- `tests/market/pair-research-status.test.mjs`: affected/unrelated/future policy and context rollover checks.
+- `tests/market/currency-policy-context.test.mjs`: publisher/date/knowledge/freshness and metadata-only official URL cases.
+- `tests/market/currency-policy-news.test.py`: collector cadence/failure continuation.
+- `tests/market/rss-news.test.py`: actual SNB Dublin Core timestamp case.
+- `tests/fx-tracker/worker.test.py`: combined-refresh policy phase isolation/ordering.
+- `tests/market/pair-research-study.test.mjs`: first-publication sampling, neutral/withheld, withdrawals, cohorts, future prices, missing bars and common controls.
+- `reports/daily-research-2026-10-21.json`: dated coverage/cost/output/withdrawal/check audit.
+- `reports/pair-research/2026-10-21-initial/{implementation,protocol,inputs,observations,summary,completed}.json`: six immutable initial study artifacts.
+- `reports/pair-research/2026-10-21-final/{implementation,protocol,inputs,observations,summary,completed}.json`: six immutable final artifacts;48 development rows,9 cohorts,0 matured,5 pending,43 legacy clock gaps.
+- `docs/pair-research-methodology.md`: implemented policy/budget/repair/evaluation contracts and limits.
+- `docs/project-overview.md`: verified current checkpoint and remaining source/outcome work.
+- `docs/fx-tracker-migration.md`: this file ledger and evidence.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task outcome.
+
+Temporary evidence under `/private/tmp/daily-next-20261021/`: no-call plans, source/model result snapshots, test logs, repair/install scripts, documentation staging and final browser proof. Credentials remain in existing ignored storage and were not printed. Existing unrelated dirty files were preserved.
+
+
+## MA20 and closed-candle audit — 2026-10-21
+
+At12:06UTC, independent Decimal arithmetic matches all15 current native SMA20 values; fresh GBP/USD, EUR/JPY and USD/JPY D1 windows match source values. No current native MA changed. Fixed two edge cases: a10–19-bar legacy mean labelled MA20, and a cached forming OHLC snapshot becoming closed through elapsed time. Preserved the first post-close source confirmation even for unchanged prices. Migration064 added15 references from existing retained batches. Original OHLC, source dates, captures and old context/research rows remain unchanged. No paid model call;14 retained FX reviews become previous under context-v15. No new weights or H4 MA introduced.
+
+Checks:359 Node tests (including untouched legacy fixture parity);10 Python normalization checks; TypeScript/scoped ESLint; POI SQL `poi_test_dcbe79daa2cb45678a142740857bb0d7`; research SQL `pair_research_accept_d44b6b16871c42fcba35aa0f00cbcba8`; read-only outcome exporter with final-source gating. The additive migration is idempotent and historical reads cannot acquire later confirmation early. No production build, full coordinator acceptance, remote deployment or commit/push. New full-chain no-call bound:$0.243155, within$0.25; no model charge.
+
+Provider D1 labels remain distinct from proven session boundaries. Twelve Data documents daily timezone as exchange-local/parameter ignored. The conservative UTC date-label cutoff does not promise equality with another broker's candles or EMA20. No forecast-accuracy/edge claim.
+
+Files touched and purpose:
+
+- `lib/market/price-location.ts`: shared closed-bar check requires post-close collection; use it for POI, ATR and weekly inputs. Forming H4 can still consume existing POIs, never confirm new ones.
+- `lib/market/price-location.server.ts`: carry immutable source collection time into native bars.
+- `lib/market/daily-bias.ts`: shared confirmed-close gate; explicit D1 SMA20 window, last close and20 bar IDs.
+- `lib/market/context-contract.ts`: context-v15 separates corrected reads from retained versions.
+- `lib/fx-tracker/calculations.js`: exact20-bar warmup; conservative UTC date-label and original collection cutoff; remove unused Warsaw-date helpers.
+- `lib/fx-tracker/analysis.ts`: pass per-market acquisition times; synthetic DXY uses the earliest constituent acquisition.
+- `lib/research/pair-research.ts`: omit repeated window bar IDs from model transport, retain original packet.
+- `lib/research/pair-research.server.ts`: missing D1 side is unknown, not equal to MA20.
+- `database/migrations/064_poi_closed_confirmation.sql`: additive first unchanged post-close confirmation; reproject existing cache batches without changing source times/values.
+- `database/schema.sql`: same confirmation function for fresh installs.
+- `scripts/pair-research-outcomes.mjs`: evaluate only bar revisions collected after close.
+- `docs/prompts/pair-analyst-v1.md`: explicit SMA/D1/window and H4 distinction.
+- `docs/prompts/pair-verifier-v1.md`: same MA/timeframe facts for independent review.
+- `tests/fx-tracker/ma20.test.mjs`: exact20 observations, UTC/Warsaw midnight, cached provisional D1 after midnight.
+- `tests/market/daily-bias.test.mjs`: exact native window, forming D1/H4 isolation and source-confirmed trigger.
+- `tests/market/price-location.test.mjs`: elapsed time cannot finalize POI source candles.
+- `tests/market/price-location.integration.mjs`: unchanged post-close proof, deduplication, idempotence and historical availability.
+- `reports/ma20-audit-2026-10-21.json`: frozen before/after values,300 MA input rows, source comparisons and limitations.
+- `docs/daily-bias-methodology.md`: exact calculation and finality contract.
+- `docs/pair-research-methodology.md`: same source/window contract and remaining session limitation.
+- `docs/project-overview.md`: current verified checkpoint.
+- `docs/fx-tracker-migration.md`: this file ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append audit outcome.
+
+Temporary `/private/tmp/ma20-audit-20261021/` holds before/after snapshots, credential-free provider responses, migration counts, no-call plan, test logs, edit/documentation scripts and six read-only outcome artifacts. No source key logged; no files deleted/moved/renamed. Unrelated dirty changes preserved.
+
+
+## Common FX data standard — 2026-10-21
+
+Delivered one checked base contract for14 FX pairs. At12:33UTC,14/14 pass required coverage,9 currencies have numeric monetary scores and45 common macro slots exist. CHF/PLN use shared BIS policy history and the same formula/freshness rules. Separate monetary v3 registry expands the common peer median; coefficients/neutral band stay unchanged. Decimal checks confirm all9 scores and unchanged11 existing pair gaps. USD/CHF, EUR/CHF and USD/PLN gain numeric comparisons. Old full-fundamental rubric/configs/publications/captures remain intact. Old AI reviews are previous under context-v16; no model call or synthetic review.
+
+Every currency has the same score, forward and five macro slots. Missing is null. Required coverage checks source IDs/currency/known-at/window/freshness; optional forwards and policy news stay separate. Current optional coverage remains4/9 forwards and5/9 matching policy excerpts. AUD/EUR excerpts, verified NZD/PLN feeds and complete news/positioning/latest-release proof remain missing. Fixed title/date filtering before policy-query limit; this prevents available decisions being buried by newer speeches but does not invent absent articles. No UI labels/panels added.
+
+Verification:366 Node tests, TypeScript/scoped ESLint and whitespace pass. Monetary SQL `monetary_accept_ae9243a78fbf4ec5907a28f9a862013f` covers9 currencies, three new pairs, source failures, date rollover, review identity and immutable evidence. Research SQL `pair_research_accept_3902321faeb94b34935dd03a15e0ef51` includes a decision behind110 newer speeches. Independent Decimal audit confirms9 scores and11 unchanged old gaps; old7-currency/legacy tests pass. No production build, remote deployment, commit/push or paid call. No-call full-chain bound:$0.238973 under$0.25/day UTC/run. Running Daily API returns200 with14 scored FX comparisons and context-v16.
+
+Files touched and purpose:
+
+- `data/monetary-economies.json`: separate9-currency monetary registry; full-fundamental registry unchanged.
+- `data/monetary-support-v3.json`: common9-currency median with unchanged coefficients and explicit input bases.
+- `data/daily-bias-v3.json`: CHF/PLN support; existing entry/risk thresholds unchanged.
+- `lib/research/monetary-support.server.ts`: declared universe, shared CHF/PLN history, dynamic completeness and monthly-history gate.
+- `lib/research/monetary-expectations.ts`: v3 nine-row forward/policy combination; connected bad forwards still block.
+- `lib/research/fundamental-pair-study.mjs`: declared-universe size, preserving default7-currency historical arithmetic.
+- `lib/research/monetary-review.ts`: exact declared coverage; reject empty/partial output, retain source/call independence.
+- `lib/market/daily-bias.ts`: active v3 policy.
+- `lib/market/currency-bias.ts`: same v3 neutral-band policy.
+- `lib/market/context-contract.ts`: context-v16 retains old reviews as previous.
+- `lib/research/currency-policy-context.ts`: shared policy-title pattern.
+- `lib/research/currency-policy-context.server.ts`: filter title/publisher date before bounded selection.
+- `lib/research/pair-data-standard.ts`: uniform slots, missing/stale/optional coverage and common matrix.
+- `lib/research/pair-research.ts`: optional standard metadata, compact repeated monetary lineage/definitions in transport; raw evidence retained.
+- `lib/research/pair-research.server.ts`: shared slot normalization, coverage and active-method fingerprints.
+- `scripts/daily-pair-data.mjs`: no-provider/no-model matrix through the same builder.
+- `scripts/monetary-support.mjs`: declared-universe review preflight.
+- `scripts/daily-bias-backtest.mjs`: freeze active v3 configs alongside historical v2, avoiding implementation/config mismatch.
+- `package.json`: `daily:data` command.
+- `docs/prompts/pair-analyst-v1.md`: common mandatory/optional slots; null is not zero.
+- `docs/prompts/pair-verifier-v1.md`: same data contract and missing-input checks.
+- `docs/prompts/monetary-analyst-v1.md`: declared universe rather than fixed7.
+- `docs/prompts/monetary-verifier-v1.md`: same common peer set and complete review.
+- `tests/market/pair-data-standard.test.mjs`: slot parity, zeros, missing/stale/future/wrong-currency/evidence-free inputs, MA integrity and source immutability.
+- `tests/market/monetary-expectations.test.mjs`: nine-currency score arithmetic and forward gates.
+- `tests/market/monetary-review.test.mjs`: nine-currency complete review, partial/empty rejection; old7 fixture retained.
+- `tests/market/monetary-support.integration.mjs`: expanded9-country source fixture and three CHF/PLN comparisons.
+- `tests/market/pair-research.integration.mjs`: older policy decision remains selectable after110 newer speeches.
+- `tests/market/daily-bias.test.mjs`: CHF/PLN support; existing risk gates preserved.
+- `reports/pair-data-standard-2026-10-21.json`: coverage, nine scores/original evidence, old/new pair gaps and independent arithmetic audit.
+- `docs/project-overview.md`: verified current checkpoint.
+- `docs/pair-research-methodology.md`: common FX packet and remaining optional gaps.
+- `docs/daily-bias-methodology.md`: current9-currency support.
+- `docs/fundamental-ranking-method.md`: separate full-fundamental and monetary universes/current method.
+- `docs/fx-tracker-migration.md`: this ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append task outcome.
+
+Temporary `/private/tmp/pair-standard-20261021/`: original/final packets, score packet, matrix/no-call plans, test logs and edit/documentation scripts. No keys printed; no file deleted/moved/renamed; unrelated edits preserved.
+
+
+## Independent FX bias audit — 2026-10-21
+
+Audit only.15 ranked findings,14-pair matrix and explicit untested scope in `docs/fx-bias-audit-2026-10-21.md`.4 P1 concern semantic verification, provider session identity, current-result renewal and mixed monetary horizons. Arithmetic passes:14 SMA20 windows/280 confirmed stored bars and9 scores.379 Node/214 Python checks, lint, types,15 remaining SQL suites and isolated production build pass. Full gate fails Positions/context (old7-currency/context-v14 fixture) and lifecycle (missing new policy collector in copied fixture). Their later assertions were not reached. No new paid model/provider collection, production algorithm/source/position/output change, commit or remote deployment. Local snapshot readers can persist derived contexts.
+
+Files touched and purpose:
+
+- `docs/fx-bias-audit-2026-10-21.md`: all15 findings by priority,14-pair assessment, sources, scope and repair order.
+- `reports/fx-bias-audit-2026-10-21/evidence.json`: frozen packet/live views, negative tests,280 native inputs, score replay, real false acceptances/withdrawals, budget and SQL/source evidence.
+- `reports/fx-bias-audit-2026-10-21/reproduce.mjs`: synthetic two-call publication/coverage/currentness probes; no paid calls.
+- `reports/fx-bias-audit-2026-10-21/reproduce-sql.mjs`: last-good retention stress in a new retained schema; production budget/source reads only.
+- `reports/fx-bias-audit-2026-10-21/reproduce-numeric.py`: independent Decimal replay, no production calculation imports.
+- `reports/fx-bias-audit-2026-10-21/full-check.log`: full gate until first failure.
+- `reports/fx-bias-audit-2026-10-21/remaining-checks.log`: remaining SQL/lifecycle/build results.
+- `reports/fx-bias-audit-2026-10-21/daily-expanded-ax.txt`: browser confirmation of all14 previous FX conclusions.
+- `reports/fx-bias-audit-2026-10-21/daily-gbp.png`: visible prior-review/budget state.
+- `reports/fx-bias-audit-2026-10-21/manifest.json`: artifact integrity hashes.
+- `docs/project-overview.md`: current audit checkpoint; earlier historical claims retained.
+- `docs/fx-tracker-migration.md`: this file ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append-only task record.
+
+All three packaged reproduction commands pass execution; they intentionally report existing defects rather than asserting those defects as correct behavior. SQL reproduction retains `fx_bias_audit_623650e677bc46b6960bf47eca611247` plus a second packaged-run schema recorded in `/private/tmp/fx-independent-audit-20261021/packaged-sql.log`. Current evaluation:48 development decisions/9 cohorts,0 matured,5 pending,43 unknown legacy clocks. Temporary detailed evidence remains `/private/tmp/fx-independent-audit-20261021/`. No file deleted/moved/renamed; unrelated edits preserved.
+
+
+## FX bias repair plan — 2026-10-21
+
+Planning only. Mapped all15 audit findings to7 ordered stages with publication, session, arithmetic, lifecycle, source and end-to-end acceptance gates. Restore failing fixtures without weakening assertions; typed factual claims; verify native D1 boundaries before rebuilding technical evidence; propose a common9-currency monetary baseline with separate matched forwards; unify pair fingerprints/currentness, retry, retention and budget; verify due releases; finish cross-pair filters/compact explanations; then freeze prospective evaluation. Preserve existing architecture, archives/captures and$0.25/day UTC allowance. No implementation, paid call, tests/build, provider collection, deployment or commit.
+
+Files touched and purpose:
+
+- `docs/fx-bias-fix-plan.md`: proposed7-stage repair plan, all15 finding references and completion gates.
+- `docs/project-overview.md`: plan checkpoint and unresolved design decisions.
+- `docs/fx-tracker-migration.md`: this task ledger.
+- Vault `/Users/vladmuklanovich/Documents/Brain/log.md`: append-only planning record.
+
+The audit/evidence/hash manifest remains unchanged. No source file deleted/moved/renamed; unrelated edits preserved.
+
+
+## FX bias repair — 2026-10-21
+
+Implemented factual/session/monetary/currentness fixes in the existing stores/workers. Full400 Node/214 Python, SQL,21 process cases and build/API checks pass. Six current real reviews;1 invalid candidate blocked;7 await allowance. New spend$0.065897; shared total$0.197197. Source/forecast limits and exact proofs:[repair report](fx-bias-repair-2026-10-21.md).
+
+Every app file touched by this repair (unrelated existing edits preserved):
+
+| File | Purpose |
+|---|---|
+| `lib/research/pair-claims.ts` | typed factual claims and bilingual rendering |
+| `lib/research/pair-research.ts` | v3 schemas, deterministic publication checks and limited scopes |
+| `lib/research/pair-data-standard.ts` | finite, ordered, positive, source-bound evidence gates |
+| `lib/research/pair-research.server.ts` | bounded changed-pair batches, reuse, retries and retained blocked states |
+| `lib/research/pair-research-store.server.ts` | latest-per-pair retention and active-contract currentness |
+| `lib/research/pair-research-contract.server.ts` | active methodology, prompt and model identity |
+| `lib/research/pair-packet.server.ts` | shared frozen packet builder without context recursion |
+| `lib/research/pair-research-fingerprint.ts` | pair decision identity separate from check metadata |
+| `lib/research/pair-research-queue.ts` | ready-pair, allowance and retry policy helpers |
+| `lib/research/fundamental-budget.server.ts` | shared remaining-allowance preflight; atomic reservation retained |
+| `lib/research/monetary-support.server.ts` | active comparable policy v4 and explicit forward horizons |
+| `lib/research/monetary-expectations.ts` | attach forwards without selective score replacement |
+| `lib/research/currency-research-facts.ts` | exact release-proof status and expiry |
+| `lib/research/currency-policy-context.server.ts` | query-only reader type for shared packet construction |
+| `lib/research/economy-history.server.ts` | query-only reader type |
+| `lib/market/economies.server.ts` | query-only reader type |
+| `lib/research/pair-research-view.ts` | show material counter in compact reason |
+| `lib/research/pair-research-study.mjs` | versioned Sydney/DST entry and outcome clock |
+| `lib/market/fx-session-clock.mjs` | explicit labelled research session and DST boundaries |
+| `lib/market/utc-session.ts` | six-confirmed-H4 daily reconstruction; filename preserved |
+| `lib/market/price-location.ts` | derived session eligibility, weekly adjacency and weekend lifecycle coverage |
+| `lib/market/price-location.server.ts` | derive FX D1 and all14 common market states |
+| `lib/market/daily-bias.ts` | versioned session adjacency and retained source identity |
+| `lib/market/currency-bias.ts` | compare only matching forward dates/horizons |
+| `lib/market/context-contract.ts` | context v17 |
+| `lib/fx-tracker/repository.server.ts` | one repeatable-read cutoff for context/research reads |
+| `lib/fx-tracker/calculations.js` | opt-in cross-pair/session classification; legacy defaults unchanged |
+| `lib/fx-tracker/daily-markets.ts` | project shared FX states, including added crosses |
+| `lib/i18n-ru.ts` | Russian neutral label |
+| `data/price-location.json` | v4 research-clock metadata |
+| `data/monetary-support-v4.json` | comparable9-currency observed-policy method; v1–v3 preserved |
+| `database/migrations/065_pair_research_validations.sql` | additive immutable validation evidence |
+| `database/schema.sql` | bootstrap validation table/index/trigger |
+| `docs/prompts/pair-analyst-v2.md` | typed-claim analyst instructions |
+| `docs/prompts/pair-verifier-v2.md` | independent scope/omission review |
+| `scripts/daily-bias-backtest.mjs` | retain new method/session implementation dependencies |
+| `scripts/pair-research-outcomes.mjs` | versioned daily outcomes and complete entry-session extraction |
+| `scripts/check.mjs` | include runtime prompt/method docs in isolated build copies |
+| `docs/fx-bias-fix-plan.md` | implementation and remaining acceptance state |
+| `docs/fx-bias-repair-2026-10-21.md` | findings resolved, proof and explicit remaining limits |
+| `docs/pair-research-methodology.md` | active v3 claims, clock, common rates and lifecycle |
+| `docs/daily-bias-methodology.md` | shared FX research clock/state contract |
+| `docs/fundamental-ranking-method.md` | active v4 versus archived mixed-horizon v3 |
+| `docs/project-overview.md` | current repair checkpoint |
+| `docs/fx-tracker-migration.md` | this complete change ledger |
+| `tests/market/fixtures/pair-research.mjs` | canonical numeric typed-claim fixture |
+| `tests/market/pair-research.test.mjs` | semantic/translation/timeframe, scope, budget and chain regressions |
+| `tests/market/pair-data-standard.test.mjs` | invalid technical lineage/time/range cases |
+| `tests/market/pair-research-status.test.mjs` | pair/method invalidation, unchanged reuse and expiry |
+| `tests/market/pair-research.integration.mjs` | immutable SQL, shared-budget races,102 partial updates, validation and precise cutoffs |
+| `tests/market/pair-research-queue.test.mjs` | eligibility, complete-chain bounds and retry policy |
+| `tests/market/pair-research-view.test.mjs` | visible material counter |
+| `tests/market/pair-research-study.test.mjs` | prospective Sydney/DST outcome clock |
+| `tests/market/currency-research-facts.test.mjs` | release binding, knowledge and expiry |
+| `tests/market/currency-bias.test.mjs` | base/quote arithmetic and unmatched forward rejection |
+| `tests/market/monetary-expectations.test.mjs` | score invariance and own-source forward horizons |
+| `tests/market/monetary-support.integration.mjs` | v4 SQL arithmetic/deltas and optional-forward isolation |
+| `tests/market/utc-session.test.mjs` | six-bar provenance, closure, gaps, DST and weekly boundaries |
+| `tests/positions/integration.mjs` | active9-currency/context-v17 and preserved captures |
+| `tests/fx-tracker/lifecycle.integration.mjs` | offline policy acquisition, isolated research tables/lock and disabled fixture AI |
+| `tests/fx-tracker/module-loader.mjs` | load shared.mjs clock in pure tests |
+| `tests/fx-tracker/research-state.test.mjs` | all14 state parity and forming next-label sessions |
+| `reports/fx-bias-repair-2026-10-21/acceptance.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/daily-gbp.png` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/data-matrix.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/full-check.log` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/implementation.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/intervals.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/live-status.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/method-comparison.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/numeric-replay.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/packet.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/pilot.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/production-smoke.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/remaining.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/replay.py` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/revalidation.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/runtime-probes.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/source-checks.json` | retained repair evidence/reproduction; see report |
+| `reports/fx-bias-repair-2026-10-21/verify-pipeline.mjs` | retained repair evidence/reproduction; see report |
+| `reports/pair-research/2026-10-21-repair/completed.json` | frozen prospective evaluation;0 matured outcomes |
+| `reports/pair-research/2026-10-21-repair/implementation.json` | frozen prospective evaluation;0 matured outcomes |
+| `reports/pair-research/2026-10-21-repair/inputs.json` | frozen prospective evaluation;0 matured outcomes |
+| `reports/pair-research/2026-10-21-repair/observations.json` | frozen prospective evaluation;0 matured outcomes |
+| `reports/pair-research/2026-10-21-repair/protocol.json` | frozen prospective evaluation;0 matured outcomes |
+| `reports/pair-research/2026-10-21-repair/summary.json` | frozen prospective evaluation;0 matured outcomes |
+
+`reports/fx-bias-repair-2026-10-21/manifest.json` binds artifact hashes. Database: additive migration065, normal free source-check/cache/revision/context records,5 paid chains and6 immutable validation rows. Existing source values, histories and Positions are preserved. Tests use retained isolated schemas/builds. Vault:`/Users/vladmuklanovich/Documents/Brain/log.md` appends the task record. No file deletion/move/rename, commit/push, remote deployment or scheduler.
+
+
+## Dated daily allowance and14-pair completion — 2026-10-21
+
+Owner chose$0.50 total for today. Grant expires at22 October00:00UTC; standing$0.25/day/run and model/method stay unchanged.14/14 current analyses; actual day cost$0.313197, no unknown hold.403 Node/fast Python, shared-budget SQL and UTC/Warsaw expiry checks pass. Revalidation reuses14 at$0. [Acceptance/limits](fx-bias-allowance-2026-10-21.md).
+
+| File | Purpose |
+|---|---|
+| `lib/research/fundamental-budget-policy.ts` | pure dated/feature-scoped allowance validation and UTC expiry |
+| `lib/research/fundamental-budget.server.ts` | apply and retain authorization inside existing atomic ledger reservation |
+| `data/fundamental-daily-allowance.json` | owner-authorized$0.50 ceiling for21 October UTC only |
+| `tests/market/fundamental-budget-policy.test.mjs` | valid/invalid grants, feature/base isolation, UTC and Warsaw expiry |
+| `docs/fx-bias-allowance-2026-10-21.md` | current14-pair acceptance, costs, recovery and limits |
+| `docs/project-overview.md` | current completion checkpoint; preserve earlier historical state |
+| `docs/fx-bias-fix-plan.md` | record14-pair live acceptance and remaining source/evaluation gaps |
+| `docs/fx-bias-repair-2026-10-21.md` | link the later completion without rewriting its historical result |
+| `docs/operations.md` | dated allowance operation, scope and expiry |
+| `docs/fx-tracker-migration.md` | this file ledger |
+| `reports/fx-bias-repair-2026-10-21/live-status.json` | status-only preflight refresh; no model/source mutation |
+| `reports/fx-bias-repair-2026-10-21/manifest.json` | retain old/new hash and explain status refresh |
+| `reports/fx-bias-allowance-2026-10-21/aud-nzd.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/authorization.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/batch-failure.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/fast-check.log` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/implementation.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/live-status.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/permanent-config-before.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/policy-tests.log` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/prior-repair-manifest.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/recovery.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/repair-status-refresh.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/sql-check.log` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/usd-pln.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/verification.json` | retained allowance/acceptance evidence; report explains each stage |
+| `reports/fx-bias-allowance-2026-10-21/manifest.json` | artifact checksums for this completed increment |
+
+Database: normal immutable run/output/budget/validation records only; no schema or Position change. Existing failed outputs remain. Vault:`/Users/vladmuklanovich/Documents/Brain/log.md`, append task record. No `.env`/permanent-config edit, file deletion/move/rename, commit/push, deployment or new scheduler.
+
+
+## Audit follow-up and label removal — 2026-10-21
+
+Removed the requested suffix. Currentness remains a backend fact; hiding it does not close finding3. Updated all15 statuses:2/3/8 partial,5/14 open; other reproduced defects fixed.64 targeted tests, TypeScript, scoped ESLint and browser check pass. No paid/model/provider call or full-gate rerun.
+
+| File | Purpose |
+|---|---|
+| `components/PairResearch.tsx` | Remove the visible EN/RU previous-analysis suffix; retain cutoff/currentness attributes |
+| `docs/fx-bias-fix-plan.md` | Per-finding status, evidence and remaining priorities |
+| `docs/project-overview.md` | Current follow-up checkpoint; preserve16:34 historical acceptance |
+| `docs/fx-tracker-migration.md` | This file ledger |
+| `reports/fx-bias-status-2026-10-21/status.json` | Read-only live availability/coverage and unchanged-bar comparisons |
+| `reports/fx-bias-status-2026-10-21/findings.json` | Structured statuses for all15 findings |
+| `reports/fx-bias-status-2026-10-21/tests.log` |64 targeted regression results |
+| `reports/fx-bias-status-2026-10-21/daily-no-previous.png` | Browser proof of the requested UI change |
+| `reports/fx-bias-status-2026-10-21/manifest.json` | Artifact hashes |
+
+Vault:`/Users/vladmuklanovich/Documents/Brain/log.md`, append query/change record. No analysis/method/source/Position rewrite, file deletion/move/rename, commit/push or deployment. Larger HTF/source changes were assessed, not implemented.
+
+
+## HTF quote revalidation and release audit — 2026-10-21
+
+Fixed the reproduced tick-invalidation defect without changing scores, horizon, source contracts or publication gates. Decision identity uses acquired-price side of closed-D1 SMA20; exact ticks/forming-H4 labels remain archived. New closed bars, numeric relations, relevant macro/policy/news, method and source eligibility still invalidate. Old contracts are not promoted.
+
+408 Node / 214 Python tests, 15 PostgreSQL steps, 21 lifecycle cases and isolated production build pass. All 14 stored-input comparisons pass. After real free price acquisition changed all 14 quotes, 9 newly accepted reviews remain current and revalidate for $0, preserving original publication dates. Five new candidates are withheld: EUR/JPY and EUR/CHF omit opposing rate evidence; NZD/USD, USD/CAD and USD/CHF receive verifier issues. Older versions remain available. No repeated sampling for approval.
+
+Latest-release flags now use exact shared proof validation, including native values before transformations and the 24-hour bound. Still 11 of 45 slots are certified latest. CHF/PLN source checks renewed without value changes. ABS labour returns 503; Stats NZ CPI is release-due. No synthetic proof or replacement source. Six paid calls cost $0.090473 this task; day actual $0.403670/$0.50, hold $0. Standing $0.25/day/run unchanged. One command with an unknown pair ID stopped before any API call, then used the actual catalogue. No commit/push, remote deployment, schema or Position changes.
+
+| File | Purpose |
+|---|---|
+| `lib/research/pair-research-fingerprint.ts` | Numeric MA-side quote identity; preserve closed evidence/coverage invalidation |
+| `lib/research/pair-research-contract.server.ts` | Include shared release validator in method identity |
+| `lib/research/currency-research-facts.ts` | Exact latest-release certification before native-to-derived transformations |
+| `lib/research/release-readiness.ts` | Reject missing/malformed proof and snapshot lists safely |
+| `tests/market/pair-research-status.test.mjs` | Same-side quotes, crossings, closure changes, expiry/recovery and original timestamps |
+| `tests/market/currency-research-facts.test.mjs` | Mismatched/expired/malformed proofs and native-index binding |
+| `tests/market/pair-research.integration.mjs` | Real SQL reuse/crossing regression |
+| `docs/pair-research-methodology.md` | Implemented HTF lifecycle and exact release verification rules |
+| `docs/project-overview.md` | Current checkpoint and honest source/publication limits |
+| `docs/fx-bias-fix-plan.md` | Update finding 3, retain 2/5/8/14 limits and failed-candidate status |
+| `docs/fx-tracker-migration.md` | This file ledger |
+| `reports/fx-bias-htf-2026-10-21/preflight.json` | All 45 source slots, exact proof bindings and budget preflight |
+| `reports/fx-bias-htf-2026-10-21/input-replay.json` | All 14 historical input comparisons; explicitly not old-contract approval |
+| `reports/fx-bias-htf-2026-10-21/final-status.json` | Real quote changes, current/withheld rows, API, budget and zero-cost validation |
+| `reports/fx-bias-htf-2026-10-21/review-runs.json` | Three immutable live runs with exact packets, prompts and both model responses |
+| `reports/fx-bias-htf-2026-10-21/full-check.log` | Full quality-gate evidence |
+| `reports/fx-bias-htf-2026-10-21/abs-labour.log` | Actual failed ABS acquisition |
+| `reports/fx-bias-htf-2026-10-21/statsnz-cpi.log` | Actual overdue Stats NZ acquisition |
+| `reports/fx-bias-htf-2026-10-21/quote-refresh.log` | Real source-only refresh job |
+| `reports/fx-bias-htf-2026-10-21/source-checks.json` | Source commands/results, no fabricated observations or paid acquisition |
+| `reports/fx-bias-htf-2026-10-21/implementation.json` | Exact changed runtime/test sources and active contract |
+| `reports/fx-bias-htf-2026-10-21/verify.py` | Offline artifact/numerical/state consistency replay |
+| `reports/fx-bias-htf-2026-10-21/manifest.json` | SHA-256 completion hashes and test/cost summary |
+
+Vault: `/Users/vladmuklanovich/Documents/Brain/log.md`, append task record. Earlier reports preserved. No file deletion/move/rename.

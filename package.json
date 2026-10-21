@@ -28,10 +28,16 @@
     "h1:backtest": "node scripts/h1-backtest.mjs",
     "bias:backtest": "node scripts/bias-backtest.mjs",
     "fundamental:audit": "node scripts/fundamental-audit.mjs",
+    "fundamental:sources": "node scripts/fundamental-sources.mjs",
+    "fundamental:expectations": "node scripts/rate-expectations.mjs",
     "fundamental:ranking": "node scripts/fundamental-ranking.mjs",
     "fundamental:agents": "node scripts/fundamental-agents.mjs",
     "fundamental:backtest": "node scripts/fundamental-pair-backtest.mjs",
-    "monetary:support": "node scripts/monetary-support.mjs"
+    "fundamental:htf": "node scripts/fundamental-htf-backtest.mjs",
+    "monetary:support": "node scripts/monetary-support.mjs",
+    "daily:research": "node scripts/daily-pair-research.mjs",
+    "daily:outcomes": "node scripts/pair-research-outcomes.mjs",
+    "daily:data": "node scripts/daily-pair-data.mjs"
   },
   "dependencies": {
     "@types/pg": "^8.23.1",

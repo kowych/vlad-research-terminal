@@ -48,3 +48,9 @@ test('source and edition defaults retain unequal metadata and reject collisions 
   const bad=structuredClone(view);mutation(bad);assert.throws(()=>restoreModelPacket(bad));
  }
 });
+
+test('typed external calculations and original inputs survive lossless model transport',()=>{
+ const packet=fixture();packet.externalPositions=[{version:'external-position-v1',economy:'nz',status:'calculated',issues:[],inputs:[{observationId:'observation',value:'-3.2',multiplier:'1'}],result:{currentAccountGdpPercent:'-3.2'}}];
+ const view=modelPacketView(packet);assert.deepEqual(restoreModelPacket(view),packet);
+ view.packet.externalPositions[0].result.currentAccountGdpPercent='3.2';assert.throws(()=>restoreModelPacket(view),/lost or changed/);
+});

@@ -1,0 +1,336 @@
+Browser tab: 2, Title: "Daily · FX Tracker — Muklanovich Research", URL: "http://localhost:3000/daily".
+0 AXWebArea Daily · FX Tracker — Muklanovich Research, URL: localhost:3000/daily
+	1 container
+		2 link Description: MUKLANOVICH / RESEARCH, Value: localhost:3000/
+		3 link Description: Обзор, Value: localhost:3000/daily
+		4 link Description: Макро, Value: localhost:3000/macro
+		5 link Description: Позиции, Value: localhost:3000/positions
+		6 link Description: Исследования, Value: localhost:3000/research
+		7 link Description: О себе, Value: localhost:3000/about
+		8 container Язык
+			9 checkbox Description: English, Value: 0
+			10 checkbox Description: Русский, Value: 1
+		11 button Переключить тему
+		12 text 21 окт. 2026 г. 16:16:41 CEST
+	13 container
+		14 heading Обзор рынков, Value: 1
+			15 text Обзор рынков
+		16 container Сила валют
+			17 heading СИЛА ВАЛЮТ · 5Д, Value: 2
+				18 text СИЛА ВАЛЮТ · 5Д
+			19 text NZD
+			20 container
+				21 text + 1.8 %
+			22 text GBP
+			23 container
+				24 text + 1.6 %
+			25 text CAD
+			26 container
+				27 text + 1.3 %
+			28 text CHF
+			29 container
+				30 text + 1.3 %
+			31 text AUD
+			32 container
+				33 text + 0.9 %
+			34 text PLN
+			35 container
+				36 text + 0.9 %
+			37 text EUR
+			38 container
+				39 text + 0.7 %
+			40 text JPY
+			41 container
+				42 text + 0.2 %
+			43 text USD
+			44 container
+				45 text -1.1 %
+		149 container
+			150 button ОБНОВИТЬ ДАННЫЕ →
+			151 text Лимит анализа исчерпан
+		47 container Класс актива
+			48 checkbox Все активы, Value: 1
+			49 checkbox Форекс, Value: 0
+			50 checkbox Индексы, Value: 0
+			51 checkbox Крипто, Value: 0
+			52 checkbox Сырьё, Value: 0
+		53 container Состояние рынка
+			54 checkbox Description: Все инструменты, Value: 1
+			55 checkbox Description: Скрининг, Value: 0
+			56 checkbox Description: Высокая волатильность, Value: 0
+			57 checkbox Description: Сжатие, Value: 0
+			58 checkbox Description: Спокойный рынок, Value: 0
+		59 container
+			60 text ИНСТРУМЕНТ
+			61 text field (settable) Найти инструмент
+		62 text 24 инструмента
+		63 button Свернуть все
+		235 container
+			236 button (expanded) DXY, Secondary Actions: Collapse
+				237 heading DXY, Value: 2
+					238 text DXY
+			239 container Смещение
+				240 text Шорт
+				241 text Импульс -0.8%/5D; ниже MA20 на 0.1%; ER10 0.23 — смешанная структура. Сила USD -1.1%/5D; место 9/9
+			242 link Description: Контекст, Value: localhost:3000/instruments/dxy?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			243 text  · 
+			244 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=dxy&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		245 container
+			246 button (expanded) SP500, Secondary Actions: Collapse
+				247 heading SP500, Value: 2
+					248 text SP500
+			249 container Смещение
+				250 text Боковое
+				251 text Импульс -1.2%/5D; ниже MA20 на 0.3%; ER10 0.30 — смешанная структура
+			252 link Description: Контекст, Value: localhost:3000/instruments/sp500?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			253 text  · 
+			254 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=sp500&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		255 container
+			256 button (expanded) NAS100, Secondary Actions: Collapse
+				257 heading NAS100, Value: 2
+					258 text NAS100
+			259 container Смещение
+				260 text Шорт
+				261 text Импульс -3.5%/5D; ниже MA20 на 3.0%; ER10 0.63 — устойчивый тренд
+			262 link Description: Контекст, Value: localhost:3000/instruments/nas100?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			263 text  · 
+			264 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=nas100&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		265 container
+			266 button (expanded) XAG/USD, Secondary Actions: Collapse
+				267 heading XAG/USD, Value: 2
+					268 text XAG/USD
+			269 container Смещение
+				270 text Боковое
+				271 text Импульс +4.0%/5D; ниже MA20 на 3.7%; ER10 0.22 — смешанная структура. DXY -0.8%/5D — поддержка металлов
+			272 link Description: Контекст, Value: localhost:3000/instruments/xag-usd?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			273 text  · 
+			274 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=xag-usd&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		275 container
+			276 button (expanded) AUD/USD, Secondary Actions: Collapse
+				277 heading AUD/USD, Value: 2
+					278 text AUD/USD
+			279 container Баяс
+				280 text Лонг
+				281 text · прошлый анализ
+				282 text Цена и закрытый D1 выше MA20, а H4 даёт сильную бычью свечу, поэтому ценовой восходящий уклон.
+			283 link Description: Контекст, Value: localhost:3000/instruments/aud-usd?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			284 text  · 
+			285 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=aud-usd&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		286 container
+			287 button (expanded) USD/JPY, Secondary Actions: Collapse
+				288 heading USD/JPY, Value: 2
+					289 text USD/JPY
+			290 container Баяс
+				291 text Лонг
+				292 text · прошлый анализ
+				293 text Цена и закрытый D1 остаются выше MA20, а USD также держит денежное преимущество над JPY.
+			294 link Description: Контекст, Value: localhost:3000/instruments/usd-jpy?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			295 text  · 
+			296 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=usd-jpy&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		297 container
+			298 button (expanded) USOIL, Secondary Actions: Collapse
+				299 heading USOIL, Value: 2
+					300 text USOIL
+			301 container Смещение
+				302 text Боковое
+				303 text Импульс +3.7%/5D; выше MA20 на 5.3%; ER10 0.51 — устойчивый тренд
+			304 link Description: Контекст, Value: localhost:3000/instruments/wti-crude?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			305 text  · 
+			306 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=wti-crude&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		224 container
+			225 button (expanded) GBP/USD, Secondary Actions: Collapse
+				226 heading GBP/USD, Value: 2
+					227 text GBP/USD
+			228 container Баяс
+				229 text Лонг
+				230 text · прошлый анализ
+				231 text Цена и закрытый D1 остаются выше MA20, а H4 даёт сильное бычье тело, поэтому краткосрочный перевес сохраняется в пользу роста.
+			232 link Description: Контекст, Value: localhost:3000/instruments/gbp-usd?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			233 text  · 
+			234 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=gbp-usd&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		307 container
+			308 button (expanded) USD/CHF, Secondary Actions: Collapse
+				309 heading USD/CHF, Value: 2
+					310 text USD/CHF
+			311 container Баяс
+				312 text Шорт
+				313 text · прошлый анализ
+				314 text Цена ниже MA20 на D1, поэтому медвежий ценовой уклон сохраняется даже без сигнала H4.
+			315 link Description: Контекст, Value: localhost:3000/instruments/usd-chf?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			316 text  · 
+			317 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=usd-chf&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		318 container
+			319 button (expanded) GER40, Secondary Actions: Collapse
+				320 heading GER40, Value: 2
+					321 text GER40
+			322 container Смещение
+				323 text Лонг
+				324 text Импульс +0.8%/5D; выше MA20 на 0.9%; ER10 0.24 — смешанная структура
+			325 link Description: Контекст, Value: localhost:3000/instruments/ger40?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			326 text  · 
+			327 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=ger40&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		328 container
+			329 button (expanded) USD/PLN, Secondary Actions: Collapse
+				330 heading USD/PLN, Value: 2
+					331 text USD/PLN
+			332 container Баяс
+				333 text Neutral
+				334 text · прошлый анализ
+				335 text Цена выше MA20, но H4 даёт падающую звезду, а тренд D1 нейтрален, поэтому картина смешанная.
+			336 link Description: Контекст, Value: localhost:3000/instruments/usd-pln?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			337 text  · 
+			338 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=usd-pln&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		339 container
+			340 button (expanded) EU50, Secondary Actions: Collapse
+				341 heading EU50, Value: 2
+					342 text EU50
+			343 container Смещение
+				344 text Боковое
+				345 text Импульс -0.2%/5D; ниже MA20 на 0.7%; ER10 0.01 — шумный рынок
+			346 link Description: Контекст, Value: localhost:3000/instruments/eu50?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			347 text  · 
+			348 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=eu50&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		349 container
+			350 button (expanded) BTC/USD, Secondary Actions: Collapse
+				351 heading BTC/USD, Value: 2
+					352 text BTC/USD
+			353 container Смещение
+				354 text Боковое
+				355 text Импульс +2.3%/5D; выше MA20 на 0.2%; ER10 0.04 — шумный рынок. DXY -0.8%/5D; корреляция за 20Д -0.31
+			356 link Description: Контекст, Value: localhost:3000/instruments/btc-usd?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			357 text  · 
+			358 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=btc-usd&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		359 container
+			360 button (expanded) XAU/USD, Secondary Actions: Collapse
+				361 heading XAU/USD, Value: 2
+					362 text XAU/USD
+			363 container Смещение
+				364 text Боковое
+				365 text Импульс +0.8%/5D; ниже MA20 на 0.7%; ER10 0.09 — шумный рынок. DXY -0.8%/5D — поддержка металлов
+			366 link Description: Контекст, Value: localhost:3000/instruments/xau-usd?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			367 text  · 
+			368 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=xau-usd&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		369 container
+			370 button (expanded) NZD/USD, Secondary Actions: Collapse
+				371 heading NZD/USD, Value: 2
+					372 text NZD/USD
+			373 container Баяс
+				374 text Neutral
+				375 text · прошлый анализ
+				376 text Тренд D1 направлен вниз, но цена выше MA20 и H4 даёт бычье поглощение, поэтому структура смешанная.
+			377 link Description: Контекст, Value: localhost:3000/instruments/nzd-usd?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			378 text  · 
+			379 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=nzd-usd&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		380 container
+			381 button (expanded) USD/CAD, Secondary Actions: Collapse
+				382 heading USD/CAD, Value: 2
+					383 text USD/CAD
+			384 container Баяс
+				385 text Шорт
+				386 text · прошлый анализ
+				387 text Цена и закрытый D1 ниже MA20, а H4 даёт сильную медвежью свечу, поэтому цена всё ещё тянет вниз. Ставки против.
+			388 link Description: Контекст, Value: localhost:3000/instruments/usd-cad?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			389 text  · 
+			390 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=usd-cad&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		391 container
+			392 button (expanded) EUR/USD, Secondary Actions: Collapse
+				393 heading EUR/USD, Value: 2
+					394 text EUR/USD
+			395 container Баяс
+				396 text Шорт
+				397 text · прошлый анализ
+				398 text Цена и закрытый D1 ниже MA20, а H4 лишь доджи; нисходящий уклон поддержан лучше всего.
+			399 link Description: Контекст, Value: localhost:3000/instruments/eur-usd?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			400 text  · 
+			401 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=eur-usd&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		402 container
+			403 button (expanded) ETH/USD, Secondary Actions: Collapse
+				404 heading ETH/USD, Value: 2
+					405 text ETH/USD
+			406 container Смещение
+				407 text Боковое
+				408 text Импульс +1.6%/5D; ниже MA20 на 2.8%; ER10 0.22 — смешанная структура. DXY -0.8%/5D; корреляция за 20Д -0.39
+			409 link Description: Контекст, Value: localhost:3000/instruments/eth-usd?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			410 text  · 
+			411 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=eth-usd&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		412 container
+			413 button (expanded) EUR/JPY, Secondary Actions: Collapse
+				414 heading EUR/JPY, Value: 2
+					415 text EUR/JPY
+			416 container Баяс
+				417 text Шорт
+				418 text · прошлый анализ
+				419 text Цена и закрытый D1 ниже MA20, поэтому ценовой уклон остаётся нисходящим даже при нейтральном H4 доджи. Ставки против.
+			420 link Description: Контекст, Value: localhost:3000/instruments/eur-jpy?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			421 text  · 
+			422 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=eur-jpy&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		423 container
+			424 button (expanded) EUR/CHF, Secondary Actions: Collapse
+				425 heading EUR/CHF, Value: 2
+					426 text EUR/CHF
+			427 container Баяс
+				428 text Шорт
+				429 text · прошлый анализ
+				430 text Цена и закрытый D1 ниже MA20, а H4 даёт сильную медвежью свечу, поэтому шорт-перевес сохраняется.
+			431 link Description: Контекст, Value: localhost:3000/instruments/eur-chf?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			432 text  · 
+			433 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=eur-chf&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		434 container
+			435 button (expanded) EUR/CAD, Secondary Actions: Collapse
+				436 heading EUR/CAD, Value: 2
+					437 text EUR/CAD
+			438 container Баяс
+				439 text Шорт
+				440 text · прошлый анализ
+				441 text Цена и закрытый D1 ниже MA20, а H4 даёт сильную медвежью свечу, поэтому нисходящий уклон ясен. Ставки против.
+			442 link Description: Контекст, Value: localhost:3000/instruments/eur-cad?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			443 text  · 
+			444 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=eur-cad&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		445 container
+			446 button (expanded) EUR/NZD, Secondary Actions: Collapse
+				447 heading EUR/NZD, Value: 2
+					448 text EUR/NZD
+			449 container Баяс
+				450 text Шорт
+				451 text · прошлый анализ
+				452 text Цена и закрытый D1 ниже MA20, а H4 показывает медвежье поглощение, поэтому сценарий снижения сильнее.
+			453 link Description: Контекст, Value: localhost:3000/instruments/eur-nzd?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			454 text  · 
+			455 link Description: Сохранить, Value: localhost:3000/positions/new?instrument=eur-nzd&context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+		456 container
+			457 button (expanded) AUD/NZD, Secondary Actions: Collapse
+				458 heading AUD/NZD, Value: 2
+					459 text AUD/NZD
+			460 container Баяс
+				461 text Шорт
+				462 text · прошлый анализ
+				463 text Цена ниже MA20, а D1 направлен вниз, поэтому пара всё ещё тянет вниз, несмотря на нейтральный H4 сигнал. Ставки против.
+			464 link Description: Контекст, Value: localhost:3000/instruments/aud-nzd?context=bcf30682-a2d4-4298-ab43-c57d1d14896d
+			465 text  · 
+			466 link Description: Сохранить, Value: …
+		467 container
+			468 button (expanded) AUD/JPY, Secondary Actions: Collapse
+				469 heading AUD/JPY, Value: 2
+					470 text AUD/JPY
+			471 container Баяс
+				472 text Лонг
+				473 text · прошлый анализ
+				474 text Цена и закрытый D1 выше MA20, а AUD также сохраняет денежное преимущество над JPY.
+			475 link Description: Контекст, Value: …
+			476 text  · 
+			477 link Description: Сохранить, Value: …
+		136 button (collapsed) ЭКОНОМИЧЕСКИЙ КАЛЕНДАРЬ, Secondary Actions: Expand
+			137 heading ЭКОНОМИЧЕСКИЙ КАЛЕНДАРЬ, Value: 2
+				138 text ЭКОНОМИЧЕСКИЙ КАЛЕНДАРЬ
+	139 container
+		140 text MUKLANOVICH RESEARCH Независимые исследования макроэкономики, рынков и количественных методов.
+		141 link Description: Обзор, Value: localhost:3000/daily
+		142 link Description: Макро, Value: localhost:3000/macro
+		143 link Description: Позиции, Value: …
+		144 link Description: Исследования, Value: …
+		145 link Description: О себе, Value: …
+		146 text КОНТАКТЫ — СКОРО
+	147 pop up button (collapsed) Description: Open Next.js Dev Tools, ID: next-logo, Secondary Actions: Expand
+		148 image
+
+The focused UI element is 61 text field (settable) Найти инструмент

@@ -1,0 +1,32 @@
+{
+  "cutoff": "2026-10-21T17:15:38.199Z",
+  "checks": {
+    "node": 408,
+    "python": 214,
+    "process": 21,
+    "sql": "passed",
+    "productionBuild": "passed"
+  },
+  "ai": {
+    "callsThisTask": 6,
+    "actualThisTaskUsd": 0.090473,
+    "actualDayUsd": 0.40367,
+    "heldUsd": 0,
+    "dayCeilingUsd": 0.5,
+    "standingDailyUsd": 0.25,
+    "revalidationUsd": 0
+  },
+  "sha256": {
+    "abs-labour.log": "81c9dc7f4c5de14d72b9da729c89ba2998351de9961900ee99961fded60833a7",
+    "final-status.json": "b187f4b264fa2b6523b3a158ec432723b64cf9da6a755940b517bb696cd3d803",
+    "full-check.log": "7b5fb9ff9979ef833c79a39222ac380042b84f16844a78712bcc9f8a5a33ae40",
+    "implementation.json": "22beb9fd3de022f04dd5ba1a8f2539f416fe9e2673e98036dd22ba360797d33f",
+    "input-replay.json": "3897019b4e9a6b4fc6d8ac5d11029102fa714ff80ef1fbab5a0c3ec0c8cbcd96",
+    "preflight.json": "2fb04ca65ad13f7febee7e37d88daf1133a08ac75dc32066576fcd2f9083b7db",
+    "quote-refresh.log": "22b80f6cb859d53e4cd98389688749d65a080988432d0cd5fd87302f41724328",
+    "review-runs.json": "be7708b6ba32268eb4e849451aa3fee5018626cc9f1663d0bc6808ee688c0621",
+    "source-checks.json": "dd081ee57fdd0f518a314867e27d63b8dfa60facf04b2571afdbe49804d99c8e",
+    "statsnz-cpi.log": "d2297a1410105c3494731feed95d1a573429cd5eb7fb4c7eb9351bdd09145985",
+    "verify.py": "901366bfd6980f2416709b680be4c12ae42969a11c2f1710f1b7bfb87deddc1e"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "price-location-v3",
+  "version": "price-location-v4",
   "nearAtrH4": 0.25,
   "timezone": "UTC",
   "sessionId": "twelve-data-utc-provider-v1",
@@ -61,9 +61,23 @@
     {
       "id": "aud-jpy",
       "symbol": "AUD/JPY"
+    },
+    {
+      "id": "usd-pln",
+      "symbol": "USD/PLN"
     }
   ],
   "snapshotMaxAgeMinutes": 255,
   "fvgPolicy": "untouched-only",
-  "seriesSelectionPolicy": "price-location-v1"
+  "seriesSelectionPolicy": "price-location-v1",
+  "fxDailySession": {
+    "id": "fx-h4-sydney07-v1",
+    "timezone": "Australia/Sydney",
+    "start": "07:00",
+    "end": "next local day07:00",
+    "days": "Monday-Friday by local start date",
+    "inputs": "six confirmed source H4 intervals; no interpolation",
+    "nativeD1": "archived; reconstructed OHLC is authoritative for this research session",
+    "claim": "explicit H4-aligned research clock with DST; not a broker/New York close"
+  }
 }

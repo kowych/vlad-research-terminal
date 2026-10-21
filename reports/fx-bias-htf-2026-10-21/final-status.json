@@ -1,0 +1,1275 @@
+{
+  "cutoff": "2026-10-21T17:15:38.199Z",
+  "contract": "3c1ac5a72ad680b5754065f03e7656bbd8bad74e97debe792776e07a1f7ea821",
+  "accepted": 14,
+  "current": 9,
+  "currentIds": [
+    "aud-jpy",
+    "aud-nzd",
+    "eur-cad",
+    "eur-nzd",
+    "usd-pln",
+    "aud-usd",
+    "eur-usd",
+    "gbp-usd",
+    "usd-jpy"
+  ],
+  "retainedPrevious": [
+    "usd-chf",
+    "eur-jpy",
+    "usd-cad",
+    "nzd-usd",
+    "eur-chf"
+  ],
+  "newReviewed": [
+    "eur-usd",
+    "gbp-usd",
+    "aud-usd",
+    "usd-jpy",
+    "eur-cad",
+    "eur-nzd",
+    "aud-nzd",
+    "aud-jpy",
+    "usd-pln"
+  ],
+  "withheld": [
+    {
+      "id": "nzd-usd",
+      "stage": "verifier",
+      "issues": [
+        "contradicted"
+      ],
+      "reason": "Short leans on the pair's short structure and monetary bias despite mixed price evidence."
+    },
+    {
+      "id": "usd-cad",
+      "stage": "verifier",
+      "issues": [
+        "contradicted"
+      ],
+      "reason": "Short is weakly supported by price below D1 MA20 but conflicts with bullish H4 evidence and long CAD-relative monetary support."
+    },
+    {
+      "id": "usd-chf",
+      "stage": "verifier",
+      "issues": [
+        "contradicted"
+      ],
+      "reason": "Short is weakly supported by price below D1 MA20 but conflicts with bullish H4 evidence and long USD-relative monetary support."
+    },
+    {
+      "id": "eur-jpy",
+      "stage": "host",
+      "issues": [
+        "eur-jpy:omitted-counter"
+      ]
+    },
+    {
+      "id": "eur-chf",
+      "stage": "host",
+      "issues": [
+        "eur-chf:omitted-counter"
+      ]
+    }
+  ],
+  "priceOnly": [
+    "aud-jpy",
+    "aud-nzd",
+    "eur-nzd",
+    "aud-usd"
+  ],
+  "verifiedLatest": 11,
+  "availableMacro": 45,
+  "budget": {
+    "calls": 21,
+    "committed": 403670,
+    "actual": 403670,
+    "held": 0
+  },
+  "validation": {
+    "created": false,
+    "status": "reviewed",
+    "accepted": 9,
+    "reused": 9
+  },
+  "quoteReplay": [
+    {
+      "id": "eur-usd",
+      "oldPrice": 1.12294,
+      "newPrice": 1.12343,
+      "oldAcquiredAt": "2026-10-21T16:40:23.719Z",
+      "newAcquiredAt": "2026-10-21T17:12:29.876Z",
+      "ma20": 1.125981,
+      "current": true
+    },
+    {
+      "id": "gbp-usd",
+      "oldPrice": 1.33952,
+      "newPrice": 1.33977,
+      "oldAcquiredAt": "2026-10-21T16:40:23.719Z",
+      "newAcquiredAt": "2026-10-21T17:12:29.876Z",
+      "ma20": 1.325083,
+      "current": true
+    },
+    {
+      "id": "nzd-usd",
+      "oldPrice": 0.56977,
+      "newPrice": 0.57011,
+      "oldAcquiredAt": "2026-10-21T16:40:23.719Z",
+      "newAcquiredAt": "2026-10-21T17:12:29.876Z",
+      "ma20": 0.5630005000000001,
+      "current": false
+    },
+    {
+      "id": "aud-usd",
+      "oldPrice": 0.70293,
+      "newPrice": 0.70309,
+      "oldAcquiredAt": "2026-10-21T16:40:23.719Z",
+      "newAcquiredAt": "2026-10-21T17:12:29.876Z",
+      "ma20": 0.6976755000000001,
+      "current": true
+    },
+    {
+      "id": "usd-cad",
+      "oldPrice": 1.40585,
+      "newPrice": 1.40577,
+      "oldAcquiredAt": "2026-10-21T16:40:23.719Z",
+      "newAcquiredAt": "2026-10-21T17:12:29.876Z",
+      "ma20": 1.4195035,
+      "current": false
+    },
+    {
+      "id": "usd-pln",
+      "oldPrice": 3.8808,
+      "newPrice": 3.87781,
+      "oldAcquiredAt": "2026-10-21T16:41:24.186Z",
+      "newAcquiredAt": "2026-10-21T17:13:30.358Z",
+      "ma20": 3.8856569999999997,
+      "current": true
+    },
+    {
+      "id": "usd-jpy",
+      "oldPrice": 158.09738,
+      "newPrice": 158.07755,
+      "oldAcquiredAt": "2026-10-21T16:40:23.719Z",
+      "newAcquiredAt": "2026-10-21T17:12:29.876Z",
+      "ma20": 158.05670800000001,
+      "current": true
+    },
+    {
+      "id": "usd-chf",
+      "oldPrice": 0.82474,
+      "newPrice": 0.82433,
+      "oldAcquiredAt": "2026-10-21T16:40:23.719Z",
+      "newAcquiredAt": "2026-10-21T17:12:29.876Z",
+      "ma20": 0.8302775,
+      "current": false
+    },
+    {
+      "id": "eur-jpy",
+      "oldPrice": 177.5443,
+      "newPrice": 177.59378,
+      "oldAcquiredAt": "2026-10-21T16:41:24.186Z",
+      "newAcquiredAt": "2026-10-21T17:13:30.358Z",
+      "ma20": 177.96397899999997,
+      "current": false
+    },
+    {
+      "id": "eur-chf",
+      "oldPrice": 0.92613,
+      "newPrice": 0.92611,
+      "oldAcquiredAt": "2026-10-21T16:41:24.186Z",
+      "newAcquiredAt": "2026-10-21T17:13:30.358Z",
+      "ma20": 0.9348560000000001,
+      "current": false
+    },
+    {
+      "id": "eur-cad",
+      "oldPrice": 1.57855,
+      "newPrice": 1.57932,
+      "oldAcquiredAt": "2026-10-21T16:41:24.186Z",
+      "newAcquiredAt": "2026-10-21T17:13:30.358Z",
+      "ma20": 1.5982920000000003,
+      "current": true
+    },
+    {
+      "id": "eur-nzd",
+      "oldPrice": 1.97109,
+      "newPrice": 1.97057,
+      "oldAcquiredAt": "2026-10-21T16:41:24.186Z",
+      "newAcquiredAt": "2026-10-21T17:13:30.358Z",
+      "ma20": 1.9999910000000003,
+      "current": true
+    },
+    {
+      "id": "aud-nzd",
+      "oldPrice": 1.23399,
+      "newPrice": 1.23327,
+      "oldAcquiredAt": "2026-10-21T16:41:24.186Z",
+      "newAcquiredAt": "2026-10-21T17:13:30.358Z",
+      "ma20": 1.2392290000000001,
+      "current": true
+    },
+    {
+      "id": "aud-jpy",
+      "oldPrice": 111.14591,
+      "newPrice": 111.14843,
+      "oldAcquiredAt": "2026-10-21T16:41:24.186Z",
+      "newAcquiredAt": "2026-10-21T17:13:30.358Z",
+      "ma20": 110.27093800000003,
+      "current": true
+    }
+  ],
+  "api": {
+    "status": 200,
+    "accepted": 14,
+    "current": 9
+  },
+  "quotes": [
+    {
+      "id": "eur-usd",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "EUR/USD",
+      "price": 1.12343,
+      "acquiredAt": "2026-10-21T17:12:29.876Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "below",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "gbp-usd",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "GBP/USD",
+      "price": 1.33977,
+      "acquiredAt": "2026-10-21T17:12:29.876Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "above",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "nzd-usd",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "NZD/USD",
+      "price": 0.57011,
+      "acquiredAt": "2026-10-21T17:12:29.876Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "above",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "aud-usd",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "AUD/USD",
+      "price": 0.70309,
+      "acquiredAt": "2026-10-21T17:12:29.876Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "above",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "usd-cad",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "USD/CAD",
+      "price": 1.40577,
+      "acquiredAt": "2026-10-21T17:12:29.876Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "below",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "usd-pln",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "USD/PLN",
+      "price": 3.87781,
+      "acquiredAt": "2026-10-21T17:13:30.358Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "below",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "usd-jpy",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "USD/JPY",
+      "price": 158.07755,
+      "acquiredAt": "2026-10-21T17:12:29.876Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "above",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "usd-chf",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "USD/CHF",
+      "price": 0.82433,
+      "acquiredAt": "2026-10-21T17:12:29.876Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "below",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "eur-jpy",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "EUR/JPY",
+      "price": 177.59378,
+      "acquiredAt": "2026-10-21T17:13:30.358Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "below",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "eur-chf",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "EUR/CHF",
+      "price": 0.92611,
+      "acquiredAt": "2026-10-21T17:13:30.358Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "below",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "eur-cad",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "EUR/CAD",
+      "price": 1.57932,
+      "acquiredAt": "2026-10-21T17:13:30.358Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "below",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "eur-nzd",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "EUR/NZD",
+      "price": 1.97057,
+      "acquiredAt": "2026-10-21T17:13:30.358Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "below",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "aud-nzd",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "AUD/NZD",
+      "price": 1.23327,
+      "acquiredAt": "2026-10-21T17:13:30.358Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "below",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    },
+    {
+      "id": "aud-jpy",
+      "dailySession": "fx-h4-sydney07-v1",
+      "nativeH4BarStart": "2026-10-21T16:00:00.000Z",
+      "nativeH4BarEnd": "2026-10-21T20:00:00.000Z",
+      "symbol": "AUD/JPY",
+      "price": 111.14843,
+      "acquiredAt": "2026-10-21T17:13:30.358Z",
+      "state": "partial",
+      "marketCurrent": true,
+      "currentPriceRelativeToClosedD1Ma20": "above",
+      "issues": [
+        "poi-lifecycle-gap",
+        "partial-history"
+      ],
+      "quoteKind": "acquired-snapshot-not-executable-quote"
+    }
+  ],
+  "research": {
+    "usd-chf": {
+      "runId": "77e85b13-834a-47a0-8202-d96699f12a3d",
+      "contextId": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "cutoff": "2026-10-21T16:32:12.037Z",
+      "publishedAt": "2026-10-21T16:32:23.255Z",
+      "current": false,
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "usd-chf",
+        "scope": "price-and-monetary",
+        "counter": {
+          "en": "Rates favour the base currency. Closed H4 has a bullish pattern.",
+          "ru": "Ставки в пользу базовой валюты. На закрытом H4 бычий паттерн.",
+          "evidenceIds": [
+            "comparison:usd-chf",
+            "structure:usd-chf"
+          ]
+        },
+        "summary": {
+          "en": "Price is below MA20. Closed D1 is below MA20.",
+          "ru": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+          "evidenceIds": [
+            "price:usd-chf",
+            "structure:usd-chf"
+          ]
+        },
+        "monetary": "long",
+        "priceBias": "short",
+        "claimCodes": {
+          "counter": [
+            "rates-long",
+            "h4-bullish"
+          ],
+          "summary": [
+            "price-below-ma",
+            "d1-below-ma"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bullish structure.",
+          "ru": "На D1 формируется бычья структура.",
+          "evidenceIds": [
+            "structure:usd-chf"
+          ]
+        },
+        "invalidationCode": "d1-turns-bullish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "comparable-forwards",
+        "current-complete-news"
+      ]
+    },
+    "aud-jpy": {
+      "runId": "ad70e2c9-a950-4d7e-819d-aa61af6c1b9b",
+      "contextId": "5c2615b1-79f1-4956-ab9f-16eb222bb750",
+      "cutoff": "2026-10-21T17:11:25.460Z",
+      "publishedAt": "2026-10-21T17:11:41.354Z",
+      "current": true,
+      "validatedAt": "2026-10-21T17:15:38.199Z",
+      "validatedContextId": "46167669-d91d-42e6-bb53-186f638b4afd",
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "aud-jpy",
+        "scope": "price-only",
+        "counter": {
+          "en": "MA20 is falling. Fundamental coverage is incomplete.",
+          "ru": "MA20 снижается. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "structure:aud-jpy",
+            "limits:aud-jpy"
+          ]
+        },
+        "summary": {
+          "en": "Price is above MA20. D1 structure is mixed.",
+          "ru": "Цена выше MA20. Структура D1 смешанная.",
+          "evidenceIds": [
+            "price:aud-jpy",
+            "structure:aud-jpy"
+          ]
+        },
+        "monetary": "long",
+        "priceBias": "neutral",
+        "claimCodes": {
+          "counter": [
+            "ma-falling",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "price-above-ma",
+            "d1-mixed"
+          ]
+        },
+        "invalidation": {
+          "en": "The closed D1 structure changes.",
+          "ru": "Меняется структура закрытой D1.",
+          "evidenceIds": [
+            "structure:aud-jpy"
+          ]
+        },
+        "invalidationCode": "d1-state-changes"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "comparable-forwards",
+        "current-complete-news"
+      ]
+    },
+    "aud-nzd": {
+      "runId": "ad70e2c9-a950-4d7e-819d-aa61af6c1b9b",
+      "contextId": "5c2615b1-79f1-4956-ab9f-16eb222bb750",
+      "cutoff": "2026-10-21T17:11:25.460Z",
+      "publishedAt": "2026-10-21T17:11:41.354Z",
+      "current": true,
+      "validatedAt": "2026-10-21T17:15:38.199Z",
+      "validatedContextId": "46167669-d91d-42e6-bb53-186f638b4afd",
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "aud-nzd",
+        "scope": "price-only",
+        "counter": {
+          "en": "Closed H4 has no directional trigger. Fundamental coverage is incomplete.",
+          "ru": "На закрытом H4 нет направленного сигнала. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "structure:aud-nzd",
+            "limits:aud-nzd"
+          ]
+        },
+        "summary": {
+          "en": "Closed D1 is below MA20. MA20 is falling.",
+          "ru": "Закрытый D1 ниже MA20. MA20 снижается.",
+          "evidenceIds": [
+            "structure:aud-nzd"
+          ]
+        },
+        "monetary": "long",
+        "priceBias": "short",
+        "claimCodes": {
+          "counter": [
+            "h4-neutral",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "d1-below-ma",
+            "ma-falling"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bullish structure.",
+          "ru": "На D1 формируется бычья структура.",
+          "evidenceIds": [
+            "structure:aud-nzd"
+          ]
+        },
+        "invalidationCode": "d1-turns-bullish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "comparable-forwards",
+        "current-complete-news"
+      ]
+    },
+    "eur-cad": {
+      "runId": "ad70e2c9-a950-4d7e-819d-aa61af6c1b9b",
+      "contextId": "5c2615b1-79f1-4956-ab9f-16eb222bb750",
+      "cutoff": "2026-10-21T17:11:25.460Z",
+      "publishedAt": "2026-10-21T17:11:41.354Z",
+      "current": true,
+      "validatedAt": "2026-10-21T17:15:38.199Z",
+      "validatedContextId": "46167669-d91d-42e6-bb53-186f638b4afd",
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "eur-cad",
+        "scope": "price-and-monetary",
+        "counter": {
+          "en": "Closed H4 has no directional trigger. Fundamental coverage is incomplete.",
+          "ru": "На закрытом H4 нет направленного сигнала. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "structure:eur-cad",
+            "limits:eur-cad"
+          ]
+        },
+        "summary": {
+          "en": "Closed D1 is below MA20. MA20 is falling.",
+          "ru": "Закрытый D1 ниже MA20. MA20 снижается.",
+          "evidenceIds": [
+            "structure:eur-cad"
+          ]
+        },
+        "monetary": "neutral",
+        "priceBias": "short",
+        "claimCodes": {
+          "counter": [
+            "h4-neutral",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "d1-below-ma",
+            "ma-falling"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bullish structure.",
+          "ru": "На D1 формируется бычья структура.",
+          "evidenceIds": [
+            "structure:eur-cad"
+          ]
+        },
+        "invalidationCode": "d1-turns-bullish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "comparable-forwards",
+        "current-complete-news"
+      ]
+    },
+    "eur-nzd": {
+      "runId": "ad70e2c9-a950-4d7e-819d-aa61af6c1b9b",
+      "contextId": "5c2615b1-79f1-4956-ab9f-16eb222bb750",
+      "cutoff": "2026-10-21T17:11:25.460Z",
+      "publishedAt": "2026-10-21T17:11:41.354Z",
+      "current": true,
+      "validatedAt": "2026-10-21T17:15:38.199Z",
+      "validatedContextId": "46167669-d91d-42e6-bb53-186f638b4afd",
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "eur-nzd",
+        "scope": "price-only",
+        "counter": {
+          "en": "Closed H4 has no directional trigger. Fundamental coverage is incomplete.",
+          "ru": "На закрытом H4 нет направленного сигнала. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "structure:eur-nzd",
+            "limits:eur-nzd"
+          ]
+        },
+        "summary": {
+          "en": "Closed D1 is below MA20. MA20 is falling.",
+          "ru": "Закрытый D1 ниже MA20. MA20 снижается.",
+          "evidenceIds": [
+            "structure:eur-nzd"
+          ]
+        },
+        "monetary": "neutral",
+        "priceBias": "short",
+        "claimCodes": {
+          "counter": [
+            "h4-neutral",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "d1-below-ma",
+            "ma-falling"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bullish structure.",
+          "ru": "На D1 формируется бычья структура.",
+          "evidenceIds": [
+            "structure:eur-nzd"
+          ]
+        },
+        "invalidationCode": "d1-turns-bullish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "comparable-forwards",
+        "current-complete-news"
+      ]
+    },
+    "usd-pln": {
+      "runId": "bd021066-dee7-41e2-a68d-614f47deb589",
+      "contextId": "5c2615b1-79f1-4956-ab9f-16eb222bb750",
+      "cutoff": "2026-10-21T17:11:25.460Z",
+      "publishedAt": "2026-10-21T17:11:48.593Z",
+      "current": true,
+      "validatedAt": "2026-10-21T17:15:38.199Z",
+      "validatedContextId": "46167669-d91d-42e6-bb53-186f638b4afd",
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "usd-pln",
+        "scope": "price-and-monetary",
+        "counter": {
+          "en": "D1 structure is mixed. Fundamental coverage is incomplete.",
+          "ru": "Структура D1 смешанная. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "structure:usd-pln",
+            "limits:usd-pln"
+          ]
+        },
+        "summary": {
+          "en": "Closed D1 is above MA20. MA20 is rising.",
+          "ru": "Закрытый D1 выше MA20. MA20 растёт.",
+          "evidenceIds": [
+            "structure:usd-pln"
+          ]
+        },
+        "monetary": "neutral",
+        "priceBias": "neutral",
+        "claimCodes": {
+          "counter": [
+            "d1-mixed",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "d1-above-ma",
+            "ma-rising"
+          ]
+        },
+        "invalidation": {
+          "en": "The closed D1 structure changes.",
+          "ru": "Меняется структура закрытой D1.",
+          "evidenceIds": [
+            "structure:usd-pln"
+          ]
+        },
+        "invalidationCode": "d1-state-changes"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "comparable-forwards",
+        "current-complete-news"
+      ]
+    },
+    "eur-jpy": {
+      "runId": "74f4d144-b654-4e57-82ed-f4de3ced848a",
+      "contextId": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "cutoff": "2026-10-21T16:13:11.965Z",
+      "publishedAt": "2026-10-21T16:13:29.441Z",
+      "current": false,
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "eur-jpy",
+        "scope": "price-and-monetary",
+        "counter": {
+          "en": "Rates favour the base currency. Fundamental coverage is incomplete.",
+          "ru": "Ставки в пользу базовой валюты. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "comparison:eur-jpy",
+            "limits:eur-jpy"
+          ]
+        },
+        "summary": {
+          "en": "Price is below MA20. Closed D1 is below MA20.",
+          "ru": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+          "evidenceIds": [
+            "price:eur-jpy",
+            "structure:eur-jpy"
+          ]
+        },
+        "monetary": "long",
+        "priceBias": "short",
+        "claimCodes": {
+          "counter": [
+            "rates-long",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "price-below-ma",
+            "d1-below-ma"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bullish structure.",
+          "ru": "На D1 формируется бычья структура.",
+          "evidenceIds": [
+            "structure:eur-jpy"
+          ]
+        },
+        "invalidationCode": "d1-turns-bullish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "current-complete-news"
+      ]
+    },
+    "usd-cad": {
+      "runId": "29ae3a9b-0442-4bf4-a180-31760e5cf81a",
+      "contextId": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "cutoff": "2026-10-21T16:32:00.191Z",
+      "publishedAt": "2026-10-21T16:32:12.029Z",
+      "current": false,
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "usd-cad",
+        "scope": "price-and-monetary",
+        "counter": {
+          "en": "Price is below MA20. Fundamental coverage is incomplete.",
+          "ru": "Цена ниже MA20. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "price:usd-cad",
+            "limits:usd-cad"
+          ]
+        },
+        "summary": {
+          "en": "D1 structure is mixed. Rates favour the base currency.",
+          "ru": "Структура D1 смешанная. Ставки в пользу базовой валюты.",
+          "evidenceIds": [
+            "structure:usd-cad",
+            "comparison:usd-cad"
+          ]
+        },
+        "monetary": "long",
+        "priceBias": "neutral",
+        "claimCodes": {
+          "counter": [
+            "price-below-ma",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "d1-mixed",
+            "rates-long"
+          ]
+        },
+        "invalidation": {
+          "en": "The closed D1 structure changes.",
+          "ru": "Меняется структура закрытой D1.",
+          "evidenceIds": [
+            "structure:usd-cad"
+          ]
+        },
+        "invalidationCode": "d1-state-changes"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "comparable-forwards",
+        "current-complete-news"
+      ]
+    },
+    "nzd-usd": {
+      "runId": "af17ec75-8393-44e7-ae75-4b45882321ba",
+      "contextId": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "cutoff": "2026-10-21T16:29:18.876Z",
+      "publishedAt": "2026-10-21T16:31:51.224Z",
+      "current": false,
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "nzd-usd",
+        "scope": "price-only",
+        "counter": {
+          "en": "Fundamental coverage is incomplete. Price is above MA20.",
+          "ru": "Фундаментальные данные неполны. Цена выше MA20.",
+          "evidenceIds": [
+            "limits:nzd-usd",
+            "price:nzd-usd"
+          ]
+        },
+        "summary": {
+          "en": "MA20 is falling. Closed D1 is above MA20.",
+          "ru": "MA20 снижается. Закрытый D1 выше MA20.",
+          "evidenceIds": [
+            "structure:nzd-usd"
+          ]
+        },
+        "monetary": "short",
+        "priceBias": "short",
+        "claimCodes": {
+          "counter": [
+            "fundamentals-limited",
+            "price-above-ma"
+          ],
+          "summary": [
+            "ma-falling",
+            "d1-above-ma"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bullish structure.",
+          "ru": "На D1 формируется бычья структура.",
+          "evidenceIds": [
+            "structure:nzd-usd"
+          ]
+        },
+        "invalidationCode": "d1-turns-bullish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "comparable-forwards",
+        "current-complete-news"
+      ]
+    },
+    "eur-chf": {
+      "runId": "3cf088cf-0848-4df0-873b-44ef2a36c0e4",
+      "contextId": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "cutoff": "2026-10-21T16:29:18.876Z",
+      "publishedAt": "2026-10-21T16:32:00.182Z",
+      "current": false,
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "eur-chf",
+        "scope": "price-and-monetary",
+        "counter": {
+          "en": "Rates favour the base currency. Fundamental coverage is incomplete.",
+          "ru": "Ставки в пользу базовой валюты. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "comparison:eur-chf",
+            "limits:eur-chf"
+          ]
+        },
+        "summary": {
+          "en": "Price is below MA20. Closed D1 is below MA20.",
+          "ru": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+          "evidenceIds": [
+            "price:eur-chf",
+            "structure:eur-chf"
+          ]
+        },
+        "monetary": "long",
+        "priceBias": "short",
+        "claimCodes": {
+          "counter": [
+            "rates-long",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "price-below-ma",
+            "d1-below-ma"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bullish structure.",
+          "ru": "На D1 формируется бычья структура.",
+          "evidenceIds": [
+            "structure:eur-chf"
+          ]
+        },
+        "invalidationCode": "d1-turns-bullish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "comparable-forwards",
+        "current-complete-news"
+      ]
+    },
+    "aud-usd": {
+      "runId": "81a9d17c-cb5e-4694-b407-b1e5c7e63f43",
+      "contextId": "5c2615b1-79f1-4956-ab9f-16eb222bb750",
+      "cutoff": "2026-10-21T17:09:25.929Z",
+      "publishedAt": "2026-10-21T17:09:49.757Z",
+      "current": true,
+      "validatedAt": "2026-10-21T17:15:38.199Z",
+      "validatedContextId": "46167669-d91d-42e6-bb53-186f638b4afd",
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "aud-usd",
+        "scope": "price-only",
+        "counter": {
+          "en": "MA20 is falling. Fundamental coverage is incomplete.",
+          "ru": "MA20 снижается. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "structure:aud-usd",
+            "limits:aud-usd"
+          ]
+        },
+        "summary": {
+          "en": "Price is above MA20. Closed D1 is above MA20.",
+          "ru": "Цена выше MA20. Закрытый D1 выше MA20.",
+          "evidenceIds": [
+            "price:aud-usd",
+            "structure:aud-usd"
+          ]
+        },
+        "monetary": "long",
+        "priceBias": "long",
+        "claimCodes": {
+          "counter": [
+            "ma-falling",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "price-above-ma",
+            "d1-above-ma"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bearish structure.",
+          "ru": "На D1 формируется медвежья структура.",
+          "evidenceIds": [
+            "structure:aud-usd"
+          ]
+        },
+        "invalidationCode": "d1-turns-bearish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "comparable-forwards",
+        "current-complete-news"
+      ]
+    },
+    "eur-usd": {
+      "runId": "81a9d17c-cb5e-4694-b407-b1e5c7e63f43",
+      "contextId": "5c2615b1-79f1-4956-ab9f-16eb222bb750",
+      "cutoff": "2026-10-21T17:09:25.929Z",
+      "publishedAt": "2026-10-21T17:09:49.757Z",
+      "current": true,
+      "validatedAt": "2026-10-21T17:15:38.199Z",
+      "validatedContextId": "46167669-d91d-42e6-bb53-186f638b4afd",
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "eur-usd",
+        "scope": "price-and-monetary",
+        "counter": {
+          "en": "MA20 is falling. Fundamental coverage is incomplete.",
+          "ru": "MA20 снижается. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "structure:eur-usd",
+            "limits:eur-usd"
+          ]
+        },
+        "summary": {
+          "en": "Price is below MA20. Closed D1 is below MA20.",
+          "ru": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+          "evidenceIds": [
+            "price:eur-usd",
+            "structure:eur-usd"
+          ]
+        },
+        "monetary": "short",
+        "priceBias": "short",
+        "claimCodes": {
+          "counter": [
+            "ma-falling",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "price-below-ma",
+            "d1-below-ma"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bullish structure.",
+          "ru": "На D1 формируется бычья структура.",
+          "evidenceIds": [
+            "structure:eur-usd"
+          ]
+        },
+        "invalidationCode": "d1-turns-bullish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "current-complete-news"
+      ]
+    },
+    "gbp-usd": {
+      "runId": "81a9d17c-cb5e-4694-b407-b1e5c7e63f43",
+      "contextId": "5c2615b1-79f1-4956-ab9f-16eb222bb750",
+      "cutoff": "2026-10-21T17:09:25.929Z",
+      "publishedAt": "2026-10-21T17:09:49.757Z",
+      "current": true,
+      "validatedAt": "2026-10-21T17:15:38.199Z",
+      "validatedContextId": "46167669-d91d-42e6-bb53-186f638b4afd",
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "gbp-usd",
+        "scope": "price-and-monetary",
+        "counter": {
+          "en": "MA20 is falling. Fundamental coverage is incomplete.",
+          "ru": "MA20 снижается. Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "structure:gbp-usd",
+            "limits:gbp-usd"
+          ]
+        },
+        "summary": {
+          "en": "Price is above MA20. Closed D1 is above MA20.",
+          "ru": "Цена выше MA20. Закрытый D1 выше MA20.",
+          "evidenceIds": [
+            "price:gbp-usd",
+            "structure:gbp-usd"
+          ]
+        },
+        "monetary": "neutral",
+        "priceBias": "long",
+        "claimCodes": {
+          "counter": [
+            "ma-falling",
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "price-above-ma",
+            "d1-above-ma"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bearish structure.",
+          "ru": "На D1 формируется медвежья структура.",
+          "evidenceIds": [
+            "structure:gbp-usd"
+          ]
+        },
+        "invalidationCode": "d1-turns-bearish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "current-complete-news"
+      ]
+    },
+    "usd-jpy": {
+      "runId": "81a9d17c-cb5e-4694-b407-b1e5c7e63f43",
+      "contextId": "5c2615b1-79f1-4956-ab9f-16eb222bb750",
+      "cutoff": "2026-10-21T17:09:25.929Z",
+      "publishedAt": "2026-10-21T17:09:49.757Z",
+      "current": true,
+      "validatedAt": "2026-10-21T17:15:38.199Z",
+      "validatedContextId": "46167669-d91d-42e6-bb53-186f638b4afd",
+      "horizon": "20-sessions",
+      "analysis": {
+        "id": "usd-jpy",
+        "scope": "price-and-monetary",
+        "counter": {
+          "en": "Fundamental coverage is incomplete.",
+          "ru": "Фундаментальные данные неполны.",
+          "evidenceIds": [
+            "limits:usd-jpy"
+          ]
+        },
+        "summary": {
+          "en": "Price is above MA20. Closed D1 is above MA20.",
+          "ru": "Цена выше MA20. Закрытый D1 выше MA20.",
+          "evidenceIds": [
+            "price:usd-jpy",
+            "structure:usd-jpy"
+          ]
+        },
+        "monetary": "long",
+        "priceBias": "long",
+        "claimCodes": {
+          "counter": [
+            "fundamentals-limited"
+          ],
+          "summary": [
+            "price-above-ma",
+            "d1-above-ma"
+          ]
+        },
+        "invalidation": {
+          "en": "D1 forms a bearish structure.",
+          "ru": "На D1 формируется медвежья структура.",
+          "evidenceIds": [
+            "structure:usd-jpy"
+          ]
+        },
+        "invalidationCode": "d1-turns-bearish"
+      },
+      "entry": "wait",
+      "missing": [
+        "full-fundamentals",
+        "geopolitical-clearance",
+        "positioning",
+        "latest-macro-release-verification",
+        "current-complete-news"
+      ]
+    }
+  }
+}

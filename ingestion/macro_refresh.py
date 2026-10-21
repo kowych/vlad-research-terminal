@@ -47,14 +47,18 @@ def series_id(db, spec):
 def append_points(db, sid, spec, points, today, snapshot_ids=()):
     old = {str(r[0]):r for r in db.execute('''select distinct on(period_start) period_start,value,period_end,raw_payload,as_of_date
         from observations where source_series_id=%s and period_start=any(%s::date[])
-        order by period_start,coalesce(as_of_date,period_start) desc,ingested_at desc,id desc''', (sid,[p.period for p in points])).fetchall()}
+        order by period_start,coalesce(as_of_date,period_start) desc,ingested_at desc,revision_no desc,id desc''', (sid,[p.period for p in points])).fetchall()}
     changed = 0
     for p in points:
         previous = old.get(p.period)
         old_end = str(previous[2]) if previous and previous[2] else None
         # Period ends absent in the legacy writer are structural, not new economic evidence.
         old_flag = (previous[3] or {}).get('observation_status') if previous else None
-        if previous and previous[1] == p.value and (old_end is None or old_end == p.end) and old_flag == p.flag:
+        same_curve = True
+        if previous and (spec.metadata or {}).get('definitionContract') in ('boe-sonia-zero-v1','eurex-overnight-discount-v1'):
+            # A revised node versions the entire curve, including unchanged nodes.
+            same_curve = ((previous[3] or {}).get('sourceMetadata') or {}).get('curveContentHash') == (p.metadata or {}).get('curveContentHash')
+        if previous and same_curve and previous[1] == p.value and (old_end is None or old_end == p.end) and old_flag == p.flag:
             continue
         vintage = p.vintage or today.isoformat()
         raw = {'adapter':'macro-refresh-v1','external_id':spec.external,'country':spec.country,'unit':spec.unit,'frequency':spec.frequency,
@@ -96,7 +100,7 @@ def fail_series(db, sid, key, code, next_check):
         dataset_key=excluded.dataset_key,attempted_at=excluded.attempted_at,next_check_at=excluded.next_check_at,status='failed',error_code=excluded.error_code''', (sid,key,next_check,code))
 
 
-def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None, economy=None, source=None):
+def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None, economy=None, source=None, dataset=None):
     now = datetime.now(timezone.utc)
     today = now.date()
     countries = dict(db.execute('select iso2,iso3 from countries where active order by iso2').fetchall())
@@ -116,10 +120,13 @@ def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None, economy
         if source not in {s.source for s in all_specs}:raise ValueError('Unknown source scope')
         groups={k:v for k,v in groups.items() if any(s.source==source for s in v)}
         if not groups:raise ValueError('Source unavailable in selected scope')
+    if dataset:
+        if dataset not in groups:raise ValueError('Unknown dataset in selected scope')
+        groups={dataset:groups[dataset]}
     if plan:
         # No state registration, provider requests or publication in plan mode.
         output = {'countries':len(countries),'series':sum(len(v) for v in groups.values()),'datasets':len(groups),
-                  'scope':economy or country or 'all','sourceScope':source,'fredConfigured':bool(os.environ.get('FRED_API_KEY')),
+                  'scope':economy or country or 'all','sourceScope':source,'datasetScope':dataset,'fredConfigured':bool(os.environ.get('FRED_API_KEY')),
                   'externalOwners':['market FX archive','official FX reference collectors','Forex Factory calendar'],
                   'planned':[{'dataset':k,'countries':sorted({s.country or s.economy for s in v}),'series':len(v)} for k,v in groups.items()]}
         print(json.dumps(output))
@@ -168,7 +175,7 @@ def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None, economy
                             join source_series ss on ss.id=r.source_series_id join sources s on s.id=ss.source_id
                             left join countries c on c.id=ss.country_id
                             where ss.external_id=%s and s.slug=%s and c.iso2=%s and r.proof->>'method'=%s
-                            and r.proof ? 'acquisitionStartedAt')''', (spec.external,spec.source,spec.country,spec.metadata['officialReleaseContract'])).fetchone()[0]
+                            and r.proof ? 'acquisitionStartedAt' and r.proof @> %s::jsonb)''', (spec.external,spec.source,spec.country,spec.metadata['officialReleaseContract'],Jsonb({'historyContract':spec.metadata['historyContract']} if spec.metadata.get('historyContract') else {}))).fetchone()[0]
                         bootstrap=bootstrap or not current_contract
                 db.commit()
                 release_ids = due_release_ids(db,key,state[2],now)
@@ -285,6 +292,7 @@ def main():
     parser.add_argument('--country',type=str.upper)
     parser.add_argument('--plan',action='store_true')
     parser.add_argument('--source')
+    parser.add_argument('--dataset')
     parser.add_argument('--economy',choices=['us','euro-area','gb','nz','jp','au','ca'])
     args = parser.parse_args()
     for sig in (signal.SIGINT,signal.SIGTERM):
@@ -293,7 +301,7 @@ def main():
         with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=5) as db:
             db.execute("set statement_timeout='30s'")
             db.commit()
-            result = cycle(db,args.country,args.plan,economy=args.economy,source=args.source)
+            result = cycle(db,args.country,args.plan,economy=args.economy,source=args.source,dataset=args.dataset)
         if result.get('failed') or result.get('publicationFailed') or STOPPED:
             return 1
         return 0

@@ -17,7 +17,7 @@ export async function structuredCall(args:{config:AIConfig;key:string;prompt:str
  const {config}=args;
  if(!budgetEnabled(config))throw Error('AI disabled: zero budget or expired pricing.');
  if(config.reasoningEffort!==undefined&&!['none','low'].includes(config.reasoningEffort))throw Error('Unreviewed reasoning mode.');
- if(config.model!=='gpt-5.4-mini-2026-03-17'||config.maxOutputTokens!==6000||config.inputUsdPerMillion!==0.75||config.outputUsdPerMillion!==4.5)throw Error('AI model or price contract needs review.');
+ if(config.model!=='gpt-5.4-mini-2026-03-17'||!(config.maxOutputTokens===6000||args.purpose?.economy==='pairs'&&Number.isInteger(config.maxOutputTokens)&&config.maxOutputTokens>=1000&&config.maxOutputTokens<=6000)||config.inputUsdPerMillion!==0.75||config.outputUsdPerMillion!==4.5)throw Error('AI model or price contract needs review.');
  if(!args.key.startsWith('sk-'))throw Error('AI key unavailable.');
  const id=randomUUID();
  const body=structuredRequest(config,args.prompt,args.input,args.schema);

@@ -1,0 +1,43 @@
+{
+  "cutoff": "2026-10-21T17:15:38.199Z",
+  "modelCalls": 0,
+  "checks": [
+    {
+      "command": "node scripts/macro-worker.mjs --country CH --source bis-policy-rates",
+      "result": "unchanged",
+      "observations": 0,
+      "failed": 0
+    },
+    {
+      "command": "node scripts/macro-worker.mjs --country PL --source bis-policy-rates",
+      "result": "unchanged",
+      "observations": 0,
+      "failed": 0
+    },
+    {
+      "command": "node scripts/macro-worker.mjs --country AU --source abs --dataset abs:labour",
+      "result": "failed",
+      "error": "http-503",
+      "failed": 2,
+      "observations": 0
+    },
+    {
+      "command": "node scripts/macro-worker.mjs --country NZ --source stats-nz --dataset statsnz:cpi",
+      "result": "failed",
+      "error": "official-release-due",
+      "failed": 2,
+      "observations": 0
+    },
+    {
+      "command": "node scripts/poi-refresh.mjs",
+      "jobId": "0c5c5d77-90fd-4ba8-949f-35cfe646bdd7",
+      "result": "succeeded",
+      "completed": 30,
+      "total": 30,
+      "failed": []
+    }
+  ],
+  "latestReleaseProofs": 11,
+  "requiredMacroSlots": 45,
+  "scope": "Existing source contracts and backoff retained; no synthetic latest-release proof"
+}

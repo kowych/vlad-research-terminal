@@ -1,0 +1,80 @@
+{
+  "cutoff": "2026-10-21T16:52:44.165Z",
+  "findings": [
+    {
+      "number": 1,
+      "status": "Fixed for reproduced bypasses",
+      "evidenceOrLimit": "Typed claims and host-rendered EN/RU block fabricated D1 candles and opposite translations. This does not validate economic judgement."
+    },
+    {
+      "number": 2,
+      "status": "Partial",
+      "evidenceOrLimit": "Explicit Sydney07 D1 reconstruction is tested. Native/broker session alignment and weekend-tail treatment remain unresolved."
+    },
+    {
+      "number": 3,
+      "status": "Partial",
+      "evidenceOrLimit": "Pair cache, retention, retry and bounded reservation fixes work. Exact quote changes still invalidate HTF reviews; no paid renewal occurs on automatic H4 checks.14 retained,0 current at this cutoff."
+    },
+    {
+      "number": 4,
+      "status": "Fixed",
+      "evidenceOrLimit": "All9 scores use observed-policy levels; available forwards stay separate and require matching dates/horizons."
+    },
+    {
+      "number": 5,
+      "status": "Open",
+      "evidenceOrLimit": "45 slots available; only11 have valid latest-release proof. AUD/NZD primary-release gaps remain."
+    },
+    {
+      "number": 6,
+      "status": "Fixed",
+      "evidenceOrLimit": "Currentness checks the active method, prompts, model and data contract."
+    },
+    {
+      "number": 7,
+      "status": "Fixed",
+      "evidenceOrLimit": "Latest eligible output is selected per pair before limiting.102 partial-update stress test preserves other results."
+    },
+    {
+      "number": 8,
+      "status": "Partial / bounded exception",
+      "evidenceOrLimit": "Missing/stale mandatory macro data blocks price-and-monetary publication, but explicitly limited price-only direction remains allowed.5 latest retained rows use that scope."
+    },
+    {
+      "number": 9,
+      "status": "Fixed for reproduced cases",
+      "evidenceOrLimit": "Finite ordered times, positive MA/price, ER range and source/window identity are checked."
+    },
+    {
+      "number": 10,
+      "status": "Fixed",
+      "evidenceOrLimit": "Check/provenance timestamps are separate from decision identity; freshness is still enforced."
+    },
+    {
+      "number": 11,
+      "status": "Fixed",
+      "evidenceOrLimit": "Explicit transient retry and retained-analyst verification work; the real failed batch was recovered without overwriting history."
+    },
+    {
+      "number": 12,
+      "status": "Fixed",
+      "evidenceOrLimit": "All14 FX pairs use the shared market-state classifier and Daily filters."
+    },
+    {
+      "number": 13,
+      "status": "Fixed",
+      "evidenceOrLimit": "Both original failing fixtures were repaired; the recorded full gate passed. This follow-up runs targeted checks, not another full gate."
+    },
+    {
+      "number": 14,
+      "status": "Open",
+      "evidenceOrLimit": "No matured20-session outcomes; no established predictive value or calibrated model-quality rate."
+    },
+    {
+      "number": 15,
+      "status": "Fixed for active typed output",
+      "evidenceOrLimit": "Material counter is displayed; bilingual claims share deterministic rendering and Neutral has a Russian label."
+    }
+  ]
+}

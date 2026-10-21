@@ -1585,6 +1585,36 @@
       "freshnessPolicy": "poi-d1-v1",
       "dependencies": [],
       "formulaVersion": null
+    },
+    {
+      "id": "usd-pln.twelvedata.poi.h4.v1",
+      "instrumentId": "usd-pln",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/PLN",
+      "timeframe": "H4",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "PLN",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC H4",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-h4-v1",
+      "dependencies": [],
+      "formulaVersion": null
+    },
+    {
+      "id": "usd-pln.twelvedata.poi.d1.v1",
+      "instrumentId": "usd-pln",
+      "providerId": "twelve-data",
+      "providerSymbol": "USD/PLN",
+      "timeframe": "D1",
+      "sessionId": "twelve-data-utc-provider-v1",
+      "unit": "PLN",
+      "kind": "provider-ohlc",
+      "providerLabel": "Twelve Data \u00b7 UTC D1",
+      "selectionPolicy": "price-location-v1",
+      "freshnessPolicy": "poi-d1-v1",
+      "dependencies": [],
+      "formulaVersion": null
     }
   ],
   "trackerSeriesIds": [

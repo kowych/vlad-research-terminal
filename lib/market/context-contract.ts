@@ -1,3 +1,5 @@
+import type {PairResearch} from '../research/pair-research';
+import type {DailyBias} from './daily-bias';
 import type {CurrencyBias} from './currency-bias';
 import type {MonetaryBoard} from '../research/monetary-support.server';
 import type {TrackerSnapshot,TrackerAnalysis} from '../fx-tracker/analysis';
@@ -9,14 +11,14 @@ import type {SharedCalendar} from '../calendar/service.server';
 import type {H1Watch} from './h1-watch';
 import type {PriceLocation,PoiRow} from './price-location';
 import type {DailyRisk} from './daily-risk';
-export const CONTEXT_RULE_VERSION='tracker-legacy-v1/context-v11';
+export const CONTEXT_RULE_VERSION='tracker-legacy-v1/context-v18';
 export const CONTEXT_HORIZON='D1-technical';
 export type InputReference={id:string;key:string;seriesId:string|null;availableAt:string;generatedAt:string;identityValid:boolean;seriesDefinition:unknown};
 export type ContextVersion={id:string;asOf:string;publishedAt:string;horizon:string;ruleVersion:string};
-export type AssessedTrackerSnapshot=TrackerSnapshot&{assessment:TrackerAnalysis;currencyBias?:Record<string,CurrencyBias>;contextVersion:ContextVersion;dailyRisk?:Record<string,DailyRisk>;h1Watch?:Record<string,H1Watch>;priceLocation?:PriceLocation;calendarReasons:Record<string,CalendarReasons>;macroVersions?:MacroVersion[];newsVersion?:NewsVersion|null;newsReasons?:Record<string,NewsReasons>};
+export type AssessedTrackerSnapshot=TrackerSnapshot&{pairResearch?:Record<string,PairResearch>;assessment:TrackerAnalysis;currencyBias?:Record<string,CurrencyBias>;dailyBias?:Record<string,DailyBias>;contextVersion:ContextVersion;dailyRisk?:Record<string,DailyRisk>;h1Watch?:Record<string,H1Watch>;priceLocation?:PriceLocation;calendarReasons:Record<string,CalendarReasons>;macroVersions?:MacroVersion[];newsVersion?:NewsVersion|null;newsReasons?:Record<string,NewsReasons>};
 export type ContextManifest={schemaVersion:1;currencyScores?:MonetaryBoard;catalogVersion:string;horizon:string;ruleVersion:string;inputs:InputReference[];calendar:SharedCalendar;macroVersions?:MacroVersion[];newsVersion?:NewsVersion|null;newsReasons?:Record<string,NewsReasons>;limitations:string[]};
-export type ContextPayload={snapshot:TrackerSnapshot;analysis:TrackerAnalysis;currencyBias?:Record<string,CurrencyBias>;input:import('../fx-tracker/analysis').TrackerInput;dailyRisk?:Record<string,DailyRisk>;h1Watch?:Record<string,H1Watch>;priceLocation?:PriceLocation;calendarReasons?:Record<string,CalendarReasons>;newsReasons?:Record<string,NewsReasons>};
+export type ContextPayload={snapshot:TrackerSnapshot;analysis:TrackerAnalysis;currencyBias?:Record<string,CurrencyBias>;dailyBias?:Record<string,DailyBias>;input:import('../fx-tracker/analysis').TrackerInput;dailyRisk?:Record<string,DailyRisk>;h1Watch?:Record<string,H1Watch>;priceLocation?:PriceLocation;calendarReasons?:Record<string,CalendarReasons>;newsReasons?:Record<string,NewsReasons>};
 export type RetainedContext=ContextVersion&{manifest:ContextManifest;payload:ContextPayload};
-export type InstrumentContext={schemaVersion:2;currencyBias?:CurrencyBias;capturedAt:string;instrumentId:string;dailyRisk?:DailyRisk;h1Watch?:H1Watch;priceLocation?:PoiRow;contextVersion:ContextVersion;market:TrackerSnapshot['markets'][number]|null;card:TrackerAnalysis['cards'][number]|null;priceRecords:CacheRecord[];assessmentFeeds:TrackerSnapshot['feeds'];calendar:SharedCalendar['events'];calendarTruncated:boolean;calendarReasons?:CalendarReasons;macroVersions?:MacroVersion[];newsReasons?:NewsReasons;limitations:string[];missingMarket:boolean};
+export type InstrumentContext={schemaVersion:2;pairResearch?:PairResearch;currencyBias?:CurrencyBias;dailyBias?:DailyBias;capturedAt:string;instrumentId:string;dailyRisk?:DailyRisk;h1Watch?:H1Watch;priceLocation?:PoiRow;contextVersion:ContextVersion;market:TrackerSnapshot['markets'][number]|null;card:TrackerAnalysis['cards'][number]|null;priceRecords:CacheRecord[];assessmentFeeds:TrackerSnapshot['feeds'];calendar:SharedCalendar['events'];calendarTruncated:boolean;calendarReasons?:CalendarReasons;macroVersions?:MacroVersion[];newsReasons?:NewsReasons;limitations:string[];missingMarket:boolean};
 
 export type SavedInstrumentContext=InstrumentContext|Omit<InstrumentContext,'schemaVersion'|'contextVersion'>&{schemaVersion:1;contextVersion?:undefined};

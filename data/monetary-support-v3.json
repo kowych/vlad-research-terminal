@@ -1,0 +1,38 @@
+{
+  "version": "monetary-support-v3",
+  "scope": "monetary-policy-with-available-forwards",
+  "scoreMin": 0,
+  "scoreMax": 10,
+  "center": 5,
+  "levelCoefficient": 1.5,
+  "changeCoefficient": 0.5,
+  "changeLookbackMonths": 6,
+  "minimumHistoryMonths": 12,
+  "maximumReferenceAgeDays": 10,
+  "maximumCheckAgeHours": 24,
+  "gapThreshold": 1,
+  "publicationMaxAgeHours": 24,
+  "status": "experimental",
+  "factorsExcluded": [
+    "inflation-adjusted-rates",
+    "activity",
+    "external-position",
+    "risk"
+  ],
+  "universe": [
+    "us",
+    "euro-area",
+    "gb",
+    "nz",
+    "jp",
+    "au",
+    "ca",
+    "ch",
+    "pl"
+  ],
+  "formula": "clip(5 + 1.5*(level input - median level input) + 0.5*(six-month policy change - median policy change), 0, 10)",
+  "interpretation": "Relative monetary support with mixed input coverage. Experimental; no validated pair forecast.",
+  "levelBasis": "valid 6x9m forward for GBP/USD/EUR/JPY; observed policy rate for AUD/NZD/CAD/CHF/PLN",
+  "fallbackBasis": "observed policy level is a model baseline, never an invented forward quote",
+  "historicalDeltas": "withheld; comparable forward-score history is not implemented"
+}

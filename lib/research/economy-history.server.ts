@@ -1,8 +1,8 @@
 import 'server-only';
-import type {PoolClient} from 'pg';
+import type {query} from '@/lib/database';
 import {databaseTransaction} from '@/lib/database';
 import {historyWindow,type HistorySeries,type EconomyHistory} from './economy-history';
-export async function readEconomyHistoryFromClient(client:PoolClient,economy:string,months=36,cutoff=new Date(),seriesIds?:string[]):Promise<EconomyHistory|null>{
+export async function readEconomyHistoryFromClient(client:{query:typeof query},economy:string,months=36,cutoff=new Date(),seriesIds?:string[]):Promise<EconomyHistory|null>{
  if(!/^[a-z][a-z0-9-]{1,39}$/.test(economy))return null;
  const window=historyWindow(months,cutoff),at=cutoff.toISOString();
  const {rows:[identity]}=await client.query<{id:string}>('select id from economies where slug=$1 and created_at<=$2',[economy,at]);

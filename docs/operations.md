@@ -1,6 +1,6 @@
 # Local operation and recovery
 
-Updated: 2026-10-15. No scheduler was installed. These commands do not contact live providers except the explicitly named refresh commands.
+Updated: 2026-10-21. A local backend data loop now starts with the enabled Node server; no OS scheduler or paid-analysis scheduler is installed. These commands do not contact live providers except the explicitly named refresh commands.
 
 ## Verify changes
 
@@ -16,7 +16,7 @@ The GitHub workflow uses a fresh PostgreSQL16 service and fixture credentials, n
 2. Run `npm run doctor`. It reports schema availability, shared market freshness, last FF schedule/result checks last market refresh state and CPI/macro/news publication health. Stale/partial data remain usable and explicit; diagnosis makes no provider request or context write.
 3. Run `npm run dev` (webpack), or `npm run build` then `npm start` for production. Opening a page uses stored last-good data.
 4. Only when acquisition is wanted: `npm run calendar:refresh` for one due FF check. After schedule/results, eligible US CPI events also request the fixed BLS page at most once per six hours (separate lock/backoff). BLS only confirms the reporting period; FF remains the calendar/value source. Existing cooldown/lock/backoff apply. Market Refresh Data retains its separate D1 worker.
-5. `npm run calendar:watch` is a foreground worker. Restarting the app does not restart it or install launchd/cron. Scheduling frequency and notification behaviour remain a separate user choice.
+5. The enabled local Next server starts its own guarded 60-second data loop. It requests a missing current-week calendar and due news feeds only. `AUTO_DATA_REFRESH_ENABLED=0` disables it; no launchd/cron installation. `npm run calendar:watch` remains an optional separate foreground worker.
 
 ## Backup and verify recovery
 
@@ -346,4 +346,79 @@ Current ranking packets include `history-context-gap`. Resolve it only when froz
 - `npm run monetary:support -- --run`:explicit two-context review and monetary-only publication; standing$0.25/day UTC/run cap. No automatic retries or scheduler. Unchanged evidence needs no repeat model call.
 - `npm run fundamental:backtest -- --output NEW_DIRECTORY`:read-only shared-data export and offline policy experiment. Never overwrite an earlier run. Saved source/code hashes and observation IDs permit offline replay.
 
-Migrations056–057 add the benchmark identity and immutable raw agent outputs. Existing full-ranking and pinned Position data remain separate. Monetary publications expire after24hours; changed evidence or stale/failed sources withhold numbers. A source reference date is not proof of a later policy decision. Profile history UI is removed; diagnostic history endpoints remain. [Test and limits](fundamental-pair-backtest-2026-10-16.md).
+Migrations056–057 add the benchmark identity and immutable raw agent outputs. Existing full-ranking and pinned Position data remain separate. Monetary interpretation approval expires after24hours or on changed evidence/method. Current numerical calculations remain available while source gates pass; failed/stale or incomplete sources withhold them. A source reference date is not proof of a later policy decision. Profile history UI is removed; diagnostic history endpoints remain. [Test and limits](fundamental-pair-backtest-2026-10-16.md).
+
+
+## Seven-currency source status · 2026-10-16
+
+`npm run fundamental:sources` and `GET /api/macro/sources` read the same shared economy facts, ranking packet and current reviewed policy publication. No provider request, assessment write or model call. No query parameters. Responses are not cached; unavailable storage returns503. The older `fundamental:audit` remains a retained USD/member-country inventory.
+
+Output separates required native series, actual full-assessment packet inclusion and exact observation IDs used by the current policy score. It includes source/dataset/series identities, units, release checks, snapshot IDs, history depth/gaps and current collection checkpoints. Full-ranking issues remain explicit. Original publisher proof is available through the existing `/api/macro/economies/{slug}` facts.
+
+Latest-reference lineage reports first retained observation, first acquisition of the selected numeric value, retained versions and distinct numeric values. Version count is not economic revision count. All observation/publication/vintage cutoffs apply; checkpoints are current operational state, not historical health. Delay uses retained minute/second publication precision; date-only/unknown/negative clocks return null. Backfill delay does not measure an ongoing collection SLA.
+
+Stats NZ CPI now cross-checks annual all-groups changes in the latest release CSV against workbook table1, columnS. It retains the workbook history with its current edition date, not invented original-release dates. Only the CSV's latest reference gets its explicit FINAL status. The versioned history contract allows one healthy bootstrap through the existing coordinator; failure backoff/cadence/locks remain. An unchanged repeated scoped cycle skips all ten Stats NZ series. No scheduler was installed.
+
+
+The same source-status response now includes `economies[].externalPosition`; full packets retain optional `externalPositions`. `external-position-v1` supplies typed trailing-year current-account/GDP and quarter-end NIIP/trailing-year-GDP calculations for GBP/NZD/AUD/CAD. Every term names its original observation, unit, period, knowledge time and transform. CAD SAAR GDP is divided by4; AUD net liabilities are explicitly negated. Native seasonal bases stay labelled. Results are arithmetic, not independently reviewed economic claims or score contributions. Full comparability gates remain.
+
+The existing `macro:refresh -- --economy au --source abs` now collects separate SA current-account series `A3535187L` through the same ABS dataset. The old NSA source is retained. No new job, table or API route.
+
+## Native USD / EA21 / JPY external inputs · 2026-10-17
+
+All seven native contracts now use the existing registry, coordinator, observations, economy links and source-status readers. Migration058 registers ESRI as an official source; no table is added. Dataset-scoped collection respects existing locks, cooldown and failure backoff. An unknown or incompatible key fails before writes. Preview first:
+
+```sh
+npm run macro:refresh -- --economy us --dataset fred:GDP --plan
+npm run macro:refresh -- --economy jp --dataset esri:nominal-gdp --plan
+```
+
+Remove `--plan` to collect that registered dataset. Other added keys: `fred:IEABC`, `fred:IIPUSNETIQ`, `boj:external:current-account`, `boj:external:niip`. Exact Eurostat keys are in the registry and the intake report. This selector does not create a new worker or schedule.
+
+USD GDP is billion-unit SAAR: multiply by1000 and divide by4 for each quarterly flow. FRED metadata pins title, frequency, units, adjustment and quarter-start labels; its update timestamp is not a BEA publication clock. EUR uses fixed EA21 composition, union-only `bop_eu6_q` current account and `bop_iip6_q` NIIP against `EXT_EA21`; member desks remain separate. No EA20 substitute or lagging-quarter fallback.
+
+JPY original nominal GDP and NIIP are in billions; current account is monthly in100millions. Convert explicitly to millions. Sum12 consecutive current-account months ending at the GDP/NIIP quarter-end. Later monthly releases remain saved and visible in `result.sourceCoverage`; they do not enter the earlier annual window. Japanese publisher instants/vintages remain unknown; knowledge starts at acquisition. These are current-vintage calculations, not as-released history.
+
+On17October, six economies calculate. EUR refuses because GDP/current account reach2026Q2 but actual NIIP values end2026Q1. Full comparability/release/policy/risk gates remain. The monetary board was already pending before intake; its retained publication and Positions are unchanged. [Verified results and source limits](fundamental-source-intake-2026-10-16.md#native-usd-ea21-and-jpy-inputs--2026-10-17).
+
+## Rating calculation versus review · 2026-10-17
+
+The shared monetary reader now returns `reviewed`, `calculated` or `pending`. Both successful states supply current deterministic rows and original observation IDs. `pending` means a real source/history gate failed; the UI groups the specific reason and affected currencies. GET performs no collection, review or publication.
+
+`review.status` independently records current, missing, expired, changed-input/method or source-blocked approval, with the retained publication/time. Top-level `publicationId` is populated only for an exact, unexpired review. Changed IDs never inherit old approval. Numeric scores can update without a model; inferred direction cannot.
+
+Currency-pair-policy-v2 carries current base/quote scores, gap and evidence even when calculated-only, with no policy direction/publication ID. UI shows Rate scores, not a fabricated Neutral. An exact reviewed board restores the existing conditional policy comparison. Context-v12 freezes these semantics; older Position/context versions stay unchanged. Full fundamentals and their source gates are separate.
+
+The explicit existing `monetary:support -- --run` reviewed today's seven rows through separate analyst/verifier contexts for$0.021078. Current publication:`2a36a362-b0b6-4cbb-90dc-22bfec3830fc`. No automatic paid worker, retry or scheduler was added; standing$0.25/day UTC/run limits remain. Source checks still need the existing collection path; numerical availability does not certify an unverified official release or promise continuous provider availability.
+
+
+## Native daily AUD target — 2026-10-20
+
+`npm run macro:refresh -- --economy au --source reserve-bank-australia-data --dataset rba:https://www.rba.gov.au/statistics/tables/csv/f1-data.csv` refreshes only daily `FIRMMCRTD`. It also joins ordinary due scoped/full Macro cycles. No new scheduler was installed. Use `--plan` for a read-only scope check.
+
+The source validates table/native ID, target versus fixing/monthly definitions, units, edition, ordered dates and finite values. Empty final target cells stay empty. Original CSV and native metadata are retained; edition date does not invent an original policy announcement instant. Monetary calculations use the native daily series throughout their reference history. Existing freshness failures still block output; no automatic BIS/monthly fallback. A new edition alone does not certify the current decision for all banks.
+
+
+## GBP OIS pilot — 2026-10-20
+
+- `npm run macro:refresh -- --economy gb --source bank-of-england --dataset boe:sonia-ois`:due public archive/current-month collection. Use `--plan` to inspect scope without writes/network.
+- `npm run fundamental:expectations`:read-only current GBP calculation, changes, source IDs and unsupported currencies. No arguments/model calls.
+- `/api/macro/sources`:same derived result under `rateExpectations`; raw nodes remain in `/api/macro/economies/gb` and shared history.
+
+Ordinary Macro cycles include the7-node dataset. Existing locks, cadence/backoff and snapshots apply; no scheduler was installed. A second fresh run skips7/collects0. Whole-curve content revisions preserve coherent siblings even when one numeric value is unchanged. Empty latest nodes, invalid definitions or mixed revisions block expectations; earlier rows remain. Reference≤5calendar days and source check≤24hours are pilot recency gates, not certified latest-publication proof. Original publisher times stay unknown. No score or UI integration is enabled.
+
+
+## Dated pair-research allowance — 2026-10-21
+
+Standing `data/fundamental-ai-config.json` remains$0.25/day UTC and$0.25/run. Owner's `data/fundamental-daily-allowance.json` grants a$0.50 shared-spend ceiling for pair research on21 October UTC only. It expires at22 October00:00UTC (02:00 Warsaw). No automatic renewal. Preflight and locked reservations use the same policy; ledger metadata retains `dailyAuthorization`. Invalid/missing/expired grants fall back to the standing cap. Other AI features do not inherit the higher allowance. No scheduler/key/model change. [Acceptance](fx-bias-allowance-2026-10-21.md).
+
+
+## Backend data loop and session plans — 2026-10-21
+
+`instrumentation.ts` starts a guarded in-process loop on the Node server. Enabled only with refresh access in development/local mode; test/build/explicit disable stays offline. Calendar queueing atomically checks complete FF provider-week membership for the current Warsaw Monday week. It does not infer coverage from the last event. Repeated visits/ticks cannot create another current-week job. News uses the existing persisted per-feed due times, conditional HTTP, locks and backoff. Manual POST controls and read-only GETs remain. Source errors preserve last-good evidence; sleep/offline cannot be called current collection.
+
+Daily risk v4 treats complete known weekly membership as retained schedule coverage. It no longer expires an otherwise covered week after six hours. Missing future-week days, unsupported currencies, unknown times, truncated coverage and known red releases remain blocked. This does not certify intraweek amendments, exact provider times, current actual values or primary release completeness. Context v18 and the research method bind this policy; older reviews are retained, not promoted. The compact date belongs to the original model packet. New model review remains on explicit full Refresh Data only.
+
+Migration066 adds current owner session plans and immutable revision history. Owner same-origin authentication protects `/api/session`; guest GET/POST is denied. Saves validate Warsaw day and optimistic version, no invented defaults. Existing Positions pin the available plan when first activated; later edits cannot forge/replace that version. Completed-trade process fields are self-reported. Weekly totals use the first completed revision in the Warsaw week and state result/review coverage; unknown R is not zero. No broker integration or automatic financial lock is implied.
+
+Current ONS CPI was independently checked against its bulletin and release calendar and imported through the existing reviewed-evidence path. The ONS source is allowlisted to its own HTTPS host; no review gate was weakened. Future unreviewed material remains outside MARKET MOVING. Manual review is still required; automatic collection alone cannot make arbitrary articles verified.

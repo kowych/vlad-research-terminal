@@ -12,7 +12,7 @@ const times={sourcePublishedAt:null,acquiredAt:null,lastSuccessfulCheckAt:null,a
 const quality=(overrides={})=>assessFreshness({present:true,referenceAt:now.toISOString(),times,asOf:now,expectedClosedDate:'2026-09-18',latestClosedDate:'2026-09-18',closedBars:29,...overrides});
 
 test('Canonical instruments include6screening minors while legacy Tracker selection stays fixed',()=>{
- assert.equal(c.instruments.length,24);assert.equal(c.series.length,46);assert.equal(c.trackerSeriesIds.length,17);
+ assert.equal(c.instruments.length,24);assert.equal(c.series.length,48);assert.equal(c.trackerSeriesIds.length,17);
  for(const collection of [c.instruments,c.series,c.providers,c.sessions])assert.equal(new Set(collection.map(x=>x.id)).size,collection.length);
  const aliases=new Set();for(const i of c.instruments){for(const alias of [i.id,...i.aliases]){assert(!aliases.has(alias.toUpperCase()));aliases.add(alias.toUpperCase());}assert.equal(resolveInstrument(i.id).id,i.id);if(c.series.some(s=>s.instrumentId===i.id&&s.selectionPolicy==='tracker-legacy-v1'))assert.equal(trackerSeries(i.label).instrumentId,i.id);else assert.throws(()=>trackerSeries(i.label));}
  assert.equal(resolveInstrument(' XAU / USD ').id,'xau-usd');assert.equal(resolveInstrument('wti-crude').id,'wti-crude');assert.equal(resolveInstrument('CL=F'),null);assert.equal(resolveProviderSeries('yahoo','CL=F').instrumentId,'wti-crude');assert.equal(resolveProviderSeries('twelve-data','CL=F'),null);

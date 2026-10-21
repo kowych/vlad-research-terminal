@@ -1,10 +1,11 @@
 import 'server-only';
+import {readPairResearch} from '@/lib/research/pair-research-store.server';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
-import {query} from '@/lib/database';
+import {query,databaseTransaction} from '@/lib/database';
 import {resolveTrackerContext} from '@/lib/market/context.server';
 import type {TrackerJob} from './types';
-export async function readTrackerSnapshot(){return (await resolveTrackerContext()).snapshot;}
+export async function readTrackerSnapshot(){return databaseTransaction(async client=>{await client.query('set transaction isolation level repeatable read');const now=new Date(),snapshot=(await resolveTrackerContext(now,client)).snapshot;return {...snapshot,pairResearch:await readPairResearch(snapshot.contextVersion.id,client,now.toISOString())};});}
 const jobColumns = `id::text, status, completed, total, phase, failed_instruments,
   created_at::text, updated_at::text, finished_at::text`;
 type JobRow = { id: string; status: TrackerJob["status"]; completed: number; total: number; phase: string; failed_instruments: string[]; created_at: string; updated_at: string; finished_at: string | null };

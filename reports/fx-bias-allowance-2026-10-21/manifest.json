@@ -1,0 +1,25 @@
+{
+  "completedAt": "2026-10-21T16:38:20.623362+00:00",
+  "actualDayUsd": 0.313197,
+  "heldUsd": 0,
+  "effectiveTodayUsd": 0.5,
+  "standingDayUsd": 0.25,
+  "currentPairs": 14,
+  "expiresAt": "2026-10-22T00:00:00Z",
+  "artifacts": {
+    "aud-nzd.json": "c3e63f2928a77826289bb559dcd7f8de6cd1ad62cbe912cd7168c923a67549a5",
+    "authorization.json": "a67a633efc17844d2be3f3eb5ed50b88e65234c435a5c3eafabeac1f222d76bd",
+    "batch-failure.json": "9946932213d20af7a87b1431f8ac6de5e909eac4edd12baf9d3d24bce8db1720",
+    "fast-check.log": "7bf3f1176fcbad9f01c2e21b887f66a00cbb0ca6aa4d75652e99c403503eb7a4",
+    "implementation.json": "70f931c644aa74df045b21bd639e55d0081846ecfa90e027fbdd256cebc6a6c3",
+    "live-status.json": "37bfc77ec306ccdb36121ccff6f0bfbaab607db4300c10fce81244295741fd4c",
+    "permanent-config-before.json": "770773d89522ba6f50e8ff551214587b6055fcce69a304f2b94e157728d4013c",
+    "policy-tests.log": "e11864dcae7739913dd7959d1542ff0402d7f4e85394dabe1895c39166320302",
+    "prior-repair-manifest.json": "489cf5f86a88a68888ddc108523698a47cd281b7592fce3be75f06be7b7ae705",
+    "recovery.json": "2ef4e611028f4fce3b558c08fe9fb5dee11146788eefffe1a50cda25017468a7",
+    "repair-status-refresh.json": "0a77cc76b01ae1802e6937f5ce79984e31835af6184c9595db6892e54f7d246b",
+    "sql-check.log": "7dc16f1daa7ed8dd3e4a8d7715f0a9fb629291f69b6a3406da3a9ecc63efd3a2",
+    "usd-pln.json": "883f84749317849c81132e9737ead772ecb4472efd6a588a446ab5f7ef096537",
+    "verification.json": "a5386b5813a924ed3b1f86aab715b60dab7f7214fc3d045c9e5ef09736833146"
+  }
+}

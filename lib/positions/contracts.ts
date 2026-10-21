@@ -1,7 +1,9 @@
+import {reflectionInput,type Reflection,type SavedSessionPlan} from './process';
+import {PositionError} from './errors';
+export {PositionError} from './errors';
 export const STATUSES=['waiting','active','completed'] as const;
 export type PositionStatus=typeof STATUSES[number];
-export type DashboardContent={title:string;thesis:string;description:string;invalidation:string;risk:string;horizon:string;direction:string;notes:string;entryPrice?:string;legacyCanvas?:{src:string;width:number;height:number;label:string}};
-export class PositionError extends Error {constructor(public status:number,message:string){super(message);}}
+export type DashboardContent={reflection?:Reflection;sessionPlan?:SavedSessionPlan;title:string;thesis:string;description:string;invalidation:string;risk:string;horizon:string;direction:string;notes:string;entryPrice?:string;legacyCanvas?:{src:string;width:number;height:number;label:string}};
 export const uuid=(value:unknown):value is string=>typeof value==='string'&&/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
 export function contentInput(value:unknown):DashboardContent {
  if(!value||typeof value!=='object'||Array.isArray(value))throw new PositionError(400,'Invalid dashboard');
@@ -13,6 +15,7 @@ export function contentInput(value:unknown):DashboardContent {
  if(!['','TBC','LONG','SHORT','NEUTRAL'].includes(out.direction))throw new PositionError(400,'Invalid direction');
  const price=input.entryPrice??'';if(typeof price!=='string'||price.length>40||(price.trim()&&(!/^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(price.trim())||!Number.isFinite(Number(price.replace(',','.')))||Number(price.replace(',','.'))<=0)))throw new PositionError(400,'Entry price must be a positive number');
  if(price.trim())out.entryPrice=price.trim().replace(',','.');
+ if(input.reflection!==undefined)(out as Record<string,unknown>).reflection=reflectionInput(input.reflection);
  return out as unknown as DashboardContent;
 }
 export function statusInput(value:unknown):PositionStatus {if(!STATUSES.includes(value as PositionStatus))throw new PositionError(400,'Invalid status');return value as PositionStatus;}

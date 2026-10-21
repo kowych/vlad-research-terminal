@@ -1,0 +1,165 @@
+{
+  "cutoff": "2026-10-20 14:24:11.541455+00",
+  "archiveVersions": 8,
+  "firstPublished": "2026-10-20 14:00:53.439004+00",
+  "lastPublished": "2026-10-20 14:15:09.025635+00",
+  "counts": {
+    "wait": 88
+  },
+  "independentDecisionDates": 1,
+  "curveDates": {
+    "EUR": 1,
+    "GBP": 757,
+    "JPY": 1,
+    "USD": 1
+  },
+  "rejectedOutcomeBars": 0,
+  "metrics": [
+    {
+      "horizon": 1,
+      "arm": "score",
+      "signals": 11,
+      "decisionDates": 1,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 11,
+      "missing": 0
+    },
+    {
+      "horizon": 1,
+      "arm": "d1",
+      "signals": 0,
+      "decisionDates": 0,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 0,
+      "missing": 0
+    },
+    {
+      "horizon": 1,
+      "arm": "d1h4",
+      "signals": 0,
+      "decisionDates": 0,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 0,
+      "missing": 0
+    },
+    {
+      "horizon": 1,
+      "arm": "full",
+      "signals": 0,
+      "decisionDates": 0,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 0,
+      "missing": 0
+    },
+    {
+      "horizon": 5,
+      "arm": "score",
+      "signals": 11,
+      "decisionDates": 1,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 11,
+      "missing": 0
+    },
+    {
+      "horizon": 5,
+      "arm": "d1",
+      "signals": 0,
+      "decisionDates": 0,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 0,
+      "missing": 0
+    },
+    {
+      "horizon": 5,
+      "arm": "d1h4",
+      "signals": 0,
+      "decisionDates": 0,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 0,
+      "missing": 0
+    },
+    {
+      "horizon": 5,
+      "arm": "full",
+      "signals": 0,
+      "decisionDates": 0,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 0,
+      "missing": 0
+    },
+    {
+      "horizon": 20,
+      "arm": "score",
+      "signals": 11,
+      "decisionDates": 1,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 11,
+      "missing": 0
+    },
+    {
+      "horizon": 20,
+      "arm": "d1",
+      "signals": 0,
+      "decisionDates": 0,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 0,
+      "missing": 0
+    },
+    {
+      "horizon": 20,
+      "arm": "d1h4",
+      "signals": 0,
+      "decisionDates": 0,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 0,
+      "missing": 0
+    },
+    {
+      "horizon": 20,
+      "arm": "full",
+      "signals": 0,
+      "decisionDates": 0,
+      "matured": 0,
+      "maturedDates": 0,
+      "hitRate": null,
+      "meanSignedLogReturnPct": null,
+      "pending": 0,
+      "missing": 0
+    }
+  ],
+  "verdict": "not-estimable-no-matured-outcomes",
+  "fullHistoricalValidation": "unavailable: missing multi-year USD/EUR/JPY forwards and geopolitical/execution review history"
+}

@@ -1,0 +1,39 @@
+{
+  "version": "overnight-discount-forward-v1",
+  "sourceContract": "eurex-overnight-discount-v1",
+  "offsetDays": [
+    182,
+    183,
+    213,
+    243,
+    273,
+    274,
+    304,
+    334,
+    365
+  ],
+  "curves": {
+    "USD": {
+      "economy": "us",
+      "curve": "USD.FEDFUNDS.1D",
+      "benchmark": "Fed Funds"
+    },
+    "EUR": {
+      "economy": "euro-area",
+      "curve": "EUR.ESTR.1D",
+      "benchmark": "ESTR"
+    },
+    "JPY": {
+      "economy": "jp",
+      "curve": "JPY.TONAR.1D",
+      "benchmark": "TONAR"
+    }
+  },
+  "inputUnit": "discount factor",
+  "outputUnit": "percent per annum, simple, ACT/365F",
+  "startYears": 0.5,
+  "endYears": 0.75,
+  "interpolation": "linear log discount factors; no extrapolation",
+  "timeBasis": "fixed ACT/365F fractions, including EUR; no native ACT/360 quote claim",
+  "useInCurrentScores": true
+}

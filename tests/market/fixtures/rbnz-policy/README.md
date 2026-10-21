@@ -1,0 +1,1 @@
+Native RBNZ B2 workbook downloaded20October2026. Edition20October, latest row19October. SHA256989c4539899ed7d1c20cd7b22137eb3ab9cbf983730c7124369090452e0769d3. Source: https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/statistics/series/b/b2/hb2-daily-close.xlsx

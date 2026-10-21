@@ -1,0 +1,1 @@
+Native row excerpt from Eurex settlement-prices_20261019.csv. Values are unchanged; CSV line numbers differ from the full file. Full source retained under /private/tmp/multi-currency-rates-20261020/. SHA256: 75c37b00ec706a52bf17627386643c54c0d22cf86d5f30271bbda1c90f8d619d.

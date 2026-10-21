@@ -1,6 +1,9 @@
+import {readFile} from 'node:fs/promises';
+import {dailyBudgetPolicy,PAIR_BUDGET_FEATURE} from './fundamental-budget-policy';
 import 'server-only';
-import {databaseTransaction} from '@/lib/database';
+import {query,databaseTransaction} from '@/lib/database';
 import {budgetEnabled,type AIConfig,type Budget} from './fundamental-ai';
+async function dailyPolicy(config:AIConfig,feature:string,now:string){let grant:unknown;try{grant=JSON.parse(await readFile('data/fundamental-daily-allowance.json','utf8'));}catch{/* Missing or invalid grant cannot raise the standing limit. */}return dailyBudgetPolicy(config.dailyUsd,feature,now,grant);}
 type OneRunAllowance={maxMicrousd:number;economies:string[]};
 export function rankingBudget(runId:string,config:AIConfig,allowance?:OneRunAllowance):Budget{return {
  async reserve(id,bound,metadata){
@@ -27,13 +30,15 @@ export function rankingBudget(runId:string,config:AIConfig,allowance?:OneRunAllo
     if(prior.length>=allowance.economies.length*2)throw Error('One-run call limit reached.');
     retainedMetadata={...purpose,authorization};
    }
-   const {rows:[cost]}=await client.query<{daily:string;run:string}>(`with calls as (
+   const {rows:[cost]}=await client.query<{daily:string;run:string;now:string}>(`with calls as (
      select r.run_id,r.created_at,coalesce(t.actual_microusd,r.reserved_microusd) cost
      from fundamental_ai_budget_events r left join fundamental_ai_budget_events t on t.invocation_id=r.invocation_id and t.phase in ('completed','failed')
      where r.phase='reserved')
-     select coalesce(sum(cost) filter(where (created_at at time zone 'UTC')::date=(clock_timestamp() at time zone 'UTC')::date),0)::text daily,
+     select clock_timestamp()::text now,coalesce(sum(cost) filter(where (created_at at time zone 'UTC')::date=(clock_timestamp() at time zone 'UTC')::date),0)::text daily,
        coalesce(sum(cost) filter(where run_id=$1),0)::text run from calls`,[runId]);
-   if(Number(cost.daily)+bound>Math.floor(config.dailyUsd*1e6)||Number(cost.run)+bound>Math.floor(config.runUsd*1e6))throw Error('AI budget exhausted.');
+   const policy=allowance?{dailyUsd:config.dailyUsd,authorization:null}:await dailyPolicy(config,(metadata as {feature?:string}|null)?.feature??'',cost.now);
+   if(Number(cost.daily)+bound>Math.floor(policy.dailyUsd*1e6)||Number(cost.run)+bound>Math.floor(config.runUsd*1e6))throw Error('AI budget exhausted.');
+   if(policy.authorization)retainedMetadata={...retainedMetadata as Record<string,unknown>,dailyAuthorization:policy.authorization};
    await client.query("insert into fundamental_ai_budget_events(run_id,invocation_id,phase,reserved_microusd,metadata) values($1,$2,'reserved',$3,$4)",[runId,id,bound,retainedMetadata]);
   });
  },
@@ -44,3 +49,10 @@ export function rankingBudget(runId:string,config:AIConfig,allowance?:OneRunAllo
   await client.query('insert into fundamental_ai_budget_events(run_id,invocation_id,phase,reserved_microusd,actual_microusd,metadata) values($1,$2,$3,$4,$5,$6) on conflict do nothing',[runId,id,actual===null?'failed':'completed',bound,actual,metadata]);
  });}
 };}
+
+// Read-only preflight; reserve still owns the atomic authoritative check.
+export async function availableRankingBudget(config:AIConfig){
+ const {rows:[r]}=await query<{cost:string;now:string}>(`select clock_timestamp()::text now,coalesce(sum(coalesce(t.actual_microusd,r.reserved_microusd)),0)::text cost from fundamental_ai_budget_events r left join fundamental_ai_budget_events t on t.invocation_id=r.invocation_id and t.phase in ('completed','failed') where r.phase='reserved' and (r.created_at at time zone 'UTC')::date=(clock_timestamp() at time zone 'UTC')::date`);
+ const policy=await dailyPolicy(config,PAIR_BUDGET_FEATURE,r.now);
+ return Math.max(0,Math.floor(policy.dailyUsd*1e6)-Number(r.cost));
+}

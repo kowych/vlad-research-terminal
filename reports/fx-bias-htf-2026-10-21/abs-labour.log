@@ -1,0 +1,4 @@
+AU unemployment-rate: http-503
+AU employment-level: http-503
+abs:labour: partial
+{"updated": 0, "unchanged": 0, "failed": 2, "skipped": 0, "observations": 0, "missing": 0}

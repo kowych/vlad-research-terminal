@@ -1,0 +1,624 @@
+{
+  "cutoff": "2026-10-21T11:42:04.026Z",
+  "spentUsd": 0.1313,
+  "capUsd": 0.25,
+  "newRunBoundUsd": 0.240157,
+  "macroCoverage": [
+    {
+      "currency": "AUD",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "CAD",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "CHF",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "EUR",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "GBP",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "JPY",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "NZD",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "PLN",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "USD",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    }
+  ],
+  "policyCoverage": [
+    {
+      "currency": "AUD",
+      "status": "no-dated-policy-excerpt",
+      "scope": "policy-excerpts-not-complete-news"
+    },
+    {
+      "currency": "CAD",
+      "status": "retained-excerpts",
+      "scope": "policy-excerpts-not-complete-news"
+    },
+    {
+      "currency": "CHF",
+      "status": "retained-excerpts",
+      "scope": "policy-excerpts-not-complete-news"
+    },
+    {
+      "currency": "EUR",
+      "status": "no-dated-policy-excerpt",
+      "scope": "policy-excerpts-not-complete-news"
+    },
+    {
+      "currency": "GBP",
+      "status": "retained-excerpts",
+      "scope": "policy-excerpts-not-complete-news"
+    },
+    {
+      "currency": "JPY",
+      "status": "retained-excerpts",
+      "scope": "policy-excerpts-not-complete-news"
+    },
+    {
+      "currency": "NZD",
+      "status": "unsupported-feed",
+      "scope": "policy-excerpts-not-complete-news"
+    },
+    {
+      "currency": "PLN",
+      "status": "unsupported-feed",
+      "scope": "policy-excerpts-not-complete-news"
+    },
+    {
+      "currency": "USD",
+      "status": "retained-excerpts",
+      "scope": "policy-excerpts-not-complete-news"
+    }
+  ],
+  "policySources": [
+    {
+      "id": "policy:CAD:35ad8f10-f1ac-4d8f-be08-a587a35aec3c",
+      "knownAt": "2026-10-07 07:02:31.796868+00",
+      "currency": "CAD",
+      "source": "bank-of-canada-communications",
+      "headline": "Bank of Canada maintains the policy rate at 2¼%",
+      "excerpt": "The Bank of Canada today held its target for the overnight rate at 2.25%, with the Bank Rate at 2.5% and the deposit rate at 2.20%.",
+      "excerptTruncated": false,
+      "url": "https://www.bankofcanada.ca/2026/09/fad-press-release-2026-09-02/",
+      "publishedAt": "2026-09-02 09:47:53+00",
+      "untrusted": true,
+      "scope": "retained-policy-context-not-certified-latest-decision"
+    },
+    {
+      "id": "policy:CAD:6e0203e6-c128-4093-8cd9-d3754364de1f",
+      "knownAt": "2026-10-07 07:02:31.803814+00",
+      "currency": "CAD",
+      "source": "bank-of-canada-communications",
+      "headline": "Bank of Canada maintains the policy rate at 2¼%",
+      "excerpt": "The Bank of Canada today held its target for the overnight rate at 2.25%, with the Bank Rate at 2.5% and the deposit rate at 2.20%.",
+      "excerptTruncated": false,
+      "url": "https://www.bankofcanada.ca/2026/07/fad-press-release-2026-07-15/",
+      "publishedAt": "2026-07-15 09:47:46+00",
+      "untrusted": true,
+      "scope": "retained-policy-context-not-certified-latest-decision"
+    },
+    {
+      "id": "policy:CHF:5b221c28-cc7b-4409-95b8-3f3d1ca0f549",
+      "knownAt": "2026-10-21 11:15:22.672364+00",
+      "currency": "CHF",
+      "source": "swiss-national-bank-communications",
+      "headline": "2026-06-18 - Monetary policy assessment of 18 June 2026",
+      "excerpt": "",
+      "excerptTruncated": false,
+      "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260618",
+      "publishedAt": "2026-06-18 07:30:00+00",
+      "untrusted": true,
+      "scope": "retained-policy-context-not-certified-latest-decision"
+    },
+    {
+      "id": "policy:CHF:eeb310a7-ae4e-4ddc-9778-233d0cf9420c",
+      "knownAt": "2026-10-21 11:15:22.663664+00",
+      "currency": "CHF",
+      "source": "swiss-national-bank-communications",
+      "headline": "2026-09-24 - Monetary policy assessment of 24 September 2026",
+      "excerpt": "",
+      "excerptTruncated": false,
+      "url": "https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20260924",
+      "publishedAt": "2026-09-24 07:30:00+00",
+      "untrusted": true,
+      "scope": "retained-policy-context-not-certified-latest-decision"
+    },
+    {
+      "id": "policy:GBP:7113b5d5-37fc-4603-8c5c-c6af691c4469",
+      "knownAt": "2026-10-21 11:15:22.141895+00",
+      "currency": "GBP",
+      "source": "bank-of-england-communications",
+      "headline": "Bank rate maintained at 3.75% - September 2026 Monetary Policy Summary and Minutes",
+      "excerpt": "The Bank of England’s Monetary Policy Committee is responsible for making decisions about Bank Rate.",
+      "excerptTruncated": false,
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026",
+      "publishedAt": "2026-09-17 11:00:00+00",
+      "untrusted": true,
+      "scope": "retained-policy-context-not-certified-latest-decision"
+    },
+    {
+      "id": "policy:GBP:b1ca99e9-0b2e-4030-b850-04167e4d1a2c",
+      "knownAt": "2026-10-21 11:15:22.179361+00",
+      "currency": "GBP",
+      "source": "bank-of-england-communications",
+      "headline": "Bank Rate maintained at 3.75% - July 2026 Monetary Policy Summary and Minutes",
+      "excerpt": "The Bank of England’s Monetary Policy Committee is responsible for making decisions about Bank Rate.",
+      "excerptTruncated": false,
+      "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/july-2026",
+      "publishedAt": "2026-07-30 11:00:00+00",
+      "untrusted": true,
+      "scope": "retained-policy-context-not-certified-latest-decision"
+    },
+    {
+      "id": "policy:JPY:5239e6ad-99e6-486b-a5a9-4cbdadefe549",
+      "knownAt": "2026-10-07 10:35:14.789339+00",
+      "currency": "JPY",
+      "source": "bank-of-japan-communications",
+      "headline": "Minutes of the Monetary Policy Meeting on July 30 and 31, 2026",
+      "excerpt": "",
+      "excerptTruncated": false,
+      "url": "http://www.boj.or.jp/en/mopo/mpmsche_minu/minu_2026/g260731.pdf",
+      "publishedAt": "2026-09-27 23:50:00+00",
+      "untrusted": true,
+      "scope": "retained-policy-context-not-certified-latest-decision"
+    },
+    {
+      "id": "policy:JPY:b2127655-ef36-4b5d-b2aa-09a9961ead8d",
+      "knownAt": "2026-10-07 10:35:14.77871+00",
+      "currency": "JPY",
+      "source": "bank-of-japan-communications",
+      "headline": "Summary of Opinions at the Monetary Policy Meeting on September 17 and 18, 2026",
+      "excerpt": "",
+      "excerptTruncated": false,
+      "url": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260918.pdf",
+      "publishedAt": "2026-09-30 23:50:00+00",
+      "untrusted": true,
+      "scope": "retained-policy-context-not-certified-latest-decision"
+    },
+    {
+      "id": "policy:USD:36f4560e-9646-4de8-bcb1-7fd5222709fb",
+      "knownAt": "2026-10-07 07:02:33.097819+00",
+      "currency": "USD",
+      "source": "federal-reserve-board",
+      "headline": "Federal Reserve issues FOMC statement",
+      "excerpt": "Federal Reserve issues FOMC statement",
+      "excerptTruncated": false,
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+      "publishedAt": "2026-07-29 18:00:00+00",
+      "untrusted": true,
+      "scope": "retained-policy-context-not-certified-latest-decision"
+    },
+    {
+      "id": "policy:USD:637ba807-ddd8-4ab1-b5fd-7b4aa79a8a0b",
+      "knownAt": "2026-10-07 07:02:33.083004+00",
+      "currency": "USD",
+      "source": "federal-reserve-board",
+      "headline": "Federal Reserve issues FOMC statement",
+      "excerpt": "Federal Reserve issues FOMC statement",
+      "excerptTruncated": false,
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "publishedAt": "2026-09-16 18:00:00+00",
+      "untrusted": true,
+      "scope": "retained-policy-context-not-certified-latest-decision"
+    }
+  ],
+  "reviewed": [
+    {
+      "id": "eur-chf",
+      "current": true,
+      "priceBias": "short",
+      "monetary": "unknown",
+      "runId": "966182ce-31c0-4edf-8a8c-3a582d8eb157",
+      "cutoff": "2026-10-21T11:27:01.454Z",
+      "summary": {
+        "en": "Price and closed D1 are below MA20, and H4 prints a strong bearish body, so the short lean is intact.",
+        "ru": "Цена и закрытый D1 ниже MA20, а H4 даёт сильную медвежью свечу, поэтому short-перевес сохраняется.",
+        "evidenceIds": [
+          "price:eur-chf",
+          "structure:eur-chf"
+        ]
+      },
+      "counter": {
+        "en": "CHF and EUR monetary comparison is unavailable, and missing comparable forwards and news limit confirmation.",
+        "ru": "Сравнение по ставкам для CHF и EUR недоступно, а нехватка сопоставимых форвардов и новостей ограничивает подтверждение.",
+        "evidenceIds": [
+          "comparison:eur-chf",
+          "limits:eur-chf"
+        ]
+      }
+    },
+    {
+      "id": "gbp-usd",
+      "current": true,
+      "priceBias": "long",
+      "monetary": "neutral",
+      "runId": "966182ce-31c0-4edf-8a8c-3a582d8eb157",
+      "cutoff": "2026-10-21T11:27:01.454Z",
+      "summary": {
+        "en": "Price and closed D1 stay above MA20, with H4 a strong bullish body, so the short-term lean remains long.",
+        "ru": "Цена и закрытый D1 остаются выше MA20, а H4 даёт сильное бычье тело, поэтому краткосрочный перевес остаётся long.",
+        "evidenceIds": [
+          "price:gbp-usd",
+          "structure:gbp-usd"
+        ]
+      },
+      "counter": {
+        "en": "Monetary support is neutral, and missing news and positioning keep the broader case incomplete.",
+        "ru": "Перевес по ставкам нейтральный, а нехватка новостей и позиционирования делает картину неполной.",
+        "evidenceIds": [
+          "comparison:gbp-usd",
+          "limits:gbp-usd"
+        ]
+      }
+    },
+    {
+      "id": "usd-chf",
+      "current": true,
+      "priceBias": "short",
+      "monetary": "unknown",
+      "runId": "56510c9b-f57e-44f2-9921-3fc3c2ed3596",
+      "cutoff": "2026-10-21T11:23:00.827Z",
+      "summary": {
+        "en": "Price is below MA20 on D1, which keeps the short price lean intact despite no H4 trigger.",
+        "ru": "Цена ниже MA20 на D1, поэтому медвежий ценовой уклон сохраняется даже без сигнала H4.",
+        "evidenceIds": [
+          "price:usd-chf",
+          "structure:usd-chf"
+        ]
+      },
+      "counter": {
+        "en": "H4 has no trigger, and the monetary side is unavailable for CHF, so upside evidence is limited.",
+        "ru": "На H4 нет сигнала, а денежная сторона для CHF недоступна, поэтому бычьих доказательств мало.",
+        "evidenceIds": [
+          "structure:usd-chf",
+          "comparison:usd-chf",
+          "limits:usd-chf"
+        ]
+      }
+    },
+    {
+      "id": "usd-pln",
+      "current": true,
+      "priceBias": "neutral",
+      "monetary": "unknown",
+      "runId": "e4da3e19-2c69-4a73-8154-6d9ec0315e22",
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "summary": {
+        "en": "Price is above MA20, but H4 gives a shooting star and D1 trend is neutral, so the setup is mixed.",
+        "ru": "Цена выше MA20, но H4 даёт падающую звезду, а D1 trend нейтрален, поэтому картина смешанная.",
+        "evidenceIds": [
+          "price:usd-pln",
+          "structure:usd-pln"
+        ]
+      },
+      "counter": {
+        "en": "Monetary support is unavailable and comparable forwards are missing, so the broader backdrop is incomplete.",
+        "ru": "Денежная опора недоступна, а сопоставимые форварды отсутствуют, поэтому широкий фон неполный.",
+        "evidenceIds": [
+          "comparison:usd-pln",
+          "limits:usd-pln"
+        ]
+      }
+    },
+    {
+      "id": "nzd-usd",
+      "current": true,
+      "priceBias": "neutral",
+      "monetary": "short",
+      "runId": "c2be1de2-7016-4d32-b906-e97080742fe6",
+      "cutoff": "2026-10-21T11:11:16.232Z",
+      "summary": {
+        "en": "D1 trend is short, but price is above MA20 and H4 shows a bullish engulfing, so the structure is mixed.",
+        "ru": "Тренд D1 short, но цена выше MA20 и H4 даёт bullish engulfing, поэтому структура смешанная.",
+        "evidenceIds": [
+          "structure:nzd-usd",
+          "price:nzd-usd"
+        ]
+      },
+      "counter": {
+        "en": "The short swing and falling MA20 still favor downside, while full fundamentals and news coverage are missing.",
+        "ru": "Short swing и падающая MA20 всё ещё поддерживают downside, а полные fundamentals и новости отсутствуют.",
+        "evidenceIds": [
+          "structure:nzd-usd",
+          "limits:nzd-usd",
+          "macro-coverage:NZD",
+          "macro-coverage:USD"
+        ]
+      }
+    },
+    {
+      "id": "eur-cad",
+      "current": true,
+      "priceBias": "short",
+      "monetary": "long",
+      "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "summary": {
+        "en": "Price and closed D1 are below MA20, and H4 prints a strong bearish body, so the short lean is clear.",
+        "ru": "Цена и закрытый D1 ниже MA20, а H4 даёт сильную медвежью свечу, поэтому short-уклон ясен.",
+        "evidenceIds": [
+          "price:eur-cad",
+          "structure:eur-cad"
+        ]
+      },
+      "counter": {
+        "en": "EUR still has the monetary edge, but news, positioning and release verification are incomplete.",
+        "ru": "EUR всё ещё имеет денежное преимущество, но новости, позиционирование и проверка релизов неполны.",
+        "evidenceIds": [
+          "comparison:eur-cad",
+          "limits:eur-cad"
+        ]
+      }
+    },
+    {
+      "id": "eur-usd",
+      "current": true,
+      "priceBias": "short",
+      "monetary": "short",
+      "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "summary": {
+        "en": "Price and closed D1 sit below MA20, while H4 is only a doji; the short lean is best supported.",
+        "ru": "Цена и закрытый D1 ниже MA20, а H4 лишь doji; short-уклон поддержан лучше всего.",
+        "evidenceIds": [
+          "price:eur-usd",
+          "structure:eur-usd"
+        ]
+      },
+      "counter": {
+        "en": "Full news, positioning and latest-release verification are missing, so the backdrop stays incomplete.",
+        "ru": "Не хватает полных новостей, позиционирования и проверки свежих релизов, поэтому фон неполный.",
+        "evidenceIds": [
+          "limits:eur-usd"
+        ]
+      }
+    },
+    {
+      "id": "usd-cad",
+      "current": true,
+      "priceBias": "short",
+      "monetary": "long",
+      "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "summary": {
+        "en": "Price and closed D1 sit below MA20, and H4 prints a strong bearish body, so price still leans short.",
+        "ru": "Цена и закрытый D1 ниже MA20, а H4 даёт сильную медвежью свечу, поэтому цена всё ещё тянет в short.",
+        "evidenceIds": [
+          "price:usd-cad",
+          "structure:usd-cad"
+        ]
+      },
+      "counter": {
+        "en": "USD keeps the monetary edge, but full news, positioning and forward comparables are missing.",
+        "ru": "USD сохраняет денежное преимущество, но полные новости, позиционирование и сопоставимые форварды отсутствуют.",
+        "evidenceIds": [
+          "comparison:usd-cad",
+          "limits:usd-cad"
+        ]
+      }
+    },
+    {
+      "id": "aud-nzd",
+      "current": true,
+      "priceBias": "short",
+      "monetary": "long",
+      "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "summary": {
+        "en": "Price is below MA20 and D1 is short, so the pair still leans down despite a neutral H4 trigger.",
+        "ru": "Цена ниже MA20, а D1 short, поэтому пара всё ещё тянет вниз, несмотря на нейтральный H4 сигнал.",
+        "evidenceIds": [
+          "price:aud-nzd",
+          "structure:aud-nzd"
+        ]
+      },
+      "counter": {
+        "en": "AUD has the monetary edge and H4 gives no trigger, so the daily downside is not fully decisive.",
+        "ru": "AUD имеет денежное преимущество, а H4 без сигнала, поэтому дневной downside не полностью решающий.",
+        "evidenceIds": [
+          "comparison:aud-nzd",
+          "structure:aud-nzd"
+        ]
+      }
+    },
+    {
+      "id": "eur-nzd",
+      "current": true,
+      "priceBias": "short",
+      "monetary": "neutral",
+      "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "summary": {
+        "en": "Price and closed D1 are below MA20, and H4 shows bearish engulfing, so the short case is strongest.",
+        "ru": "Цена и закрытый D1 ниже MA20, а H4 показывает медвежье поглощение, поэтому short-сценарий сильнее.",
+        "evidenceIds": [
+          "price:eur-nzd",
+          "structure:eur-nzd"
+        ]
+      },
+      "counter": {
+        "en": "Monetary support is neutral and current news is incomplete, so the downside case is still partial.",
+        "ru": "Денежный перевес нейтрален, а текущие новости неполны, поэтому downside-кейс остаётся частичным.",
+        "evidenceIds": [
+          "comparison:eur-nzd",
+          "limits:eur-nzd"
+        ]
+      }
+    },
+    {
+      "id": "aud-usd",
+      "current": true,
+      "priceBias": "long",
+      "monetary": "neutral",
+      "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "summary": {
+        "en": "Price and closed D1 are above MA20, and H4 prints a strong bullish body, so the price lean is long.",
+        "ru": "Цена и закрытый D1 выше MA20, а H4 даёт сильную бычью свечу, поэтому ценовой уклон long.",
+        "evidenceIds": [
+          "price:aud-usd",
+          "structure:aud-usd"
+        ]
+      },
+      "counter": {
+        "en": "The monetary gap is neutral and full news and positioning are missing, so the move is not fully confirmed.",
+        "ru": "Денежный перевес нейтрален, а полные новости и позиционирование отсутствуют, поэтому ход не подтверждён полностью.",
+        "evidenceIds": [
+          "comparison:aud-usd",
+          "limits:aud-usd"
+        ]
+      }
+    },
+    {
+      "id": "usd-jpy",
+      "current": true,
+      "priceBias": "long",
+      "monetary": "long",
+      "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "summary": {
+        "en": "Price and closed D1 stay above MA20, and USD also holds the monetary edge over JPY.",
+        "ru": "Цена и закрытый D1 остаются выше MA20, а USD также держит денежное преимущество над JPY.",
+        "evidenceIds": [
+          "price:usd-jpy",
+          "structure:usd-jpy",
+          "comparison:usd-jpy"
+        ]
+      },
+      "counter": {
+        "en": "H4 is only a doji and current news is incomplete, so the long lean lacks a fresh trigger.",
+        "ru": "H4 лишь doji, а текущие новости неполные, поэтому long-уклону не хватает свежего триггера.",
+        "evidenceIds": [
+          "structure:usd-jpy",
+          "limits:usd-jpy"
+        ]
+      }
+    },
+    {
+      "id": "eur-jpy",
+      "current": true,
+      "priceBias": "short",
+      "monetary": "long",
+      "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "summary": {
+        "en": "Price and closed D1 are below MA20, so the price lean stays short even with a neutral H4 doji.",
+        "ru": "Цена и закрытый D1 ниже MA20, поэтому ценовой уклон остаётся short даже при нейтральном H4 doji.",
+        "evidenceIds": [
+          "price:eur-jpy",
+          "structure:eur-jpy"
+        ]
+      },
+      "counter": {
+        "en": "EUR still holds the monetary edge and H4 has no trigger, so the daily downside case is not clean.",
+        "ru": "EUR всё ещё держит денежное преимущество, а H4 без сигнала, поэтому дневной downside-кейс не чистый.",
+        "evidenceIds": [
+          "comparison:eur-jpy",
+          "structure:eur-jpy"
+        ]
+      }
+    },
+    {
+      "id": "aud-jpy",
+      "current": true,
+      "priceBias": "long",
+      "monetary": "long",
+      "runId": "a34fb4dc-5fc5-401a-a635-a68bfdc17046",
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "summary": {
+        "en": "Price and closed D1 are above MA20, while AUD also keeps the monetary edge over JPY.",
+        "ru": "Цена и закрытый D1 выше MA20, а AUD также сохраняет денежное преимущество над JPY.",
+        "evidenceIds": [
+          "price:aud-jpy",
+          "structure:aud-jpy",
+          "comparison:aud-jpy"
+        ]
+      },
+      "counter": {
+        "en": "H4 is only a strong bullish body with a neutral swing, and full news coverage is still missing.",
+        "ru": "H4 лишь сильная бычья свеча при нейтральном swing, а полные новости всё ещё отсутствуют.",
+        "evidenceIds": [
+          "structure:aud-jpy",
+          "limits:aud-jpy"
+        ]
+      }
+    }
+  ],
+  "remaining": [
+    "Comparable forwards absent for AUD/NZD/CAD/CHF/PLN",
+    "Dated automated policy feeds not verified for NZD/PLN",
+    "Some macro latest-release proofs and complete news/positioning remain unverified",
+    "No mature20-session sample"
+  ],
+  "manualAudit": {
+    "withdrawnRun": "56510c9b-f57e-44f2-9921-3fc3c2ed3596",
+    "pairs": [
+      "gbp-usd",
+      "eur-chf"
+    ],
+    "reason": "Unsupported D1 candle claim, H4 supplied only",
+    "replacementRun": "966182ce-31c0-4edf-8a8c-3a582d8eb157"
+  },
+  "verification": {
+    "node": 352,
+    "typescript": "pass",
+    "eslint": "pass",
+    "researchSql": "pair_research_accept_56363eada20948939777a92842cef539",
+    "rssTests": 14,
+    "rssSql": "news_feed_accept_ce0182a5f6ae4c2a876ce3db3e0a036b",
+    "remoteDeployment": false,
+    "independentOutcomeAudit": {
+      "artifactHashes": "pass",
+      "firstPublishedPerPairDayCohort": "pass",
+      "futureEntryOnly": "pass",
+      "unmaturedReturnsRemainNull": "pass",
+      "withdrawnSamplesRetained": 3,
+      "rows": 48
+    }
+  },
+  "outcomes": {
+    "directory": "reports/pair-research/2026-10-21-final",
+    "decisions": 48,
+    "cohorts": 9,
+    "matured": 0,
+    "pending": 5,
+    "unverifiedClock": 43,
+    "scope": "Development predictions, not independent samples or established edge"
+  }
+}

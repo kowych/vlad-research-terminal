@@ -1,0 +1,2348 @@
+{
+  "version": "daily-source-parity-v1",
+  "cutoff": "2026-10-20T22:37:59.144Z",
+  "contextId": "276bf98a-3fdb-4d1b-a9b1-76c5e1730804",
+  "scope": "latest-retained; not certified latest publisher release",
+  "modelCalls": 0,
+  "coverage": [
+    {
+      "currency": "AUD",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "CAD",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "CHF",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "EUR",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "GBP",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "JPY",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "NZD",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "PLN",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    },
+    {
+      "currency": "USD",
+      "missing": [],
+      "stale": [],
+      "scope": "common-fields-not-identical-national-definitions; core-measures-are-not-interchangeable"
+    }
+  ],
+  "facts": [
+    {
+      "id": "macro:AUD:core-inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "0c868b3a-1f04-411c-8351-7391d3cc5685"
+      ],
+      "knownAt": "2026-10-16 08:23:54.859209+00",
+      "data": {
+        "field": "core-inflation-yoy",
+        "currency": "AUD",
+        "value": 3.6,
+        "unit": "percent y/y",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 08:23:54.859209+00",
+        "sourceIds": [
+          "0c868b3a-1f04-411c-8351-7391d3cc5685"
+        ],
+        "inputs": [
+          {
+            "id": "0c868b3a-1f04-411c-8351-7391d3cc5685",
+            "value": "3.6",
+            "period": "2026-08-01",
+            "knownAt": "2026-10-16 08:23:54.859209+00",
+            "unit": "percent y/y, trimmed mean, SA"
+          }
+        ],
+        "source": "Australian Bureau of Statistics",
+        "sourceUrl": "https://www.abs.gov.au",
+        "externalId": "A130400382R",
+        "definition": {
+          "geography": "AU",
+          "nativeUnit": "Percent",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "seasonalAdjustment": "Seasonally Adjusted",
+          "officialReleaseContract": "abs-current-workbook-v1"
+        },
+        "concept": "Trimmed mean CPI, seasonally adjusted",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": "2026-09-30 01:30:00+00",
+        "vintage": "2026-09-30",
+        "checkedAt": "2026-10-19 21:59:43.947378+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:AUD:gdp-qoq",
+      "kind": "macro",
+      "sourceIds": [
+        "f22870d8-1911-45b6-a3ec-2155108405d2"
+      ],
+      "knownAt": "2026-10-16 08:23:57.147103+00",
+      "data": {
+        "field": "gdp-qoq",
+        "currency": "AUD",
+        "value": 0.4,
+        "unit": "percent q/q",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-16 08:23:57.147103+00",
+        "sourceIds": [
+          "f22870d8-1911-45b6-a3ec-2155108405d2"
+        ],
+        "inputs": [
+          {
+            "id": "f22870d8-1911-45b6-a3ec-2155108405d2",
+            "value": "0.4",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-16 08:23:57.147103+00",
+            "unit": "percent q/q, SA"
+          }
+        ],
+        "source": "Australian Bureau of Statistics",
+        "sourceUrl": "https://www.abs.gov.au",
+        "externalId": "A2304370T",
+        "definition": {
+          "geography": "AU",
+          "nativeUnit": "Percent",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "seasonalAdjustment": "Seasonally Adjusted",
+          "officialReleaseContract": "abs-current-workbook-v1"
+        },
+        "concept": "Real GDP quarterly growth",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": "2026-09-02 01:30:00+00",
+        "vintage": "2026-09-02",
+        "checkedAt": "2026-10-19 21:59:46.046211+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:AUD:inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "1c23d92d-f8a3-4674-8a75-3267916eefc6"
+      ],
+      "knownAt": "2026-10-16 08:23:54.811911+00",
+      "data": {
+        "field": "inflation-yoy",
+        "currency": "AUD",
+        "value": 4,
+        "unit": "percent y/y",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 08:23:54.811911+00",
+        "sourceIds": [
+          "1c23d92d-f8a3-4674-8a75-3267916eefc6"
+        ],
+        "inputs": [
+          {
+            "id": "1c23d92d-f8a3-4674-8a75-3267916eefc6",
+            "value": "4.0",
+            "period": "2026-08-01",
+            "knownAt": "2026-10-16 08:23:54.811911+00",
+            "unit": "percent y/y, NSA"
+          }
+        ],
+        "source": "Australian Bureau of Statistics",
+        "sourceUrl": "https://www.abs.gov.au",
+        "externalId": "A130393721F",
+        "definition": {
+          "geography": "AU",
+          "nativeUnit": "Percent",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "seasonalAdjustment": "Original",
+          "officialReleaseContract": "abs-current-workbook-v1"
+        },
+        "concept": "CPI annual inflation",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": "2026-09-30 01:30:00+00",
+        "vintage": "2026-09-30",
+        "checkedAt": "2026-10-19 21:59:43.934383+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:AUD:policy-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "11a9470e-8b30-4b49-bb1b-b6d58423d5e4"
+      ],
+      "knownAt": "2026-10-19 22:07:36.203062+00",
+      "data": {
+        "field": "policy-rate",
+        "currency": "AUD",
+        "value": 4.6,
+        "unit": "percent per annum",
+        "period": "2026-10-16",
+        "periodEnd": "2026-10-16",
+        "frequency": "daily",
+        "knownAt": "2026-10-19 22:07:36.203062+00",
+        "sourceIds": [
+          "11a9470e-8b30-4b49-bb1b-b6d58423d5e4"
+        ],
+        "inputs": [
+          {
+            "id": "11a9470e-8b30-4b49-bb1b-b6d58423d5e4",
+            "value": "4.60",
+            "period": "2026-10-16",
+            "knownAt": "2026-10-19 22:07:36.203062+00",
+            "unit": "percent per annum"
+          }
+        ],
+        "source": "Reserve Bank of Australia Statistical Tables",
+        "sourceUrl": "https://www.rba.gov.au/statistics/tables/",
+        "externalId": "FIRMMCRTD",
+        "definition": {
+          "sourceUrl": "https://www.rba.gov.au/statistics/tables/csv/f1-data.csv",
+          "nativeUnit": "Per cent",
+          "historyBasis": "current-vintage; original publication times unavailable",
+          "referenceBasis": "daily-reference",
+          "definitionContract": "rba-daily-target-v1"
+        },
+        "concept": "Cash Rate Target · daily",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-19",
+        "checkedAt": "2026-10-19 22:07:36.98306+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:AUD:unemployment-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "9a8d626a-feda-421f-b121-05bc18aaec84"
+      ],
+      "knownAt": "2026-10-16 08:23:55.990855+00",
+      "data": {
+        "field": "unemployment-rate",
+        "currency": "AUD",
+        "value": 4.7,
+        "unit": "percent of labour force",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 08:23:55.990855+00",
+        "sourceIds": [
+          "9a8d626a-feda-421f-b121-05bc18aaec84"
+        ],
+        "inputs": [
+          {
+            "id": "9a8d626a-feda-421f-b121-05bc18aaec84",
+            "value": "4.7",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-16 08:23:55.990855+00",
+            "unit": "percent, SA"
+          }
+        ],
+        "source": "Australian Bureau of Statistics",
+        "sourceUrl": "https://www.abs.gov.au",
+        "externalId": "A84423050A",
+        "definition": {
+          "geography": "AU",
+          "nativeUnit": "Percent",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "seasonalAdjustment": "Seasonally Adjusted",
+          "officialReleaseContract": "abs-current-workbook-v1"
+        },
+        "concept": "Unemployment rate",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": "2026-10-15 00:30:00+00",
+        "vintage": "2026-10-15",
+        "checkedAt": "2026-10-19 21:59:45.077272+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:CAD:core-inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "48ca48db-10af-44f6-9f5d-7a5c8332614d"
+      ],
+      "knownAt": "2026-10-19 21:59:07.033534+00",
+      "data": {
+        "field": "core-inflation-yoy",
+        "currency": "CAD",
+        "value": 1.8,
+        "unit": "percent y/y",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-19 21:59:07.033534+00",
+        "sourceIds": [
+          "48ca48db-10af-44f6-9f5d-7a5c8332614d"
+        ],
+        "inputs": [
+          {
+            "id": "48ca48db-10af-44f6-9f5d-7a5c8332614d",
+            "value": "1.8",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-19 21:59:07.033534+00",
+            "unit": "percent y/y, CPI-trim"
+          }
+        ],
+        "source": "Bank of Canada",
+        "sourceUrl": "https://www.bankofcanada.ca",
+        "externalId": "CPI_TRIM",
+        "definition": {
+          "geography": "CA",
+          "nativeUnit": "percent y/y, CPI-trim",
+          "historyYears": 10,
+          "referenceBasis": "period"
+        },
+        "concept": "CPI-trim; weighted trimmed mean",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-19",
+        "checkedAt": "2026-10-19 21:59:07.041069+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:CAD:gdp-qoq",
+      "kind": "macro",
+      "sourceIds": [
+        "8825bee3-aa6e-4a08-96a9-158f89550c3b",
+        "ddde335e-0b03-4dc7-8acb-7a3890eb5e63"
+      ],
+      "knownAt": "2026-10-16 06:51:03.632583+00",
+      "data": {
+        "field": "gdp-qoq",
+        "currency": "CAD",
+        "value": 0.8197382653167162,
+        "unit": "percent q/q",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-16 06:51:03.632583+00",
+        "sourceIds": [
+          "ddde335e-0b03-4dc7-8acb-7a3890eb5e63",
+          "8825bee3-aa6e-4a08-96a9-158f89550c3b"
+        ],
+        "inputs": [
+          {
+            "id": "ddde335e-0b03-4dc7-8acb-7a3890eb5e63",
+            "value": "2524127.0",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-16 06:51:03.632583+00",
+            "unit": "million chained 2017 CAD, SAAR"
+          },
+          {
+            "id": "8825bee3-aa6e-4a08-96a9-158f89550c3b",
+            "value": "2503604.0",
+            "period": "2026-01-01",
+            "knownAt": "2026-10-16T06:51:03.632583+00:00",
+            "unit": "million chained 2017 CAD, SAAR"
+          }
+        ],
+        "source": "Statistics Canada",
+        "sourceUrl": "https://www150.statcan.gc.ca",
+        "externalId": "36100104:1.1.1.30.0.0.0.0.0.0",
+        "definition": {
+          "geography": "CA",
+          "nativeUnit": "million chained 2017 CAD, SAAR",
+          "historyYears": 10,
+          "scalarApplied": false,
+          "referenceBasis": "period",
+          "scalarFactorCode": 6,
+          "officialReleaseContract": "statcan-latest-cube-v1"
+        },
+        "concept": "Real GDP level",
+        "transform": "level-qoq",
+        "freshness": "current",
+        "publishedAt": "2026-08-28 12:30:00+00",
+        "vintage": "2026-08-28",
+        "checkedAt": "2026-10-19 21:59:01.330631+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:CAD:inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "723c227d-9093-467b-a0c6-0f50a26777df",
+        "b54a5d6f-16f0-4bb8-adc4-445573cb8d44"
+      ],
+      "knownAt": "2026-10-19 21:58:56.415246+00",
+      "data": {
+        "field": "inflation-yoy",
+        "currency": "CAD",
+        "value": 3.092783505154628,
+        "unit": "percent y/y",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-19 21:58:56.415246+00",
+        "sourceIds": [
+          "723c227d-9093-467b-a0c6-0f50a26777df",
+          "b54a5d6f-16f0-4bb8-adc4-445573cb8d44"
+        ],
+        "inputs": [
+          {
+            "id": "723c227d-9093-467b-a0c6-0f50a26777df",
+            "value": "170.0",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-19 21:58:56.415246+00",
+            "unit": "index, 2002=100, NSA"
+          },
+          {
+            "id": "b54a5d6f-16f0-4bb8-adc4-445573cb8d44",
+            "value": "164.9",
+            "period": "2025-09-01",
+            "knownAt": "2026-10-16T06:50:59.193911+00:00",
+            "unit": "index, 2002=100, NSA"
+          }
+        ],
+        "source": "Statistics Canada",
+        "sourceUrl": "https://www150.statcan.gc.ca",
+        "externalId": "18100004:2.2.0.0.0.0.0.0.0.0",
+        "definition": {
+          "geography": "CA",
+          "nativeUnit": "index, 2002=100, NSA",
+          "historyYears": 10,
+          "scalarApplied": false,
+          "referenceBasis": "period",
+          "scalarFactorCode": 0,
+          "officialReleaseContract": "statcan-latest-cube-v1"
+        },
+        "concept": "CPI all-items index",
+        "transform": "index-yoy",
+        "freshness": "current",
+        "publishedAt": "2026-10-19 12:30:00+00",
+        "vintage": "2026-10-19",
+        "checkedAt": "2026-10-19 21:58:56.439838+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:CAD:policy-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "c754f54f-4107-4ab1-93ae-e3015b441e91"
+      ],
+      "knownAt": "2026-10-19 21:59:06.52284+00",
+      "data": {
+        "field": "policy-rate",
+        "currency": "CAD",
+        "value": 2.25,
+        "unit": "percent per annum",
+        "period": "2026-10-16",
+        "periodEnd": "2026-10-16",
+        "frequency": "daily",
+        "knownAt": "2026-10-19 21:59:06.52284+00",
+        "sourceIds": [
+          "c754f54f-4107-4ab1-93ae-e3015b441e91"
+        ],
+        "inputs": [
+          {
+            "id": "c754f54f-4107-4ab1-93ae-e3015b441e91",
+            "value": "2.25",
+            "period": "2026-10-16",
+            "knownAt": "2026-10-19 21:59:06.52284+00",
+            "unit": "percent per annum"
+          }
+        ],
+        "source": "Bank of Canada",
+        "sourceUrl": "https://www.bankofcanada.ca",
+        "externalId": "V39079",
+        "definition": {
+          "geography": "CA",
+          "nativeUnit": "percent per annum",
+          "historyYears": 10,
+          "referenceBasis": "business-day"
+        },
+        "concept": "Target for the overnight rate (business daily)",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-19",
+        "checkedAt": "2026-10-19 21:59:06.533427+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:CAD:unemployment-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "1bb1454b-b692-4fa4-9c4c-c44ce48aa093"
+      ],
+      "knownAt": "2026-10-16 06:51:01.533533+00",
+      "data": {
+        "field": "unemployment-rate",
+        "currency": "CAD",
+        "value": 6.5,
+        "unit": "percent of labour force",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 06:51:01.533533+00",
+        "sourceIds": [
+          "1bb1454b-b692-4fa4-9c4c-c44ce48aa093"
+        ],
+        "inputs": [
+          {
+            "id": "1bb1454b-b692-4fa4-9c4c-c44ce48aa093",
+            "value": "6.5",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-16 06:51:01.533533+00",
+            "unit": "percent, age 15+, SA"
+          }
+        ],
+        "source": "Statistics Canada",
+        "sourceUrl": "https://www150.statcan.gc.ca",
+        "externalId": "14100287:1.7.1.1.1.1.0.0.0.0",
+        "definition": {
+          "geography": "CA",
+          "nativeUnit": "percent, age 15+, SA",
+          "historyYears": 10,
+          "scalarApplied": false,
+          "referenceBasis": "period",
+          "scalarFactorCode": 0,
+          "officialReleaseContract": "statcan-latest-cube-v1"
+        },
+        "concept": "Unemployment rate",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": "2026-10-09 12:30:00+00",
+        "vintage": "2026-10-09",
+        "checkedAt": "2026-10-19 21:58:59.103239+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:CHF:core-inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "bef543b6-bf8f-4f17-95ea-a3b1af6b4ccf"
+      ],
+      "knownAt": "2026-10-20 16:58:31.444587+00",
+      "data": {
+        "field": "core-inflation-yoy",
+        "currency": "CHF",
+        "value": 0.8,
+        "unit": "percent y/y",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-20 16:58:31.444587+00",
+        "sourceIds": [
+          "bef543b6-bf8f-4f17-95ea-a3b1af6b4ccf"
+        ],
+        "inputs": [
+          {
+            "id": "bef543b6-bf8f-4f17-95ea-a3b1af6b4ccf",
+            "value": "0.8",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-20 16:58:31.444587+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "prc_hicp_minr:TOT_X_NRG_FOOD:RCH_A",
+        "definition": {},
+        "concept": "HICP excluding energy, food, alcohol and tobacco",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-16",
+        "checkedAt": "2026-10-20 16:58:31.474472+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:CHF:gdp-qoq",
+      "kind": "macro",
+      "sourceIds": [
+        "601a9e6e-9bd6-4ca5-8dae-1caf5c9cf5c3"
+      ],
+      "knownAt": "2026-10-20 16:58:33.389084+00",
+      "data": {
+        "field": "gdp-qoq",
+        "currency": "CHF",
+        "value": 1.9,
+        "unit": "percent q/q",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-20 16:58:33.389084+00",
+        "sourceIds": [
+          "601a9e6e-9bd6-4ca5-8dae-1caf5c9cf5c3"
+        ],
+        "inputs": [
+          {
+            "id": "601a9e6e-9bd6-4ca5-8dae-1caf5c9cf5c3",
+            "value": "1.9",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-20 16:58:33.389084+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "namq_10_gdp:CLV_PCH_PRE:SCA:B1GQ",
+        "definition": {},
+        "concept": "Real GDP Growth · Quarter on Quarter",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-20",
+        "checkedAt": "2026-10-20 16:58:33.398395+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:CHF:inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "b33cf196-6435-4246-8979-3f3d7e1ef6db"
+      ],
+      "knownAt": "2026-10-20 16:58:30.457763+00",
+      "data": {
+        "field": "inflation-yoy",
+        "currency": "CHF",
+        "value": 1.2,
+        "unit": "percent y/y",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-20 16:58:30.457763+00",
+        "sourceIds": [
+          "b33cf196-6435-4246-8979-3f3d7e1ef6db"
+        ],
+        "inputs": [
+          {
+            "id": "b33cf196-6435-4246-8979-3f3d7e1ef6db",
+            "value": "1.2",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-20 16:58:30.457763+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "prc_hicp_minr:TOTAL:RCH_A",
+        "definition": {},
+        "concept": "HICP Headline Inflation · Annual Rate",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-16",
+        "checkedAt": "2026-10-20 16:58:30.509722+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:CHF:policy-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "3af46ae7-4583-4400-a335-f9ad516ead5a"
+      ],
+      "knownAt": "2026-10-20 16:59:44.922396+00",
+      "data": {
+        "field": "policy-rate",
+        "currency": "CHF",
+        "value": 0,
+        "unit": "percent per annum",
+        "period": "2026-10-13",
+        "periodEnd": "2026-10-13",
+        "frequency": "daily",
+        "knownAt": "2026-10-20 16:59:44.922396+00",
+        "sourceIds": [
+          "3af46ae7-4583-4400-a335-f9ad516ead5a"
+        ],
+        "inputs": [
+          {
+            "id": "3af46ae7-4583-4400-a335-f9ad516ead5a",
+            "value": "0",
+            "period": "2026-10-13",
+            "knownAt": "2026-10-20 16:59:44.922396+00",
+            "unit": "percent per annum"
+          }
+        ],
+        "source": "BIS · central bank policy rates",
+        "sourceUrl": "https://data.bis.org/topics/CBPOL",
+        "externalId": "D.CH",
+        "definition": {
+          "upstream": "BIS WS_CBPOL; national central bank",
+          "nativeUnit": "percent per annum",
+          "historyBasis": "current-vintage; historical publication times unavailable",
+          "historyYears": 10,
+          "documentation": "https://www.bis.org/statistics/cbpol/cbpol_doc.pdf",
+          "referenceBasis": "effective-date",
+          "notOfficialReleaseProof": true
+        },
+        "concept": "SNB policy rate · BIS",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-20",
+        "checkedAt": "2026-10-20 16:59:45.616798+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:CHF:unemployment-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "79a1739f-8698-4315-9e4b-b0435c5698a3"
+      ],
+      "knownAt": "2026-10-20 17:01:22.582579+00",
+      "data": {
+        "field": "unemployment-rate",
+        "currency": "CHF",
+        "value": 5.2,
+        "unit": "percent of labour force",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-20 17:01:22.582579+00",
+        "sourceIds": [
+          "79a1739f-8698-4315-9e4b-b0435c5698a3"
+        ],
+        "inputs": [
+          {
+            "id": "79a1739f-8698-4315-9e4b-b0435c5698a3",
+            "value": "5.2",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-20 17:01:22.582579+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "une_rt_q:SA:Y15-74:PC_ACT",
+        "definition": {
+          "geography": "CH",
+          "dimensions": {
+            "age": "Y15-74",
+            "sex": "T",
+            "freq": "Q",
+            "unit": "PC_ACT",
+            "s_adj": "SA"
+          },
+          "nativeUnit": "percent of labour force, ages15–74, SA",
+          "referenceBasis": "quarterly period"
+        },
+        "concept": "ILO unemployment · Switzerland · ages15–74, SA",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-09-10",
+        "checkedAt": "2026-10-20 17:01:22.620169+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:EUR:core-inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "e2f2c75d-268f-40a8-be15-7d9ed6445cc1"
+      ],
+      "knownAt": "2026-10-16 13:30:05.804605+00",
+      "data": {
+        "field": "core-inflation-yoy",
+        "currency": "EUR",
+        "value": 2.5,
+        "unit": "percent y/y",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 13:30:05.804605+00",
+        "sourceIds": [
+          "e2f2c75d-268f-40a8-be15-7d9ed6445cc1"
+        ],
+        "inputs": [
+          {
+            "id": "e2f2c75d-268f-40a8-be15-7d9ed6445cc1",
+            "value": "2.5",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-16 13:30:05.804605+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "prc_hicp_minr:TOT_X_NRG_FOOD:RCH_A:EA21",
+        "definition": {
+          "dataset": "prc_hicp_minr",
+          "geography": "EA21",
+          "dimensions": {
+            "freq": "M",
+            "unit": "RCH_A",
+            "coicop18": "TOT_X_NRG_FOOD"
+          },
+          "nativeUnit": "Percent y/y",
+          "composition": "fixed-21-country-aggregate",
+          "historyYears": 10,
+          "referenceBasis": "period"
+        },
+        "concept": "HICP excluding energy, food, alcohol and tobacco",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-16",
+        "checkedAt": "2026-10-19 21:58:45.797846+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:EUR:gdp-qoq",
+      "kind": "macro",
+      "sourceIds": [
+        "bb85bec0-6710-4e58-ac42-5b3f0c82e7e3"
+      ],
+      "knownAt": "2026-10-15 20:04:21.894768+00",
+      "data": {
+        "field": "gdp-qoq",
+        "currency": "EUR",
+        "value": 0.6,
+        "unit": "percent q/q",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-15 20:04:21.894768+00",
+        "sourceIds": [
+          "bb85bec0-6710-4e58-ac42-5b3f0c82e7e3"
+        ],
+        "inputs": [
+          {
+            "id": "bb85bec0-6710-4e58-ac42-5b3f0c82e7e3",
+            "value": "0.6",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-15 20:04:21.894768+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "namq_10_gdp:CLV_PCH_PRE:SCA:B1GQ:EA21",
+        "definition": {
+          "dataset": "namq_10_gdp",
+          "geography": "EA21",
+          "dimensions": {
+            "freq": "Q",
+            "unit": "CLV_PCH_PRE",
+            "s_adj": "SCA",
+            "na_item": "B1GQ"
+          },
+          "nativeUnit": "Percent q/q, SCA",
+          "composition": "fixed-21-country-aggregate",
+          "historyYears": 10,
+          "referenceBasis": "period"
+        },
+        "concept": "Real GDP Growth · Quarter on Quarter · Euro area (EA21)",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-15",
+        "checkedAt": "2026-10-19 21:58:46.860558+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:EUR:inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "f223592a-94bd-4e6c-8b3c-cb600d1c3191"
+      ],
+      "knownAt": "2026-10-16 13:30:05.61652+00",
+      "data": {
+        "field": "inflation-yoy",
+        "currency": "EUR",
+        "value": 3.8,
+        "unit": "percent y/y",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 13:30:05.61652+00",
+        "sourceIds": [
+          "f223592a-94bd-4e6c-8b3c-cb600d1c3191"
+        ],
+        "inputs": [
+          {
+            "id": "f223592a-94bd-4e6c-8b3c-cb600d1c3191",
+            "value": "3.8",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-16 13:30:05.61652+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "prc_hicp_minr:TOTAL:RCH_A:EA21",
+        "definition": {
+          "dataset": "prc_hicp_minr",
+          "geography": "EA21",
+          "dimensions": {
+            "freq": "M",
+            "unit": "RCH_A",
+            "coicop18": "TOTAL"
+          },
+          "nativeUnit": "Percent y/y",
+          "composition": "fixed-21-country-aggregate",
+          "historyYears": 10,
+          "referenceBasis": "period"
+        },
+        "concept": "HICP Headline Inflation · Annual Rate · Euro area (EA21)",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-16",
+        "checkedAt": "2026-10-19 21:58:45.634729+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:EUR:policy-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "0212e5e0-d7f0-4f97-b79f-7a527fa2dbe8"
+      ],
+      "knownAt": "2026-10-15 20:04:22.383865+00",
+      "data": {
+        "field": "policy-rate",
+        "currency": "EUR",
+        "value": 2.5,
+        "unit": "percent per annum",
+        "period": "2026-09-16",
+        "periodEnd": "2026-09-16",
+        "frequency": "daily",
+        "knownAt": "2026-10-15 20:04:22.383865+00",
+        "sourceIds": [
+          "0212e5e0-d7f0-4f97-b79f-7a527fa2dbe8"
+        ],
+        "inputs": [
+          {
+            "id": "0212e5e0-d7f0-4f97-b79f-7a527fa2dbe8",
+            "value": "2.5",
+            "period": "2026-09-16",
+            "knownAt": "2026-10-15 20:04:22.383865+00",
+            "unit": "percent per annum"
+          }
+        ],
+        "source": "ECB Data Portal",
+        "sourceUrl": "https://data.ecb.europa.eu/",
+        "externalId": "FM.B.U2.EUR.4F.KR.DFR.LEV",
+        "definition": {
+          "geography": "U2",
+          "composition": "policy-area-changing-membership",
+          "historyYears": 10,
+          "referenceBasis": "effective-date"
+        },
+        "concept": "ECB deposit facility rate",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-15",
+        "checkedAt": "2026-10-19 21:58:52.395305+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:EUR:unemployment-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "1f44c60f-b446-4e06-b9d3-0abd78f7a23b"
+      ],
+      "knownAt": "2026-10-15 20:04:21.690603+00",
+      "data": {
+        "field": "unemployment-rate",
+        "currency": "EUR",
+        "value": 6.4,
+        "unit": "percent of labour force",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "frequency": "monthly",
+        "knownAt": "2026-10-15 20:04:21.690603+00",
+        "sourceIds": [
+          "1f44c60f-b446-4e06-b9d3-0abd78f7a23b"
+        ],
+        "inputs": [
+          {
+            "id": "1f44c60f-b446-4e06-b9d3-0abd78f7a23b",
+            "value": "6.4",
+            "period": "2026-08-01",
+            "knownAt": "2026-10-15 20:04:21.690603+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "une_rt_m:SA:TOTAL:PC_ACT:EA21",
+        "definition": {
+          "dataset": "une_rt_m",
+          "geography": "EA21",
+          "dimensions": {
+            "age": "TOTAL",
+            "sex": "T",
+            "freq": "M",
+            "unit": "PC_ACT",
+            "s_adj": "SA"
+          },
+          "nativeUnit": "Percent of labour force, SA",
+          "composition": "fixed-21-country-aggregate",
+          "historyYears": 10,
+          "referenceBasis": "period"
+        },
+        "concept": "Unemployment Rate · Seasonally Adjusted · Euro area (EA21)",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-08",
+        "checkedAt": "2026-10-19 21:58:45.965111+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:GBP:core-inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "d11e31bd-42c9-44c1-98d8-08eb56dbac9f"
+      ],
+      "knownAt": "2026-10-16 06:50:55.283006+00",
+      "data": {
+        "field": "core-inflation-yoy",
+        "currency": "GBP",
+        "value": 2.6,
+        "unit": "percent y/y",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 06:50:55.283006+00",
+        "sourceIds": [
+          "d11e31bd-42c9-44c1-98d8-08eb56dbac9f"
+        ],
+        "inputs": [
+          {
+            "id": "d11e31bd-42c9-44c1-98d8-08eb56dbac9f",
+            "value": "2.6",
+            "period": "2026-08-01",
+            "knownAt": "2026-10-16 06:50:55.283006+00",
+            "unit": "percent y/y, NSA"
+          }
+        ],
+        "source": "Office for National Statistics",
+        "sourceUrl": "https://www.ons.gov.uk",
+        "externalId": "DKO8:MM23",
+        "definition": {
+          "dataset": "MM23",
+          "geography": "GB",
+          "nativeUnit": "percent y/y, NSA",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "officialReleaseContract": "ons-latest-edition-v1"
+        },
+        "concept": "CPI excluding energy, food, alcohol and tobacco",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-09-16",
+        "checkedAt": "2026-10-19 21:58:52.727196+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:GBP:gdp-qoq",
+      "kind": "macro",
+      "sourceIds": [
+        "1f7de719-8735-406b-972c-c90d0a1eb49d"
+      ],
+      "knownAt": "2026-10-16 06:50:55.412724+00",
+      "data": {
+        "field": "gdp-qoq",
+        "currency": "GBP",
+        "value": 0.5,
+        "unit": "percent q/q",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-16 06:50:55.412724+00",
+        "sourceIds": [
+          "1f7de719-8735-406b-972c-c90d0a1eb49d"
+        ],
+        "inputs": [
+          {
+            "id": "1f7de719-8735-406b-972c-c90d0a1eb49d",
+            "value": "0.5",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-16 06:50:55.412724+00",
+            "unit": "percent q/q, SA"
+          }
+        ],
+        "source": "Office for National Statistics",
+        "sourceUrl": "https://www.ons.gov.uk",
+        "externalId": "IHYQ:QNA",
+        "definition": {
+          "dataset": "QNA",
+          "geography": "GB",
+          "nativeUnit": "percent q/q, SA",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "officialReleaseContract": "ons-latest-edition-v1"
+        },
+        "concept": "Gross Domestic Product: Quarter on Quarter growth: CVM SA %",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-09-30",
+        "checkedAt": "2026-10-19 21:58:52.826896+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:GBP:inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "4a89e121-0664-411e-b106-569cf3865a3e"
+      ],
+      "knownAt": "2026-10-16 06:50:55.094205+00",
+      "data": {
+        "field": "inflation-yoy",
+        "currency": "GBP",
+        "value": 3.1,
+        "unit": "percent y/y",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 06:50:55.094205+00",
+        "sourceIds": [
+          "4a89e121-0664-411e-b106-569cf3865a3e"
+        ],
+        "inputs": [
+          {
+            "id": "4a89e121-0664-411e-b106-569cf3865a3e",
+            "value": "3.1",
+            "period": "2026-08-01",
+            "knownAt": "2026-10-16 06:50:55.094205+00",
+            "unit": "percent y/y, NSA"
+          }
+        ],
+        "source": "Office for National Statistics",
+        "sourceUrl": "https://www.ons.gov.uk",
+        "externalId": "D7G7:MM23",
+        "definition": {
+          "dataset": "MM23",
+          "geography": "GB",
+          "nativeUnit": "percent y/y, NSA",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "officialReleaseContract": "ons-latest-edition-v1"
+        },
+        "concept": "CPI ANNUAL RATE 00: ALL ITEMS 2015=100",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-09-16",
+        "checkedAt": "2026-10-19 21:58:52.589241+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:GBP:policy-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "17902152-23ed-4cb8-a910-d0cbddb17189"
+      ],
+      "knownAt": "2026-10-19 21:58:33.657095+00",
+      "data": {
+        "field": "policy-rate",
+        "currency": "GBP",
+        "value": 3.75,
+        "unit": "percent per annum",
+        "period": "2026-10-16",
+        "periodEnd": "2026-10-16",
+        "frequency": "daily",
+        "knownAt": "2026-10-19 21:58:33.657095+00",
+        "sourceIds": [
+          "17902152-23ed-4cb8-a910-d0cbddb17189"
+        ],
+        "inputs": [
+          {
+            "id": "17902152-23ed-4cb8-a910-d0cbddb17189",
+            "value": "3.75",
+            "period": "2026-10-16",
+            "knownAt": "2026-10-19 21:58:33.657095+00",
+            "unit": "percent per annum"
+          }
+        ],
+        "source": "Bank of England Statistical Database",
+        "sourceUrl": "https://www.bankofengland.co.uk/boeapps/database/",
+        "externalId": "IUDBEDR",
+        "definition": {},
+        "concept": "Bank Rate",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-19",
+        "checkedAt": "2026-10-19 21:58:33.670198+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:GBP:unemployment-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "1f001328-6175-4f54-bd70-8b7db1fe5326"
+      ],
+      "knownAt": "2026-10-16 06:50:55.690158+00",
+      "data": {
+        "field": "unemployment-rate",
+        "currency": "GBP",
+        "value": 4.9,
+        "unit": "percent of labour force",
+        "period": "2026-05-01",
+        "periodEnd": "2026-07-31",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 06:50:55.690158+00",
+        "sourceIds": [
+          "1f001328-6175-4f54-bd70-8b7db1fe5326"
+        ],
+        "inputs": [
+          {
+            "id": "1f001328-6175-4f54-bd70-8b7db1fe5326",
+            "value": "4.9",
+            "period": "2026-05-01",
+            "knownAt": "2026-10-16 06:50:55.690158+00",
+            "unit": "percent, SA, rolling three months"
+          }
+        ],
+        "source": "Office for National Statistics",
+        "sourceUrl": "https://www.ons.gov.uk",
+        "externalId": "MGSX:LMS",
+        "definition": {
+          "dataset": "LMS",
+          "geography": "GB",
+          "nativeUnit": "percent, SA, rolling three months",
+          "historyYears": 10,
+          "referenceBasis": "rolling-three-months",
+          "officialReleaseContract": "ons-latest-edition-v1"
+        },
+        "concept": "ILO unemployment; rolling three-month reference period",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-09-15",
+        "checkedAt": "2026-10-19 21:58:53.182216+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:JPY:core-inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "972e62b6-76b1-4caa-8862-5ce1d9e2ad72"
+      ],
+      "knownAt": "2026-10-16 08:12:35.51619+00",
+      "data": {
+        "field": "core-inflation-yoy",
+        "currency": "JPY",
+        "value": 1.7,
+        "unit": "percent y/y",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 08:12:35.51619+00",
+        "sourceIds": [
+          "972e62b6-76b1-4caa-8862-5ce1d9e2ad72"
+        ],
+        "inputs": [
+          {
+            "id": "972e62b6-76b1-4caa-8862-5ce1d9e2ad72",
+            "value": "1.7",
+            "period": "2026-08-01",
+            "knownAt": "2026-10-16 08:12:35.51619+00",
+            "unit": "percent y/y, excluding fresh food, NSA"
+          }
+        ],
+        "source": "Statistics Bureau of Japan / e-Stat",
+        "sourceUrl": "https://www.stat.go.jp",
+        "externalId": "00200573:2025:m01-1:03:01:2",
+        "definition": {
+          "basket": "All items, less fresh food",
+          "geography": "JP",
+          "nativeUnit": "percent y/y, excluding fresh food, NSA",
+          "historyYears": 10,
+          "indexBaseYear": 2025,
+          "referenceBasis": "period",
+          "externalIdBasis": "survey, base year, native table, change classification, area and column code; not an API vector ID",
+          "officialReleaseContract": "sbj-estat-monthly-file-v1"
+        },
+        "concept": "CPI excluding fresh food; energy included",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-09-18",
+        "checkedAt": "2026-10-19 21:59:42.593221+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:JPY:gdp-qoq",
+      "kind": "macro",
+      "sourceIds": [
+        "21498bac-6eea-43a4-a7c2-f1851994f3a1",
+        "87ad9c66-0c1d-4521-83a2-f2e2c8ae1b06"
+      ],
+      "knownAt": "2026-09-14 17:11:26.038906+00",
+      "data": {
+        "field": "gdp-qoq",
+        "currency": "JPY",
+        "value": 0.36045618686213476,
+        "unit": "percent q/q",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-09-14 17:11:26.038906+00",
+        "sourceIds": [
+          "21498bac-6eea-43a4-a7c2-f1851994f3a1",
+          "87ad9c66-0c1d-4521-83a2-f2e2c8ae1b06"
+        ],
+        "inputs": [
+          {
+            "id": "21498bac-6eea-43a4-a7c2-f1851994f3a1",
+            "value": "598950.5",
+            "period": "2026-04-01",
+            "knownAt": "2026-09-14 17:11:26.038906+00",
+            "unit": "billions of yen"
+          },
+          {
+            "id": "87ad9c66-0c1d-4521-83a2-f2e2c8ae1b06",
+            "value": "596799.3",
+            "period": "2026-01-01",
+            "knownAt": "2026-09-14T17:11:26.038906+00:00",
+            "unit": "billions of yen"
+          }
+        ],
+        "source": "FRED / ALFRED",
+        "sourceUrl": "https://fred.stlouisfed.org/",
+        "externalId": "JPNRGDPEXP",
+        "definition": {},
+        "concept": "Japan Real Gross Domestic Product",
+        "transform": "level-qoq",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-09-07",
+        "checkedAt": "2026-10-19 21:58:10.466532+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:JPY:inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "1a308577-a26d-4145-accc-ef3feb287acf"
+      ],
+      "knownAt": "2026-10-16 08:12:35.475729+00",
+      "data": {
+        "field": "inflation-yoy",
+        "currency": "JPY",
+        "value": 1.9,
+        "unit": "percent y/y",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 08:12:35.475729+00",
+        "sourceIds": [
+          "1a308577-a26d-4145-accc-ef3feb287acf"
+        ],
+        "inputs": [
+          {
+            "id": "1a308577-a26d-4145-accc-ef3feb287acf",
+            "value": "1.9",
+            "period": "2026-08-01",
+            "knownAt": "2026-10-16 08:12:35.475729+00",
+            "unit": "percent y/y, all items, NSA"
+          }
+        ],
+        "source": "Statistics Bureau of Japan / e-Stat",
+        "sourceUrl": "https://www.stat.go.jp",
+        "externalId": "00200573:2025:m01-1:03:01:1",
+        "definition": {
+          "basket": "All items",
+          "geography": "JP",
+          "nativeUnit": "percent y/y, all items, NSA",
+          "historyYears": 10,
+          "indexBaseYear": 2025,
+          "referenceBasis": "period",
+          "externalIdBasis": "survey, base year, native table, change classification, area and column code; not an API vector ID",
+          "officialReleaseContract": "sbj-estat-monthly-file-v1"
+        },
+        "concept": "CPI annual inflation",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-09-18",
+        "checkedAt": "2026-10-19 21:59:42.574885+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:JPY:policy-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "5759c185-737d-43e6-a62e-a863d9ac7c67"
+      ],
+      "knownAt": "2026-10-16 13:26:33.431941+00",
+      "data": {
+        "field": "policy-rate",
+        "currency": "JPY",
+        "value": 1.25,
+        "unit": "percent per annum",
+        "period": "2026-10-13",
+        "periodEnd": "2026-10-13",
+        "frequency": "daily",
+        "knownAt": "2026-10-16 13:26:33.431941+00",
+        "sourceIds": [
+          "5759c185-737d-43e6-a62e-a863d9ac7c67"
+        ],
+        "inputs": [
+          {
+            "id": "5759c185-737d-43e6-a62e-a863d9ac7c67",
+            "value": "1.25",
+            "period": "2026-10-13",
+            "knownAt": "2026-10-16 13:26:33.431941+00",
+            "unit": "percent per annum"
+          }
+        ],
+        "source": "BIS · central bank policy rates",
+        "sourceUrl": "https://data.bis.org/topics/CBPOL",
+        "externalId": "D.JP",
+        "definition": {
+          "upstream": "BIS WS_CBPOL; national central bank",
+          "nativeUnit": "percent per annum",
+          "historyBasis": "current-vintage; historical publication times unavailable",
+          "historyYears": 10,
+          "documentation": "https://www.bis.org/statistics/cbpol/cbpol_doc.pdf",
+          "referenceBasis": "effective-date",
+          "notOfficialReleaseProof": true
+        },
+        "concept": "BOJ short-term policy benchmark · BIS",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-16",
+        "checkedAt": "2026-10-19 21:59:48.900665+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:JPY:unemployment-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "fc94b362-6039-4d3f-badd-4a9ccfb96467"
+      ],
+      "knownAt": "2026-10-16 08:54:49.576278+00",
+      "data": {
+        "field": "unemployment-rate",
+        "currency": "JPY",
+        "value": 2.5,
+        "unit": "percent of labour force",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "frequency": "monthly",
+        "knownAt": "2026-10-16 08:54:49.576278+00",
+        "sourceIds": [
+          "fc94b362-6039-4d3f-badd-4a9ccfb96467"
+        ],
+        "inputs": [
+          {
+            "id": "fc94b362-6039-4d3f-badd-4a9ccfb96467",
+            "value": "2.5",
+            "period": "2026-08-01",
+            "knownAt": "2026-10-16 08:54:49.576278+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "FRED / ALFRED",
+        "sourceUrl": "https://fred.stlouisfed.org/",
+        "externalId": "LRUNTTTTJPM156S",
+        "definition": {},
+        "concept": "Japan Unemployment Rate",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-16",
+        "checkedAt": "2026-10-19 21:58:10.035732+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:NZD:core-inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "cede86f9-202f-4639-91b8-f1bfbf86afde"
+      ],
+      "knownAt": "2026-10-20 22:29:13.367259+00",
+      "data": {
+        "field": "core-inflation-yoy",
+        "currency": "NZD",
+        "value": 2.5,
+        "unit": "percent y/y",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-20 22:29:13.367259+00",
+        "sourceIds": [
+          "cede86f9-202f-4639-91b8-f1bfbf86afde"
+        ],
+        "inputs": [
+          {
+            "id": "cede86f9-202f-4639-91b8-f1bfbf86afde",
+            "value": "2.5",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-20 22:29:13.367259+00",
+            "unit": "percent y/y, NSA"
+          }
+        ],
+        "source": "Stats NZ",
+        "sourceUrl": "https://www.stats.govt.nz",
+        "externalId": "CPIQ.SE9NS1450:yoy",
+        "definition": {
+          "geography": "NZ",
+          "nativeUnit": "percent y/y, NSA",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "historyContract": "statsnz-core-cpi-workbook-v1",
+          "officialReleaseContract": "statsnz-latest-release-v1"
+        },
+        "concept": "CPI excluding food, household energy and vehicle fuels",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": "2026-07-20 22:45:00+00",
+        "vintage": "2026-07-20",
+        "checkedAt": "2026-10-20 22:29:13.39242+00",
+        "latestReleaseVerified": true
+      }
+    },
+    {
+      "id": "macro:NZD:gdp-qoq",
+      "kind": "macro",
+      "sourceIds": [
+        "bf23e7b4-f9a5-4c26-be67-bec28575f748"
+      ],
+      "knownAt": "2026-10-16 07:05:39.619904+00",
+      "data": {
+        "field": "gdp-qoq",
+        "currency": "NZD",
+        "value": 0.2,
+        "unit": "percent q/q",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-16 07:05:39.619904+00",
+        "sourceIds": [
+          "bf23e7b4-f9a5-4c26-be67-bec28575f748"
+        ],
+        "inputs": [
+          {
+            "id": "bf23e7b4-f9a5-4c26-be67-bec28575f748",
+            "value": "0.2",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-16 07:05:39.619904+00",
+            "unit": "percent q/q, SA"
+          }
+        ],
+        "source": "Stats NZ",
+        "sourceUrl": "https://www.stats.govt.nz",
+        "externalId": "SNEQ.SG01RSC00B01:qoq",
+        "definition": {
+          "geography": "NZ",
+          "nativeUnit": "percent q/q, SA",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "officialReleaseContract": "statsnz-latest-release-v1"
+        },
+        "concept": "Real GDP quarterly growth",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": "2026-09-16 22:45:00+00",
+        "vintage": "2026-09-16",
+        "checkedAt": "2026-10-19 21:59:18.718372+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:NZD:inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "1d73c2d3-6da7-4142-ba94-72c0511ef73b"
+      ],
+      "knownAt": "2026-10-16 07:05:35.35829+00",
+      "data": {
+        "field": "inflation-yoy",
+        "currency": "NZD",
+        "value": 4.1,
+        "unit": "percent y/y",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-16 07:05:35.35829+00",
+        "sourceIds": [
+          "1d73c2d3-6da7-4142-ba94-72c0511ef73b"
+        ],
+        "inputs": [
+          {
+            "id": "1d73c2d3-6da7-4142-ba94-72c0511ef73b",
+            "value": "4.1",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-16 07:05:35.35829+00",
+            "unit": "percent y/y, NSA"
+          }
+        ],
+        "source": "Stats NZ",
+        "sourceUrl": "https://www.stats.govt.nz",
+        "externalId": "CPIQ.SE9AAC",
+        "definition": {
+          "geography": "NZ",
+          "nativeUnit": "percent y/y, NSA",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "historyContract": "statsnz-cpi-workbook-v2",
+          "officialReleaseContract": "statsnz-latest-release-v1"
+        },
+        "concept": "CPI annual inflation",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": "2026-07-20 22:45:00+00",
+        "vintage": "2026-07-20",
+        "checkedAt": "2026-10-20 22:29:13.364273+00",
+        "latestReleaseVerified": true
+      }
+    },
+    {
+      "id": "macro:NZD:policy-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "57737c2e-4b87-48d9-8d0f-475188096114"
+      ],
+      "knownAt": "2026-10-20 09:54:10.20734+00",
+      "data": {
+        "field": "policy-rate",
+        "currency": "NZD",
+        "value": 2.75,
+        "unit": "percent per annum",
+        "period": "2026-10-19",
+        "periodEnd": "2026-10-19",
+        "frequency": "daily",
+        "knownAt": "2026-10-20 09:54:10.20734+00",
+        "sourceIds": [
+          "57737c2e-4b87-48d9-8d0f-475188096114"
+        ],
+        "inputs": [
+          {
+            "id": "57737c2e-4b87-48d9-8d0f-475188096114",
+            "value": "2.75",
+            "period": "2026-10-19",
+            "knownAt": "2026-10-20 09:54:10.20734+00",
+            "unit": "percent per annum"
+          }
+        ],
+        "source": "Reserve Bank of New Zealand",
+        "sourceUrl": "https://www.rbnz.govt.nz",
+        "externalId": "INM.DP1.N",
+        "definition": {
+          "sourceUrl": "https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/statistics/series/b/b2/hb2-daily-close.xlsx",
+          "nativeUnit": "%pa",
+          "historyBasis": "current-vintage; original publication times unavailable",
+          "referenceBasis": "daily-reference",
+          "definitionContract": "rbnz-daily-ocr-v1"
+        },
+        "concept": "Official Cash Rate · daily",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-20",
+        "checkedAt": "2026-10-20 09:54:11.207851+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:NZD:unemployment-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "886476d0-419e-4eab-96aa-30d6de8a703a"
+      ],
+      "knownAt": "2026-10-16 07:05:44.305255+00",
+      "data": {
+        "field": "unemployment-rate",
+        "currency": "NZD",
+        "value": 5.6,
+        "unit": "percent of labour force",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-16 07:05:44.305255+00",
+        "sourceIds": [
+          "886476d0-419e-4eab-96aa-30d6de8a703a"
+        ],
+        "inputs": [
+          {
+            "id": "886476d0-419e-4eab-96aa-30d6de8a703a",
+            "value": "5.6",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-16 07:05:44.305255+00",
+            "unit": "percent, age 15+, SA"
+          }
+        ],
+        "source": "Stats NZ",
+        "sourceUrl": "https://www.stats.govt.nz",
+        "externalId": "HLFQ.S1F3S",
+        "definition": {
+          "geography": "NZ",
+          "nativeUnit": "percent, age 15+, SA",
+          "historyYears": 10,
+          "referenceBasis": "period",
+          "officialReleaseContract": "statsnz-latest-release-v1"
+        },
+        "concept": "Unemployment rate",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": "2026-08-04 22:45:00+00",
+        "vintage": "2026-08-04",
+        "checkedAt": "2026-10-19 21:59:24.547513+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:PLN:core-inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "3f447e70-c395-4bdf-a831-d93f656daf9a"
+      ],
+      "knownAt": "2026-10-19 21:58:30.5381+00",
+      "data": {
+        "field": "core-inflation-yoy",
+        "currency": "PLN",
+        "value": 2.9,
+        "unit": "percent y/y",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-19 21:58:30.5381+00",
+        "sourceIds": [
+          "3f447e70-c395-4bdf-a831-d93f656daf9a"
+        ],
+        "inputs": [
+          {
+            "id": "3f447e70-c395-4bdf-a831-d93f656daf9a",
+            "value": "2.9",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-19 21:58:30.5381+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "prc_hicp_minr:TOT_X_NRG_FOOD:RCH_A",
+        "definition": {},
+        "concept": "HICP excluding energy, food, alcohol and tobacco",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-16",
+        "checkedAt": "2026-10-19 21:58:30.546301+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:PLN:gdp-qoq",
+      "kind": "macro",
+      "sourceIds": [
+        "710e9814-eb16-4ba4-8a8f-4862dce5b761"
+      ],
+      "knownAt": "2026-09-16 13:58:51.662635+00",
+      "data": {
+        "field": "gdp-qoq",
+        "currency": "PLN",
+        "value": 1,
+        "unit": "percent q/q",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-09-16 13:58:51.662635+00",
+        "sourceIds": [
+          "710e9814-eb16-4ba4-8a8f-4862dce5b761"
+        ],
+        "inputs": [
+          {
+            "id": "710e9814-eb16-4ba4-8a8f-4862dce5b761",
+            "value": "1.0",
+            "period": "2026-04-01",
+            "knownAt": "2026-09-16 13:58:51.662635+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "namq_10_gdp:CLV_PCH_PRE:SCA:B1GQ",
+        "definition": {},
+        "concept": "Real GDP Growth · Quarter on Quarter",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-09-15",
+        "checkedAt": "2026-10-19 21:58:32.317132+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:PLN:inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "fb650dff-02d7-4f0c-a424-76f98b95ec2a"
+      ],
+      "knownAt": "2026-10-19 21:58:29.639556+00",
+      "data": {
+        "field": "inflation-yoy",
+        "currency": "PLN",
+        "value": 4,
+        "unit": "percent y/y",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-19 21:58:29.639556+00",
+        "sourceIds": [
+          "fb650dff-02d7-4f0c-a424-76f98b95ec2a"
+        ],
+        "inputs": [
+          {
+            "id": "fb650dff-02d7-4f0c-a424-76f98b95ec2a",
+            "value": "4.0",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-19 21:58:29.639556+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "prc_hicp_minr:TOTAL:RCH_A",
+        "definition": {},
+        "concept": "HICP Headline Inflation · Annual Rate",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-16",
+        "checkedAt": "2026-10-19 21:58:29.65293+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:PLN:policy-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "996029e5-864d-4b75-8855-72d3f202c2c8"
+      ],
+      "knownAt": "2026-10-20 17:00:00.412282+00",
+      "data": {
+        "field": "policy-rate",
+        "currency": "PLN",
+        "value": 3.75,
+        "unit": "percent per annum",
+        "period": "2026-10-13",
+        "periodEnd": "2026-10-13",
+        "frequency": "daily",
+        "knownAt": "2026-10-20 17:00:00.412282+00",
+        "sourceIds": [
+          "996029e5-864d-4b75-8855-72d3f202c2c8"
+        ],
+        "inputs": [
+          {
+            "id": "996029e5-864d-4b75-8855-72d3f202c2c8",
+            "value": "3.75",
+            "period": "2026-10-13",
+            "knownAt": "2026-10-20 17:00:00.412282+00",
+            "unit": "percent per annum"
+          }
+        ],
+        "source": "BIS · central bank policy rates",
+        "sourceUrl": "https://data.bis.org/topics/CBPOL",
+        "externalId": "D.PL",
+        "definition": {
+          "upstream": "BIS WS_CBPOL; national central bank",
+          "nativeUnit": "percent per annum",
+          "historyBasis": "current-vintage; historical publication times unavailable",
+          "historyYears": 10,
+          "documentation": "https://www.bis.org/statistics/cbpol/cbpol_doc.pdf",
+          "referenceBasis": "effective-date",
+          "notOfficialReleaseProof": true
+        },
+        "concept": "NBP reference rate · BIS",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-20",
+        "checkedAt": "2026-10-20 17:00:01.604492+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:PLN:unemployment-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "e3832fce-3c5d-4fe0-94d7-92f7f3f560a1"
+      ],
+      "knownAt": "2026-10-10 19:06:13.369667+00",
+      "data": {
+        "field": "unemployment-rate",
+        "currency": "PLN",
+        "value": 3.4,
+        "unit": "percent of labour force",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "frequency": "monthly",
+        "knownAt": "2026-10-10 19:06:13.369667+00",
+        "sourceIds": [
+          "e3832fce-3c5d-4fe0-94d7-92f7f3f560a1"
+        ],
+        "inputs": [
+          {
+            "id": "e3832fce-3c5d-4fe0-94d7-92f7f3f560a1",
+            "value": "3.4",
+            "period": "2026-08-01",
+            "knownAt": "2026-10-10 19:06:13.369667+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "Eurostat Data API",
+        "sourceUrl": "https://ec.europa.eu/eurostat/api/dissemination/",
+        "externalId": "une_rt_m:SA:TOTAL:PC_ACT",
+        "definition": {},
+        "concept": "Unemployment Rate · Seasonally Adjusted",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-08",
+        "checkedAt": "2026-10-19 21:58:31.419811+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:USD:core-inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "1d09a98e-2982-4c98-af30-5a76e9bf6b85",
+        "61a48df3-ed48-438e-850a-f6d8b7bcbdc1"
+      ],
+      "knownAt": "2026-10-15 08:26:14.034055+00",
+      "data": {
+        "field": "core-inflation-yoy",
+        "currency": "USD",
+        "value": 2.565840844021827,
+        "unit": "percent y/y",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-15 08:26:14.034055+00",
+        "sourceIds": [
+          "61a48df3-ed48-438e-850a-f6d8b7bcbdc1",
+          "1d09a98e-2982-4c98-af30-5a76e9bf6b85"
+        ],
+        "inputs": [
+          {
+            "id": "61a48df3-ed48-438e-850a-f6d8b7bcbdc1",
+            "value": "338.896",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-15 08:26:14.034055+00",
+            "unit": "index"
+          },
+          {
+            "id": "1d09a98e-2982-4c98-af30-5a76e9bf6b85",
+            "value": "330.418",
+            "period": "2025-09-01",
+            "knownAt": "2026-09-15T20:16:14.903327+00:00",
+            "unit": "index"
+          }
+        ],
+        "source": "FRED / ALFRED",
+        "sourceUrl": "https://fred.stlouisfed.org/",
+        "externalId": "CPILFESL",
+        "definition": {
+          "nativeUnit": "Index 1982-1984=100, SA",
+          "seasonalAdjustment": "SA"
+        },
+        "concept": "CPI excluding food and energy",
+        "transform": "index-yoy",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-15",
+        "checkedAt": "2026-10-19 21:57:57.830364+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:USD:gdp-qoq",
+      "kind": "macro",
+      "sourceIds": [
+        "c274b193-9844-4012-90d6-8f9f3b193ef5"
+      ],
+      "knownAt": "2026-10-10 19:06:06.100267+00",
+      "data": {
+        "field": "gdp-qoq",
+        "currency": "USD",
+        "value": 0.5455198647860593,
+        "unit": "percent q/q",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "frequency": "quarterly",
+        "knownAt": "2026-10-10 19:06:06.100267+00",
+        "sourceIds": [
+          "c274b193-9844-4012-90d6-8f9f3b193ef5"
+        ],
+        "inputs": [
+          {
+            "id": "c274b193-9844-4012-90d6-8f9f3b193ef5",
+            "value": "2.2",
+            "period": "2026-04-01",
+            "knownAt": "2026-10-10 19:06:06.100267+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "FRED / ALFRED",
+        "sourceUrl": "https://fred.stlouisfed.org/",
+        "externalId": "A191RL1Q225SBEA",
+        "definition": {
+          "nativeUnit": "Percent q/q, annualized (SAAR)",
+          "growthBasis": "annualized-qoq",
+          "seasonalAdjustment": "SAAR"
+        },
+        "concept": "Real GDP Growth",
+        "transform": "annualized-qoq",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-10",
+        "checkedAt": "2026-10-19 21:58:06.707657+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:USD:inflation-yoy",
+      "kind": "macro",
+      "sourceIds": [
+        "7200c7af-3051-41b0-a3bd-ffc8980ab92d",
+        "96f8d8a9-77fb-4130-a6ff-8de015f2b04d"
+      ],
+      "knownAt": "2026-10-15 08:26:13.674535+00",
+      "data": {
+        "field": "inflation-yoy",
+        "currency": "USD",
+        "value": 3.7172508442689933,
+        "unit": "percent y/y",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-15 08:26:13.674535+00",
+        "sourceIds": [
+          "7200c7af-3051-41b0-a3bd-ffc8980ab92d",
+          "96f8d8a9-77fb-4130-a6ff-8de015f2b04d"
+        ],
+        "inputs": [
+          {
+            "id": "7200c7af-3051-41b0-a3bd-ffc8980ab92d",
+            "value": "336.298",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-15 08:26:13.674535+00",
+            "unit": "index"
+          },
+          {
+            "id": "96f8d8a9-77fb-4130-a6ff-8de015f2b04d",
+            "value": "324.245",
+            "period": "2025-09-01",
+            "knownAt": "2026-09-14T16:59:44.41744+00:00",
+            "unit": "index"
+          }
+        ],
+        "source": "FRED / ALFRED",
+        "sourceUrl": "https://fred.stlouisfed.org/",
+        "externalId": "CPIAUCSL",
+        "definition": {
+          "nativeUnit": "Index 1982-1984=100, SA",
+          "seasonalAdjustment": "SA"
+        },
+        "concept": "Consumer Price Index",
+        "transform": "index-yoy",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-15",
+        "checkedAt": "2026-10-19 21:57:57.229179+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:USD:policy-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "4829bee3-2483-4427-8579-09e2ec6b8e2e"
+      ],
+      "knownAt": "2026-10-16 13:23:58.462044+00",
+      "data": {
+        "field": "policy-rate",
+        "currency": "USD",
+        "value": 3.875,
+        "unit": "percent per annum",
+        "period": "2026-10-13",
+        "periodEnd": "2026-10-13",
+        "frequency": "daily",
+        "knownAt": "2026-10-16 13:23:58.462044+00",
+        "sourceIds": [
+          "4829bee3-2483-4427-8579-09e2ec6b8e2e"
+        ],
+        "inputs": [
+          {
+            "id": "4829bee3-2483-4427-8579-09e2ec6b8e2e",
+            "value": "3.875",
+            "period": "2026-10-13",
+            "knownAt": "2026-10-16 13:23:58.462044+00",
+            "unit": "percent per annum"
+          }
+        ],
+        "source": "BIS · central bank policy rates",
+        "sourceUrl": "https://data.bis.org/topics/CBPOL",
+        "externalId": "D.US",
+        "definition": {
+          "upstream": "BIS WS_CBPOL; national central bank",
+          "nativeUnit": "percent per annum",
+          "historyBasis": "current-vintage; historical publication times unavailable",
+          "historyYears": 10,
+          "documentation": "https://www.bis.org/statistics/cbpol/cbpol_doc.pdf",
+          "referenceBasis": "effective-date",
+          "notOfficialReleaseProof": true
+        },
+        "concept": "Federal Reserve target midpoint · BIS",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-16",
+        "checkedAt": "2026-10-19 21:59:48.125921+00",
+        "latestReleaseVerified": false
+      }
+    },
+    {
+      "id": "macro:USD:unemployment-rate",
+      "kind": "macro",
+      "sourceIds": [
+        "59ec0647-3cd9-4af5-8f95-160a628996c9"
+      ],
+      "knownAt": "2026-10-10 19:06:04.787637+00",
+      "data": {
+        "field": "unemployment-rate",
+        "currency": "USD",
+        "value": 4.2,
+        "unit": "percent of labour force",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "frequency": "monthly",
+        "knownAt": "2026-10-10 19:06:04.787637+00",
+        "sourceIds": [
+          "59ec0647-3cd9-4af5-8f95-160a628996c9"
+        ],
+        "inputs": [
+          {
+            "id": "59ec0647-3cd9-4af5-8f95-160a628996c9",
+            "value": "4.2",
+            "period": "2026-09-01",
+            "knownAt": "2026-10-10 19:06:04.787637+00",
+            "unit": "percent"
+          }
+        ],
+        "source": "FRED / ALFRED",
+        "sourceUrl": "https://fred.stlouisfed.org/",
+        "externalId": "UNRATE",
+        "definition": {
+          "nativeUnit": "Percent of labour force, SA",
+          "seasonalAdjustment": "SA"
+        },
+        "concept": "Unemployment Rate",
+        "transform": "native",
+        "freshness": "current",
+        "publishedAt": null,
+        "vintage": "2026-10-10",
+        "checkedAt": "2026-10-19 21:57:58.162965+00",
+        "latestReleaseVerified": false
+      }
+    }
+  ],
+  "commonSense": {
+    "reviewed": [
+      {
+        "id": "eur-usd",
+        "priceBias": "short",
+        "monetary": "short",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "Сигнал по цене в пользу short: текущая цена и закрытый D1 ниже MA20, H4 без сигнала; денежный перевес тоже за USD."
+      },
+      {
+        "id": "nzd-usd",
+        "priceBias": "short",
+        "monetary": "short",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "Сигнал по цене в пользу short: H4 показывает сильную медвежью свечу и D1 short; денежный перевес тоже за USD."
+      },
+      {
+        "id": "eur-cad",
+        "priceBias": "short",
+        "monetary": "long",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "EUR/CAD остаётся short по цене: она ниже D1 MA20, а H4 показывает strong bearish body."
+      },
+      {
+        "id": "eur-nzd",
+        "priceBias": "short",
+        "monetary": "neutral",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "EUR/NZD остаётся short: цена ниже D1 MA20, и D1 structure всё ещё bearish."
+      },
+      {
+        "id": "aud-nzd",
+        "priceBias": "short",
+        "monetary": "long",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "AUD/NZD тяготеет к short по цене: она ниже D1 MA20, а H4 дал shooting star."
+      },
+      {
+        "id": "gbp-usd",
+        "priceBias": "long",
+        "monetary": "neutral",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "GBP/USD тянет вверх: цена и D1 выше MA20, а H4 без триггера, хотя MA20 снижается."
+      },
+      {
+        "id": "aud-usd",
+        "priceBias": "short",
+        "monetary": "neutral",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "AUD/USD тянет вниз: цена и D1 ниже MA20, а H4 дал сильное медвежье тело."
+      },
+      {
+        "id": "usd-cad",
+        "priceBias": "short",
+        "monetary": "long",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "USD/CAD тянет вниз по цене: текущая цена и D1 ниже MA20, а H4 триггера нет."
+      },
+      {
+        "id": "usd-pln",
+        "priceBias": "unknown",
+        "monetary": "unknown",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "USD/PLN неизвестен, потому что нет ценового снимка, и структуру D1 проверить нельзя."
+      },
+      {
+        "id": "usd-jpy",
+        "priceBias": "long",
+        "monetary": "long",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "USD/JPY тянет вверх: цена и D1 выше MA20, а у USD более сильная монетарная позиция."
+      },
+      {
+        "id": "usd-chf",
+        "priceBias": "short",
+        "monetary": "unknown",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "USD/CHF тянет вниз: текущая цена и D1 ниже MA20, а H4 всё ещё без триггера."
+      },
+      {
+        "id": "eur-jpy",
+        "priceBias": "short",
+        "monetary": "long",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "EUR/JPY тянет вниз: цена и D1 ниже MA20, а текущее H4 состояние нейтрально и без триггера."
+      },
+      {
+        "id": "eur-chf",
+        "priceBias": "short",
+        "monetary": "unknown",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "EUR/CHF тянет вниз: цена и D1 ниже MA20, а H4 показывает сильное медвежье тело."
+      },
+      {
+        "id": "aud-jpy",
+        "priceBias": "long",
+        "monetary": "long",
+        "cutoff": "2026-10-20T15:21:44.277Z",
+        "errors": [],
+        "summary": "AUD/JPY тянет вверх: цена и D1 выше MA20, а у AUD сохраняется монетарное преимущество над JPY."
+      }
+    ],
+    "contradictoryDirectionCycles": [],
+    "priceRateConflicts": [
+      "eur-cad",
+      "aud-nzd",
+      "usd-cad",
+      "eur-jpy"
+    ],
+    "scope": "software/evidence consistency; not predictive validation"
+  },
+  "nativePln": {
+    "symbol": "USD/PLN",
+    "price": 3.88933,
+    "acquiredAt": "2026-10-20T22:37:39.358Z",
+    "state": "current",
+    "marketCurrent": true,
+    "currentPriceRelativeToClosedD1Ma20": "above",
+    "issues": [],
+    "quoteKind": "acquired-snapshot-not-executable-quote"
+  },
+  "maximumNewRunUsd": 0.230949
+}

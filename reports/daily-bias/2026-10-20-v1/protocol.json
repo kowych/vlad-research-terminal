@@ -1,0 +1,30 @@
+{
+  "frozenAt": "2026-10-20T14:24:11.408Z",
+  "implementation": {
+    "data/daily-bias-v1.json": "bbfbabd1932217d119a35579a2cca2e1375e2e0f5c2d1838ad84392884ff0eef",
+    "data/monetary-support-v2.json": "3da0f61f6a398067b4fcc35c278408bd04c445996793eb51a7e6ec4de6cb4e82",
+    "lib/market/daily-bias.ts": "4e897bb070fe112d23c54fd9abf21296ed296c7fdc3745e63d01886eb92b297b",
+    "lib/research/daily-bias-study.mjs": "6a7a5a44209a3445b64dd11ebaa51777e9c718ad357d32a6771219e167f88b24",
+    "scripts/daily-bias-backtest.mjs": "c2a68a031c5370821fee7fd81d1e027f5e1aeaa70a5a9ea2e54c75db40a1fefa"
+  },
+  "version": "archived-daily-bias-study-v1",
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "sampling": "First archived directional decision per supported pair and UTC day. All arms share that decision; no later replacement.",
+  "entry": "Next native UTC H4 open strictly after both assessment and publication. Require the entry H4 bar closed and acquired by audit cutoff.",
+  "exit": "Close of 1/5/20 consecutive native weekday D1 sessions, counting the entry weekday. Sunday entry counts Monday first.",
+  "arms": {
+    "score": "Score direction only",
+    "d1": "Score plus aligned D1",
+    "d1h4": "Score plus aligned D1 and closed H4 trigger at prior zone",
+    "full": "Actual ready/A++ only; no fabricated reviews"
+  },
+  "inference": "Diagnostic archive replay. Pair rows share dates/currencies; horizons overlap. No independent-trial, strategy P/L, significance or edge claim. History inspected; no untouched holdout.",
+  "costs": "Spot directional returns only. No measured spread, slippage, financing or executable-fill claim.",
+  "productionWrites": 0,
+  "providerCalls": 0,
+  "modelCalls": 0
+}

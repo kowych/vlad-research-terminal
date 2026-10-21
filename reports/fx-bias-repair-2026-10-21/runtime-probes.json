@@ -1,0 +1,119 @@
+{
+  "cutoff": "2026-10-21T16:17:59.220Z",
+  "httpStatus": 200,
+  "current": [
+    {
+      "id": "gbp-usd",
+      "runId": "a3dd882d-50f5-4804-909a-a80c78dc6bc2",
+      "bias": "long",
+      "publishedAt": "2026-10-21T16:11:13.154Z",
+      "validatedAt": "2026-10-21T16:17:50.108Z"
+    },
+    {
+      "id": "eur-jpy",
+      "runId": "74f4d144-b654-4e57-82ed-f4de3ced848a",
+      "bias": "short",
+      "publishedAt": "2026-10-21T16:13:29.441Z",
+      "validatedAt": "2026-10-21T16:17:50.108Z"
+    },
+    {
+      "id": "eur-nzd",
+      "runId": "2d8c193b-e431-4402-85c7-833ba2417da7",
+      "bias": "short",
+      "publishedAt": "2026-10-21T16:13:33.976Z",
+      "validatedAt": "2026-10-21T16:17:50.108Z"
+    },
+    {
+      "id": "aud-jpy",
+      "runId": "a2d55457-47ce-4b30-82c0-2c05d9b919d1",
+      "bias": "long",
+      "publishedAt": "2026-10-21T16:13:23.024Z",
+      "validatedAt": "2026-10-21T16:17:50.108Z"
+    },
+    {
+      "id": "aud-usd",
+      "runId": "a2d55457-47ce-4b30-82c0-2c05d9b919d1",
+      "bias": "long",
+      "publishedAt": "2026-10-21T16:13:23.024Z",
+      "validatedAt": "2026-10-21T16:17:50.108Z"
+    },
+    {
+      "id": "eur-cad",
+      "runId": "68a4cdf6-d6b6-476d-843e-65f6278abab8",
+      "bias": "short",
+      "publishedAt": "2026-10-21T16:11:06.733Z",
+      "validatedAt": "2026-10-21T16:17:50.108Z"
+    }
+  ],
+  "knownPairs": 14,
+  "paidEventsBefore": 50,
+  "paidEventsAfter": 50,
+  "validatedPairs": [
+    "gbp-usd",
+    "aud-usd",
+    "eur-jpy",
+    "eur-cad",
+    "eur-nzd",
+    "aud-jpy"
+  ],
+  "validations": [
+    {
+      "run_id": "a3dd882d-50f5-4804-909a-a80c78dc6bc2",
+      "pair_id": "gbp-usd",
+      "context_id": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "contract_hash": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "fingerprint": "9ba6adf6a8e0fb4c036c6b9d2bd4110d1231cf70a4204e832984d2b971070228",
+      "validated_at": "2026-10-21 16:15:13.997+00"
+    },
+    {
+      "run_id": "a2d55457-47ce-4b30-82c0-2c05d9b919d1",
+      "pair_id": "aud-usd",
+      "context_id": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "contract_hash": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "fingerprint": "b2d1ece7d8ed9dba4fbd7c73978d6356f2b77fa92906b674d514f5bce9132257",
+      "validated_at": "2026-10-21 16:15:13.997+00"
+    },
+    {
+      "run_id": "74f4d144-b654-4e57-82ed-f4de3ced848a",
+      "pair_id": "eur-jpy",
+      "context_id": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "contract_hash": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "fingerprint": "f80132b0c1d9a4e4fef7849dcd77ddfe9464c336032cf8d6f1dfe139a697b454",
+      "validated_at": "2026-10-21 16:15:13.997+00"
+    },
+    {
+      "run_id": "68a4cdf6-d6b6-476d-843e-65f6278abab8",
+      "pair_id": "eur-cad",
+      "context_id": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "contract_hash": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "fingerprint": "df2cc1dd112d91ff2f669dc110f33b6a3e5494816c9e0dad3ddd1ac861d02258",
+      "validated_at": "2026-10-21 16:15:13.997+00"
+    },
+    {
+      "run_id": "2d8c193b-e431-4402-85c7-833ba2417da7",
+      "pair_id": "eur-nzd",
+      "context_id": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "contract_hash": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "fingerprint": "e39b3c489700b1c64d654f8cdabc0ea07f00c04e7e71061295ae0fb2f67f9cdd",
+      "validated_at": "2026-10-21 16:15:13.997+00"
+    },
+    {
+      "run_id": "a2d55457-47ce-4b30-82c0-2c05d9b919d1",
+      "pair_id": "aud-jpy",
+      "context_id": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+      "contract_hash": "265f227fbef93feee5ac070696011274b8db122d3c81931d615a4fe51500ac63",
+      "fingerprint": "ac0952328ab5a327bcaaba2183f6f7850c052b0f5c381d213b3f69d1dd3d558d",
+      "validated_at": "2026-10-21 16:15:13.997+00"
+    }
+  ],
+  "capture": {
+    "instrumentId": "gbp-usd",
+    "contextId": "5b63446c-c4e9-4a8a-a872-95ecc6477f94",
+    "runId": "a3dd882d-50f5-4804-909a-a80c78dc6bc2",
+    "publishedAt": "2026-10-21T16:11:13.154Z",
+    "validatedAt": "2026-10-21T16:17:54.856Z",
+    "direction": "long",
+    "retainedContextReadable": true
+  },
+  "productionPositionsWritten": 0
+}

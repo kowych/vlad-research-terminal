@@ -3,7 +3,7 @@ const {detectPoi,weeklyBars,assessPoi,poiAtr,POI_SCOPE,POI_NEAR_ATR}=await impor
 const day=86400000,hour=3600000,t=Date.parse('2026-10-12T00:00Z');
 const bar=(start,width,h=12,l=8,c=10)=>({id:String(start),inputId:'input-'+start,start:new Date(start).toISOString(),end:new Date(start+width).toISOString(),open:10,high:h,low:l,close:c,availableAt:new Date(start+width).toISOString()});
 const at=new Date(t+6*day).toISOString();
-test('scope is14instruments with6minors; near threshold frozen',()=>{assert.equal(POI_SCOPE.length,14);assert(POI_SCOPE.some(i=>i.symbol==='EUR/NZD'));assert.equal(POI_NEAR_ATR,.25);});
+test('scope includes USD/PLN with the shared native source; near threshold frozen',()=>{assert.equal(POI_SCOPE.length,15);assert(POI_SCOPE.some(i=>i.symbol==='USD/PLN'));assert(POI_SCOPE.some(i=>i.symbol==='EUR/NZD'));assert.equal(POI_NEAR_ATR,.25);});
 test('D1 swing is strict1left/1right and needs the following CLOSED day',()=>{
  const d=[bar(t,day,12,8),bar(t+day,day,15,5),bar(t+2*day,day,13,7)];assert.equal(detectPoi([],d,new Date(t+3*day-1).toISOString()).length,0);
  const p=detectPoi([],d,new Date(t+3*day).toISOString());assert.deepEqual(p.map(p=>p.kind),['swing-high','swing-low']);assert(p.every(p=>p.confirmedAt===d[2].end));
@@ -97,4 +97,13 @@ test('weekend closure is not a missing weekday and weekly helpers reject future-
 test('ATR and observed lifecycle reject malformed duration/clock rows',()=>{
  const h=Array.from({length:16},(_,i)=>bar(t+i*4*hour,4*hour));const clean=poiAtr(h,at);
  assert.equal(poiAtr([...h,{...h.at(-1),end:h.at(-1).start,high:100}],at),clean);
+});
+
+
+test('post-close source acquisition is required for H4/D1 points and ATR',()=>{
+ const h=[bar(t,4*hour,12,8),bar(t+4*hour,4*hour,15,9,14),{...bar(t+8*hour,4*hour,18,14,16),open:15}];
+ h[2].collectedAt=new Date(t+11*hour).toISOString();h[2].availableAt=at;
+ assert.equal(detectPoi(h,[],at).length,0);h[2].collectedAt=h[2].end;assert(detectPoi(h,[],at).some(p=>p.kind==='fvg-up'));
+ const d=[bar(t,day,12,8),bar(t+day,day,15,5),bar(t+2*day,day,13,7)];d[2].collectedAt=d[2].start;d[2].availableAt=at;
+ assert.equal(detectPoi([],d,at).length,0);
 });

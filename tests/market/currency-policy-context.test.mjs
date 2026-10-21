@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';import {test} from 'node:test';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
+const {selectPolicyContext}=await import(moduleUrl(new URL('../../lib/research/currency-policy-context.ts',import.meta.url)));
+const at='2026-10-21T12:00:00Z',item={id:'release',sourceSlug:'bank-of-england-communications',url:'https://www.bankofengland.co.uk/monetary-policy/decision',headline:'Bank Rate maintained',summary:'Publisher summary',publishedAt:'2026-09-17T11:00:00Z',knownAt:'2026-10-21T10:00:00Z',checkedAt:'2026-10-21T10:00:00Z',dateQuality:'publisher'};
+test('HTF policy context retains a dated decision beyond the daily news window',()=>assert.equal(selectPolicyContext('GBP',[item],at).length,1));
+test('future, undated, stale-feed, wrong-host and unrelated items cannot become policy facts',()=>{for(const patch of [{publishedAt:'2026-10-22T00:00:00Z'},{knownAt:'2026-10-22T00:00:00Z'},{dateQuality:'unknown'},{checkedAt:'2026-10-01T00:00:00Z'},{url:'https://bankofengland.co.uk.evil.invalid/policy'},{headline:'Banknote imagery minutes'}])assert.equal(selectPolicyContext('GBP',[{...item,...patch}],at).length,0);assert.equal(selectPolicyContext('NZD',[item],at).length,0);});
+
+test('dated policy changes remain evidence after feed cadence expiry',()=>{assert.equal(selectPolicyContext('GBP',[{...item,checkedAt:'2026-10-01T00:00:00Z'}],at,false).length,1);});
+
+test('official HTTP citation from an HTTPS feed is metadata, never a fetch or invented HTTPS redirect',()=>{const i={...item,sourceSlug:'bank-of-japan-communications',url:'http://www.boj.or.jp/en/mopo/statement.pdf',headline:'Summary of Opinions at the Monetary Policy Meeting'};assert.equal(selectPolicyContext('JPY',[i],at).length,1);assert.equal(selectPolicyContext('JPY',[{...i,url:'http://boj.or.jp.evil.invalid/statement'}],at).length,0);});

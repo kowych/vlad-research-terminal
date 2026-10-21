@@ -1,0 +1,836 @@
+{
+  "cutoff": "2026-10-21T12:33:42.793Z",
+  "dataStandard": "fx-pair-data-v1",
+  "method": {
+    "version": "monetary-support-v3",
+    "scope": "monetary-policy-with-available-forwards",
+    "scoreMin": 0,
+    "scoreMax": 10,
+    "center": 5,
+    "levelCoefficient": 1.5,
+    "changeCoefficient": 0.5,
+    "changeLookbackMonths": 6,
+    "minimumHistoryMonths": 12,
+    "maximumReferenceAgeDays": 10,
+    "maximumCheckAgeHours": 24,
+    "gapThreshold": 1,
+    "publicationMaxAgeHours": 24,
+    "status": "experimental",
+    "factorsExcluded": [
+      "inflation-adjusted-rates",
+      "activity",
+      "external-position",
+      "risk"
+    ],
+    "universe": [
+      "us",
+      "euro-area",
+      "gb",
+      "nz",
+      "jp",
+      "au",
+      "ca",
+      "ch",
+      "pl"
+    ],
+    "formula": "clip(5 + 1.5*(level input - median level input) + 0.5*(six-month policy change - median policy change), 0, 10)",
+    "interpretation": "Relative monetary support with mixed input coverage. Experimental; no validated pair forecast.",
+    "levelBasis": "valid 6x9m forward for GBP/USD/EUR/JPY; observed policy rate for AUD/NZD/CAD/CHF/PLN",
+    "fallbackBasis": "observed policy level is a model baseline, never an invented forward quote",
+    "historicalDeltas": "withheld; comparable forward-score history is not implemented"
+  },
+  "scores": [
+    {
+      "currency": "USD",
+      "oldScore": 7.279628236721942,
+      "newScore": 7.404628236721942,
+      "displayScore": 7.4,
+      "policyRate": 3.875,
+      "change6m": 0.25,
+      "forward": {
+        "date": "2026-10-20",
+        "percent": 4.632774356406401,
+        "evidenceIds": [
+          "2f298572-9a08-43db-a899-544eac8db2e4",
+          "9a3e76a2-e7e9-49dd-821a-6e1ccdc418a5",
+          "a925574b-6ca1-435a-9611-fb3a3174bed4",
+          "c819ee95-7917-4131-a3bb-f5da3bae3c2c"
+        ],
+        "source": "eurex-clearing",
+        "benchmark": "Fed Funds",
+        "methodVersion": "overnight-discount-forward-v1"
+      },
+      "evidence": [
+        {
+          "id": "4829bee3-2483-4427-8579-09e2ec6b8e2e",
+          "date": "2026-10-13",
+          "value": 3.875,
+          "knownAt": "2026-10-16 13:23:58.462044+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "7da1b484-ff12-4e1c-a6d3-0d030eb8842b"
+          ]
+        },
+        {
+          "id": "51c01261-bb3c-4b76-8312-5aee20e8ba67",
+          "date": "2026-04-21",
+          "value": 3.625,
+          "knownAt": "2026-10-16 13:23:58.462044+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "7da1b484-ff12-4e1c-a6d3-0d030eb8842b"
+          ]
+        },
+        {
+          "id": "00b0abc8-9f37-4a76-baf1-a0eb0f0c334a",
+          "date": "2025-10-21",
+          "value": 4.125,
+          "knownAt": "2026-10-16 13:23:58.462044+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "7da1b484-ff12-4e1c-a6d3-0d030eb8842b"
+          ]
+        }
+      ]
+    },
+    {
+      "currency": "EUR",
+      "oldScore": 5,
+      "newScore": 5.125,
+      "displayScore": 5.1,
+      "policyRate": 2.5,
+      "change6m": 0.5,
+      "forward": {
+        "date": "2026-10-20",
+        "percent": 3.0296888652584393,
+        "evidenceIds": [
+          "38730d81-5328-42e0-900c-f244f46e06da",
+          "46cae3fc-95e2-45a9-a411-7d54f7e845a9",
+          "6ac8665e-c1b6-440a-886d-652fe3113b0d",
+          "bc8bd42b-e2e9-41f3-bedf-5d4bbe629b58"
+        ],
+        "source": "eurex-clearing",
+        "benchmark": "ESTR",
+        "methodVersion": "overnight-discount-forward-v1"
+      },
+      "evidence": [
+        {
+          "id": "0212e5e0-d7f0-4f97-b79f-7a527fa2dbe8",
+          "date": "2026-09-16",
+          "value": 2.5,
+          "knownAt": "2026-10-15 20:04:22.383865+00",
+          "vintage": "2026-10-15",
+          "publishedAt": null,
+          "snapshotIds": [
+            "16fd5051-e6f4-4bed-994d-087c63700706"
+          ]
+        },
+        {
+          "id": "e08fe318-ae09-42d7-8cfa-90f291001ba2",
+          "date": "2025-06-11",
+          "value": 2,
+          "knownAt": "2026-10-15 20:04:22.383865+00",
+          "vintage": "2026-10-15",
+          "publishedAt": null,
+          "snapshotIds": [
+            "16fd5051-e6f4-4bed-994d-087c63700706"
+          ]
+        },
+        {
+          "id": "e08fe318-ae09-42d7-8cfa-90f291001ba2",
+          "date": "2025-06-11",
+          "value": 2,
+          "knownAt": "2026-10-15 20:04:22.383865+00",
+          "vintage": "2026-10-15",
+          "publishedAt": null,
+          "snapshotIds": [
+            "16fd5051-e6f4-4bed-994d-087c63700706"
+          ]
+        }
+      ]
+    },
+    {
+      "currency": "GBP",
+      "oldScore": 7.240793788909736,
+      "newScore": 7.365793788909736,
+      "displayScore": 7.4,
+      "policyRate": 3.75,
+      "change6m": 0,
+      "forward": {
+        "date": "2026-10-20",
+        "percent": 4.6902180578649295,
+        "evidenceIds": [
+          "6cb88db7-4e27-467b-96f8-2eeebc6ee503",
+          "f2ae51ef-8037-4be9-b1bf-430f227b8c71"
+        ],
+        "source": "bank-of-england",
+        "benchmark": "SONIA",
+        "methodVersion": "rate-expectations-v1"
+      },
+      "evidence": [
+        {
+          "id": "52839fa6-33d1-4de6-90cd-0fa3c556f41c",
+          "date": "2026-10-12",
+          "value": 3.75,
+          "knownAt": "2026-10-16 13:26:23.309852+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "18fdd466-133a-4a90-b851-f07318156e33",
+            "85964cf8-5a12-40a9-8920-82c0cc05041a",
+            "b0be8517-bfbb-4d48-932a-9e48ec9b8bcf",
+            "51397e32-a5f6-44c1-8674-0bf5259b6f43"
+          ]
+        },
+        {
+          "id": "068a8c61-fa39-45e6-8ced-266ca2c7f36d",
+          "date": "2026-04-21",
+          "value": 3.75,
+          "knownAt": "2026-10-16 13:26:23.309852+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "18fdd466-133a-4a90-b851-f07318156e33",
+            "85964cf8-5a12-40a9-8920-82c0cc05041a",
+            "b0be8517-bfbb-4d48-932a-9e48ec9b8bcf",
+            "51397e32-a5f6-44c1-8674-0bf5259b6f43"
+          ]
+        },
+        {
+          "id": "a75eed49-d303-4b11-9f2f-b011d6643df9",
+          "date": "2025-10-21",
+          "value": 4,
+          "knownAt": "2026-10-16 13:26:23.309852+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "18fdd466-133a-4a90-b851-f07318156e33",
+            "85964cf8-5a12-40a9-8920-82c0cc05041a",
+            "b0be8517-bfbb-4d48-932a-9e48ec9b8bcf",
+            "51397e32-a5f6-44c1-8674-0bf5259b6f43"
+          ]
+        }
+      ]
+    },
+    {
+      "currency": "NZD",
+      "oldScore": 4.580466702112341,
+      "newScore": 4.705466702112341,
+      "displayScore": 4.7,
+      "policyRate": 2.75,
+      "change6m": 0.5,
+      "forward": null,
+      "evidence": [
+        {
+          "id": "1bd0e9f6-e69b-4eca-ad64-b0ac85aa5024",
+          "date": "2026-10-20",
+          "value": 2.75,
+          "knownAt": "2026-10-21 10:56:33.331693+00",
+          "vintage": "2026-10-21",
+          "publishedAt": null,
+          "snapshotIds": [
+            "0ecb025f-6529-4170-8c47-d6abb7321248"
+          ]
+        },
+        {
+          "id": "8ddbc565-1ba3-46d7-901f-c5ae40aae636",
+          "date": "2026-04-21",
+          "value": 2.25,
+          "knownAt": "2026-10-20 09:54:10.20734+00",
+          "vintage": "2026-10-20",
+          "publishedAt": null,
+          "snapshotIds": [
+            "92c1505d-9af3-4d22-867b-4fe1e6987d60"
+          ]
+        },
+        {
+          "id": "2d4f7e79-87a0-44ae-82b4-bad66cff7998",
+          "date": "2025-10-21",
+          "value": 2.5,
+          "knownAt": "2026-10-20 09:54:10.20734+00",
+          "vintage": "2026-10-20",
+          "publishedAt": null,
+          "snapshotIds": [
+            "92c1505d-9af3-4d22-867b-4fe1e6987d60"
+          ]
+        }
+      ]
+    },
+    {
+      "currency": "JPY",
+      "oldScore": 3.0791315059641176,
+      "newScore": 3.2041315059641176,
+      "displayScore": 3.2,
+      "policyRate": 1.25,
+      "change6m": 0.5,
+      "forward": {
+        "date": "2026-10-20",
+        "percent": 1.7491098692345177,
+        "evidenceIds": [
+          "311fd893-f1f5-46e3-b2e5-70a6d2156995",
+          "4a6498fe-ef74-42ba-8d60-2e6884ce2ffb",
+          "b33c49dc-87d6-4bd6-9e11-7778fd37e330",
+          "e1c9a9e2-4d61-4c88-8da4-d577de0001ec"
+        ],
+        "source": "eurex-clearing",
+        "benchmark": "TONAR",
+        "methodVersion": "overnight-discount-forward-v1"
+      },
+      "evidence": [
+        {
+          "id": "5759c185-737d-43e6-a62e-a863d9ac7c67",
+          "date": "2026-10-13",
+          "value": 1.25,
+          "knownAt": "2026-10-16 13:26:33.431941+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "371ba372-1cfd-46cf-a1b4-619b7a23391a",
+            "7a1c9115-4e3b-493b-937b-aade8cb40190",
+            "141a61ec-0e2b-44ee-a7a6-ebc679954967",
+            "f23fa80f-fc5d-44e9-9605-504a6a6c67dc"
+          ]
+        },
+        {
+          "id": "13737417-dad9-488e-982b-cd63e68c9eea",
+          "date": "2026-04-21",
+          "value": 0.75,
+          "knownAt": "2026-10-16 13:26:33.431941+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "371ba372-1cfd-46cf-a1b4-619b7a23391a",
+            "7a1c9115-4e3b-493b-937b-aade8cb40190",
+            "141a61ec-0e2b-44ee-a7a6-ebc679954967",
+            "f23fa80f-fc5d-44e9-9605-504a6a6c67dc"
+          ]
+        },
+        {
+          "id": "d2794151-7c8f-4b00-8909-c972af9eb5de",
+          "date": "2025-10-21",
+          "value": 0.5,
+          "knownAt": "2026-10-16 13:26:33.431941+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "371ba372-1cfd-46cf-a1b4-619b7a23391a",
+            "7a1c9115-4e3b-493b-937b-aade8cb40190",
+            "141a61ec-0e2b-44ee-a7a6-ebc679954967",
+            "f23fa80f-fc5d-44e9-9605-504a6a6c67dc"
+          ]
+        }
+      ]
+    },
+    {
+      "currency": "AUD",
+      "oldScore": 7.3554667021123405,
+      "newScore": 7.4804667021123405,
+      "displayScore": 7.5,
+      "policyRate": 4.6,
+      "change6m": 0.5,
+      "forward": null,
+      "evidence": [
+        {
+          "id": "2dabe540-f241-4627-9bbc-0b0b4c62eb20",
+          "date": "2026-10-20",
+          "value": 4.6,
+          "knownAt": "2026-10-21 10:56:32.886043+00",
+          "vintage": "2026-10-21",
+          "publishedAt": null,
+          "snapshotIds": [
+            "437d3052-68ca-476c-a8b2-54cce9b0a974"
+          ]
+        },
+        {
+          "id": "318b12b0-c152-4b40-b859-ab0a3eb1122e",
+          "date": "2026-04-21",
+          "value": 4.1,
+          "knownAt": "2026-10-19 22:07:36.203062+00",
+          "vintage": "2026-10-19",
+          "publishedAt": null,
+          "snapshotIds": [
+            "594d602e-d1d0-402b-a525-b7f6fd64c2c0"
+          ]
+        },
+        {
+          "id": "72e5ecbb-99ee-4f5f-a695-554b3e0b4aef",
+          "date": "2025-10-21",
+          "value": 3.6,
+          "knownAt": "2026-10-19 22:07:36.203062+00",
+          "vintage": "2026-10-19",
+          "publishedAt": null,
+          "snapshotIds": [
+            "594d602e-d1d0-402b-a525-b7f6fd64c2c0"
+          ]
+        }
+      ]
+    },
+    {
+      "currency": "CAD",
+      "oldScore": 3.580466702112341,
+      "newScore": 3.705466702112341,
+      "displayScore": 3.7,
+      "policyRate": 2.25,
+      "change6m": 0,
+      "forward": null,
+      "evidence": [
+        {
+          "id": "da387f84-1cb5-43e4-b681-7813ea2a0d61",
+          "date": "2026-10-12",
+          "value": 2.25,
+          "knownAt": "2026-10-16 13:26:37.037561+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "44bf4f5c-b4b3-4ea7-9bc3-b88b1d284ffc",
+            "0c67c0ff-688b-43ac-acda-4473432bfa2d",
+            "025273b2-bbe4-4200-a798-1261aeef16af",
+            "b65b79ef-a705-4eab-be62-b14612f0a607"
+          ]
+        },
+        {
+          "id": "a2741858-c674-4027-957a-4b1fb4b819c4",
+          "date": "2026-04-21",
+          "value": 2.25,
+          "knownAt": "2026-10-16 13:26:37.037561+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "44bf4f5c-b4b3-4ea7-9bc3-b88b1d284ffc",
+            "0c67c0ff-688b-43ac-acda-4473432bfa2d",
+            "025273b2-bbe4-4200-a798-1261aeef16af",
+            "b65b79ef-a705-4eab-be62-b14612f0a607"
+          ]
+        },
+        {
+          "id": "3bc00853-17c6-4a6b-b496-95239c9fef1f",
+          "date": "2025-10-21",
+          "value": 2.5,
+          "knownAt": "2026-10-16 13:26:37.037561+00",
+          "vintage": "2026-10-16",
+          "publishedAt": null,
+          "snapshotIds": [
+            "44bf4f5c-b4b3-4ea7-9bc3-b88b1d284ffc",
+            "0c67c0ff-688b-43ac-acda-4473432bfa2d",
+            "025273b2-bbe4-4200-a798-1261aeef16af",
+            "b65b79ef-a705-4eab-be62-b14612f0a607"
+          ]
+        }
+      ]
+    },
+    {
+      "currency": "CHF",
+      "oldScore": null,
+      "newScore": 0.3304667021123411,
+      "displayScore": 0.3,
+      "policyRate": 0,
+      "change6m": 0,
+      "forward": null,
+      "evidence": [
+        {
+          "id": "3af46ae7-4583-4400-a335-f9ad516ead5a",
+          "date": "2026-10-13",
+          "value": 0,
+          "knownAt": "2026-10-20 16:59:44.922396+00",
+          "vintage": "2026-10-20",
+          "publishedAt": null,
+          "snapshotIds": [
+            "5f58e557-63e7-43ff-8d89-3d432a82d7c9",
+            "ed055387-5399-4545-a9c7-4628e4609b4a",
+            "0351b8f2-5c64-4a57-88df-66375191ea94",
+            "d7488840-accd-4ddb-85b1-780be01ee378"
+          ]
+        },
+        {
+          "id": "9455952a-4741-43fd-bba5-1ec051af064f",
+          "date": "2026-04-21",
+          "value": 0,
+          "knownAt": "2026-10-20 16:59:44.922396+00",
+          "vintage": "2026-10-20",
+          "publishedAt": null,
+          "snapshotIds": [
+            "5f58e557-63e7-43ff-8d89-3d432a82d7c9",
+            "ed055387-5399-4545-a9c7-4628e4609b4a",
+            "0351b8f2-5c64-4a57-88df-66375191ea94",
+            "d7488840-accd-4ddb-85b1-780be01ee378"
+          ]
+        },
+        {
+          "id": "f6a8c4c9-e116-4a06-ac47-9c4fad8a70ff",
+          "date": "2025-10-21",
+          "value": 0,
+          "knownAt": "2026-10-20 16:59:44.922396+00",
+          "vintage": "2026-10-20",
+          "publishedAt": null,
+          "snapshotIds": [
+            "5f58e557-63e7-43ff-8d89-3d432a82d7c9",
+            "ed055387-5399-4545-a9c7-4628e4609b4a",
+            "0351b8f2-5c64-4a57-88df-66375191ea94",
+            "d7488840-accd-4ddb-85b1-780be01ee378"
+          ]
+        }
+      ]
+    },
+    {
+      "currency": "PLN",
+      "oldScore": null,
+      "newScore": 5.955466702112341,
+      "displayScore": 6,
+      "policyRate": 3.75,
+      "change6m": 0,
+      "forward": null,
+      "evidence": [
+        {
+          "id": "996029e5-864d-4b75-8855-72d3f202c2c8",
+          "date": "2026-10-13",
+          "value": 3.75,
+          "knownAt": "2026-10-20 17:00:00.412282+00",
+          "vintage": "2026-10-20",
+          "publishedAt": null,
+          "snapshotIds": [
+            "1ef520c1-3d95-4b9e-8042-1e1570106875",
+            "9e8f8ac8-df24-440f-af89-90b35ac2d901",
+            "39660a54-148b-4726-94a0-c219ae4034ca",
+            "887b071b-206a-49a0-b7ff-64ec2bddcb06"
+          ]
+        },
+        {
+          "id": "3207adee-5edb-4a4d-8838-f52f00756fc2",
+          "date": "2026-04-21",
+          "value": 3.75,
+          "knownAt": "2026-10-20 17:00:00.412282+00",
+          "vintage": "2026-10-20",
+          "publishedAt": null,
+          "snapshotIds": [
+            "1ef520c1-3d95-4b9e-8042-1e1570106875",
+            "9e8f8ac8-df24-440f-af89-90b35ac2d901",
+            "39660a54-148b-4726-94a0-c219ae4034ca",
+            "887b071b-206a-49a0-b7ff-64ec2bddcb06"
+          ]
+        },
+        {
+          "id": "9ee1b407-1db0-435d-99fd-1be4e523a8e0",
+          "date": "2025-10-21",
+          "value": 4.5,
+          "knownAt": "2026-10-20 17:00:00.412282+00",
+          "vintage": "2026-10-20",
+          "publishedAt": null,
+          "snapshotIds": [
+            "1ef520c1-3d95-4b9e-8042-1e1570106875",
+            "9e8f8ac8-df24-440f-af89-90b35ac2d901",
+            "39660a54-148b-4726-94a0-c219ae4034ca",
+            "887b071b-206a-49a0-b7ff-64ec2bddcb06"
+          ]
+        }
+      ]
+    }
+  ],
+  "calculationCheck": {
+    "arithmetic": "independent-decimal-pass",
+    "medianLevel": "3.0296888652584393",
+    "medianChange6m": "0.25",
+    "existingPairGaps": "11 unchanged",
+    "newScoredPairs": 3
+  },
+  "pairs": [
+    {
+      "id": "eur-usd",
+      "beforeGap": -2.2796282367219423,
+      "afterGap": -2.2796282367219423,
+      "beforeMonetary": "short",
+      "afterMonetary": "short",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "policy-news:EUR"
+        ]
+      }
+    },
+    {
+      "id": "gbp-usd",
+      "beforeGap": -0.03883444781220646,
+      "afterGap": -0.03883444781220646,
+      "beforeMonetary": "neutral",
+      "afterMonetary": "neutral",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": []
+      }
+    },
+    {
+      "id": "nzd-usd",
+      "beforeGap": -2.699161534609601,
+      "afterGap": -2.699161534609601,
+      "beforeMonetary": "short",
+      "afterMonetary": "short",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "forwards:NZD",
+          "policy-news:NZD"
+        ]
+      }
+    },
+    {
+      "id": "aud-usd",
+      "beforeGap": 0.07583846539039829,
+      "afterGap": 0.07583846539039829,
+      "beforeMonetary": "neutral",
+      "afterMonetary": "neutral",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "forwards:AUD",
+          "policy-news:AUD"
+        ]
+      }
+    },
+    {
+      "id": "usd-cad",
+      "beforeGap": 3.699161534609601,
+      "afterGap": 3.699161534609601,
+      "beforeMonetary": "long",
+      "afterMonetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "forwards:CAD"
+        ]
+      }
+    },
+    {
+      "id": "usd-pln",
+      "beforeGap": null,
+      "afterGap": 1.4491615346096012,
+      "beforeMonetary": "unknown",
+      "afterMonetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "forwards:PLN",
+          "policy-news:PLN"
+        ]
+      }
+    },
+    {
+      "id": "usd-jpy",
+      "beforeGap": 4.200496730757825,
+      "afterGap": 4.200496730757825,
+      "beforeMonetary": "long",
+      "afterMonetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": []
+      }
+    },
+    {
+      "id": "usd-chf",
+      "beforeGap": null,
+      "afterGap": 7.074161534609601,
+      "beforeMonetary": "unknown",
+      "afterMonetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "forwards:CHF"
+        ]
+      }
+    },
+    {
+      "id": "eur-jpy",
+      "beforeGap": 1.9208684940358824,
+      "afterGap": 1.9208684940358824,
+      "beforeMonetary": "long",
+      "afterMonetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "policy-news:EUR"
+        ]
+      }
+    },
+    {
+      "id": "eur-chf",
+      "beforeGap": null,
+      "afterGap": 4.794533297887659,
+      "beforeMonetary": "unknown",
+      "afterMonetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "policy-news:EUR",
+          "forwards:CHF"
+        ]
+      }
+    },
+    {
+      "id": "eur-cad",
+      "beforeGap": 1.419533297887659,
+      "afterGap": 1.419533297887659,
+      "beforeMonetary": "long",
+      "afterMonetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "policy-news:EUR",
+          "forwards:CAD"
+        ]
+      }
+    },
+    {
+      "id": "eur-nzd",
+      "beforeGap": 0.4195332978876589,
+      "afterGap": 0.4195332978876589,
+      "beforeMonetary": "neutral",
+      "afterMonetary": "neutral",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "policy-news:EUR",
+          "forwards:NZD",
+          "policy-news:NZD"
+        ]
+      }
+    },
+    {
+      "id": "aud-nzd",
+      "beforeGap": 2.7749999999999995,
+      "afterGap": 2.7749999999999995,
+      "beforeMonetary": "long",
+      "afterMonetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "forwards:AUD",
+          "policy-news:AUD",
+          "forwards:NZD",
+          "policy-news:NZD"
+        ]
+      }
+    },
+    {
+      "id": "aud-jpy",
+      "beforeGap": 4.2763351961482226,
+      "afterGap": 4.2763351961482226,
+      "beforeMonetary": "long",
+      "afterMonetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "forwards:AUD",
+          "policy-news:AUD"
+        ]
+      }
+    }
+  ],
+  "actualCoverage": {
+    "nativeD1H4Pairs": 14,
+    "currenciesWithScores": 9,
+    "commonMacroSlots": 45,
+    "observedForwardCurrencies": [
+      "GBP",
+      "USD",
+      "EUR",
+      "JPY"
+    ],
+    "policyExcerpts": [
+      {
+        "currency": "AUD",
+        "status": "no-dated-policy-excerpt",
+        "scope": "policy-excerpts-not-complete-news"
+      },
+      {
+        "currency": "CAD",
+        "status": "retained-excerpts",
+        "scope": "policy-excerpts-not-complete-news"
+      },
+      {
+        "currency": "CHF",
+        "status": "retained-excerpts",
+        "scope": "policy-excerpts-not-complete-news"
+      },
+      {
+        "currency": "EUR",
+        "status": "no-dated-policy-excerpt",
+        "scope": "policy-excerpts-not-complete-news"
+      },
+      {
+        "currency": "GBP",
+        "status": "retained-excerpts",
+        "scope": "policy-excerpts-not-complete-news"
+      },
+      {
+        "currency": "JPY",
+        "status": "retained-excerpts",
+        "scope": "policy-excerpts-not-complete-news"
+      },
+      {
+        "currency": "NZD",
+        "status": "unsupported-feed",
+        "scope": "policy-excerpts-not-complete-news"
+      },
+      {
+        "currency": "PLN",
+        "status": "unsupported-feed",
+        "scope": "policy-excerpts-not-complete-news"
+      },
+      {
+        "currency": "USD",
+        "status": "retained-excerpts",
+        "scope": "policy-excerpts-not-complete-news"
+      }
+    ]
+  },
+  "missing": [
+    "Comparable forwards for AUD/NZD/CAD/CHF/PLN",
+    "Current matching policy excerpts for AUD/EUR and verified automated policy feeds for NZD/PLN",
+    "Complete news, positioning and some latest-release proofs"
+  ],
+  "verification": {
+    "nodeTests": 366,
+    "typescript": "pass",
+    "monetarySql": "monetary_accept_ae9243a78fbf4ec5907a28f9a862013f",
+    "researchSql": "pair_research_accept_3902321faeb94b34935dd03a15e0ef51",
+    "eslint": "pass",
+    "runningDailyApi": {
+      "httpStatus": 200,
+      "contextRule": "tracker-legacy-v1/context-v16",
+      "scoredFxPairs": 14,
+      "retainedReviews": 14
+    }
+  },
+  "newFullRunBoundUsd": 0.238973,
+  "modelCalls": 0,
+  "scope": "Common FX base packet; optional coverage is not identical and is never fabricated; monetary scores are calculated, not a new independently reviewed publication"
+}

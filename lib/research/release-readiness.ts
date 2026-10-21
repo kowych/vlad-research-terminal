@@ -4,7 +4,7 @@ export function officialReleaseMatches(input:{cutoff:string;observationId?:strin
  const check=input.officialRelease,at=Date.parse(input.cutoff);if(!check)return false;
  const verified=Date.parse(check.checkedAt),until=Date.parse(check.validUntil),p=check.proof;
  if(!Number.isFinite(at)||!Number.isFinite(verified)||!Number.isFinite(until)||verified>at||until<=at||at-verified>86400000)return false;
- if(!check.snapshotIds.length||!['ons-latest-edition-v1','statcan-latest-cube-v1','statsnz-latest-release-v1','sbj-estat-monthly-file-v1','abs-current-workbook-v1'].includes(p.method))return false;
+ if(!Array.isArray(check.snapshotIds)||!check.snapshotIds.length||check.snapshotIds.some(id=>typeof id!=='string'||!id)||!p||!['ons-latest-edition-v1','statcan-latest-cube-v1','statsnz-latest-release-v1','sbj-estat-monthly-file-v1','abs-current-workbook-v1'].includes(p.method))return false;
  if(p.acquisitionStartedAt&&(!Number.isFinite(Date.parse(p.acquisitionStartedAt))||Date.parse(p.acquisitionStartedAt)>verified))return false;
  if(p.publishedAt&&(!Number.isFinite(Date.parse(p.publishedAt))||Date.parse(p.publishedAt)>at))return false;
  if(p.editionDate&&p.editionDate>input.cutoff.slice(0,10))return false;

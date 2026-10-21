@@ -1,0 +1,16 @@
+[
+  {
+    "source": "ons",
+    "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/september2026",
+    "publishedAt": "2026-10-21T06:00:00Z",
+    "title": "UK September CPI rises to 3.5%; core CPI to 2.8%",
+    "brief": "ONS reports UK CPI inflation of 3.5% y/y in September, up from 3.1% in August. Core CPI excluding energy, food, alcohol and tobacco rises to 2.8% from 2.6%.",
+    "reviewer": "Codex \u00b7 ONS bulletin and release-calendar check 2026-10-21",
+    "release": {
+      "currency": "GBP",
+      "kind": "inflation",
+      "period": "2026-09",
+      "releaseDate": "2026-10-21"
+    }
+  }
+]

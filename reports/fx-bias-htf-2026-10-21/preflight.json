@@ -1,0 +1,1462 @@
+{
+  "cutoff": "2026-10-21T17:07:02.605Z",
+  "contract": "3c1ac5a72ad680b5754065f03e7656bbd8bad74e97debe792776e07a1f7ea821",
+  "pairs": [
+    {
+      "id": "eur-usd",
+      "marketCurrent": true,
+      "monetary": "short",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "policy-news:EUR"
+        ]
+      }
+    },
+    {
+      "id": "gbp-usd",
+      "marketCurrent": true,
+      "monetary": "neutral",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": []
+      }
+    },
+    {
+      "id": "nzd-usd",
+      "marketCurrent": true,
+      "monetary": "short",
+      "coverage": {
+        "status": "partial",
+        "missing": [],
+        "stale": [
+          "macro:NZD:inflation-yoy",
+          "macro:NZD:core-inflation-yoy"
+        ],
+        "optionalMissing": [
+          "forwards:NZD",
+          "policy-news:NZD"
+        ]
+      }
+    },
+    {
+      "id": "aud-usd",
+      "marketCurrent": true,
+      "monetary": "long",
+      "coverage": {
+        "status": "partial",
+        "missing": [],
+        "stale": [
+          "macro:AUD:inflation-yoy",
+          "macro:AUD:core-inflation-yoy",
+          "macro:AUD:gdp-qoq",
+          "macro:AUD:unemployment-rate"
+        ],
+        "optionalMissing": [
+          "forwards:AUD",
+          "policy-news:AUD"
+        ]
+      }
+    },
+    {
+      "id": "usd-cad",
+      "marketCurrent": true,
+      "monetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "forwards:CAD"
+        ]
+      }
+    },
+    {
+      "id": "usd-pln",
+      "marketCurrent": true,
+      "monetary": "neutral",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "forwards:PLN",
+          "policy-news:PLN"
+        ]
+      }
+    },
+    {
+      "id": "usd-jpy",
+      "marketCurrent": true,
+      "monetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": []
+      }
+    },
+    {
+      "id": "usd-chf",
+      "marketCurrent": true,
+      "monetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "forwards:CHF"
+        ]
+      }
+    },
+    {
+      "id": "eur-jpy",
+      "marketCurrent": true,
+      "monetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "policy-news:EUR"
+        ]
+      }
+    },
+    {
+      "id": "eur-chf",
+      "marketCurrent": true,
+      "monetary": "long",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "policy-news:EUR",
+          "forwards:CHF"
+        ]
+      }
+    },
+    {
+      "id": "eur-cad",
+      "marketCurrent": true,
+      "monetary": "neutral",
+      "coverage": {
+        "status": "ready",
+        "missing": [],
+        "stale": [],
+        "optionalMissing": [
+          "policy-news:EUR",
+          "forwards:CAD"
+        ]
+      }
+    },
+    {
+      "id": "eur-nzd",
+      "marketCurrent": true,
+      "monetary": "neutral",
+      "coverage": {
+        "status": "partial",
+        "missing": [],
+        "stale": [
+          "macro:NZD:inflation-yoy",
+          "macro:NZD:core-inflation-yoy"
+        ],
+        "optionalMissing": [
+          "policy-news:EUR",
+          "forwards:NZD",
+          "policy-news:NZD"
+        ]
+      }
+    },
+    {
+      "id": "aud-nzd",
+      "marketCurrent": true,
+      "monetary": "long",
+      "coverage": {
+        "status": "partial",
+        "missing": [],
+        "stale": [
+          "macro:AUD:inflation-yoy",
+          "macro:AUD:core-inflation-yoy",
+          "macro:AUD:gdp-qoq",
+          "macro:AUD:unemployment-rate",
+          "macro:NZD:inflation-yoy",
+          "macro:NZD:core-inflation-yoy"
+        ],
+        "optionalMissing": [
+          "forwards:AUD",
+          "policy-news:AUD",
+          "forwards:NZD",
+          "policy-news:NZD"
+        ]
+      }
+    },
+    {
+      "id": "aud-jpy",
+      "marketCurrent": true,
+      "monetary": "long",
+      "coverage": {
+        "status": "partial",
+        "missing": [],
+        "stale": [
+          "macro:AUD:inflation-yoy",
+          "macro:AUD:core-inflation-yoy",
+          "macro:AUD:gdp-qoq",
+          "macro:AUD:unemployment-rate"
+        ],
+        "optionalMissing": [
+          "forwards:AUD",
+          "policy-news:AUD"
+        ]
+      }
+    }
+  ],
+  "macro": {
+    "total": 45,
+    "verified": 11,
+    "rows": [
+      {
+        "currency": "USD",
+        "field": "policy-rate",
+        "source": "bis-policy-rates",
+        "external": "D.US",
+        "period": "2026-10-13",
+        "periodEnd": "2026-10-13",
+        "availableAt": "2026-10-16 13:23:58.462044+00",
+        "checkedAt": "2026-10-21 10:56:30.668664+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "USD",
+        "field": "inflation-yoy",
+        "source": "fred",
+        "external": "CPIAUCSL",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-15 08:26:13.674535+00",
+        "checkedAt": "2026-10-21 10:55:09.306009+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "USD",
+        "field": "core-inflation-yoy",
+        "source": "fred",
+        "external": "CPILFESL",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-15 08:26:14.034055+00",
+        "checkedAt": "2026-10-21 10:55:09.823436+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "USD",
+        "field": "gdp-qoq",
+        "source": "fred",
+        "external": "A191RL1Q225SBEA",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-10 19:06:06.100267+00",
+        "checkedAt": "2026-10-21 10:55:13.158102+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "USD",
+        "field": "unemployment-rate",
+        "source": "fred",
+        "external": "UNRATE",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-10 19:06:04.787637+00",
+        "checkedAt": "2026-10-21 10:55:10.498849+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "EUR",
+        "field": "policy-rate",
+        "source": "ecb-data-portal",
+        "external": "FM.B.U2.EUR.4F.KR.DFR.LEV",
+        "period": "2026-09-16",
+        "periodEnd": "2026-09-16",
+        "availableAt": "2026-10-15 20:04:22.383865+00",
+        "checkedAt": "2026-10-21 10:55:44.418213+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "EUR",
+        "field": "inflation-yoy",
+        "source": "eurostat-data",
+        "external": "prc_hicp_minr:TOTAL:RCH_A:EA21",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-16 13:30:05.61652+00",
+        "checkedAt": "2026-10-21 10:55:41.308928+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "EUR",
+        "field": "core-inflation-yoy",
+        "source": "eurostat-data",
+        "external": "prc_hicp_minr:TOT_X_NRG_FOOD:RCH_A:EA21",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-16 13:30:05.804605+00",
+        "checkedAt": "2026-10-21 10:55:41.509552+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "EUR",
+        "field": "gdp-qoq",
+        "source": "eurostat-data",
+        "external": "namq_10_gdp:CLV_PCH_PRE:SCA:B1GQ:EA21",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-15 20:04:21.894768+00",
+        "checkedAt": "2026-10-21 10:55:42.74267+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "EUR",
+        "field": "unemployment-rate",
+        "source": "eurostat-data",
+        "external": "une_rt_m:SA:TOTAL:PC_ACT:EA21",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "availableAt": "2026-10-15 20:04:21.690603+00",
+        "checkedAt": "2026-10-21 10:55:41.701199+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "GBP",
+        "field": "policy-rate",
+        "source": "bank-of-england",
+        "external": "IUDBEDR",
+        "period": "2026-10-20",
+        "periodEnd": "2026-10-20",
+        "availableAt": "2026-10-21 10:55:30.626971+00",
+        "checkedAt": "2026-10-21 10:55:30.64305+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "GBP",
+        "field": "inflation-yoy",
+        "source": "ons",
+        "external": "D7G7:MM23",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-21 10:55:44.546412+00",
+        "checkedAt": "2026-10-21 10:55:44.576142+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "8c5a465e-c402-436c-8ecf-c44c34e3f9a6",
+          "proof": {
+            "method": "ons-latest-edition-v1",
+            "identity": "D7G7:MM23",
+            "sourceUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23/data",
+            "latestValue": "3.5",
+            "latestPeriod": "2026-09-01",
+            "releasePhase": "unspecified",
+            "latestPeriodEnd": "2026-09-30",
+            "nextReleaseDate": "2026-11-18",
+            "publicationDate": "2026-10-21",
+            "publisherRelease": "2026-10-20T23:00:00.000Z",
+            "publisherTimezone": "Europe/London",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "date"
+          },
+          "checkedAt": "2026-10-21T10:55:44.568689+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "eea2f746-1696-4221-8af3-8ac79d118ad9"
+          ],
+          "observationId": "8f100737-d5ba-4d38-b62e-2defa6bb7dcd"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "GBP",
+        "field": "core-inflation-yoy",
+        "source": "ons",
+        "external": "DKO8:MM23",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-21 10:55:44.843256+00",
+        "checkedAt": "2026-10-21 10:55:44.871+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "08663c7e-964f-4451-9fc4-9671ce0e448e",
+          "proof": {
+            "method": "ons-latest-edition-v1",
+            "identity": "DKO8:MM23",
+            "sourceUrl": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/dko8/mm23/data",
+            "latestValue": "2.8",
+            "latestPeriod": "2026-09-01",
+            "releasePhase": "unspecified",
+            "latestPeriodEnd": "2026-09-30",
+            "nextReleaseDate": "2026-11-18",
+            "publicationDate": "2026-10-21",
+            "publisherRelease": "2026-10-20T23:00:00.000Z",
+            "publisherTimezone": "Europe/London",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "date"
+          },
+          "checkedAt": "2026-10-21T10:55:44.861292+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "c3b1871a-4a14-4b88-a9c5-05c5b3156656"
+          ],
+          "observationId": "a92c8809-fb20-4b61-8f64-3ab58ab640b9"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "GBP",
+        "field": "gdp-qoq",
+        "source": "ons",
+        "external": "IHYQ:QNA",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-16 06:50:55.412724+00",
+        "checkedAt": "2026-10-21 10:55:44.979345+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "dbe0c661-867c-44e4-a720-143c9f4b4568",
+          "proof": {
+            "method": "ons-latest-edition-v1",
+            "identity": "IHYQ:QNA",
+            "sourceUrl": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ihyq/qna/data",
+            "latestValue": "0.5",
+            "latestPeriod": "2026-04-01",
+            "releasePhase": "unspecified",
+            "latestPeriodEnd": "2026-06-30",
+            "nextReleaseDate": "2026-11-12",
+            "publicationDate": "2026-09-30",
+            "publisherRelease": "2026-09-29T23:00:00.000Z",
+            "publisherTimezone": "Europe/London",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "date"
+          },
+          "checkedAt": "2026-10-21T10:55:44.977805+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "7fa67653-7a91-40c6-9f07-2d3f9dea46c7"
+          ],
+          "observationId": "1f7de719-8735-406b-972c-c90d0a1eb49d"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "GBP",
+        "field": "unemployment-rate",
+        "source": "ons",
+        "external": "MGSX:LMS",
+        "period": "2026-06-01",
+        "periodEnd": "2026-08-31",
+        "availableAt": "2026-10-21 10:55:45.258524+00",
+        "checkedAt": "2026-10-21 10:55:45.27802+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "8ed1b616-3459-4958-a63a-a62b1adfefb3",
+          "proof": {
+            "method": "ons-latest-edition-v1",
+            "identity": "MGSX:LMS",
+            "sourceUrl": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms/data",
+            "latestValue": "4.7",
+            "latestPeriod": "2026-06-01",
+            "releasePhase": "unspecified",
+            "latestPeriodEnd": "2026-08-31",
+            "nextReleaseDate": "2026-11-17",
+            "publicationDate": "2026-10-20",
+            "publisherRelease": "2026-10-19T23:00:00.000Z",
+            "publisherTimezone": "Europe/London",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "date"
+          },
+          "checkedAt": "2026-10-21T10:55:45.277134+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "f09bca91-5e60-4add-98a4-f47eb71dfcac"
+          ],
+          "observationId": "cb1cfe9b-b31c-4c1b-9f1a-53b389ddd076"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "NZD",
+        "field": "policy-rate",
+        "source": "reserve-bank-new-zealand-data",
+        "external": "INM.DP1.N",
+        "period": "2026-10-20",
+        "periodEnd": "2026-10-20",
+        "availableAt": "2026-10-21 10:56:33.331693+00",
+        "checkedAt": "2026-10-21 10:56:33.375517+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "NZD",
+        "field": "inflation-yoy",
+        "source": "stats-nz",
+        "external": "CPIQ.SE9AAC",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-16 07:05:35.35829+00",
+        "checkedAt": "2026-10-20 22:29:13.364273+00",
+        "collectionStatus": "failed",
+        "errorCode": "official-release-due",
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "cc54f141-576e-437f-9a8c-f923df2a04de",
+          "proof": {
+            "method": "statsnz-latest-release-v1",
+            "fileUrl": "https://www.stats.govt.nz/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter-infoshare-data.csv",
+            "identity": "CPIQ.SE9AAC",
+            "indexUrl": "https://www.stats.govt.nz/indicators/consumers-price-index-cpi/",
+            "sourceUrl": "https://www.stats.govt.nz/information-releases/consumers-price-index-june-2026-quarter/",
+            "latestValue": "4.1",
+            "publishedAt": "2026-07-20T22:45:00+00:00",
+            "latestPeriod": "2026-04-01",
+            "releasePhase": "FINAL",
+            "historyFileUrl": "https://www.stats.govt.nz/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter.xlsx",
+            "historyContract": "statsnz-cpi-workbook-v2",
+            "latestPeriodEnd": "2026-06-30",
+            "nextReleaseDate": "2026-10-22",
+            "publisherRelease": "2026-07-21 10:45:00",
+            "publisherTimezone": "Pacific/Auckland",
+            "acquisitionStartedAt": "2026-10-20T22:29:06.706346+00:00",
+            "publicationPrecision": "second"
+          },
+          "checkedAt": "2026-10-20T22:29:13.357774+00:00",
+          "validUntil": "2026-10-21T11:00:00+00:00",
+          "snapshotIds": [
+            "3fb8efba-02c6-4e89-b2c8-785f23d18b90",
+            "7dd356bb-3261-40c1-aeb2-fc0261eb93c5",
+            "35e20fd0-b65b-4e57-99a8-47633f2a0cef",
+            "56fdc963-5419-4d2e-9bc1-208d24474039"
+          ],
+          "observationId": "1d73c2d3-6da7-4142-ba94-72c0511ef73b"
+        },
+        "latestReleaseVerified": false,
+        "releaseStatus": "overdue",
+        "freshness": "stale"
+      },
+      {
+        "currency": "NZD",
+        "field": "core-inflation-yoy",
+        "source": "stats-nz",
+        "external": "CPIQ.SE9NS1450:yoy",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-20 22:29:13.367259+00",
+        "checkedAt": "2026-10-20 22:29:13.39242+00",
+        "collectionStatus": "failed",
+        "errorCode": "official-release-due",
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "912e7003-b025-43cc-85a2-bba39c42241f",
+          "proof": {
+            "method": "statsnz-latest-release-v1",
+            "fileUrl": "https://www.stats.govt.nz/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter-infoshare-data.csv",
+            "identity": "CPIQ.SE9NS1450:yoy",
+            "indexUrl": "https://www.stats.govt.nz/indicators/consumers-price-index-cpi/",
+            "sourceUrl": "https://www.stats.govt.nz/information-releases/consumers-price-index-june-2026-quarter/",
+            "latestValue": "2.5",
+            "publishedAt": "2026-07-20T22:45:00+00:00",
+            "latestPeriod": "2026-04-01",
+            "releasePhase": "published; revisions retained",
+            "historyFileUrl": "https://www.stats.govt.nz/assets/Uploads/Consumers-price-index/Consumers-price-index-June-2026-quarter/Download-data/consumers-price-index-june-2026-quarter.xlsx",
+            "historyContract": "statsnz-core-cpi-workbook-v1",
+            "latestPeriodEnd": "2026-06-30",
+            "nextReleaseDate": "2026-10-22",
+            "publisherRelease": "2026-07-21 10:45:00",
+            "publisherTimezone": "Pacific/Auckland",
+            "acquisitionStartedAt": "2026-10-20T22:29:06.706346+00:00",
+            "publicationPrecision": "second"
+          },
+          "checkedAt": "2026-10-20T22:29:13.391609+00:00",
+          "validUntil": "2026-10-21T11:00:00+00:00",
+          "snapshotIds": [
+            "3fb8efba-02c6-4e89-b2c8-785f23d18b90",
+            "7dd356bb-3261-40c1-aeb2-fc0261eb93c5",
+            "35e20fd0-b65b-4e57-99a8-47633f2a0cef",
+            "56fdc963-5419-4d2e-9bc1-208d24474039"
+          ],
+          "observationId": "cede86f9-202f-4639-91b8-f1bfbf86afde"
+        },
+        "latestReleaseVerified": false,
+        "releaseStatus": "overdue",
+        "freshness": "stale"
+      },
+      {
+        "currency": "NZD",
+        "field": "gdp-qoq",
+        "source": "stats-nz",
+        "external": "SNEQ.SG01RSC00B01:qoq",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-16 07:05:39.619904+00",
+        "checkedAt": "2026-10-21 10:56:04.150001+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "fe78c945-1580-47bc-85b2-4c3f8e5cf6ef",
+          "proof": {
+            "method": "statsnz-latest-release-v1",
+            "fileUrl": "https://www.stats.govt.nz/assets/Uploads/Gross-domestic-product/Gross-domestic-product-June-2026-quarter/Download-data/gross-domestic-product-june-2026-quarter.xlsx",
+            "identity": "SNEQ.SG01RSC00B01:qoq",
+            "indexUrl": "https://www.stats.govt.nz/indicators/gross-domestic-product-gdp/",
+            "sourceUrl": "https://www.stats.govt.nz/information-releases/gross-domestic-product-june-2026-quarter/",
+            "latestValue": "0.2",
+            "publishedAt": "2026-09-16T22:45:00+00:00",
+            "latestPeriod": "2026-04-01",
+            "releasePhase": "published; revisions retained",
+            "latestPeriodEnd": "2026-06-30",
+            "nextReleaseDate": "2026-12-17",
+            "publisherRelease": "2026-09-17 10:45:00",
+            "publisherTimezone": "Pacific/Auckland",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "second"
+          },
+          "checkedAt": "2026-10-21T10:56:04.148966+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "edeff4ff-9dca-4b15-bb51-e8d8ae98837a",
+            "92f417d4-ca88-40f8-b3ff-7536582f9054",
+            "9e188372-e36c-473c-b3ed-8936074111c6"
+          ],
+          "observationId": "bf23e7b4-f9a5-4c26-be67-bec28575f748"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "NZD",
+        "field": "unemployment-rate",
+        "source": "stats-nz",
+        "external": "HLFQ.S1F3S",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-16 07:05:44.305255+00",
+        "checkedAt": "2026-10-21 10:56:10.329724+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "baa2a43e-488b-4f5f-8929-3a3580b049c9",
+          "proof": {
+            "method": "statsnz-latest-release-v1",
+            "fileUrl": "https://www.stats.govt.nz/assets/Uploads/Labour-market-statistics/Labour-market-statistics-June-2026-quarter/Download-data/household-labour-force-survey-june-2026-quarter.xlsx",
+            "identity": "HLFQ.S1F3S",
+            "indexUrl": "https://www.stats.govt.nz/indicators/unemployment-rate/",
+            "sourceUrl": "https://www.stats.govt.nz/information-releases/labour-market-statistics-june-2026-quarter/",
+            "latestValue": "5.6",
+            "publishedAt": "2026-08-04T22:45:00+00:00",
+            "latestPeriod": "2026-04-01",
+            "releasePhase": "published; revisions retained",
+            "latestPeriodEnd": "2026-06-30",
+            "nextReleaseDate": "2026-11-04",
+            "publisherRelease": "2026-08-05 10:45:00",
+            "publisherTimezone": "Pacific/Auckland",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "second"
+          },
+          "checkedAt": "2026-10-21T10:56:10.328688+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "b37750d7-db8b-41a7-9351-d36176e6993a",
+            "519cb715-840d-42a8-9d9b-962dd12cd444",
+            "c097d77c-922b-42cd-a5bd-1ff386bae145"
+          ],
+          "observationId": "886476d0-419e-4eab-96aa-30d6de8a703a"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "JPY",
+        "field": "policy-rate",
+        "source": "bis-policy-rates",
+        "external": "D.JP",
+        "period": "2026-10-13",
+        "periodEnd": "2026-10-13",
+        "availableAt": "2026-10-16 13:26:33.431941+00",
+        "checkedAt": "2026-10-21 10:56:31.539925+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "JPY",
+        "field": "inflation-yoy",
+        "source": "statistics-bureau-japan",
+        "external": "00200573:2025:m01-1:03:01:1",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "availableAt": "2026-10-16 08:12:35.475729+00",
+        "checkedAt": "2026-10-21 10:56:26.666128+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "2febf1d5-8892-4bac-b115-3f61dcc2d7c6",
+          "proof": {
+            "fileId": "000010948273",
+            "method": "sbj-estat-monthly-file-v1",
+            "fileUrl": "https://www.e-stat.go.jp/en/stat-search/file-download?statInfId=000040501410&fileKind=4",
+            "identity": "00200573:2025:m01-1:03:01:1",
+            "indexUrl": "https://www.e-stat.go.jp/en/stat-search/files?page=1&layout=datalist&toukei=00200573&tstat=000001243876&cycle=1&tclass1=000001243877&tclass2val=0",
+            "periodUrl": "https://www.e-stat.go.jp/en/stat-search/files?page=1&layout=datalist&cycle=1&toukei=00200573&tstat=000001243876&tclass1=000001243877&tclass2val=0&year=20260&month=23070908&result_back=1",
+            "sourceUrl": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html",
+            "statInfId": "000040501410",
+            "editionDate": "2026-09-18",
+            "latestValue": "1.9",
+            "scheduleUrl": "https://www.stat.go.jp/english/data/cpi/1582.html",
+            "latestPeriod": "2026-08-01",
+            "releaseCount": "1",
+            "releasePhase": "published",
+            "latestPeriodEnd": "2026-08-31",
+            "nextReleaseDate": "2026-10-23",
+            "publicationDate": "2026-09-18",
+            "publisherRelease": "2026-09-18",
+            "publisherTimezone": "Asia/Tokyo",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "date"
+          },
+          "checkedAt": "2026-10-21T10:56:26.665607+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "2b107f41-85df-4aa0-b39f-3a9f0a30d62c",
+            "bff155f1-036b-4265-b5e3-ff87fa8eb17b",
+            "a5ef7b67-502d-481e-b904-70b1bc1744e2",
+            "3411a2ac-d328-4384-be62-b12704eb2c1c",
+            "dd586541-d27a-4335-abff-ed6a609c0d86",
+            "08293cb2-a766-445b-85e9-3ff1f93cafae"
+          ],
+          "observationId": "1a308577-a26d-4145-accc-ef3feb287acf"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "JPY",
+        "field": "core-inflation-yoy",
+        "source": "statistics-bureau-japan",
+        "external": "00200573:2025:m01-1:03:01:2",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "availableAt": "2026-10-16 08:12:35.51619+00",
+        "checkedAt": "2026-10-21 10:56:26.687989+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "3eb7e718-fcfe-47e4-80ef-bb5b57e664bb",
+          "proof": {
+            "fileId": "000010948273",
+            "method": "sbj-estat-monthly-file-v1",
+            "fileUrl": "https://www.e-stat.go.jp/en/stat-search/file-download?statInfId=000040501410&fileKind=4",
+            "identity": "00200573:2025:m01-1:03:01:2",
+            "indexUrl": "https://www.e-stat.go.jp/en/stat-search/files?page=1&layout=datalist&toukei=00200573&tstat=000001243876&cycle=1&tclass1=000001243877&tclass2val=0",
+            "periodUrl": "https://www.e-stat.go.jp/en/stat-search/files?page=1&layout=datalist&cycle=1&toukei=00200573&tstat=000001243876&tclass1=000001243877&tclass2val=0&year=20260&month=23070908&result_back=1",
+            "sourceUrl": "https://www.stat.go.jp/data/cpi/sokuhou/tsuki/index-z.html",
+            "statInfId": "000040501410",
+            "editionDate": "2026-09-18",
+            "latestValue": "1.7",
+            "scheduleUrl": "https://www.stat.go.jp/english/data/cpi/1582.html",
+            "latestPeriod": "2026-08-01",
+            "releaseCount": "1",
+            "releasePhase": "published",
+            "latestPeriodEnd": "2026-08-31",
+            "nextReleaseDate": "2026-10-23",
+            "publicationDate": "2026-09-18",
+            "publisherRelease": "2026-09-18",
+            "publisherTimezone": "Asia/Tokyo",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "date"
+          },
+          "checkedAt": "2026-10-21T10:56:26.687147+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "2b107f41-85df-4aa0-b39f-3a9f0a30d62c",
+            "bff155f1-036b-4265-b5e3-ff87fa8eb17b",
+            "a5ef7b67-502d-481e-b904-70b1bc1744e2",
+            "3411a2ac-d328-4384-be62-b12704eb2c1c",
+            "dd586541-d27a-4335-abff-ed6a609c0d86",
+            "08293cb2-a766-445b-85e9-3ff1f93cafae"
+          ],
+          "observationId": "972e62b6-76b1-4caa-8862-5ce1d9e2ad72"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "JPY",
+        "field": "gdp-qoq",
+        "source": "fred",
+        "external": "JPNRGDPEXP",
+        "period": "2026-04-01",
+        "periodEnd": null,
+        "availableAt": "2026-09-14 17:11:26.038906+00",
+        "checkedAt": "2026-10-21 10:55:16.484427+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "JPY",
+        "field": "unemployment-rate",
+        "source": "fred",
+        "external": "LRUNTTTTJPM156S",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "availableAt": "2026-10-16 08:54:49.576278+00",
+        "checkedAt": "2026-10-21 10:55:16.135912+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "AUD",
+        "field": "policy-rate",
+        "source": "reserve-bank-australia-data",
+        "external": "FIRMMCRTD",
+        "period": "2026-10-20",
+        "periodEnd": "2026-10-20",
+        "availableAt": "2026-10-21 10:56:32.886043+00",
+        "checkedAt": "2026-10-21 10:56:32.920541+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "AUD",
+        "field": "inflation-yoy",
+        "source": "abs",
+        "external": "A130393721F",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "availableAt": "2026-10-16 08:23:54.811911+00",
+        "checkedAt": "2026-10-19 21:59:43.934383+00",
+        "collectionStatus": "failed",
+        "errorCode": "http-503",
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "ecc03c74-2aad-4524-bf45-051969cbf075",
+          "proof": {
+            "method": "abs-current-workbook-v1",
+            "fileUrl": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/aug-2026/640101.xlsx",
+            "identity": "A130393721F",
+            "sourceUrl": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release",
+            "nativeUnit": "Percent",
+            "latestValue": "4.0",
+            "publishedAt": "2026-09-30T01:30:00Z",
+            "latestPeriod": "2026-08-01",
+            "releasePhase": "current edition",
+            "nativeDataType": "PERCENT",
+            "latestPeriodEnd": "2026-08-31",
+            "nextReleaseDate": "2026-10-28",
+            "publicationDate": "2026-09-30",
+            "publisherRelease": "30/09/2026 11:30am AEST",
+            "publisherTimezone": "Australia/Sydney",
+            "seasonalAdjustment": "Original",
+            "acquisitionStartedAt": "2026-10-19T21:57:55.123947+00:00",
+            "publicationPrecision": "minute"
+          },
+          "checkedAt": "2026-10-19T21:59:43.934043+00:00",
+          "validUntil": "2026-10-20T21:57:55.123947+00:00",
+          "snapshotIds": [
+            "bdb37498-77b4-4117-836e-2396739fca77",
+            "7da6c31d-bba8-466b-a1da-ca4ba739105d",
+            "2fb5378d-b39c-47d1-b7b2-a96d1a1c069c"
+          ],
+          "observationId": "1c23d92d-f8a3-4674-8a75-3267916eefc6"
+        },
+        "latestReleaseVerified": false,
+        "releaseStatus": "overdue",
+        "freshness": "stale"
+      },
+      {
+        "currency": "AUD",
+        "field": "core-inflation-yoy",
+        "source": "abs",
+        "external": "A130400382R",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "availableAt": "2026-10-16 08:23:54.859209+00",
+        "checkedAt": "2026-10-19 21:59:43.947378+00",
+        "collectionStatus": "failed",
+        "errorCode": "http-503",
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "070a79a7-1e23-4770-ae5c-c9d2aab9260e",
+          "proof": {
+            "method": "abs-current-workbook-v1",
+            "fileUrl": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/aug-2026/640106.xlsx",
+            "identity": "A130400382R",
+            "sourceUrl": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/latest-release",
+            "nativeUnit": "Percent",
+            "latestValue": "3.6",
+            "publishedAt": "2026-09-30T01:30:00Z",
+            "latestPeriod": "2026-08-01",
+            "releasePhase": "current edition",
+            "nativeDataType": "PERCENT",
+            "latestPeriodEnd": "2026-08-31",
+            "nextReleaseDate": "2026-10-28",
+            "publicationDate": "2026-09-30",
+            "publisherRelease": "30/09/2026 11:30am AEST",
+            "publisherTimezone": "Australia/Sydney",
+            "seasonalAdjustment": "Seasonally Adjusted",
+            "acquisitionStartedAt": "2026-10-19T21:57:55.123947+00:00",
+            "publicationPrecision": "minute"
+          },
+          "checkedAt": "2026-10-19T21:59:43.945217+00:00",
+          "validUntil": "2026-10-20T21:57:55.123947+00:00",
+          "snapshotIds": [
+            "bdb37498-77b4-4117-836e-2396739fca77",
+            "7da6c31d-bba8-466b-a1da-ca4ba739105d",
+            "2fb5378d-b39c-47d1-b7b2-a96d1a1c069c"
+          ],
+          "observationId": "0c868b3a-1f04-411c-8351-7391d3cc5685"
+        },
+        "latestReleaseVerified": false,
+        "releaseStatus": "overdue",
+        "freshness": "stale"
+      },
+      {
+        "currency": "AUD",
+        "field": "gdp-qoq",
+        "source": "abs",
+        "external": "A2304370T",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-16 08:23:57.147103+00",
+        "checkedAt": "2026-10-19 21:59:46.046211+00",
+        "collectionStatus": "failed",
+        "errorCode": "http-503",
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "2d692a30-260c-4667-9428-ee1d287fd6d5",
+          "proof": {
+            "method": "abs-current-workbook-v1",
+            "fileUrl": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/jun-2026/5206001_Key_Aggregates.xlsx",
+            "identity": "A2304370T",
+            "sourceUrl": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-national-income-expenditure-and-product/latest-release",
+            "nativeUnit": "Percent",
+            "latestValue": "0.4",
+            "publishedAt": "2026-09-02T01:30:00Z",
+            "latestPeriod": "2026-04-01",
+            "releasePhase": "current edition",
+            "nativeDataType": "DERIVED",
+            "latestPeriodEnd": "2026-06-30",
+            "nextReleaseDate": "2026-12-02",
+            "publicationDate": "2026-09-02",
+            "publisherRelease": "02/09/2026 11:30am AEST",
+            "publisherTimezone": "Australia/Sydney",
+            "seasonalAdjustment": "Seasonally Adjusted",
+            "acquisitionStartedAt": "2026-10-19T21:57:55.123947+00:00",
+            "publicationPrecision": "minute"
+          },
+          "checkedAt": "2026-10-19T21:59:46.045297+00:00",
+          "validUntil": "2026-10-20T21:57:55.123947+00:00",
+          "snapshotIds": [
+            "aa930404-8078-47c8-bccb-e5a97d470dd5",
+            "698aa489-9b9a-41f4-ba28-6adda722f18d"
+          ],
+          "observationId": "f22870d8-1911-45b6-a3ec-2155108405d2"
+        },
+        "latestReleaseVerified": false,
+        "releaseStatus": "overdue",
+        "freshness": "stale"
+      },
+      {
+        "currency": "AUD",
+        "field": "unemployment-rate",
+        "source": "abs",
+        "external": "A84423050A",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-16 08:23:55.990855+00",
+        "checkedAt": "2026-10-19 21:59:45.077272+00",
+        "collectionStatus": "failed",
+        "errorCode": "http-503",
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "0ee8a800-a945-4fcd-9592-f70979b03691",
+          "proof": {
+            "method": "abs-current-workbook-v1",
+            "fileUrl": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/sep-2026/62020001.xlsx",
+            "identity": "A84423050A",
+            "sourceUrl": "https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release",
+            "nativeUnit": "Percent",
+            "latestValue": "4.7",
+            "publishedAt": "2026-10-15T00:30:00Z",
+            "latestPeriod": "2026-09-01",
+            "releasePhase": "current edition",
+            "nativeDataType": "PERCENT",
+            "latestPeriodEnd": "2026-09-30",
+            "nextReleaseDate": "2026-11-19",
+            "publicationDate": "2026-10-15",
+            "publisherRelease": "15/10/2026 11:30am AEDT",
+            "publisherTimezone": "Australia/Sydney",
+            "seasonalAdjustment": "Seasonally Adjusted",
+            "acquisitionStartedAt": "2026-10-19T21:57:55.123947+00:00",
+            "publicationPrecision": "minute"
+          },
+          "checkedAt": "2026-10-19T21:59:45.075971+00:00",
+          "validUntil": "2026-10-20T21:57:55.123947+00:00",
+          "snapshotIds": [
+            "b9837380-c61f-4646-84b6-c61f1a8a499c",
+            "c2cc5a49-de28-46e2-a805-9468110e0036"
+          ],
+          "observationId": "9a8d626a-feda-421f-b121-05bc18aaec84"
+        },
+        "latestReleaseVerified": false,
+        "releaseStatus": "overdue",
+        "freshness": "stale"
+      },
+      {
+        "currency": "CAD",
+        "field": "policy-rate",
+        "source": "bank-of-canada",
+        "external": "V39079",
+        "period": "2026-10-19",
+        "periodEnd": "2026-10-19",
+        "availableAt": "2026-10-21 10:55:57.898459+00",
+        "checkedAt": "2026-10-21 10:55:57.913496+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "CAD",
+        "field": "inflation-yoy",
+        "source": "statcan",
+        "external": "18100004:2.2.0.0.0.0.0.0.0.0",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-19 21:58:56.415246+00",
+        "checkedAt": "2026-10-21 10:55:48.414249+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "87ba11f7-26b4-4cd3-855c-d24a31221220",
+          "proof": {
+            "method": "statcan-latest-cube-v1",
+            "identity": "18100004:2.2.0.0.0.0.0.0.0.0",
+            "sourceUrl": "https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata",
+            "latestValue": "170.0",
+            "publishedAt": "2026-10-19T12:30:00+00:00",
+            "latestPeriod": "2026-09-01",
+            "releasePhase": "unspecified",
+            "latestPeriodEnd": "2026-09-30",
+            "nextReleaseDate": null,
+            "publisherRelease": "2026-10-19T08:30",
+            "publisherTimezone": "America/Toronto",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "minute"
+          },
+          "checkedAt": "2026-10-21T10:55:48.412654+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "d6c36a97-aa70-4fe3-a796-a01d63a85769",
+            "02f92088-334c-4004-9029-287964d48235",
+            "e0473ea6-9ff6-4536-9f3c-c05757be8f7d"
+          ],
+          "observationId": "723c227d-9093-467b-a0c6-0f50a26777df"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "CAD",
+        "field": "core-inflation-yoy",
+        "source": "bank-of-canada",
+        "external": "CPI_TRIM",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-19 21:59:07.033534+00",
+        "checkedAt": "2026-10-21 10:55:58.40938+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "CAD",
+        "field": "gdp-qoq",
+        "source": "statcan",
+        "external": "36100104:1.1.1.30.0.0.0.0.0.0",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-16 06:51:03.632583+00",
+        "checkedAt": "2026-10-21 10:55:53.188297+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "66fefe2e-06e7-471d-974d-f582301c8581",
+          "proof": {
+            "method": "statcan-latest-cube-v1",
+            "identity": "36100104:1.1.1.30.0.0.0.0.0.0",
+            "sourceUrl": "https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata",
+            "latestValue": "2524127.0",
+            "publishedAt": "2026-08-28T12:30:00+00:00",
+            "latestPeriod": "2026-04-01",
+            "releasePhase": "unspecified",
+            "latestPeriodEnd": "2026-06-30",
+            "nextReleaseDate": null,
+            "publisherRelease": "2026-08-28T08:30",
+            "publisherTimezone": "America/Toronto",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "minute"
+          },
+          "checkedAt": "2026-10-21T10:55:53.185328+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "c2917c78-2a84-4b27-95cc-ab94bcb51072",
+            "c089fee2-5ecd-4d8c-b8aa-b45223142e66",
+            "243c350e-ea5b-45a5-b567-3113b1078ba5"
+          ],
+          "observationId": "ddde335e-0b03-4dc7-8acb-7a3890eb5e63"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "CAD",
+        "field": "unemployment-rate",
+        "source": "statcan",
+        "external": "14100287:1.7.1.1.1.1.0.0.0.0",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-16 06:51:01.533533+00",
+        "checkedAt": "2026-10-21 10:55:50.888231+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": true,
+        "releaseCheck": {
+          "id": "cda30b54-e5e4-4623-9b9e-87f8b2b6a906",
+          "proof": {
+            "method": "statcan-latest-cube-v1",
+            "identity": "14100287:1.7.1.1.1.1.0.0.0.0",
+            "sourceUrl": "https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata",
+            "latestValue": "6.5",
+            "publishedAt": "2026-10-09T12:30:00+00:00",
+            "latestPeriod": "2026-09-01",
+            "releasePhase": "unspecified",
+            "latestPeriodEnd": "2026-09-30",
+            "nextReleaseDate": null,
+            "publisherRelease": "2026-10-09T08:30",
+            "publisherTimezone": "America/Toronto",
+            "acquisitionStartedAt": "2026-10-21T10:55:07.602421+00:00",
+            "publicationPrecision": "minute"
+          },
+          "checkedAt": "2026-10-21T10:55:50.885238+00:00",
+          "validUntil": "2026-10-22T10:55:07.602421+00:00",
+          "snapshotIds": [
+            "0438c91d-778c-4398-bdf6-d66a2537a401",
+            "562e9442-0350-431e-ac80-179e3b9b0ff5",
+            "2ed989e7-daac-4f4b-a3ba-9d7961357208"
+          ],
+          "observationId": "1bb1454b-b692-4fa4-9c4c-c44ce48aa093"
+        },
+        "latestReleaseVerified": true,
+        "releaseStatus": "verified-latest",
+        "freshness": "current"
+      },
+      {
+        "currency": "CHF",
+        "field": "policy-rate",
+        "source": "bis-policy-rates",
+        "external": "D.CH",
+        "period": "2026-10-13",
+        "periodEnd": "2026-10-13",
+        "availableAt": "2026-10-20 16:59:44.922396+00",
+        "checkedAt": "2026-10-21 17:03:33.668587+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "CHF",
+        "field": "inflation-yoy",
+        "source": "eurostat-data",
+        "external": "prc_hicp_minr:TOTAL:RCH_A",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-20 16:58:30.457763+00",
+        "checkedAt": "2026-10-20 16:58:30.509722+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "CHF",
+        "field": "core-inflation-yoy",
+        "source": "eurostat-data",
+        "external": "prc_hicp_minr:TOT_X_NRG_FOOD:RCH_A",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-20 16:58:31.444587+00",
+        "checkedAt": "2026-10-20 16:58:31.474472+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "CHF",
+        "field": "gdp-qoq",
+        "source": "eurostat-data",
+        "external": "namq_10_gdp:CLV_PCH_PRE:SCA:B1GQ",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-20 16:58:33.389084+00",
+        "checkedAt": "2026-10-20 16:58:33.398395+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "CHF",
+        "field": "unemployment-rate",
+        "source": "eurostat-data",
+        "external": "une_rt_q:SA:Y15-74:PC_ACT",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-20 17:01:22.582579+00",
+        "checkedAt": "2026-10-20 17:01:22.620169+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "PLN",
+        "field": "policy-rate",
+        "source": "bis-policy-rates",
+        "external": "D.PL",
+        "period": "2026-10-13",
+        "periodEnd": "2026-10-13",
+        "availableAt": "2026-10-20 17:00:00.412282+00",
+        "checkedAt": "2026-10-21 17:04:13.983737+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "PLN",
+        "field": "inflation-yoy",
+        "source": "eurostat-data",
+        "external": "prc_hicp_minr:TOTAL:RCH_A",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-19 21:58:29.639556+00",
+        "checkedAt": "2026-10-21 10:55:26.948949+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "PLN",
+        "field": "core-inflation-yoy",
+        "source": "eurostat-data",
+        "external": "prc_hicp_minr:TOT_X_NRG_FOOD:RCH_A",
+        "period": "2026-09-01",
+        "periodEnd": "2026-09-30",
+        "availableAt": "2026-10-19 21:58:30.5381+00",
+        "checkedAt": "2026-10-21 10:55:27.130277+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "PLN",
+        "field": "gdp-qoq",
+        "source": "eurostat-data",
+        "external": "namq_10_gdp:CLV_PCH_PRE:SCA:B1GQ",
+        "period": "2026-04-01",
+        "periodEnd": "2026-06-30",
+        "availableAt": "2026-10-21 10:55:29.008714+00",
+        "checkedAt": "2026-10-21 10:55:29.019422+00",
+        "collectionStatus": "updated",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      },
+      {
+        "currency": "PLN",
+        "field": "unemployment-rate",
+        "source": "eurostat-data",
+        "external": "une_rt_m:SA:TOTAL:PC_ACT",
+        "period": "2026-08-01",
+        "periodEnd": "2026-08-31",
+        "availableAt": "2026-10-10 19:06:13.369667+00",
+        "checkedAt": "2026-10-21 10:55:28.127959+00",
+        "collectionStatus": "unchanged",
+        "errorCode": null,
+        "hasReleaseContract": false,
+        "releaseCheck": null,
+        "latestReleaseVerified": false,
+        "releaseStatus": "verification-missing",
+        "freshness": "current"
+      }
+    ]
+  },
+  "remainingMicrousd": 186803,
+  "modelCalls": 0
+}

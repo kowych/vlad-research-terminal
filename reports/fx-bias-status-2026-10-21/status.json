@@ -1,0 +1,31 @@
+{
+  "cutoff": "2026-10-21T16:52:44.165Z",
+  "accepted": 14,
+  "current": 0,
+  "macroAvailable": 45,
+  "latestReleaseVerified": 11,
+  "limitedToPrice": 5,
+  "changes": [
+    {
+      "id": "gbp-usd",
+      "current": false,
+      "oldPrice": 1.33872,
+      "newPrice": 1.33952,
+      "oldH4End": "2026-10-21T16:00:00.000Z",
+      "newH4End": "2026-10-21T16:00:00.000Z",
+      "oldMa": 1.325083,
+      "newMa": 1.325083
+    },
+    {
+      "id": "usd-jpy",
+      "current": false,
+      "oldPrice": 158.13932,
+      "newPrice": 158.09738,
+      "oldH4End": "2026-10-21T16:00:00.000Z",
+      "newH4End": "2026-10-21T16:00:00.000Z",
+      "oldMa": 158.05670800000001,
+      "newMa": 158.05670800000001
+    }
+  ],
+  "modelCalls": 0
+}

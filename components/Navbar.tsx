@@ -6,8 +6,8 @@ import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from './LanguageToggle';
 
 const links = [
-  { href: "/research", label: "Research" }, { href: "/macro", label: "Macro" },
-  { href: "/daily", label: "Daily" }, { href: "/positions", label: "Positions" }, { href: "/about", label: "About" },
+  { href: "/daily", label: "Daily" }, { href: "/macro", label: "Macro" },
+  { href: "/positions", label: "Positions" }, { href: "/research", label: "Research" }, { href: "/about", label: "About" },
 ];
 
 export default function Navbar() {

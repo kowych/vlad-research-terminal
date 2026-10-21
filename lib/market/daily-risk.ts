@@ -4,10 +4,11 @@ import {isRedNews} from './red-news';
 import type {PoiRow} from './price-location';
 import {resolveInstrument} from './catalog';
 import {localDay,calendarRange} from '../calendar/view';
+import {knownScheduleWeeks} from '../calendar/schedule';
 
 // Screening policy, not a forecast or permission to enter. No engine weights change.
-export const DAILY_RISK_RULES='daily-news-data-v3';
-export const DAILY_RISK_POLICY={horizonHours:72,snapshotMaxAgeSeconds:3600,calendarMaxAgeSeconds:21600,checkMaxAgeSeconds:90} as const;
+export const DAILY_RISK_RULES='daily-news-data-v4';
+export const DAILY_RISK_POLICY={horizonHours:72,snapshotMaxAgeSeconds:3600,calendarBasis:'retained-weekly-schedule',checkMaxAgeSeconds:90} as const;
 export type DailyRiskEvent={occurrenceId:string;revisionId:string;currency:string;title:string;scheduledAt:string;ambiguous:boolean};
 export type DailyRisk={rules:string;assessedAt:string;until:string;state:'skip'|'check-data'|'review';reasons:string[];events:DailyRiskEvent[];eventCount:number;snapshotAt:string|null;flatAt:string;calendarStatus:'current'|'stale'|'missing'|'incomplete'};
 type ScheduleWeek={snapshotId:string;fromDate:string;toDate:string;acquiredAt:string;availableAt:string};
@@ -50,17 +51,16 @@ export function assessDailyRisk(instrumentId:string,snapshot:TrackerSnapshot,cal
  const acquired=time(calendar.coverage.acquiredAt),available=time(calendar.coverage.availableAt);
  let calendarStatus:DailyRisk['calendarStatus']='current';
  if(calendar.coverage.status==='missing'||!Number.isFinite(acquired)||!Number.isFinite(available)||acquired>now||available>now)calendarStatus='missing';
- else if((now-acquired)/1000>DAILY_RISK_POLICY.calendarMaxAgeSeconds)calendarStatus='stale';
  else {
   // A fresh current-week check cannot clear an unseen next week or an unsupported currency.
-  const weeks=(calendar.coverage.scheduleWeeks??[]).filter(w=>time(w.acquiredAt)<=now&&time(w.availableAt)<=now&&(now-time(w.acquiredAt))/1000<=DAILY_RISK_POLICY.calendarMaxAgeSeconds);
+  const weeks=knownScheduleWeeks(calendar.coverage.scheduleWeeks??[],asOf);
   const startDay=localDay(asOf),endDay=localDay(until);
   let day=startDay,covered=!!currencies.length&&currencies.every(c=>supportedCurrencies.has(c));
   for(let i=0;day<=endDay&&i<94;i++){
    if(!weeks.some(w=>w.fromDate<=day&&day<w.toDate))covered=false;
    day=new Date(Date.parse(day+'T12:00:00Z')+86400000).toISOString().slice(0,10);
   }
-  if(day<=endDay||!covered||calendar.hasMore)calendarStatus='incomplete';
+  if(day<=endDay||!covered||calendar.hasMore)calendarStatus=weeks.length&&weeks.every(w=>w.toDate<=startDay)?'stale':'incomplete';
  }
  if(calendarStatus!=='current')reasons.push('calendar-'+calendarStatus);
  const unique=[...new Set(reasons)];

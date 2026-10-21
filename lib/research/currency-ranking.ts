@@ -13,7 +13,7 @@ export function hash(value:unknown){return createHash('sha256').update(canonical
 export const rubricHash=hash(rubric);
 export type Evidence={id:string;economies:string[];kind:'observation'|'news';value?:string;unit?:string;period?:string;availableAt:string;payload:unknown};
 export type ReadinessIssue={code:string;detail:string;seriesId?:string};
-export type Packet={history?:import('./ranking-history').RankingHistory;version:'currency-evidence-v1';cutoff:string;rubricHash:string;universe:string[];evidence:Evidence[];readiness:Record<string,ReadinessIssue[]>;fingerprint:string};
+export type Packet={externalPositions?:import('./external-position').ExternalPosition[];history?:import('./ranking-history').RankingHistory;version:'currency-evidence-v1';cutoff:string;rubricHash:string;universe:string[];evidence:Evidence[];readiness:Record<string,ReadinessIssue[]>;fingerprint:string};
 export type Invocation={model:string;contextId:string;invocationId:string;promptVersion:string};
 export type Claim={id:string;factor:string;support:number|null;mechanism:string;assumptions:string[];invalidation:string;contraryEvidenceIds:string[];evidenceIds:string[];quotes:{id:string;value:string;unit:string;period:string}[]};
 export type Candidate={version:'currency-candidate-v1';economy:string;cutoff:string;evidenceHash:string;rubricHash:string;invocation:Invocation;claims:Claim[]};

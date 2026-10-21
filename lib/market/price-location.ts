@@ -1,30 +1,38 @@
+import {FX_DAILY_SESSION,fxSessionLabel,fxSessionWindow,nextFxSessionLabel,sessionWeekday,shiftSessionLabel} from './fx-session-clock.mjs';
+import type {SetupStructure} from './daily-bias';
 import policy from '../../data/price-location.json';
 export const POI_RULES=policy.version;
 export const POI_SCOPE=policy.instruments;
 export const POI_NEAR_ATR=policy.nearAtrH4;
 export const POI_MAX_AGE_MINUTES=policy.snapshotMaxAgeMinutes;
-export type PoiBar={id:string;inputId:string;start:string;end:string;open:number;high:number;low:number;close:number;availableAt:string};
+export type PoiBar={sessionId?:string;sessionDate?:string;id:string;inputId:string;start:string;end:string;open:number;high:number;low:number;close:number;availableAt:string;collectedAt?:string};
 export type PoiPoint={id:string;kind:'swing-high'|'swing-low'|'fvg-up'|'fvg-down';timeframe:'D1'|'H4'|'W1';low:number;high:number;formedAt:string;confirmedAt:string;knownAt:string;inputIds:string[];touchAt:string|null;lifecycleCoverage?:'complete'|'gap';fill:number;retired:boolean;distance:number|null;distanceAtr:number|null;location:'inside'|'near'|'far'|'unknown'};
 export type PoiSeries={H4:PoiBar[];D1:PoiBar[];h4CheckedAt:string|null;d1CheckedAt:string|null};
 export type PoiNews={title:string;currency:string;at:string;id:string}|null;
-export type PoiRow={instrumentId:string;symbol:string;state:'current'|'stale'|'missing'|'partial';price:number|null;priceAt:string|null;nextCheckAt:string|null;atrH4:number|null;points:PoiPoint[];nearest:PoiPoint|null;activeCount:number;retiredCount:number;unverifiedCount?:number;news:PoiNews;newsStatus:string;coverage:{h4From:string|null;d1From:string|null;h4Bars:number;d1Bars:number;weeks:number};issues:string[]};
-export type PriceLocation={rules:string;asOf:string;nearAtr:number;rows:PoiRow[]};
+export type PoiRow={instrumentId:string;symbol:string;marketState?:string;state:'current'|'stale'|'missing'|'partial';price:number|null;priceAt:string|null;nextCheckAt:string|null;atrH4:number|null;points:PoiPoint[];nearest:PoiPoint|null;activeCount:number;retiredCount:number;unverifiedCount?:number;news:PoiNews;newsStatus:string;coverage:{h4From:string|null;d1From:string|null;h4Bars:number;d1Bars:number;weeks:number};issues:string[]};
+export type PriceLocation={rules:string;asOf:string;nearAtr:number;rows:PoiRow[];structures?:Record<string,SetupStructure>};
 const ms=(t:string)=>Date.parse(t),DAY=86400000,H4=14400000;
 export function validPoiBar(b:PoiBar){return !!b&&Number.isFinite(ms(b.start))&&Number.isFinite(ms(b.end))&&[b.open,b.high,b.low,b.close].every(v=>Number.isFinite(v)&&v>0)&&b.high>=Math.max(b.open,b.low,b.close)&&b.low<=Math.min(b.open,b.high,b.close);}
 function weekday(t:number){return ![0,6].includes(new Date(t).getUTCDay());}
 export function eligiblePoiBar(b:PoiBar,tf:string){
+ if(tf==='D1'&&b.sessionId===FX_DAILY_SESSION&&b.sessionDate){try{const w=fxSessionWindow(b.sessionDate);return validPoiBar(b)&&![0,6].includes(sessionWeekday(b.sessionDate))&&ms(b.start)===w.start&&ms(b.end)===w.end;}catch{return false;}}
  if(!validPoiBar(b)||!['D1','H4'].includes(tf)||ms(b.end)-ms(b.start)!==(tf==='H4'?H4:DAY))return false;
  const d=new Date(b.start),wd=d.getUTCDay();
  if(d.getUTCMinutes()||d.getUTCSeconds()||d.getUTCMilliseconds())return false;
  return tf==='D1'?!d.getUTCHours()&&wd!==0&&wd!==6:wd!==6&&(wd!==0||d.getUTCHours()>=20);
 }
+// Time passing cannot finalize an OHLC snapshot acquired while its candle was forming.
+export function closedPoiBar(b:PoiBar,tf:'D1'|'H4',asOf:string){
+ const at=ms(asOf),collected=ms(b.collectedAt??b.availableAt);
+ return eligiblePoiBar(b,tf)&&ms(b.end)<=collected&&collected<=at&&ms(b.availableAt)<=at;
+}
 function nextBusiness(t:number){do{t+=DAY;}while(!weekday(t));return t;}
-function contiguous(a:PoiBar,b:PoiBar,tf:string){return ms(b.start)===(tf==='H4'?ms(a.start)+H4:tf==='W1'?ms(a.start)+7*DAY:nextBusiness(ms(a.start)));}
+function contiguous(a:PoiBar,b:PoiBar,tf:string){if(a.sessionId===FX_DAILY_SESSION&&b.sessionId===FX_DAILY_SESSION&&a.sessionDate&&b.sessionDate){return b.sessionDate===(tf==='W1'?shiftSessionLabel(a.sessionDate,7):nextFxSessionLabel(a.sessionDate));}return ms(b.start)===(tf==='H4'?ms(a.start)+H4:tf==='W1'?ms(a.start)+7*DAY:nextBusiness(ms(a.start)));}
 const known=(bars:PoiBar[])=>new Date(Math.max(...bars.map(b=>ms(b.availableAt)))).toISOString();
 export function weeklyBars(d1:PoiBar[],asOf:string):PoiBar[]{
- const groups=new Map<number,PoiBar[]>();for(const b of d1){if(!eligiblePoiBar(b,'D1')||ms(b.end)>ms(asOf)||ms(b.availableAt)>ms(asOf))continue;const t=ms(b.start),wd=new Date(t).getUTCDay();if(!weekday(t))continue;const monday=t-(wd-1)*DAY;const rows=groups.get(monday)??[];rows.push(b);groups.set(monday,rows);}
- const result:PoiBar[]=[];for(const [t,bars] of groups){bars.sort((a,b)=>a.start.localeCompare(b.start));if(bars.length!==5||bars.some((b,i)=>ms(b.start)!==t+i*DAY)||t+7*DAY>ms(asOf))continue;
-  result.push({id:bars.map(b=>b.id).join(','),inputId:[...new Set(bars.flatMap(b=>b.inputId.split(',')))].join(','),start:new Date(t).toISOString(),end:new Date(t+7*DAY).toISOString(),open:bars[0].open,high:Math.max(...bars.map(b=>b.high)),low:Math.min(...bars.map(b=>b.low)),close:bars[4].close,availableAt:known(bars)});
+ const groups=new Map<number,PoiBar[]>();for(const b of d1){if(!closedPoiBar(b,'D1',asOf))continue;const t=ms(b.start),wd=b.sessionDate?sessionWeekday(b.sessionDate):new Date(t).getUTCDay();if([0,6].includes(wd))continue;const monday=t-(wd-1)*DAY;const rows=groups.get(monday)??[];rows.push(b);groups.set(monday,rows);}
+ const result:PoiBar[]=[];for(const [t,bars] of groups){bars.sort((a,b)=>a.start.localeCompare(b.start));const label=bars[0]?.sessionDate,custom=bars[0]?.sessionId===FX_DAILY_SESSION;const end=custom&&label?fxSessionWindow(shiftSessionLabel(label,7)).start:t+7*DAY;if(bars.length!==5||bars.some((b,i)=>ms(b.start)!==t+i*DAY)||end>ms(asOf))continue;
+  result.push({sessionId:custom?FX_DAILY_SESSION:undefined,sessionDate:label,id:bars.map(b=>b.id).join(','),inputId:[...new Set(bars.flatMap(b=>b.inputId.split(',')))].join(','),start:new Date(t).toISOString(),end:new Date(end).toISOString(),open:bars[0].open,high:Math.max(...bars.map(b=>b.high)),low:Math.min(...bars.map(b=>b.low)),close:bars[4].close,availableAt:known(bars)});
  }return result.sort((a,b)=>a.start.localeCompare(b.start));
 }
 type Interval=[number,number];
@@ -34,17 +42,18 @@ function mergedCoverage(bars:PoiBar[],at:number):Interval[]{
  for(const [start,end] of intervals){const last=result.at(-1);if(last&&start<=last[1])last[1]=Math.max(last[1],end);else result.push([start,end]);}
  return result;
 }
-function businessGap(start:number,end:number){
+function businessGap(start:number,end:number,session=false){
+ if(session){for(let t=start;t<end;){const label=fxSessionLabel(t);if(![0,6].includes(sessionWeekday(label)))return true;t=Math.min(end,fxSessionWindow(label).end);}return false;}
  for(let t=start;t<end;){if(weekday(t))return true;t=Math.min(end,Math.floor(t/DAY)*DAY+DAY);}
  return false;
 }
-function covered(start:number,end:number,intervals:Interval[]){
+function covered(start:number,end:number,intervals:Interval[],session=false){
  let cursor=start;
- for(const [a,b] of intervals){if(b<=cursor)continue;if(a>=end)break;if(a>cursor&&businessGap(cursor,Math.min(a,end)))return false;cursor=Math.max(cursor,b);if(cursor>=end)return true;}
- return cursor>=end||!businessGap(cursor,end);
+ for(const [a,b] of intervals){if(b<=cursor)continue;if(a>=end)break;if(a>cursor&&businessGap(cursor,Math.min(a,end),session))return false;cursor=Math.max(cursor,b);if(cursor>=end)return true;}
+ return cursor>=end||!businessGap(cursor,end,session);
 }
 export function detectPoi(h4:PoiBar[],d1:PoiBar[],asOf:string):PoiPoint[]{
- const at=ms(asOf),closed=(rows:PoiBar[],tf:string)=>rows.filter(b=>eligiblePoiBar(b,tf)&&ms(b.availableAt)<=at&&ms(b.end)<=at&&ms(b.end)-ms(b.start)===(tf==='H4'?H4:DAY)).sort((a,b)=>a.start.localeCompare(b.start));
+ const at=ms(asOf),closed=(rows:PoiBar[],tf:'D1'|'H4')=>rows.filter(b=>closedPoiBar(b,tf,asOf)).sort((a,b)=>a.start.localeCompare(b.start));
  const d=closed(d1,'D1'),h=closed(h4,'H4'),w=weeklyBars(d,asOf),points:PoiPoint[]=[];
  const make=(bars:PoiBar[],tf:PoiPoint['timeframe'],kind:PoiPoint['kind'],low:number,high:number):PoiPoint=>({id:[POI_RULES,tf,kind,bars[1].start].join(':'),kind,timeframe:tf,low,high,formedAt:bars[1].start,confirmedAt:bars[2].end,knownAt:new Date(Math.max(ms(known(bars)),ms(bars[2].end))).toISOString(),inputIds:[...new Set(bars.flatMap(b=>b.inputId.split(',')))],touchAt:null,fill:0,retired:false,distance:null,distanceAtr:null,location:'unknown'});
  for(let i=1;i<d.length-1;i++){const rows=d.slice(i-1,i+2);if(!contiguous(rows[0],rows[1],'D1')||!contiguous(rows[1],rows[2],'D1'))continue;
@@ -74,16 +83,16 @@ export function detectPoi(h4:PoiBar[],d1:PoiBar[],asOf:string):PoiPoint[]{
  // D1 ranges cover older lifecycle gaps. For an intraday formation, its own
  // day's D1 range also contains pre-formation prices: require H4 evidence there.
  const h4Coverage=mergedCoverage(observed,at),allCoverage=mergedCoverage(lifecycle,at);
- const through=allCoverage.at(-1)?.[1]??at;
+ const through=allCoverage.at(-1)?.[1]??at,session=d.some(b=>b.sessionId===FX_DAILY_SESSION);
  for(const p of points){
   if(p.retired)continue;
-  const start=ms(p.confirmedAt),dayEnd=Math.floor(start/DAY)*DAY+DAY;
+  const start=ms(p.confirmedAt),dayEnd=session?fxSessionWindow(fxSessionLabel(start)).end:Math.floor(start/DAY)*DAY+DAY;
   const initial=p.timeframe==='H4'&&start%DAY!==0?Math.min(dayEnd,through):start;
-  p.lifecycleCoverage=covered(start,initial,h4Coverage)&&covered(initial,through,allCoverage)?'complete':'gap';
+  p.lifecycleCoverage=covered(start,initial,h4Coverage,session)&&covered(initial,through,allCoverage,session)?'complete':'gap';
  }
  return points;
 }
-export function poiAtr(bars:PoiBar[],asOf:string){const rows=bars.filter(b=>eligiblePoiBar(b,'H4')&&ms(b.end)<=ms(asOf)&&ms(b.availableAt)<=ms(asOf)).sort((a,b)=>a.start.localeCompare(b.start));if(rows.length<15)return null;return rows.slice(-14).reduce((sum,b,i)=>{const pc=rows[rows.length-15+i].close;return sum+Math.max(b.high-b.low,Math.abs(b.high-pc),Math.abs(b.low-pc));},0)/14||null;}
+export function poiAtr(bars:PoiBar[],asOf:string){const rows=bars.filter(b=>closedPoiBar(b,'H4',asOf)).sort((a,b)=>a.start.localeCompare(b.start));if(rows.length<15)return null;return rows.slice(-14).reduce((sum,b,i)=>{const pc=rows[rows.length-15+i].close;return sum+Math.max(b.high-b.low,Math.abs(b.high-pc),Math.abs(b.low-pc));},0)/14||null;}
 export function assessPoi(instrumentId:string,symbol:string,series:PoiSeries,asOf:string):PoiRow{
  const at=ms(asOf),h4=series.H4.filter(b=>eligiblePoiBar(b,'H4')&&ms(b.availableAt)<=at&&ms(b.start)<=at).sort((a,b)=>a.start.localeCompare(b.start)),d1=series.D1.filter(b=>eligiblePoiBar(b,'D1')&&ms(b.availableAt)<=at).sort((a,b)=>a.start.localeCompare(b.start));
  const latest=h4.at(-1),price=latest?.close??null,priceAt=series.h4CheckedAt,age=priceAt?(at-ms(priceAt))/60000:Infinity;

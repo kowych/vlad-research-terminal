@@ -1,10 +1,250 @@
 # Muklanovich Research — Project Overview and Roadmap
 
-Updated: 2026-10-16 · Europe/Warsaw
+## Automatic data updates and process records — 2026-10-21
+
+The enabled local Node server now checks every minute: acquire a missing current Warsaw week from FF once; collect only due news feeds through existing locks/cadence/backoff. GET remains model-free/read-only for acquisition. No OS or paid-analysis scheduler. Real current-week acquisition:86 events and14 results. After restart, the backend independently checked all19 RSS feeds at19:44 Warsaw with0 failures; the calendar was not reacquired.
+
+Daily risk v4/context v18 separate known retained weekly schedule coverage from live result/primary verification. A six-hour timer no longer discards a covered week. Missing days/currencies, unknown times, truncation, stale prices and known red events still block.23 instruments have schedule coverage; USD/PLN remains incomplete. ONS September CPI was checked against its primary bulletin/calendar and published through the existing review gate with GBP exposure. Future MARKET MOVING material still needs review.
+
+Owner Daily has a collapsed session plan: optional loss limit R, max trades and last entry Warsaw. Migration066 preserves plan versions. First activation pins the available plan; later edits cannot forge it. Completed Positions add on-plan, violation, next action and optional result R. Weekly process totals report review/outcome coverage separately; no invented zeros, discipline score or broker enforcement. Existing trades/captures were not rewritten; UI/HTTP writes used an isolated fixture schema only.
+
+Final418 Node/214 Python tests, SQL,21 lifecycle cases, owner HTTP and isolated production build pass. The gate exposed a same-transaction observation-revision tie; selection now uses revision_no before UUID, with a forced-order regression. No AI call: shared day actual remains$0.403670, no unknown hold.14 earlier model reviews remain retained with their original visible date; source/risk-contract changes require new review. No legacy-method promotion.
+
+[Plan](data-refresh-discipline-plan.md) · [Evidence](../reports/refresh-discipline-2026-10-21/manifest.json) · [File ledger](fx-tracker-migration.md#automatic-data-updates-and-process-records--2026-10-21).
+
+## HTF quote revalidation and release audit — 2026-10-21
+
+Fixed tick-driven invalidation: same-side quotes versus closed-D1 MA20 and a new forming-H4 interval do not alone require a new review. New closed bars, MA crossings, relevant macro/policy/news, method changes and source/coverage failures still do. Retain exact inputs and original analysis timestamps; no rounding or legacy-contract promotion.
+
+At 17:15 UTC, all14 quotes changed after a real free price refresh.9 newly accepted reviews remain current and revalidate for $0; 5 new candidates were withheld (2 omitted opposing rates,3 verifier disagreement), with older versions retained. No reroll to force acceptance. Shared actual day spend$0.403670/$0.50; no unknown hold. Standing$0.25/day/run unchanged.
+
+Tightened latest-release flags through the shared exact series/period/native-value/proof/snapshot check, including the 24-hour bound.45 macro fields exist;11 have valid latest-release proof. Refreshed due CHF/PLN policy checks. ABS labour returned503 and Stats NZ CPI remains release-due. Finding5 remains open; these gaps are not certified away.
+
+408 Node / 214 Python tests, SQL,21 lifecycle cases and isolated production build pass. [Evidence](../reports/fx-bias-htf-2026-10-21/manifest.json) · [Files](fx-tracker-migration.md#htf-quote-revalidation-and-release-audit--2026-10-21).
+
+## Audit follow-up and compact label — 2026-10-21
+
+Removed the visible “previous analysis” suffix only. Backend currentness/cutoff remains. At16:52UTC,14 accepted rows remain accessible but0 match changed quotes; sampled GBP/USD and USD/JPY retain identical SMA20/closed-H4 end. The HTF invalidation/renewal problem is therefore still open. No paid run or source collection.
+
+Remaining from the15-finding audit:2/3/8 partial,5/14 open. Other reproduced defects are fixed; this is not a guarantee of model judgement or edge.45 macro slots exist,11 have valid latest-release proof;5 latest analyses are price-only.64 targeted tests, TypeScript, scoped lint and browser check pass. [Per-finding status and next priorities](fx-bias-fix-plan.md#remaining-findings--2026-10-21).
+
+## Daily allowance and completed live acceptance — 2026-10-21
+
+Owner authorized$0.50 total for21 October UTC. Dated pair-research grant expires at22 October00:00UTC; standing$0.25/day and$0.25/run config remains byte-identical. Locked reservations retain authorization and count shared spend. All14 pairs are current at2026-10-21T16:34:05.699Z; actual day spend$0.313197, no unknown hold. Unchanged14-pair refresh costs$0. Fast403 Node/Python checks and shared-budget SQL pass. Source-release limits remain; no edge claim. [Completion evidence](fx-bias-allowance-2026-10-21.md).
+
+## FX repair checkpoint — 2026-10-21
+
+Historical before the later dated allowance; current acceptance is above.
+
+Implemented typed factual claims, explicit Sydney07/H4-derived FX D1, comparable9-currency policy scores, pair-specific currentness/retention/revalidation, bounded batches/retries, release-expiry gates and shared14-pair market states. Preserve archives/captures and existing backend. Additive migration065 is applied. Six unchanged results revalidated at$0. GET/automatic H4 refresh remain model-free.
+
+400 Node/214 Python tests, SQL,21 process cases and production build/API pass. Independent replay matches14 MA20/slope/ER10 values,9 scores and14 gaps. Real calls accepted6/7 attempted pairs; AUD/NZD's invalid rate claim was blocked. Seven more pairs wait for budget. Shared actual spend:$0.197197/$0.25 UTC day; remaining$0.052803 cannot reserve the next chain. No higher allowance or paid scheduler.
+
+45 macro slots are present;11 have valid latest-release proof. AUD/NZD primary rechecks failed; do not call coverage complete. Sydney07 is a chosen research clock, not verified broker/native D1.55 prospective development decisions,0 matured outcomes; no edge claim. Full14-pair real acceptance and missing release/vintage contracts remain open. [Evidence, limits and next steps](fx-bias-repair-2026-10-21.md). [File ledger](fx-tracker-migration.md#fx-bias-repair--2026-10-21).
+
+Updated: 2026-10-21 · Europe/Warsaw
 Owner: Vlad Muklanovich  
-Status: seven policy-only scores in Macro below the calendar. Pair contexts retain those scores; full fundamentals remain withheld. Daily/instrument cleanup and POI lifecycle guards verified. AI cap:$0.25/day UTC/run.
+Status: Automatic calendar/news collection and owner process records implemented.14 prior FX reviews retained; current-contract reanalysis pending. Standing budget unchanged.
 
 This document is the primary living project memory and working document, as explicitly designated by Vlad on 2026-10-05. Read it before project work and update it after each meaningful task. It holds current implementation status, decisions, open questions, future ideas and the next actions. It is also the consolidated current-state handoff. It supersedes obsolete pending-work statements in early migration plans. Detailed implementation history and per-step file accounting remain in [fx-tracker-migration.md](fx-tracker-migration.md). Verification claims below refer to recorded checks, not tests rerun merely to write this document. Runtime data and source coverage can change after the verification date.
+
+## FX bias repair plan — 2026-10-21
+
+[Repair sequence and implementation state](fx-bias-fix-plan.md): factual publication gates/test harness → verified D1/H4 sessions → comparable9-currency monetary basis → pair-specific currentness/retention/retry/budget → release-aware source verification → compact Daily and full-chain acceptance → prospective evaluation. Covers all15 audit findings. Current implementation and remaining acceptance limits are in the checkpoint above.
+
+Implemented monetary v4 uses a common observed-policy baseline and separate matched forward evidence; its before/after review is retained. Keep the current stores/workers/API, source archives and saved captures. Revalidate unchanged evidence without pretending a new model call; never spend on GET/polling. Shared cap remains$0.25/day UTC. Real model acceptance is bounded by available allowance, not promised as one full run. Predictive value requires matured prospective outcomes after method freeze.
+
+## Independent FX bias audit — 2026-10-21
+
+Historical pre-repair findings. The repair checkpoint above supersedes current-status statements here.
+
+[Ranked audit](fx-bias-audit-2026-10-21.md):15 findings across acquisition → calculations → frozen packet → analyst/verifier → publication → Daily/Positions.4 P1: unsupported claims can survive verification; provider D1 session contract remains unresolved; context/deduplication and budget prevent reliable renewal; mixed forward/policy levels limit economic comparability. Existing prior reviews are correctly marked previous, but none of14 is current at13:56UTC. Remaining allowance$0.118700 cannot reserve a full$0.240019 chain. No new paid call or production fix.
+
+Independent Decimal replay matches14 SMA20 windows/280 stored closed inputs and9 scores.379 Node and214 Python tests, lint/types and isolated production build pass. **Full gate is red:** Positions/context still seeds7 currencies/expects context-v14; lifecycle omits the policy-collector dependency. Later assertions remain unverified. Remaining15 SQL suites pass. Negative probes reproduce partial-core publication, invalid technical coverage, obsolete-method current status, metadata deduplication and a30-run query losing13/14 results after31 partial updates. Actual retained model history includes2 withdrawn D1-candle false acceptances; a same-clause H4 bypass remains.
+
+Current contract has45 macro slots, only11 certified latest-release bindings,4/9 forwards and5/9 dated policy excerpt coverage. No matured20-session outcome; no demonstrated edge. Fix factual/session/currentness guarantees and integration coverage before adding factors. [Evidence/reproduction](../reports/fx-bias-audit-2026-10-21/evidence.json) · [file ledger](fx-tracker-migration.md#independent-fx-bias-audit--2026-10-21).
+
+## Common FX data standard — 2026-10-21
+
+Implemented `fx-pair-data-v1` in the existing source packet. All14 FX pairs have identical mandatory slots: native D1/H4 state, confirmed D1 SMA20/window/slope/ER10/swings, H4 candle, monetary scores and five macro fields for both currencies. Missing values are null, never zero. Check currency identity, source IDs, knowledge cutoff, window integrity and freshness. Optional forwards/policy news are separate from base readiness; a ready base is not full fundamentals, risk clearance or verified latest releases. `npm run daily:data` prints the common matrix without provider/model calls.
+
+Monetary v3 extends the common formula/peer set to9 currencies through a separate registry, adding CHF/PLN policy history. Same coefficients and clipping; policy baselines stay distinct from observed forwards. Daily v3 supports all14 FX pairs; full-fundamental rubric and original7-currency configs remain unchanged. At12:33UTC all14 base packets are ready; all9 scores match independent Decimal arithmetic. Expanding the peer set moves the7 prior absolute scores; their11 existing unrounded pair gaps remain unchanged. USD/CHF, EUR/CHF and USD/PLN now have numeric comparisons.
+
+Available forwards remain4/9. Matching dated policy excerpts cover5/9; AUD/EUR excerpts and verified NZD/PLN feeds remain absent. Fixed policy selection before the SQL limit so speeches cannot bury an available decision. Original country concepts, frequencies and source differences remain explicit. No replacement forward quotes or new news claims.
+
+366 Node tests, types/scoped ESLint, expanded9-currency monetary SQL and research SQL pass. Coverage tests reject missing/stale/future/wrong-currency/evidence-free inputs and duplicate MA windows; zero is valid. Research SQL checks an older policy decision behind110 newer speeches. Historical7-currency arithmetic and legacy fixtures still pass. No model call, production build, remote deployment or commit/push. Full-chain no-call bound:$0.238973, within the unchanged$0.25 cap. Prior AI outputs remain dated previous; a calculated score is not a new reviewed thesis. [Audit](../reports/pair-data-standard-2026-10-21.json) · [files/checks](fx-tracker-migration.md#common-fx-data-standard--2026-10-21).
+
+## MA20 and closed-candle audit — 2026-10-21
+
+[Audit](../reports/ma20-audit-2026-10-21.json),12:06UTC: all15 native D1 SMA20 values match an independent Decimal sum of their exact20 closes. Fresh Twelve Data samples independently match GBP/USD, EUR/JPY and USD/JPY. No current native MA value changed. This establishes calculation/input consistency, not forecast accuracy.
+
+Fixed two edge cases. Legacy volatility analysis no longer calls a10–19-bar mean MA20. A forming source snapshot cannot become a closed D1/H4 merely when time passes. Native readers now retain collection time and require acquisition after interval end. Archive the first post-close confirmation even when OHLC is unchanged; migration064 adds15 references from already retained batches, without changing values/source times or old contexts. Legacy inputs also retain collection time and use a conservative UTC date-label cutoff instead of Warsaw midnight. No new indicators or weights.
+
+MA20 is SMA on20 closed D1 closes; slope compares it with the same average five D1 bars earlier. H4 supplies the last confirmed candle/entry context, not an H4 moving average. The packet now includes the exact D1 window, source bar IDs, last close and type/timeframe. Repeated IDs stay out of model transport. Missing data is unknown, not equality to MA20. Context-v15 marks14 old reviews previous; no paid regeneration or source-value rewrite. Full no-call chain bound:$0.243155 at audit time, under the unchanged$0.25 cap.
+
+D1 dates remain the provider's labels with a conservative cutoff. [Twelve Data](https://twelvedata.com/news/april-2026-updates) ignores timezone for daily intervals; do not describe these as verified UTC market sessions or promise equality with another broker's candles/EMA. Provider session bounds remain an explicit limitation.
+
+359 Node tests,10 Python provider checks, TypeScript/scoped ESLint, isolated POI/research SQL and the read-only outcome exporter pass. Tests cover exact20-bar warmup, UTC/Warsaw rollover, cached forming bars, unchanged post-close confirmation and historical availability. Existing legacy fixture parity remains unchanged. No production build, remote deployment, commit/push or model call. [Files/checks](fx-tracker-migration.md#ma20-and-closed-candle-audit--2026-10-21).
+
+## Daily research rollout and forward evaluation — 2026-10-21
+
+Executed the four-step rollout in the existing stores/workers. At11:42UTC,14 reviewed rows match the current context. Actual shared AI spend:$0.131300; a new full two-stage chain reserves at most$0.240157 before any call. Remaining daily allowance cannot fund another full chain. Compact transport removes duplicate provenance/service fields; original evidence stays immutable. Single-pair repair uses exact allowed-direction schemas. No hidden retries or GET-triggered AI.
+
+Manual checks: GBP/USD Long from price/D1 above MA20; neutral rates do not reverse it. AUD/NZD, EUR/JPY and USD/CAD Short retain explicit opposing monetary support. The audit caught two falsely accepted H4-to-D1 candle claims in a later run. Withdrew GBP/USD and EUR/CHF append-only, added timeframe gates/prompts, and retained corrected reviews. Separate verifier calls do not guarantee correctness.
+
+Full Refresh now checks the seven configured official publisher groups before research, using existing RSS cadence/backoff/storage. Added BoE/SNB metadata feeds and SNB Dublin Core dates. Policy text requires an official host, publisher date and cutoff-bound knowledge. New relevant policy evidence marks older affected research previous. Existing9-currency/45-field macro context remains. At the audit cutoff, dated policy excerpts cover USD/CAD/CHF/GBP/JPY; AUD/EUR have no matching retained excerpt, NZD/PLN no verified automated feed. Comparable forwards remain4/9; CHF/PLN scores, some latest-release proofs, complete news and positioning remain absent. Do not call source parity complete.
+
+`npm run daily:outcomes -- reports/pair-research/NEW_DIRECTORY` freezes a read-only20-session evaluation of actual published forecasts. First result per pair/day/method cohort; neutral/withheld locks the sample. Compare model, frozen monetary direction and D1 MA20 side on identical future native prices. Preserve withdrawals; separate method cohorts; no rebuilt historical forecasts or invented legacy entry clocks. [Saved evaluation](../reports/pair-research/2026-10-21-final/summary.json):48 development rows across9 cohorts,5 pending,43 without verified legacy clocks,0 matured. This is infrastructure, not demonstrated edge.
+
+352 Node tests,14 refresh-worker checks,2 policy-collector checks,14 RSS checks including isolated SQL, TypeScript and scoped ESLint pass. Research SQL covers shared budget/unknown usage/immutability/known-at rules. Independent Python checks confirm artifact hashes, first-publication sampling, future entry, null immature returns and retained withdrawals. Browser verifies the compact GBP/USD card and Forex/search filters. No production build, remote deployment, commit or push. [Audit](../reports/daily-research-2026-10-21.json) · [files/checks](fx-tracker-migration.md#daily-research-rollout-and-forward-evaluation--2026-10-21).
+
+Next: collect unchanged-method live forecasts; inspect matured20-session outcomes before changing weights. Close remaining source gaps only with dated, economically comparable contracts. Do not substitute a next-meeting indicator for an OIS forward.
+
+## Daily source parity and compact cards — 2026-10-21
+
+Implemented in the existing architecture: direction plus short reason, with monetary conflict and previous status retained. Removed duplicate scores, layer/entry lines, indicator strips and calendar explanations from expanded cards; details remain in instrument/retained context. Forex, Indices, Crypto and Commodities filters intersect state/search. DXY is an index. Existing24-market universe, scores, risk gates and captures stay intact.
+
+All9 currencies now supply policy, headline/core inflation, GDP and unemployment through exact shared-source contracts. Fixed omitted CAD/AUD/JPY fields and absent CHF/PLN packets. Added free CHF/PLN BIS rates, CHF Eurostat macro and NZD Stats NZ core. Normalize inflation to y/y and GDP to q/q with exact denominator lineage. Different national concepts/frequencies remain explicit. Reused context timestamps no longer exclude newly ingested macro facts.
+
+USD/PLN adds native D1/H4 with the same provider/session. Reject invalid/stale/future/quarantined quotes. Recheck quarantined same-day D1; bound D1 requests to the UTC date boundary to avoid the provider's next labelled day. Closed-bar rules and immutable source history remain intact.
+
+[Audit](../reports/daily-sources-2026-10-21.json):45 available macro fields, no missing/stale fields under the stated cadence bounds;14 retained conclusions pass schema/direction consistency;4 price/rate conflicts stay explicit. No directional cycle in this saved set. These checks establish internal consistency, not accuracy or trading edge. Comparable forwards/news/positioning remain uneven; CHF/PLN still have no monetary score.
+
+336 Node tests,38 Python checks, types/lint, isolated research/POI/Stats NZ SQL and browser filters/cards pass. Two other coordinator SQL cases were not run. No new paid model call, production build or remote deployment. Previous model conclusions remain labelled previous; source completion is not a new reviewed forecast. [Files/checks](fx-tracker-migration.md#daily-source-parity-and-compact-cards--2026-10-21).
+
+## Daily model research delivered — 2026-10-20
+
+Implemented [pair research v2](pair-research-methodology.md) after explicit full Refresh Data: frozen shared facts → analyst → separate verifier → backend publication. Fourteen FX rows retained; USD/PLN abstains without a usable native snapshot. Price lean, monetary comparison and entry readiness stay separate. GBP/USD now has a reviewed price Long with monetary Neutral and entry Wait. Scores/weights, existing Daily method and A++ gates remain unchanged.
+
+Model output uses source-bound claims; deterministic checks own numerical/evidence/eligibility rules and invalidation direction. Blocking errors and acknowledged limitations are separate; code decides publication. Retain original packets/prompts/responses; incorrect pilot AUD/NZD was withdrawn append-only after a false verifier acceptance. Per-pair failures preserve valid results. Current/previous status follows context and later macro observations. New Positions captures retain the reviewed version and actual availability time.
+
+Atomic reservation covers both stages in the existing shared $0.25/day UTC/run ledger. Pair-count output bounds reduce unnecessary reservations; actual development/model spend is $0.166006. No paid calls on GET/reload/poll/automatic H4 refresh, hidden provider retries or new scheduler. Live sources refreshed28/28.272 market tests, types/lint and isolated research/Positions SQL pass; local API/browser verified. No production build, remote deployment or predictive edge claim. Broader comparable forwards, release/news verification, positioning and an unseen expert quality set remain incomplete. [Files/evidence](fx-tracker-migration.md#daily-model-research--2026-10-20).
+
+## Decision quality and prompt audit — 2026-10-20
+
+Read-only audit: Daily v2 is deterministic; no pair-analysis prompt runs on refresh. Existing currency-support analyst/verifier v1 handles one economy with frozen evidence/rubric, typed numeric quotes, contrary evidence, abstention and independent review. It is not the proposed pair-research contract. Current full-source readiness blocks incomplete ranking packets; no gate is bypassed.
+
+Recommended priorities, not approved rule changes: define a fixed HTF research horizon and separate it from H4 execution readiness; improve comparable expectation-change history before adding weights (four forward inputs versus three policy baselines remain economically different); separate rate levels, repricing and roll effects. Group correlated price indicators instead of counting MA/momentum/swings as independent votes. Add pair-versus-basket context excluding the subject pair where possible; acquire macro momentum/risk/positioning only with dated source contracts, no invented surprises or exposure. Separate fresh collection from a new publisher release and make each input expiry appropriate to its cadence.
+
+Proposed pair prompt: use only supplied cutoff-bound facts; distinguish price lean, monetary support and setup readiness; compare both currencies; cite support/counterevidence, one alternative, invalidation, missing inputs and changes since the last review. ER10 is efficiency, not direction; no unsupported causal/priced-in claims, generated numbers or calibrated probabilities. Verifier checks facts, pair orientation, horizon, relevance of citations, omissions and double counting; disagreement is not forced into acceptance.
+
+Before rollout, create expert-reviewed cases and unseen cases covering trend/range, price-macro conflict, stale/missing data, weak gaps and bad-source instructions. Repeat identical inputs to measure instability. Exact numbers/IDs/times are deterministic gates; judge-supported claims separately from later predictive usefulness. Archive real-time outputs and matured fixed-horizon outcomes against simple controls, including coverage/abstentions; no retrospective causal claims from revised data. Two calls to the same model can share errors. No runtime/prompt/config edit or paid call.
+
+## Model-reviewed Daily research proposal — 2026-10-20
+
+Proposal, not implemented: explicit Refresh Data finishes source acquisition, freezes one cutoff/context hash, then queues asynchronous pair research. Reuse shared stores, Responses transport and the atomic $0.25/day UTC/run budget; GET, page reload and polling never start paid work. Deduplicate unchanged evidence. Prices render before analysis completes.
+
+Backend supplies calculated price/D1/H4/MA/slope/ER10/FVG/swings, monetary scores and dated source evidence. Fresh primary policy/macro/news context is needed to match the manual analysis; model memory cannot replace acquisition. Missing coverage stays explicit. Analyst and separate verifier use the same frozen packet, distinct prompts and structured per-pair outputs. Deterministic checks validate numbers, source references and timestamps; publish only passed pairs. Separate price lean, monetary agreement and setup readiness; do not override risk/A++ gates. Two calls or schema compliance do not prove accuracy or trading edge.
+
+Batch shared currency context; preflight and reserve both passes within the existing shared cap before starting. Model and output size require a quality/cost pilot; no promise that every refresh fits. Retain the last dated reviewed result on failure/cap exhaustion, bound to its own input version. Expanded cards show a short conclusion, support and counterevidence; Positions retain the same version. Next: packet/schema/prompts and GBP/USD, AUD/NZD, EUR/CAD quality cases, then all covered pairs. No paid call or runtime change in this design task.
+
+## GBP/USD interpretation — 2026-10-20
+
+Owner sees a strong GBP long; no rule change authorized. Loaded price1.33909 (checked14:10UTC) is above closed-D1 MA20=1.3249035, but ER10=.1804, the five-bar MA slope is negative, and the last closed H4 has no trigger. Assessment: upward price impulse is plausible; a confirmed strong D1/fundamental long is not established. Monetary Neutral means no qualifying score advantage, not a neutral price forecast. Separating price bias from monetary agreement remains a proposal; current v2 is unchanged.
+
+Official context: [BoE September minutes](https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/september-2026) held3.75%, with3 votes to hike; [Fed September statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm) raised its range to3.75–4%. These decisions alone do not establish a GBP-specific bullish divergence.
+
+## Daily bias fixes — 2026-10-20
+
+Deployed locally: [methodology v2](daily-bias-methodology.md), context-v14, pair-policy-v4. Use the existing1-point convention on the unrounded score gap: smaller differences are Neutral. GBP/USD, AUD/USD and EUR/NZD are now Neutral; score values/formula/source IDs remain unchanged. Raw gap is retained separately from the rounded comparison.
+
+Current quarantine uses the latest canonical H4/D1 input known at the cutoff. Clean replacement clears obsolete flags; an old late-arriving batch cannot overwrite newer status. Genuine bar/source gaps stay blocked. An unrelated POI lifecycle gap cannot veto a selected zone with complete lifecycle proof. Wait now reports Range, Mixed structure, Pullback or actual conflict; Neutral cards omit alignment detail.
+
+257 market tests, types/lint, expanded POI SQL and Positions/context acceptance pass. Live11-pair API parity confirms unchanged scores/gaps, three Neutrals, no old quarantine and no invented A++. Browser verifies GBP/USD7.1 versus USD7.2 → Neutral·Wait. Current-version archive CLI also runs. Source collection, ranking weights and retained captures are unchanged. Local dev deployment verified; no remote deployment or production build. [Files/checks](fx-tracker-migration.md#daily-bias-fixes--2026-10-20).
+
+## Daily pair audit — 2026-10-20
+
+[All-pair audit](daily-pair-audit-2026-10-20.md):14 FX pairs,11 scored. GBP/USD Short derives from only−0.115 score points; AUD/USD Long from+0.086. Zero minimum gap creates categorical directions without a meaningful-advantage threshold. GBP's forward contribution+0.009591 is outweighed by its6m policy-change contribution−0.125. No arithmetic inversion; no three-layer bearish confirmation. No scored pair currently has aligned D1 state.
+
+Read-only SQL confirms latest POI batches have zero rejected rows, while old revisions keep all14 `source-quarantine` flags active. This is a readiness defect; genuine lifecycle gaps must remain separate. Proposed neutral band/current-input quarantine fix are **not implemented** in this audit. Scores, runtime and source data unchanged. Independent11-pair and Decimal checks pass.
+
+## Daily bias archive test — 2026-10-20
+
+[Report](daily-bias-backtest-2026-10-20.md): current layered mechanism remains unvalidated. Read-only replay finds8 context-v13 versions on one date,88 repeated supported pair states (all Wait),11 deduplicated pair-day score directions and0 matured1/5/20-session outcomes. USD/EUR/JPY have only one saved forward valuation date each; GBP has757. No older policy-only score or invented geopolitical/entry clearance substitutes for the current model.
+
+Added a frozen archive-study command: `node scripts/daily-bias-backtest.mjs NEW_DIRECTORY`. It retains code/protocol/inputs/hashes and compares score, D1, H4/zone and actual A++ on the same sampled decision.253 market tests, lint and independent artifact/timing checks pass. No runtime/UI/source/score/Positions change, model call or scheduler. Final evidence `reports/daily-bias/2026-10-20-v3/`; preliminaryv1/v2 retained. V3 fixes microsecond truncation found by independent verification. Multi-year same-benchmark forwards and risk-review history remain necessary for full historical validation.
+
+## Daily layered bias — 2026-10-20
+
+Owner approved implementation. [Methodology](daily-bias-methodology.md) is the durable contract. Shared backend context-v13 now retains score direction, D1 MA20/slope/ER10/swings, pre-trigger zones and closed-H4 patterns. Pullback/opposing candles wait without reversing score direction. Native bars, score inputs and news/calendar revision IDs bind the assessment. Supported FX stays in this screen when scores disappear; no fallback to a conflicting legacy direction.
+
+Expanded Daily shows two scores, Long/Short/Neutral plus Wait/Avoid, D1 state, H4 pattern and one waiting reason. Removed duplicate legacy metrics/bias on these11 pairs. Other assets retain their current view. Instrument retained contexts and Positions captures keep the same versioned assessment.
+
+A++ is implemented as a completeness gate, not predictive proof. Actual geopolitical/execution review publishers are not connected, so runtime cannot issue A++. Calculated monetary scores remain distinct from reviewed recommendations. Freshness, source gaps and missing reviews never pass silently.
+
+Verification:245 market tests, types/lint, Positions/context SQL and POI SQL pass. POI SQL boundaries now use exact PostgreSQL archive timestamps instead of host-clock assumptions. Local Daily/API/browser verified. Native refresh succeeded28/28 checks with no failed instruments. Current prices are fresh, but existing historical lifecycle gaps/source quarantine keep POI partial and bias at Wait. No source gate was relaxed. Production build and remote deployment were not run.
+
+[Files and evidence](fx-tracker-migration.md#daily-layered-bias--2026-10-20).
+
+## Score-only Daily and three-layer bias proposal — 2026-10-20
+
+Owner wants only the two currency scores in the expanded Daily comparison. Removed rate/change/forward/gap display and unused table styles; backend evidence retained. Types/lint and browser AUD/NZD acceptance pass. No score/direction/publication change.
+
+Owner defines three analysis layers: graphical=candlestick patterns; technical=MA, ER10, FVGs and swings; fundamental=currency strength, policy and geopolitical context. Proposed options: strict three-way directional agreement, or a hierarchy (recommended): fundamental direction → technical regime/location/invalidation → closed-candle trigger. Pullback is a state within a direction, not an opposite trade recommendation. ER10 measures efficiency, not direction. Proposed A++ requires all three roles, current evidence and no blocking event/risk; missing geopolitical assessment is unknown, not clear. Existing monetary score does not yet represent complete fundamentals. Reviewed analyst/verifier interpretation remains required for geopolitical conclusions. A++ is a proposed rule-completeness label, not a proven win probability. No final combined-bias logic, thresholds or timeframe settings approved or implemented in this task.
+
+[Files and checks](fx-tracker-migration.md#score-only-daily-and-bias-options--2026-10-20).
+
+## Daily currency comparison — 2026-10-20
+
+Expanded Daily cards now show both currency scores, their signed gap, policy rates and six-month policy changes. A6–9m forward row appears only when both currencies have verified forwards.11 supported FX pairs;4 have matched forwards. Unsupported currencies and non-FX instruments show no fabricated comparison. Numeric gaps use unrounded scores; displayed scores retain Macro rounding. No unreviewed Long/Short or new inference added.
+
+Extended the existing `CurrencyBias` payload/rulev3 and shared component; no new API/source/score method. Macro/retained context evidence feeds every metric. Instrument pages keep their existing compact presentation; saved Positions remain pinned.235 market tests, monetary/Positions SQL, types/lint and browser checks pass. All11 live comparisons match the Macro board at the same cutoff, including orientation and matched-forward gaps. [Files and evidence](fx-tracker-migration.md#daily-currency-comparison--2026-10-20).
+
+## NZD source repair — 2026-10-20
+
+Replaced the lagging NZD score input with native RBNZ B2 `INM.DP1.N` through the shared collector.2,203 daily observations; latest19October2026 at2.75%, edition20October. Original XLSX, exact cell/row/unit/date and SHA retained. Ordinary Python transport succeeds; public endpoint intermittently returns403, handled by one identical retry. No alternate identity/authentication, fabricated date or freshness relaxation. BIS stays archived; source selection pins all references to RBNZ once known native evidence exists, including after a native failure. Earlier cutoffs retain BIS.
+
+Live Macro/API now returns all seven scores: AUD7.3, USD7.2, GBP7.1, EUR5.0, NZD4.5, CAD3.5, JPY3.0. Numeric calculations remain distinct from reviewed interpretation. All333,607 prior observation IDs/values unchanged. Independent native replay verifies every2,203 value/cell/date/snapshot and all seven score formulas.6 native-source tests,234 market tests, expanded SQL cutover/failure/future checks, Positions/context integration, types/lint and browser acceptance pass. Repeat refresh adds0. [Files and evidence](fx-tracker-migration.md#nzd-source-repair--2026-10-20).
+
+## Ranking integration and cleanup — 2026-10-20
+
+Owner asked to use available inputs, keep one UI without coverage labels and close this topic. Rankingv2 uses the verified6×9m forward as the level input for GBP/USD/EUR/JPY; AUD/NZD/CAD retain their observed policy level. Existing1.5/.5 coefficients, common seven-currency median and six-month policy-change term remain. This is an experimental mixed-coverage model; observed policy baselines are not forward quotes. V1 and historical studies remain unchanged. Connected forward failures block current scores; exact forward IDs enter packet fingerprints, source audit and numeric pair comparisons. Reviewed interpretation still requires the current method/evidence review.
+
+One compact table, no source-coverage badges. Removed the empty toolbar, unused scope styles and duplicate change detail. V2 score deltas are hidden: comparable forward-score history is not implemented. No files deleted.234 market tests, expanded monetary/OIS SQL, Positions/context integration and types/lint pass. Live Macro/API returns successfully but still has **NZD: reference gap**: BIS ends9October. Direct RBNZ homepage returns403; a cached official web extract is not a fresh collector check. No invented observation or loosened freshness gate. No paid call. [Files and evidence](fx-tracker-migration.md#ranking-integration-and-cleanup--2026-10-20).
+
+## Free overnight curves — 2026-10-20
+
+Owner requires free sources. Added Eurex Clearing USD Fed Funds, EUR ESTR and JPY TONAR discount factors through the shared Macro collector/store.27 native nodes, valuation19October2026; original64,755,779-byte CSV and download page retained. Standardized ACT/365F6×9m forwards: USD4.62568068%, EUR3.08630079%, JPY1.74221344%. GBP remains4.63207493% on16October. These are forward period rates, not policy forecasts or scores. EUR output uses standardized ACT/365F, not a native ACT/360 quote. Curves are clearing valuation estimates; a rate differential does not establish predictive edge.
+
+The existing CLI and `/api/macro/sources` now return `currencies` alongside unchanged `gbp`. New currencies have one retained curve date;5/20-date changes remain absent. Collection is available through `npm run macro:refresh -- --source eurex-clearing`; no scheduler added. Current ranking weights, assessments and UI are unchanged. AUD/NZD/CAD remain unsupported: no suitable free feed was verified. ASX's legacy expectation PDF is dated2023; CME CSV downloads failed transport; Montréal quotes returned403. Do not substitute bank-bill swaps, government yields or central-bank forecasts.
+
+231 market tests,15 native-source tests, SQL integration, types/lint, live API parity and independent Decimal arithmetic pass. Source line/value/hash/snapshot bindings verified for all27 nodes; all333,580 pre-existing observation IDs/values match. Repeat refresh skips27 series/new0. No production build or visual test; no UI change. [Files, sources and evidence](fx-tracker-migration.md#free-overnight-curves--2026-10-20).
+
+## GBP OIS backend pilot — 2026-10-20
+
+Implemented one expectations source and deterministic calculation through the shared Macro store. BoE OIS spot nodes6–12m:5,299 observations,757 curve dates20October2023–16October2026; original ZIP/XLSX bytes and exact cell/tenor/quote lineage retained. These are downloaded revised histories, not historical real-time vintages. Migration059 adds one indicator only. No score, pair direction, UI page or Daily/Position assessment change.
+
+`npm run fundamental:expectations` and `/api/macro/sources` expose the same `rateExpectations` calculation. The simple ACT/365F6×9m forward is4.63207493% on16October.20-curve-date rolling change+3.70863bp decomposes into same-future-window repricing−4.15842bp and roll-down+7.86706bp. Fixed year fractions0.5/0.75 and versioned linear log-discount interpolation are explicit model choices; this is neither a target-rate forecast nor a probability. Lookbacks count retained curve dates, not certified consecutive trading sessions. Source gates check recent reference/collection, not a guaranteed latest publisher release.
+
+Full gate passes293 Node/195 Python tests, SQL/process checks and isolated production build; final source guards expanded to8 and pass. Independent XML/Decimal replay verifies all5,299 quote/cell/date/snapshot bindings and current/5/20 calculations. Original328,281 observation IDs/values, monetary fingerprint, Positions and publications unchanged. Repeat worker skips all7 series with zero new observations.
+
+Existing NZD blockage predates this intake and remains: BIS public response still ends9October; ordinary RBNZ history-page and daily-XLSX requests return403. No stale gate relaxed, substitute or bypass. Next: resolve native NZD current-policy access, verify USD/AUD expectations feeds, then a two-currency comparison before UI/composite scoring. Seven-currency expectation comparability/edge validation remain open. [Implementation, files and evidence](fx-tracker-migration.md#gbp-ois-backend-pilot--2026-10-20).
+
+## Expected-rate plan and AUD repair — 2026-10-20
+
+Owner stopped technical-entry backtests. The raw FVG/fractal execution model does not represent an agreed discretionary setup; its result cannot reject the owner's HTF-bias idea. Next: market-implied rates through shared Macro sources, not another entry test. [Phased implementation and source-access gates](fundamental-currency-analyzer-plan.md#market-implied-rates--implementation-plan-2026-10-20).
+
+Live `AUD: reference gap` came from BIS daily history ending8October despite a successful recent check. Added native RBA F1 `FIRMMCRTD` through the existing coordinator, with exact daily target/units/header/date checks and original snapshots.2,530 observations appended; BIS and monthly RBA history retained. Monetary reader pins the same daily native series for current/1m/6m/12m references; no health-based or monthly-average fallback. No freshness window or score formula changed. Current AUD7.8, target4.60%, observed16October, edition19October; all seven scores and monthly deltas calculate. Interpretations remain unreviewed after changed source evidence; no paid call.
+
+Fixed nested monthly-trend cutoff in context fingerprints: unchanged evidence now reuses its version. Verified220 market tests,5 native RBA guards,6 economy-source tests,6 Macro tests including isolated SQL, monetary SQL, Positions/context SQL, targeted lint/types and live Macro HTML. No production build or browser visual check. Other BIS feeds retain the10-day gate and can still lag; this repair is not seven-bank release certification. Backup, exact files and evidence:[ledger](fx-tracker-migration.md#expected-rate-plan-and-aud-repair--2026-10-20).
+
+## Currency direction with FVG/swing entries — 2026-10-19
+
+Owner chose separate H4 FVG return and D1 swing raid/rejection, target2R. Delivered frozen offline tests using only score-gap direction; no minimum gap or change veto. Read-only shared H4/D1 export; source anomalies and gaps withheld. Existing price-matched H1 histories refine execution for nine pairs, including AUD/NZD. FVG gross mean0.0067R→0.0267R after alignment (5,537→2,813); swing0.0307R→0.0080R (572→279). FVG improvement interval spans−0.0452 to+0.0817R. Old fixed-spread scenarios and remaining order bounds do not establish a usable edge. No production filter or score change.
+
+220 market Node tests,6 Python guards and independent11,427-record H4 execution/769 score-packet checks pass; original18 H1 files unchanged. First refinement failed parity and remains rejected; corrected H1-v2 is accepted. Full refined engine/bootstrap and actual broker costs/arrivals/portfolio remain unverified. [Reproduction, results and limits](fundamental-pair-backtest-2026-10-16.md#currency-direction-with-fvgswing-entries--2026-10-19). Keep current rankings as experimental context; no winning pair or threshold promoted.
+
+## Gap magnitude and setup-filter check — 2026-10-19
+
+Delivered frozen offline all-month1/3m study:3,948 observations,96 policy snapshots, unchanged source bundle/formula. Larger gaps have weak positive primary3m association, near-zero earlier magnitude association; no stable rule. All primary magnitude intervals include zero. On341 retained simulated BRK fills, change alignment raises spread-net mean from0.243R to0.269R but accepts only119; modeled total falls82.79R→32.02R. These are fixed filled-record comparisons, not broker results, portfolio P/L or complete strategy replay. No production filter or score change.
+
+Ten new Python guards and208 market Node tests pass. Independent Node row/score/risk/filter and point-summary checks pass; bootstrap/original execution not independently replicated. Read-only source audit finds US2Y present; comparable seven-currency expectations/2Y history is still missing. Next: source/publication contracts for one yield-repricing hypothesis through the shared Macro store; no inferred missing inputs. [Results and reproducibility](fundamental-pair-backtest-2026-10-16.md#magnitude-and-fixed-trade-filter--2026-10-19).
+
+## Ranking objective audit — 2026-10-19
+
+The nominal-rate test is a valid narrow forecast screen, not a full fundamental or setup-filter validation. All1707 active completed-day level directions match the simple rate differential. Gap-change primary1/3m signed spot means are negative despite52.6/52.0% hits;6m has only6 dates. Removing JPY does not establish an edge. Score magnitude/selection value, other calendar phases and incremental net setup expectancy remain untested. Do not generalise this result to all fundamental research.
+
+Proposed next work: freeze1/3m relative-bias metrics; test continuous scores/coverage on all phases; compare unchanged historical setups with/without alignment if reproducible records exist. Add one expectations hypothesis only after data checks. Contemporaneous explanations are not future-return prediction. No new score or trade filter implemented. [Audit and limits](fundamental-pair-backtest-2026-10-16.md#method-and-objective-audit--2026-10-19).
 
 ## 1. What this project is
 
@@ -46,7 +286,7 @@ Interface supports ENG/RU; source/user content and project documentation retain 
 
 Macro already includes a six-metric framework: Core Inflation, GDP, Unemployment, Policy Rate, 10Y Yield and currency versus USD (the US uses a broad USD index, distinct from synthetic/ICE DXY). Historical controls offer 20Y / 5Y / 1Y where data is available. Observations retain source, reference period, vintage and ingestion metadata. Actual historical depth and metric availability depend on the source/country; a chart control is not proof of complete history.
 
-The common macro coverage model is LIVE / PARTIAL / DELAYED / MISSING. Country/globe status and `/macro/coverage` reuse coverage rules rather than independent manual labels. News has its own coverage model (LIVE / PARTIAL / GAP) and source health; do not conflate it with six-metric coverage or assume all desks are live. The coverage tool includes both macro and news coverage.
+The common macro coverage model is LIVE / PARTIAL / DELAYED / MISSING. Country desks and `/macro/coverage` reuse coverage rules. The globe now shows country names/links and does not calculate or display coverage. News has its own coverage model (LIVE / PARTIAL / GAP) and source health; do not conflate it with six-metric coverage or assume all desks are live. The coverage tool includes both macro and news coverage.
 
 The existing XAU/USD Position includes a static description with placeholders and an interactive SVG/draw.io canvas on its detail page, with zoom/pan, keyboard navigation and fit-to-view. It contains no P/L. Its URL and viewer are preserved by migration 035. Persistent creation, text editing, user status and follow-up APIs now work; canvas editing remains external, with source/export attachments retained.
 
@@ -512,6 +752,50 @@ Keep current status concise; preserve important decisions and the reasoning behi
 New thoughts about the project's future belong here. Do not silently promote an idea to a requirement or an implemented capability.
 
 ### Current working checkpoint
+
+- Daily model research,2026-10-20: deployed locally for14 FX rows; USD/PLN abstains. Separate price/monetary/entry roles, source-bound analyst/verifier, host invalidation and publication, atomic shared budget, immutable audit/withdrawals and Positions integration.272 market tests/types/lint/research/Positions SQL pass. Development spend$0.166006; predictive/model-quality limitations retained. [Method](pair-research-methodology.md).
+
+- Decision-quality audit,2026-10-20: existing prompts inspected; Daily has no model analysis yet. Priorities are horizon/role separation, comparable expectations, no duplicate votes and held-out evidence-quality evaluation. Proposal only; runtime and paid budget use unchanged.
+
+- Daily model research,2026-10-20: proposed post-refresh frozen evidence → analyst → separate verifier, shared budget and dated per-pair persistence. Price lean, monetary support and entry readiness remain separate. Not implemented; no paid calls.
+
+- Daily bias fixes,2026-10-20: v2/context-v14 deployed locally. Unrounded sub1-point gaps are Neutral; stale quarantine clears; waiting reasons are specific.257 market tests, types/lint, POI/Positions SQL and browser pass. [Files](fx-tracker-migration.md#daily-bias-fixes--2026-10-20).
+
+- Pair audit,2026-10-20: [GBP/USD and all14 FX](daily-pair-audit-2026-10-20.md) checked. Tiny gaps receive misleading categorical directions; old rejected revisions retain quarantine after clean refreshes. Corrections proposed, not applied; no runtime/threshold change.
+
+- Daily bias test,2026-10-20: [archive audit](daily-bias-backtest-2026-10-20.md) completed; no performance estimate. Only one decision date and no matured outcomes. Frozen read-only runner added; current model not replaced by an older proxy.
+
+- Daily layered bias,2026-10-20: implemented shared context-v13 and minimal11-pair UI. [Methodology](daily-bias-methodology.md) fixes each layer’s role, native-bar timing and A++ gates. Risk/entry review publishers remain unconnected; no claim of proven edge. [Checks/files](fx-tracker-migration.md#daily-layered-bias--2026-10-20).
+
+- Policy dates/Δ1m,2026-10-19:completed official-date audit of56 lag-sensitive transitions and176 boundary effects. Previous-completed-day replay exactly matches1-day sensitivity; primary gap-change direction52.6/52.0/61.0%, without stable incremental advantage. Added shared `monthlyTrend` projection and Δ1m column; core packet/fingerprint/scores/Δ6m and review unchanged. Missing monthly history stays unavailable.208 market tests, isolated SQL, lint/types, independent Decimal and isolated production build pass. Browser acceptance and seven-value/core-approval snapshot are dated17October; no19October freshness claim. [Audit and files](fx-tracker-migration.md#policy-dates-and-monthly-score-delta--2026-10-19).
+
+- HTF score test,2026-10-17:added an isolated frozen offline1/3/6-month harness with pair levels/gap changes, currencies versus baskets and matched rate/momentum controls. Primary pair level51.9/54.9/54.3%; gap change54.6/55.5/63.5%. Earlier six-month gap change50%; lag sensitivity and few dates prevent stable-bias claims. All active level directions equal the higher-rate control in this sample.204 market tests, lint/types, protocol guards and independent16128-row/192-packet checks pass. First run retained/rejected for numerical zero; acceptedv2 preserves original monthly/quarterly parity. No runtime/score/provider/model/DB change. [Report and reproduction](fundamental-pair-backtest-2026-10-16.md#level-change-and-pair-gap-test--2026-10-17).
+
+- Ranking history audit,2026-10-17:read-only inventory and exact frozen replay passed, plus87360 independent return checks. Current monetary method matches.2023–2025 score direction:month51.9%, quarter54.9%; both descriptive intervals include50%. Only36/12 decision dates;2018–2022 does not establish stable direction. Historical live ratings exist only16–17October2026; older scores are current-vintage reconstructions with assumed policy lag. Saved ECB FX ends16September2026. No runtime/score/model change. [Data, all pairs and limits](fundamental-pair-backtest-2026-10-16.md#historical-data-audit-and-htf-results--2026-10-17).
+
+- Globe animation,2026-10-17:restored the intro and post-intro initial camera view at the owner’s request. Independent panel streaming and removal of blocking coverage work remain. Lint/types and diff checks passed. [Files](fx-tracker-migration.md#globe-animation-restored--2026-10-17).
+
+- Macro speed/labels,2026-10-17:removed per-event status badges and globe coverage legend/counts. Globe labels/tooltips use names; available desks share one fill. Removed the blocking all-country coverage read and streamed calendar/rankings/news independently. No stale-data cache; original readers/gates remain. Warm local total response median fell970→56ms, TTFB966→41ms. The1.2s globe intro was disabled here and restored in the later checkpoint. Isolated production build, slow-DB shell test, lint/types,8 calendar/locale checks and live UI passed. [Measured evidence and files](fx-tracker-migration.md#macro-labels-and-loading-speed--2026-10-17).
+
+- Macro controls,2026-10-17:calendar/news refresh actions share their filter rows. Removed standalone ALL currency option, calendar source/time/archive caption and ranking Rates only caption. Empty toolbar headers/dividers no longer render. Shared calendar views reuse this layout. Lint/types,8 calendar/locale tests and live expanded panels passed; score/source logic remains.
+
+- Layout cleanup,2026-10-17:header/footer navigation is Daily → Macro → Positions → Research → About. Removed the five main-page number/kicker labels and the decorative globe kicker. Positions uses the common80rem shell and full-width divider. Daily Refresh Data shares the5D strength row; its calendar reuses Macro heading/spacing styles while preserving stored expansion behavior. Lint/types,8 calendar/locale tests and all five live pages passed.
+
+- Macro disclosure default,2026-10-17:calendar, currency rankings and world news start collapsed, including anchor loads. Native header controls toggle each independently. Globe/order and shared content remain. Lint/types and browser reload, mouse/keyboard toggles and seven-score expansion passed.
+
+- Rating lifecycle fixed,2026-10-17: checked-source arithmetic survives date rollover, missing review and review expiry. Current rows always bind live selected observations; no stale publication fallback. Separate review still needs exact evidence/method and a publication younger than24h. Without review, pairs retain numeric scores/gap but no policy Long/Short. Context-v12 pins this distinction. All seven scores render in ENG/RU; current two-agent review accepted at09:41UTC for$0.021078.260 Node/167 Python, DB/process/build and independent Decimal checks pass. [Mechanism, preservation and files](fx-tracker-migration.md#rating-calculation-and-review-lifecycle--2026-10-17).
+
+- Macro order,2026-10-17:globe → economic calendar → currency rankings → news. Existing components/styles/data paths retained. Lint/types and live HTTP section order passed. Rating review remains pending.
+
+- Rating visibility audit,2026-10-17 09:34UTC: current source gates pass; publication age19.93h is below24h. Daily rolling six/twelve-month references select new observation IDs for six currencies with identical values; all seven scores and method remain unchanged. Exact packet fingerprint changes, so the board returns no rows and generic `Review required`. This is an unresolved renewal/status defect, not lost data or a source outage. No source/model/score mutation. Broader external inputs are not yet score factors. [Audit](fx-tracker-migration.md#rating-visibility-audit--2026-10-17).
+
+- Latest native-input increment,2026-10-17:9 USD/EA21/JPY series added427 observations through existing acquisition/storage/readers. Six economies now calculate external ratios; EUR refuses mismatched latest quarters (Q2 GDP/CA, Q1 NIIP). Fixed EA21/member desks preserved. JPY uses12 monthly flows ending at GDP quarter-end, with newer months retained separately. Full gates remain; the monetary board was already pending.259 Node/167 Python, DB/process/build, live bindings, independent arithmetic and original-row preservation passed. No model/UI/scheduler change. [Evidence and remaining gaps](fundamental-source-intake-2026-10-16.md#native-usd-ea21-and-jpy-inputs--2026-10-17). All file purposes/recovery:latest ledger.
+
+- Latest input increment,2026-10-16: shared packets/source-status API now contain exact, observation-bound current-account/GDP and NIIP/GDP arithmetic for GBP/NZD/AUD/CAD. Added38 native SA current-account observations for AUD; retained NSA series and original liability sign. CAD SAAR GDP is converted to quarterly flows. NZ ratios reconcile at publisher precision. Native SA/NSA bases remain explicit; USD/EUR/JPY and seven-economy comparability are still gated. Policy scores/Positions/154 old contexts are preserved.256 Node/157 Python, DB/process/build and independent live arithmetic passed. No new UI/store/model/scheduler. [Inputs and limits](fundamental-source-intake-2026-10-16.md#external-calculation-inputs--2026-10-16). Every file/purpose:latest migration ledger.
+
+- Latest backend increment,2026-10-16: stage1 started through existing readers/coordinator. `fundamental:sources` and `/api/macro/sources` expose seven-economy source/history/release/latency/revision status and exact policy-score inputs. NZ CPI now has33 quarters; its history gap cleared. Policy scores/154 retained contexts/Positions unchanged.249 Node/157 Python, DB/process/build, live APIs and83-table recovery passed. No UI/schema/dependency/model/scheduler change. Remaining native/policy/expectations/external/risk and price-source gaps are explicit. [Evidence and limits](fundamental-source-intake-2026-10-16.md#reliable-input-increment--2026-10-16). All files/purposes:latest migration ledger.
+
+- Proposed roadmap, 2026-10-16: researched comparable FX tools through public first-party pages. Prioritize source/release/vintage reliability, expected-policy and broader HTF features, separate-review benchmarks and one/three/six-month pair validation. Keep support, change, evidence quality and price/positioning context distinct. Then finish the compact Macro→instrument→Positions workflow and controlled operation. Corrected the analyzer plan's obsolete linkage of rating horizon to a1–3day holding period. This is a proposal, not new implementation/automation approval. [Comparison and acceptance criteria](research-terminal-comparison-2026-10-16.md).
 
 - Latest,2026-10-16:rankings now follow the Macro calendar, using shared section styles. `/macro/rankings` redirects to `/macro#currency-rankings`. Removed calculator, scale/method boilerplate, incomplete full-ranking panel, Daily news/Macro Watch/Check data/new-cross prices, and instrument retention disclosures. Instrument grids/fonts and FX precision are consistent. Shared calendar starts with server-loaded evidence to prevent an anchor shift. Economy profiles, euro-area identity/member desks, retained URLs and Positions remain.
 - Context-v11 binds the reviewed policy publication, original score inputs and per-pair base-minus-quote comparison. Technical and policy directions stay separate; conflicts are explicit. The original technical engine is unchanged. Missing/expired/unscored currencies have no policy direction. Saves and exports retain the displayed binding. No combined forecast or calibrated trade rule is claimed.

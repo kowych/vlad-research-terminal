@@ -1,0 +1,32 @@
+{
+  "completedAt": "2026-10-21T16:21:27.708467+00:00",
+  "artifacts": {
+    "acceptance.json": "a26075ae4c1ed14a989a7c2d2191eb3ce1a4bf4686eb3a3c8507892759e2dfdc",
+    "daily-gbp.png": "c7f35cf5d531ab7055f6601e03127bcabcf905554403842528551fd7c157d3b4",
+    "data-matrix.json": "622e6d8ad76a4970bc1e6ae46b3f246edaddaa0ea4dbaa06ab630fbc3f9fcdcb",
+    "full-check.log": "9c2d8c7a543d7139b5089cc06f6a37755b2d6aac6055bea52fabe49cd80862a8",
+    "implementation.json": "4a5936dd8fc5b0532a142e8b976975c034c98547c77a796a9159e26360f0d073",
+    "intervals.json": "158f852f0bff944c9fc10a0c45608eeafc531b77b8fd919a0bb3c3e60bdb3e44",
+    "live-status.json": "3a354d678aca9d6741b2dcf56eceeac67e60291b1292180232e8e30e9fbe4129",
+    "method-comparison.json": "75d68f85e96aa95a55ac040308c2c5c19f794ef944a74b7ce3be04ebf1797a20",
+    "numeric-replay.json": "7612a9763af83c7514622c69f77ee3b57e5d32289d0da4dedd5f2c10110c9061",
+    "packet.json": "e71dda690633c27a005bb4e70d88dbf795a0ca51f68f657d90bddd9437049979",
+    "pilot.json": "3f5018d2e89e27833f97d474eaa5fb983d354a56f43d4e1bfac5a15bc1738958",
+    "production-smoke.json": "66f61160166d0e7a5c4603eb698652d3981f0665f2fdf9ddaa2063850d2c3e26",
+    "remaining.json": "bcadde74dd70eeb4b7b1383004677bc835bcd5db4df23d6403048c62707fd6b5",
+    "replay.py": "93ed670ec94719efe375a0a8175183758c4090fe1588d81339a8cd7c9b528621",
+    "revalidation.json": "cc66a936866ee712be0e222ef27868322ada3028b867b61c7a9465e8405d059c",
+    "runtime-probes.json": "15d4fcd9ab0d8c751a20ea86972a37671309c2b98b6f79c3a3820ad0674eaf0b",
+    "source-checks.json": "379d19e83e490b47f6231eadb0ed6b54875607f912dcfa7728e5ee45dcb83618",
+    "verify-pipeline.mjs": "ed3ee8335ace9ec7061b8bc384217190cd5b135fa1261d7d5cab506f58f4751b"
+  },
+  "modelCalls": 10,
+  "newActualUsd": 0.065897,
+  "sharedActualUsd": 0.197197,
+  "dailyCapUsd": 0.25,
+  "currentRealPairs": 6,
+  "withheldAttemptedPairs": 1,
+  "budgetBlockedPairs": 7,
+  "maturedOutcomes": 0,
+  "limits": "Partial live acceptance; native broker D1 clock and remaining primary release contracts are not certified."
+}

@@ -1,0 +1,138 @@
+{
+  "previousCutoff": "2026-10-21T13:56:36.955Z",
+  "currentCutoff": "2026-10-21T16:07:50.922Z",
+  "scores": [
+    {
+      "currency": "USD",
+      "v3": 7.404628236721942,
+      "v4": 6.6875
+    },
+    {
+      "currency": "EUR",
+      "v3": 5.125,
+      "v4": 4.75
+    },
+    {
+      "currency": "GBP",
+      "v3": 7.365793788909735,
+      "v4": 6.375
+    },
+    {
+      "currency": "NZD",
+      "v3": 4.705466702112341,
+      "v4": 5.125
+    },
+    {
+      "currency": "JPY",
+      "v3": 3.2041315059641176,
+      "v4": 2.875
+    },
+    {
+      "currency": "AUD",
+      "v3": 7.480466702112341,
+      "v4": 7.8999999999999995
+    },
+    {
+      "currency": "CAD",
+      "v3": 3.705466702112341,
+      "v4": 4.125
+    },
+    {
+      "currency": "CHF",
+      "v3": 0.330466702112341,
+      "v4": 0.75
+    },
+    {
+      "currency": "PLN",
+      "v3": 5.955466702112341,
+      "v4": 6.375
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "eur-usd",
+      "v3": "short",
+      "v4": "short",
+      "changed": false
+    },
+    {
+      "pair": "gbp-usd",
+      "v3": "neutral",
+      "v4": "neutral",
+      "changed": false
+    },
+    {
+      "pair": "nzd-usd",
+      "v3": "short",
+      "v4": "short",
+      "changed": false
+    },
+    {
+      "pair": "aud-usd",
+      "v3": "neutral",
+      "v4": "long",
+      "changed": true
+    },
+    {
+      "pair": "usd-cad",
+      "v3": "long",
+      "v4": "long",
+      "changed": false
+    },
+    {
+      "pair": "usd-pln",
+      "v3": "long",
+      "v4": "neutral",
+      "changed": true
+    },
+    {
+      "pair": "usd-jpy",
+      "v3": "long",
+      "v4": "long",
+      "changed": false
+    },
+    {
+      "pair": "usd-chf",
+      "v3": "long",
+      "v4": "long",
+      "changed": false
+    },
+    {
+      "pair": "eur-jpy",
+      "v3": "long",
+      "v4": "long",
+      "changed": false
+    },
+    {
+      "pair": "eur-chf",
+      "v3": "long",
+      "v4": "long",
+      "changed": false
+    },
+    {
+      "pair": "eur-cad",
+      "v3": "long",
+      "v4": "neutral",
+      "changed": true
+    },
+    {
+      "pair": "eur-nzd",
+      "v3": "neutral",
+      "v4": "neutral",
+      "changed": false
+    },
+    {
+      "pair": "aud-nzd",
+      "v3": "long",
+      "v4": "long",
+      "changed": false
+    },
+    {
+      "pair": "aud-jpy",
+      "v3": "long",
+      "v4": "long",
+      "changed": false
+    }
+  ],
+  "limit": "Point-in-time snapshots, not a controlled backtest. Method correction removes mixed forward/policy inputs."
+}

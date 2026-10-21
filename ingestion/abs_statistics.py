@@ -28,6 +28,7 @@ ROWS=(
  ('gdp','5206001_Key_Aggregates.xlsx','A2304402X','real-gdp-level','Real GDP level','million AUD, chain volume reference 2023-24, SA, quarterly flow','Gross domestic product: Chain volume measures ;','$ Millions','Seasonally Adjusted','DERIVED'),
  ('gdp','5206001_Key_Aggregates.xlsx','A2304418T','nominal-gdp-level','Nominal GDP level','million AUD, current prices, SA, quarterly flow','Gross domestic product: Current prices ;','$ Millions','Seasonally Adjusted','DERIVED'),
  ('external','530201.xlsx','A3533808F','current-account-balance','Current account balance','million AUD, NSA, quarterly flow','Current account ;','$ Millions','Original','FLOW'),
+ ('external','530204.xlsx','A3535187L','current-account-balance','Current account balance · seasonally adjusted','million AUD, SA, quarterly flow','Current account ;','$ Millions','Seasonally Adjusted','FLOW'),
  ('external','530202.xlsx','A3484240C','net-international-liability-position','Net international liability position','million AUD, liabilities minus assets, NSA, quarter end','Position at end of period ; NET INTERNATIONAL INVESTMENT POSITION ;','$ Millions','Original','STOCK_CLOSE'),
 )
 def specs(Spec,countries):

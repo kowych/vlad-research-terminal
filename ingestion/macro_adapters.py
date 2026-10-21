@@ -21,7 +21,7 @@ import boj_japan as boj
 import rba_macro as rba
 
 LIMIT = 4 * 1024 * 1024
-HOSTS = {'api.stlouisfed.org', 'api.worldbank.org', 'ec.europa.eu', 'data-api.ecb.europa.eu', 'www.bankofengland.co.uk', 'www.stat-search.boj.or.jp', 'www.rba.gov.au', 'www.ons.gov.uk', 'www150.statcan.gc.ca', 'www.bankofcanada.ca', 'www.stats.govt.nz', 'www.stat.go.jp', 'www.e-stat.go.jp', 'www.abs.gov.au', 'stats.bis.org'}
+HOSTS = {'api.stlouisfed.org', 'api.worldbank.org', 'ec.europa.eu', 'data-api.ecb.europa.eu', 'www.bankofengland.co.uk', 'www.stat-search.boj.or.jp', 'www.rba.gov.au', 'www.ons.gov.uk', 'www150.statcan.gc.ca', 'www.bankofcanada.ca', 'www.stats.govt.nz', 'www.stat.go.jp', 'www.e-stat.go.jp', 'www.abs.gov.au', 'stats.bis.org', 'www.esri.cao.go.jp', 'www.eurex.com', 'www.rbnz.govt.nz'}
 
 class AcquisitionError(Exception):
     def __init__(self, code, retry_seconds=0):
@@ -61,18 +61,23 @@ def registry(countries):
     for country, iso3 in countries.items():
         if iso3:
             specs += [Spec(country, 'world-bank-wdi', slug, ext, name, unit, 'annual', 'wdi:' + ext, iso3) for slug, (ext, name, unit) in wb.INDICATORS.items()]
-    specs += [Spec(c, 'eurostat-data', d.indicator_slug, d.external_id, d.display_name, d.unit, d.frequency, f'eurostat:{c}:{d.external_id}', d) for c in euro.COUNTRIES for d in euro.SERIES]
+    specs += [Spec(c, 'eurostat-data', d.indicator_slug, d.external_id, d.display_name, d.unit, d.frequency, f'eurostat:{c}:{d.external_id}', d) for c in (*euro.COUNTRIES,'CH') for d in euro.SERIES if c!='CH' or d.indicator_slug not in ('sovereign-10y','unemployment-rate')]
     specs += [Spec(c, 'ecb-data-portal', 'policy-rate', ecb.SERIES['external_id'], ecb.SERIES['display_name'], ecb.SERIES['unit'], 'daily', 'ecb:mro') for c in ecb.COUNTRIES]
     specs.append(Spec('GB', 'bank-of-england', 'policy-rate', boe.SERIES['code'], 'Bank Rate', 'percent per annum', 'daily', 'boe:bank-rate'))
     specs.append(Spec('JP', 'boj', 'policy-rate', f"{boj.SERIES['database']}:{boj.SERIES['code']}", boj.SERIES['display_name'], boj.SERIES['unit'], 'daily', 'boj:call-rate'))
     specs += [Spec('AU', rba.SOURCE_SLUG, d.indicator_slug, d.series_id, d.display_name, d.unit, d.frequency, 'rba:' + d.table_url, d) for d in rba.SERIES]
+    from japan_external import specs as jp_external_specs
     from economy_definitions import extra_specs
+    from boe_ois import specs as ois_specs
+    from eurex_ois import specs as eurex_specs
+    from rba_policy import specs as rba_policy_specs
+    from rbnz_policy import specs as rbnz_policy_specs
     from bis_policy import specs as bis_specs
     from abs_statistics import specs as abs_specs
     from japan_cpi import specs as jp_specs
     from stats_nz import specs as nz_specs
     from official_statistics import specs as official_specs
-    return [s for s in specs if s.country in countries] + extra_specs(Spec, countries) + official_specs(Spec, countries) + nz_specs(Spec,countries) + jp_specs(Spec,countries) + abs_specs(Spec,countries) + bis_specs(Spec,countries)
+    return [s for s in specs if s.country in countries] + extra_specs(Spec, countries) + official_specs(Spec, countries) + nz_specs(Spec,countries) + jp_specs(Spec,countries) + abs_specs(Spec,countries) + bis_specs(Spec,countries) + rba_policy_specs(Spec,countries) + rbnz_policy_specs(Spec,countries) + ois_specs(Spec,countries) + eurex_specs(Spec,countries) + jp_external_specs(Spec,countries)
 
 
 def retry_delay(value):
@@ -99,8 +104,13 @@ def request(url, json_response=True, body=None):
         with urlopen(Request(url, data=json.dumps(body,allow_nan=False).encode() if body is not None else None, headers={'User-Agent': 'Muklanovich-Research/0.1 (local macro research)', 'Accept-Encoding': 'identity', 'Content-Type': 'application/json'}), timeout=25) as response:
             if urlsplit(response.url).hostname not in HOSTS:
                 raise AcquisitionError('unsupported-redirect')
-            raw = response.read(LIMIT + 1)
-            if len(raw) > LIMIT:
+            # Only this exact public archive needs a larger binary bound.
+            limit = 16*1024*1024 if json_response=='binary' and url=='https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/oisddata.zip' else LIMIT
+            if json_response=='binary':
+                from eurex_ois import FILE
+                if FILE.fullmatch(url):limit=64*1024*1024
+            raw = response.read(limit + 1)
+            if len(raw) > limit:
                 raise AcquisitionError('response-too-large')
         if json_response=='binary':
             return {'base64':base64.b64encode(raw).decode('ascii'),'sha256':hashlib.sha256(raw).hexdigest()}
@@ -149,6 +159,33 @@ def fetch(specs, start, today):
         canonical = json.dumps(retained, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)
         snapshots.append({'url':safe_url, 'payload':retained, 'hash':hashlib.sha256(canonical.encode()).hexdigest()})
         return payload
+    if s.dataset=='rbnz:b2-daily-ocr':
+        from rbnz_policy import parse as parse_rbnz_policy, URL as rbnz_url
+        # This public static file intermittently returns403 to identical requests.
+        # One identical retry; no alternate identity, cookies or access route.
+        try:payload=checked_request(rbnz_url,'binary')
+        except AcquisitionError as exc:
+            if exc.code!='http-403':raise
+            payload=checked_request(rbnz_url,'binary')
+        try:points=parse_rbnz_policy(payload,start,today,Point)
+        except (ValueError,KeyError,IndexError,TypeError,ArithmeticError):raise AcquisitionError('rbnz-policy-definition-mismatch') from None
+        return AcquisitionBatch({s:points},snapshots)
+    if s.dataset == 'eurex:overnight-discounts':
+        from eurex_ois import fetch as fetch_eurex
+        return AcquisitionBatch(fetch_eurex(specs,start,today,checked_request,Point,AcquisitionError),snapshots)
+    if s.dataset=='boe:sonia-ois':
+        from boe_ois import fetch as fetch_ois
+        return AcquisitionBatch(fetch_ois(specs,start,today,checked_request,Point,AcquisitionError),snapshots)
+    if s.source=='cabinet-office-japan' or s.source=='boj' and s.dataset.startswith('boj:external:'):
+        from japan_external import fetch as fetch_external
+        return AcquisitionBatch(fetch_external(specs,start,today,checked_request,Point,AcquisitionError,period_end),snapshots)
+    if s.source==rba.SOURCE_SLUG and s.external=='FIRMMCRTD':
+        from rba_policy import parse as parse_rba_policy
+        try:
+            points=parse_rba_policy(checked_request(s.dataset.removeprefix('rba:'),False),start,today,Point)
+            return AcquisitionBatch({s:points},snapshots)
+        except (KeyError,IndexError,ValueError,ArithmeticError):
+            raise AcquisitionError('rba-policy-definition-mismatch') from None
     if s.source=='bis-policy-rates':
         from bis_policy import fetch as fetch_bis
         return AcquisitionBatch(fetch_bis(specs,start,today,checked_request,Point,AcquisitionError),snapshots)
@@ -176,11 +213,15 @@ def fetch(specs, start, today):
         if s.metadata:
             meta = checked_request('https://api.stlouisfed.org/fred/series?' + urlencode({'api_key':key,'file_type':'json','series_id':s.external}))
             row = (meta.get('seriess') or [{}])[0]
+            if any(row.get(key)!=s.metadata[expected] for key,expected in [('title','expectedTitle'),('frequency','expectedFrequencyLabel')] if expected in s.metadata):
+                raise AcquisitionError('series-metadata-mismatch')
             if row.get('id') != s.external or row.get('frequency_short') != s.metadata['expectedFrequency'] or row.get('units_short') != s.metadata['expectedUnitsShort'] or row.get('seasonal_adjustment_short') != s.metadata['seasonalAdjustment']:
                 raise AcquisitionError('series-metadata-mismatch')
         payload = checked_request(f"{fred.FRED_OBSERVATIONS_URL}?{urlencode({'api_key':key,'file_type':'json','series_id':s.external,'observation_start':start,'observation_end':today.isoformat(),'limit':10000})}")
         if not isinstance(payload.get('observations'), list) or int(payload.get('count', 0)) > 10000 or int(payload.get('count', -1)) != len(payload.get('observations', [])):
             raise AcquisitionError('incomplete-response')
+        if s.metadata and s.metadata.get('referenceLabel')=='quarter-start':
+            if any(date.fromisoformat(r['date']).day!=1 or date.fromisoformat(r['date']).month not in (1,4,7,10) for r in payload['observations']):raise AcquisitionError('reference-label-mismatch')
         points = [Point(r['date'], period_end(r['date'], s.frequency), Decimal(r['value']), None) for r in payload['observations'] if r.get('value') not in ('.', '', None)]
         result = {x: points for x in specs}
     elif s.source == 'world-bank-wdi':

@@ -1,0 +1,39 @@
+{
+  "version": "monetary-support-v4",
+  "scope": "comparable-observed-monetary-policy",
+  "scoreMin": 0,
+  "scoreMax": 10,
+  "center": 5,
+  "levelCoefficient": 1.5,
+  "changeCoefficient": 0.5,
+  "changeLookbackMonths": 6,
+  "minimumHistoryMonths": 12,
+  "maximumReferenceAgeDays": 10,
+  "maximumCheckAgeHours": 24,
+  "gapThreshold": 1,
+  "publicationMaxAgeHours": 24,
+  "status": "experimental",
+  "factorsExcluded": [
+    "inflation-adjusted-rates",
+    "activity",
+    "external-position",
+    "risk"
+  ],
+  "universe": [
+    "us",
+    "euro-area",
+    "gb",
+    "nz",
+    "jp",
+    "au",
+    "ca",
+    "ch",
+    "pl"
+  ],
+  "formula": "clip(5 + 1.5*(level input - median level input) + 0.5*(six-month policy change - median policy change), 0, 10)",
+  "interpretation": "Relative nominal policy support; forwards are separate evidence, not a score substitute. No validated return forecast.",
+  "levelBasis": "observed policy level for all nine currencies",
+  "fallbackBasis": "none; missing required policy evidence blocks the common score",
+  "historicalDeltas": "Comparable policy-only scores within the same nine-currency method.",
+  "separateEvidence": "Observed forwards may inform research only with matched horizon/basis and valuation dates; never added selectively to the common score."
+}

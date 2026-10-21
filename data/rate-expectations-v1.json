@@ -1,0 +1,37 @@
+{
+  "version": "rate-expectations-v1",
+  "status": "experimental",
+  "enabledCurrencies": [
+    "GBP"
+  ],
+  "benchmark": "SONIA",
+  "sourceContract": "boe-sonia-zero-v1",
+  "tenorMonths": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "startYears": 0.5,
+  "endYears": 0.75,
+  "timeBasis": "fixed ACT/365F year fractions; not exact calendar-month dates",
+  "inputUnit": "percent per annum, continuously compounded, ACT/365F",
+  "outputUnit": "percent per annum, simple, ACT/365F",
+  "interpolation": "linear log discount factor between retained monthly zero nodes; no extrapolation",
+  "lookbacks": [
+    5,
+    20
+  ],
+  "lookbackBasis": "retained published curve dates; not guaranteed consecutive trading sessions",
+  "maximumReferenceAgeDays": 5,
+  "maximumCheckAgeHours": 24,
+  "maximumLookbackSpanDays": {
+    "5": 14,
+    "20": 45
+  },
+  "scope": "market-implied forward overnight period rate; no target projection or probability",
+  "useInCurrentScores": true
+}

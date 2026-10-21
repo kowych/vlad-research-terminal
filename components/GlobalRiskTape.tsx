@@ -29,7 +29,7 @@ function formatCountries(event: RiskEvent) {
   return event.countryIso2.length > names.length ? `${names.join(" · ")} +${event.countryIso2.length - names.length}` : names.join(" · ");
 }
 
-export default function GlobalRiskTape({ initial }: { initial?: RiskTapeResponse }) {
+export default function GlobalRiskTape({ initial,embedded=false }: { initial?: RiskTapeResponse;embedded?:boolean }) {
  const {t}=useLanguage();
   const [tape, setTape] = useState<RiskTapeResponse | undefined>(initial);
   const [error, setError] = useState<string>();
@@ -97,7 +97,7 @@ export default function GlobalRiskTape({ initial }: { initial?: RiskTapeResponse
   };
 
   return <section className="risk-tape" aria-label={t("News")}>
-    <SectionToolbar title="WORLD NEWS" actions={<NewsRefresh onComplete={()=>setRefreshVersion(v=>v+1)} />} meta={
+    <SectionToolbar title={embedded?undefined:"WORLD NEWS"} controlActions={<NewsRefresh onComplete={()=>setRefreshVersion(v=>v+1)} />} meta={
       <p role="status"><I18nText>{view === 'trading'
         ? tape ? `${visible.length} EVENT${visible.length === 1 ? '' : 'S'}` : 'LOADING'
         : worldReady ? `${world!.topics.length} TOPIC${world!.topics.length === 1 ? '' : 'S'}` : worldError ? 'UNAVAILABLE' : 'LOADING'}</I18nText></p>

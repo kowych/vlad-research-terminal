@@ -30,3 +30,16 @@ test('only populated state filters appear, with accurate counts',()=>{
 });
 
 test('volatility label cannot imply permission to enter',()=>{assert.equal(stateLabel('ready'),'Catalyst + volatility');assert.doesNotMatch(stateLabel('ready'),/ready/i);});
+
+const {assetCategory,matchesAssetFilter,ASSET_FILTERS}=await loadModule('../../lib/fx-tracker/presentation.ts');
+test('asset filters use canonical identities, including crosses and DXY',()=>{
+ for(const id of ['eur-usd','aud-nzd','eur-chf','usd-pln'])assert.equal(assetCategory(id),'forex');
+ for(const id of ['dxy','sp500','nas100','ger40','eu50'])assert.equal(assetCategory(id),'index');
+ assert.equal(assetCategory('btc-usd'),'crypto');assert.equal(assetCategory('xau-usd'),'commodity');
+ assert.equal(matchesAssetFilter('not-in-catalog','forex'),false);assert.equal(matchesAssetFilter('not-in-catalog','all'),true);
+ for(const filter of ASSET_FILTERS)assert.equal(matchesAssetFilter('aud-nzd',filter.value),['all','forex'].includes(filter.value));
+});
+test('asset, state and search filters intersect without replacing the source list',()=>{
+ const rows=[{instrumentId:'aud-nzd',state:'hot',symbol:'AUD/NZD'},{instrumentId:'btc-usd',state:'hot',symbol:'BTC/USD'},{instrumentId:'eur-usd',state:'calm',symbol:'EUR/USD'}];
+ assert.deepEqual(rows.filter(r=>matchesAssetFilter(r.instrumentId,'forex')&&matchesMarketFilter(r.state,'hot')&&r.symbol.includes('AUD')).map(r=>r.instrumentId),['aud-nzd']);
+});

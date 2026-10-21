@@ -1,0 +1,35 @@
+{
+  "frozenAt": "2026-10-20T14:29:07.584Z",
+  "implementation": {
+    "data/price-location.json": "950dd4f3aaf66c014797f8d57bdecbfed430d936da4000b2c8f7bd8ca54bd40b",
+    "lib/market/price-location.ts": "629b2438e7765ebaa64bc0d1d7f86518f819aacf0a8caf1580969bc94f2d9737",
+    "lib/market/currency-bias.ts": "7b4e565610fc4276d785de319e2aa26939afec33bde038fd019b067d3450837b",
+    "scripts/server-module-loader.mjs": "6b3e74d7d4a8bfcdb5403f3c201ec425cc0e0297f4cfa779c7d2fc9af3a43179",
+    "data/daily-bias-v1.json": "bbfbabd1932217d119a35579a2cca2e1375e2e0f5c2d1838ad84392884ff0eef",
+    "data/monetary-support-v2.json": "3da0f61f6a398067b4fcc35c278408bd04c445996793eb51a7e6ec4de6cb4e82",
+    "lib/market/daily-bias.ts": "4e897bb070fe112d23c54fd9abf21296ed296c7fdc3745e63d01886eb92b297b",
+    "lib/research/daily-bias-study.mjs": "46cda5cef4cdfcd671bcefd081c40e27d5a2c9c5e2c95207d2ba7239a3f9ccb4",
+    "scripts/daily-bias-backtest.mjs": "e3e7a6556b3262de20f35e1b93bae05c8213a3891cb3c45fe6806d50d65f8732"
+  },
+  "version": "archived-daily-bias-study-v1",
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "sampling": "First archived directional decision per supported pair and UTC day. All arms share that decision; no later replacement.",
+  "entry": "Next native UTC H4 open strictly after both assessment and publication. Require the entry H4 bar closed and acquired by audit cutoff.",
+  "exit": "Close of 1/5/20 consecutive native weekday D1 sessions, counting the entry weekday. Sunday entry counts Monday first.",
+  "arms": {
+    "score": "Score direction only",
+    "d1": "Score plus aligned D1",
+    "d1h4": "Score plus aligned D1 and closed H4 trigger at prior zone",
+    "full": "Actual ready/A++ only; no fabricated reviews"
+  },
+  "inference": "Diagnostic archive replay. Pair rows share dates/currencies; horizons overlap. No independent-trial, strategy P/L, significance or edge claim. History inspected; no untouched holdout.",
+  "costs": "Spot directional returns only. No measured spread, slippage, financing or executable-fill claim.",
+  "archiveLimit": "Intraday development versions; no per-context implementation hash. Frozen study code does not prove historical rule identity.",
+  "productionWrites": 0,
+  "providerCalls": 0,
+  "modelCalls": 0
+}

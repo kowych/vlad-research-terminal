@@ -9,8 +9,6 @@ export const metadata = { title: "About" };
 export default function AboutPage() {
   return <section className="page-shell">
     <PageHeader
-      number="05"
-      eyebrow="CV · DATA · MARKETS"
       title="Uladzislau Muklanovich"
       description="Data Quality Manager developing a research practice in macroeconomics, market structure and financial data."
       showDivider={false}

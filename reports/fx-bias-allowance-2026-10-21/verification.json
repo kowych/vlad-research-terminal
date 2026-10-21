@@ -1,0 +1,297 @@
+{
+  "checkedAt": "2026-10-21T16:35:22.859Z",
+  "effectiveDailyUsd": 0.5,
+  "standingDailyUsd": 0.25,
+  "runUsd": 0.25,
+  "expiresAt": "2026-10-22T00:00:00Z",
+  "nextDayDailyUsd": 0.25,
+  "permanentConfigUnchanged": true,
+  "permanentConfigSha256": "770773d89522ba6f50e8ff551214587b6055fcce69a304f2b94e157728d4013c",
+  "actualUsd": 0.313197,
+  "heldUsd": 0,
+  "authorizations": [
+    {
+      "run_id": "7266fc90-16ba-4570-a193-1413456074a7",
+      "phase": "reserved",
+      "reserved_microusd": "60388",
+      "actual_microusd": null,
+      "metadata": {
+        "role": "chain",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "feature": "pair-research-v3",
+        "dailyAuthorization": {
+          "date": "2026-10-21",
+          "feature": "pair-research-v3",
+          "version": 1,
+          "ceilingUsd": 0.5,
+          "authorizedAt": "2026-10-21T16:27:54.911689+00:00",
+          "standingDailyUsd": 0.25
+        }
+      },
+      "created_at": "2026-10-21 16:28:33.058414+00"
+    },
+    {
+      "run_id": "8f361304-411b-41f7-8741-eeae21384352",
+      "phase": "reserved",
+      "reserved_microusd": "175162",
+      "actual_microusd": null,
+      "metadata": {
+        "role": "chain",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "feature": "pair-research-v3",
+        "dailyAuthorization": {
+          "date": "2026-10-21",
+          "feature": "pair-research-v3",
+          "version": 1,
+          "ceilingUsd": 0.5,
+          "authorizedAt": "2026-10-21T16:27:54.911689+00:00",
+          "standingDailyUsd": 0.25
+        }
+      },
+      "created_at": "2026-10-21 16:29:24.567864+00"
+    },
+    {
+      "run_id": "af17ec75-8393-44e7-ae75-4b45882321ba",
+      "phase": "reserved",
+      "reserved_microusd": "41486",
+      "actual_microusd": null,
+      "metadata": {
+        "role": "chain",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "feature": "pair-research-v3",
+        "dailyAuthorization": {
+          "date": "2026-10-21",
+          "feature": "pair-research-v3",
+          "version": 1,
+          "ceilingUsd": 0.5,
+          "authorizedAt": "2026-10-21T16:27:54.911689+00:00",
+          "standingDailyUsd": 0.25
+        }
+      },
+      "created_at": "2026-10-21 16:31:44.502031+00"
+    },
+    {
+      "run_id": "3d076752-a204-4425-b2dc-ceedf8192087",
+      "phase": "reserved",
+      "reserved_microusd": "41668",
+      "actual_microusd": null,
+      "metadata": {
+        "role": "chain",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "feature": "pair-research-v3",
+        "dailyAuthorization": {
+          "date": "2026-10-21",
+          "feature": "pair-research-v3",
+          "version": 1,
+          "ceilingUsd": 0.5,
+          "authorizedAt": "2026-10-21T16:27:54.911689+00:00",
+          "standingDailyUsd": 0.25
+        }
+      },
+      "created_at": "2026-10-21 16:31:51.29606+00"
+    },
+    {
+      "run_id": "3cf088cf-0848-4df0-873b-44ef2a36c0e4",
+      "phase": "reserved",
+      "reserved_microusd": "30316",
+      "actual_microusd": null,
+      "metadata": {
+        "role": "chain",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "feature": "pair-research-v3",
+        "dailyAuthorization": {
+          "date": "2026-10-21",
+          "feature": "pair-research-v3",
+          "version": 1,
+          "ceilingUsd": 0.5,
+          "authorizedAt": "2026-10-21T16:27:54.911689+00:00",
+          "standingDailyUsd": 0.25
+        }
+      },
+      "created_at": "2026-10-21 16:31:56.765387+00"
+    },
+    {
+      "run_id": "29ae3a9b-0442-4bf4-a180-31760e5cf81a",
+      "phase": "reserved",
+      "reserved_microusd": "64293",
+      "actual_microusd": null,
+      "metadata": {
+        "role": "chain",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "feature": "pair-research-v3",
+        "dailyAuthorization": {
+          "date": "2026-10-21",
+          "feature": "pair-research-v3",
+          "version": 1,
+          "ceilingUsd": 0.5,
+          "authorizedAt": "2026-10-21T16:27:54.911689+00:00",
+          "standingDailyUsd": 0.25
+        }
+      },
+      "created_at": "2026-10-21 16:32:05.314164+00"
+    },
+    {
+      "run_id": "77e85b13-834a-47a0-8202-d96699f12a3d",
+      "phase": "reserved",
+      "reserved_microusd": "63933",
+      "actual_microusd": null,
+      "metadata": {
+        "role": "chain",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "feature": "pair-research-v3",
+        "dailyAuthorization": {
+          "date": "2026-10-21",
+          "feature": "pair-research-v3",
+          "version": 1,
+          "ceilingUsd": 0.5,
+          "authorizedAt": "2026-10-21T16:27:54.911689+00:00",
+          "standingDailyUsd": 0.25
+        }
+      },
+      "created_at": "2026-10-21 16:32:17.056712+00"
+    },
+    {
+      "run_id": "7dc5af43-a02f-431c-90d3-7891f34331ad",
+      "phase": "reserved",
+      "reserved_microusd": "61780",
+      "actual_microusd": null,
+      "metadata": {
+        "role": "chain",
+        "model": "gpt-5.4-mini-2026-03-17",
+        "feature": "pair-research-v3",
+        "dailyAuthorization": {
+          "date": "2026-10-21",
+          "feature": "pair-research-v3",
+          "version": 1,
+          "ceilingUsd": 0.5,
+          "authorizedAt": "2026-10-21T16:27:54.911689+00:00",
+          "standingDailyUsd": 0.25
+        }
+      },
+      "created_at": "2026-10-21 16:33:03.044064+00"
+    }
+  ],
+  "httpStatus": 200,
+  "current": [
+    {
+      "id": "usd-chf",
+      "runId": "77e85b13-834a-47a0-8202-d96699f12a3d",
+      "bias": "short",
+      "scope": "price-and-monetary",
+      "summary": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+      "counter": "Ставки в пользу базовой валюты. На закрытом H4 бычий паттерн."
+    },
+    {
+      "id": "usd-jpy",
+      "runId": "3d076752-a204-4425-b2dc-ceedf8192087",
+      "bias": "long",
+      "scope": "price-and-monetary",
+      "summary": "Цена выше MA20. Структура D1 направлена вверх.",
+      "counter": "Фундаментальные данные неполны. На закрытом H4 бычий паттерн."
+    },
+    {
+      "id": "gbp-usd",
+      "runId": "a3dd882d-50f5-4804-909a-a80c78dc6bc2",
+      "bias": "long",
+      "scope": "price-and-monetary",
+      "summary": "Цена выше MA20. Закрытый D1 выше MA20.",
+      "counter": "MA20 снижается. Фундаментальные данные неполны."
+    },
+    {
+      "id": "eur-jpy",
+      "runId": "74f4d144-b654-4e57-82ed-f4de3ced848a",
+      "bias": "short",
+      "scope": "price-and-monetary",
+      "summary": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+      "counter": "Ставки в пользу базовой валюты. Фундаментальные данные неполны."
+    },
+    {
+      "id": "usd-cad",
+      "runId": "29ae3a9b-0442-4bf4-a180-31760e5cf81a",
+      "bias": "neutral",
+      "scope": "price-and-monetary",
+      "summary": "Структура D1 смешанная. Ставки в пользу базовой валюты.",
+      "counter": "Цена ниже MA20. Фундаментальные данные неполны."
+    },
+    {
+      "id": "eur-usd",
+      "runId": "af17ec75-8393-44e7-ae75-4b45882321ba",
+      "bias": "short",
+      "scope": "price-and-monetary",
+      "summary": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+      "counter": "Фундаментальные данные неполны. На закрытом H4 нет направленного сигнала."
+    },
+    {
+      "id": "nzd-usd",
+      "runId": "af17ec75-8393-44e7-ae75-4b45882321ba",
+      "bias": "short",
+      "scope": "price-only",
+      "summary": "MA20 снижается. Закрытый D1 выше MA20.",
+      "counter": "Фундаментальные данные неполны. Цена выше MA20."
+    },
+    {
+      "id": "eur-chf",
+      "runId": "3cf088cf-0848-4df0-873b-44ef2a36c0e4",
+      "bias": "short",
+      "scope": "price-and-monetary",
+      "summary": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+      "counter": "Ставки в пользу базовой валюты. Фундаментальные данные неполны."
+    },
+    {
+      "id": "eur-nzd",
+      "runId": "2d8c193b-e431-4402-85c7-833ba2417da7",
+      "bias": "short",
+      "scope": "price-only",
+      "summary": "Цена ниже MA20. Структура D1 направлена вниз.",
+      "counter": "Фундаментальные данные неполны."
+    },
+    {
+      "id": "aud-jpy",
+      "runId": "a2d55457-47ce-4b30-82c0-2c05d9b919d1",
+      "bias": "long",
+      "scope": "price-only",
+      "summary": "Цена выше MA20. Закрытый D1 выше MA20.",
+      "counter": "MA20 снижается. Фундаментальные данные неполны."
+    },
+    {
+      "id": "aud-usd",
+      "runId": "a2d55457-47ce-4b30-82c0-2c05d9b919d1",
+      "bias": "long",
+      "scope": "price-only",
+      "summary": "Цена выше MA20. Закрытый D1 выше MA20.",
+      "counter": "MA20 снижается. Фундаментальные данные неполны."
+    },
+    {
+      "id": "usd-pln",
+      "runId": "7dc5af43-a02f-431c-90d3-7891f34331ad",
+      "bias": "neutral",
+      "scope": "price-and-monetary",
+      "summary": "Структура D1 смешанная. MA20 растёт.",
+      "counter": "Цена ниже MA20. Закрытый D1 выше MA20."
+    },
+    {
+      "id": "aud-nzd",
+      "runId": "7266fc90-16ba-4570-a193-1413456074a7",
+      "bias": "short",
+      "scope": "price-only",
+      "summary": "Цена ниже MA20. Закрытый D1 ниже MA20.",
+      "counter": "Фундаментальные данные неполны."
+    },
+    {
+      "id": "eur-cad",
+      "runId": "68a4cdf6-d6b6-476d-843e-65f6278abab8",
+      "bias": "short",
+      "scope": "price-and-monetary",
+      "summary": "Цена ниже MA20. Структура D1 направлена вниз.",
+      "counter": "Значимого перевеса по ставкам нет. Фундаментальные данные неполны."
+    }
+  ],
+  "paidBefore": 66,
+  "paidAfter": 66,
+  "revalidation": {
+    "created": false,
+    "status": "reviewed",
+    "accepted": 14,
+    "reused": 14
+  }
+}

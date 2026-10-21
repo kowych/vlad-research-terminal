@@ -20,13 +20,16 @@ const schema=`fx_accept_${Date.now()}`;
 const work=await fs.mkdtemp(path.join(tmpdir(),'fx-lifecycle-'));
 const app=path.join(work,'app'), vault=path.join(work,'vault'), source=path.join(vault,'morning-digest');
 await fs.mkdir(app,{recursive:true}); await fs.mkdir(source,{recursive:true});
-for(const entry of ['app','components','lib','data','content','scripts','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts']){
+for(const entry of ['app','components','lib','data','content','scripts','docs','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts']){
  try{await fs.cp(path.join(root,entry),path.join(app,entry),{recursive:true});}catch(e){if(e.code!=='ENOENT')throw e;}
 }
+const ai=JSON.parse(await fs.readFile(path.join(app,'data/fundamental-ai-config.json'),'utf8'));await fs.writeFile(path.join(app,'data/fundamental-ai-config.json'),JSON.stringify({...ai,enabled:false,dailyUsd:0,runUsd:0}));
 await fs.mkdir(path.join(app,'ingestion'),{recursive:true});
 await fs.mkdir(path.join(app,'data'),{recursive:true});
 await fs.copyFile(path.join(root,'data/fundamental-release-contracts.json'),path.join(app,'data/fundamental-release-contracts.json'));
 for(const name of ['fx_tracker_refresh.py','ff_calendar_import.py','ff_calendar_results.py']) await fs.copyFile(path.join(root,'ingestion',name),path.join(app,'ingestion',name));
+// Keep real lock/recovery behavior inside the isolated fixture, without competing with the live collector.
+const fixtureLock=Number(Date.now()%1000000000)+1000000000;const refreshPath=path.join(app,'ingestion/fx_tracker_refresh.py');await fs.writeFile(refreshPath,(await fs.readFile(refreshPath,'utf8')).replaceAll('87203941',String(fixtureLock)));
 for(const name of ['abs_statistics.py','japan_cpi.py','stats_nz.py','official_statistics.py','macro_release_watch.py','economy_definitions.py','macro_refresh.py','fred_us.py','world_bank_core.py','eurostat_country_metrics.py','ecb_euro_area.py','bank_of_england_uk.py','boj_japan.py','rba_macro.py','publish_context.py'])await fs.copyFile(path.join(root,'ingestion',name),path.join(app,'ingestion',name));
 await fs.copyFile(path.join(root,'ingestion/macro_adapters.py'),path.join(app,'ingestion/macro_adapters_real.py'));
 // The combined coordinator is tested with an explicit offline POI fixture.
@@ -42,7 +45,7 @@ def refresh(conn,mc,heartbeat,**kwargs):
 `);
 for(const entry of ['node_modules','.venv','public'])await fs.symlink(path.join(root,entry),path.join(app,entry));
 await base.query(`create schema ${schema}`);
-for(const table of ['fx_tracker_cache','fx_tracker_refresh_jobs','calendar_source_snapshots','calendar_occurrences','calendar_event_revisions','calendar_snapshot_members','calendar_refresh_state','calendar_result_source_snapshots','calendar_event_results','calendar_result_event_links','countries','sources','indicators','source_series','observations','macro_dataset_refresh_state','macro_series_refresh_state','macro_refresh_runs'])await base.query(`create table ${schema}.${table} (like public.${table} including all)`);
+for(const table of ['fundamental_assessment_runs','fundamental_ai_budget_events','daily_pair_research_runs','daily_pair_research_withdrawals','daily_pair_research_validations','fx_tracker_cache','fx_tracker_refresh_jobs','calendar_source_snapshots','calendar_occurrences','calendar_event_revisions','calendar_snapshot_members','calendar_refresh_state','calendar_result_source_snapshots','calendar_event_results','calendar_result_event_links','countries','sources','indicators','source_series','observations','macro_dataset_refresh_state','macro_series_refresh_state','macro_refresh_runs'])await base.query(`create table ${schema}.${table} (like public.${table} including all)`);
 const dbUrl=new URL(process.env.DATABASE_URL);dbUrl.searchParams.set('options',`-c search_path=${schema},public`);
 // libpq URI options require %20; URLSearchParams uses +, unlike libpq.
 dbUrl.search=dbUrl.search.replaceAll('+','%20');
@@ -108,6 +111,15 @@ def _calendar_raw():
 def tracker_calendar_rows(raw,now):return []
 `);
 // Real coordinator/storage, fixture adapter only. No provider request can escape.
+// Explicit offline policy fixture: the coordinator must exercise its new dependency.
+await fs.writeFile(path.join(app,'ingestion/currency_policy_news.py'),`from pathlib import Path
+import os
+def refresh(database_url,heartbeat):
+ base=Path(os.environ['FX_TRACKER_VAULT_PATH'])/'morning-digest'
+ with (base/'policy-calls.txt').open('a') as f:f.write('check\\n')
+ heartbeat()
+ return {'checked':7,'failed':0,'skipped':0}
+`);
 await fs.writeFile(path.join(app,'ingestion/macro_adapters.py'),`from macro_adapters_real import *
 from pathlib import Path
 import json

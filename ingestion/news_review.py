@@ -15,7 +15,7 @@ import psycopg
 from psycopg.rows import dict_row
 from rss_news import canonicalize_url, published_at, store_item
 
-HOSTS = {'reuters-reviewed-energy':{'www.marketscreener.com','live.euronext.com'}, 'ukraine-presidency':{'www.president.gov.ua'}, 'uk-government-sanctions':{'www.gov.uk'}, 'us-treasury-reviewed':{'home.treasury.gov','ofac.treasury.gov'}, 'us-bls-releases':{'www.bls.gov'}, 'eurostat-releases':{'ec.europa.eu'}, 'ism-releases':{'www.ismworld.org'}, 'bank-of-japan-communications':{'www.boj.or.jp'}, 'opec-releases':{'opec.org','www.opec.org'}, 'eu-council-communications':{'www.consilium.europa.eu'}, 'us-eia-energy':{'www.eia.gov'}, 'bbc-news-local':{'www.bbc.co.uk','www.bbc.com'}, 'iaea-news':{'www.iaea.org'}, 'reviewed-market-report':{'www.aol.com','www.reuters.com'}}
+HOSTS = {'ons':{'www.ons.gov.uk'}, 'reuters-reviewed-energy':{'www.marketscreener.com','live.euronext.com'}, 'ukraine-presidency':{'www.president.gov.ua'}, 'uk-government-sanctions':{'www.gov.uk'}, 'us-treasury-reviewed':{'home.treasury.gov','ofac.treasury.gov'}, 'us-bls-releases':{'www.bls.gov'}, 'eurostat-releases':{'ec.europa.eu'}, 'ism-releases':{'www.ismworld.org'}, 'bank-of-japan-communications':{'www.boj.or.jp'}, 'opec-releases':{'opec.org','www.opec.org'}, 'eu-council-communications':{'www.consilium.europa.eu'}, 'us-eia-energy':{'www.eia.gov'}, 'bbc-news-local':{'www.bbc.co.uk','www.bbc.com'}, 'iaea-news':{'www.iaea.org'}, 'reviewed-market-report':{'www.aol.com','www.reuters.com'}}
 
 def validate(record):
     if not isinstance(record,dict) or set(record)-{'source','url','publishedAt','title','brief','reviewer','release','eventDate','admission','assetExposure'}:

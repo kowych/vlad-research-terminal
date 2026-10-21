@@ -1,0 +1,16 @@
+{
+  "completedAt": "2026-10-20T14:29:07.968Z",
+  "status": "archive-audit-complete",
+  "validation": "not-estimable-no-matured-outcomes",
+  "artifacts": {
+    "protocol.json": "f8dfd82078bb69952894e1b7a3a092fe8607565275e44600d89a203d5ae2f63f",
+    "implementation.json": "4a785fe10c748fad6b7f4ed3a5db9730312bdfd786fcf081d024a54e40398cd7",
+    "inputs.json": "f46fc8c9e1e20489e60d9133515c6e3fe695a3982ae9a7f249000967f0f98e44",
+    "decisions.json": "6731220f79619435172667a10b7e3378a5227fd59bc66f8d37bc4e5c9521950c",
+    "observations.json": "0baf1fde2f98ed226710106981b9c98a128d2fa7e597d01296cda4efac7d05a2",
+    "summary.json": "d3d4053f222d9887e10aa566657e2341249740d9e70e5ac57c4fb5d5f2d5029d"
+  },
+  "productionWrites": 0,
+  "providerCalls": 0,
+  "modelCalls": 0
+}

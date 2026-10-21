@@ -67,7 +67,7 @@ def parse_feed(data, base_url=None):
     elif root.tag == rdf + 'RDF':
         items = [{'guid': x.get(rdf+'about'), 'link': x.findtext(rss+'link'), 'title': x.findtext(rss+'title'), 'description': x.findtext(rss+'description'), 'pub_date': x.findtext(dc+'date'), 'language': x.findtext(dc+'language') or language} for x in root.findall(rss+'item')]
     elif root.tag == 'rss' and root.find('channel') is not None:
-        items = [{'guid': x.findtext('guid'), 'link': x.findtext('link'), 'title': x.findtext('title'), 'description': x.findtext('description'), 'pub_date': x.findtext('pubDate'), 'language': x.findtext(dc+'language') or language} for x in root.findall('./channel/item')]
+        items = [{'guid': x.findtext('guid'), 'link': x.findtext('link'), 'title': x.findtext('title'), 'description': x.findtext('description'), 'pub_date': x.findtext('pubDate') or x.findtext(dc+'date'), 'language': x.findtext(dc+'language') or language} for x in root.findall('./channel/item')]
     else:
         raise ValueError('Unsupported feed document')
     if len(items) > MAX_ITEMS:

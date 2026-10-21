@@ -11,6 +11,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime,date,timezone
 from decimal import Decimal,ROUND_HALF_UP
+from dataclasses import replace
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit
 from zoneinfo import ZoneInfo
@@ -21,6 +22,7 @@ REL='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 # a published percentage change from the level carrying the same native reference.
 SERIES=(
  ('cpi','CPIQ.SE9AAC','CPI annual inflation','percent y/y, NSA','cpi',None),
+ ('core-cpi','CPIQ.SE9NS1450:yoy','CPI excluding food, household energy and vehicle fuels','percent y/y, NSA','cpi','3.03'),
  ('real-gdp-growth','SNEQ.SG01RSC00B01:qoq','Real GDP quarterly growth','percent q/q, SA','gdp','Table 4'),
  ('real-gdp-level','SNEQ.SG01RSC00B01:level','Real GDP level','million 2009/2010 NZD, SA','gdp','Table 3'),
  ('nominal-gdp-level','SNEQ.SG03AB01GE00S900','Nominal GDP · expenditure','million NZD, NSA, quarterly flow','nominal','Table 1'),
@@ -43,7 +45,7 @@ def specs(Spec,countries):
  if 'NZ' not in countries:return []
  return [Spec('NZ','stats-nz',indicator,external,name,unit,'quarterly','statsnz:'+family,
               definition={'family':family,'sheet':sheet},
-              metadata={'geography':'NZ','nativeUnit':unit,'officialReleaseContract':'statsnz-latest-release-v1','referenceBasis':'quarter-end stock / trailing-year flow' if indicator=='niip-gdp-ttm' else 'trailing-four-quarter flows' if indicator=='current-account-gdp-ttm' else 'period','historyYears':10})
+              metadata={'geography':'NZ','nativeUnit':unit,'officialReleaseContract':'statsnz-latest-release-v1','referenceBasis':'quarter-end stock / trailing-year flow' if indicator=='niip-gdp-ttm' else 'trailing-four-quarter flows' if indicator=='current-account-gdp-ttm' else 'period','historyYears':10,**({'historyContract':'statsnz-core-cpi-workbook-v1' if indicator=='core-cpi' else 'statsnz-cpi-workbook-v2'} if family=='cpi' else {})})
          for indicator,external,name,unit,family,sheet in SERIES]
 
 class Page(HTMLParser):
@@ -168,6 +170,46 @@ def sheet_points(s,sheet,published,Point,period_end):
   out.append(Point(period,period_end(period,'quarterly'),value,published[:10],flag,published_at=published,metadata={'sheet':s.definition['sheet'],'cell':addr,'xlsxRaw':cells[addr]['value'],'displayFormat':cells[addr]['format'],'publicationPrecision':'second','publisherTimezone':'Pacific/Auckland'}))
  return out
 
+def cpi_history(sheet,published,Point,period_end):
+ # The workbook reports all-groups annual changes directly. Do not calculate
+ # them from rounded indices or read the neighbouring quarterly-change column.
+ rows=sheet['rows'];cells=sheet['cells']
+ expected={1:('A','Table 1'),2:('A','Consumers price index'),
+           6:('O','All groups'),7:('Q','Percentage change'),
+           8:('S','From same quarter of previous year'),9:('A','Series ref: CPIQ')}
+ if any(rows.get(n,{}).get(col)!=value for n,(col,value) in expected.items()) or rows[9].get('O')!='SE9A':raise ValueError('cpi-history-definition')
+ year=None;points=[]
+ for n,row in sorted(rows.items()):
+  if n<=9:continue
+  if row.get('A','').isdigit():year=row['A']
+  if row.get('B') not in ('Mar','Jun','Sep','Dec'):continue
+  if not year:raise ValueError('cpi-history-year')
+  period=quarter(row['B']+' '+year);addr='S'+str(n)
+  if addr not in cells:raise ValueError('cpi-history-cell')
+  points.append(Point(period,period_end(period,'quarterly'),cell_number(cells[addr]),published[:10],published_at=published,
+   metadata={'sheet':'1','cell':addr,'xlsxRaw':cells[addr]['value'],'displayFormat':cells[addr]['format'],
+             'publicationPrecision':'second','publisherTimezone':'Pacific/Auckland','historyBasis':'release-edition'}))
+ if len(points)<13 or len({p.period for p in points})!=len(points):raise ValueError('cpi-history-period')
+ months=[int(p.period[:4])*12+int(p.period[5:7]) for p in points]
+ if any(b-a!=3 for a,b in zip(months,months[1:])):raise ValueError('cpi-history-continuity')
+ return points
+
+def cpi_core_history(sheet,published,Point,period_end):
+ rows=sheet['rows'];cells=sheet['cells']
+ expected={1:('A','Table 3.03'),2:('A','Consumers price index'),4:('A','Percentage change from same quarter of previous year'),6:('B','Series ref: CPIQ'),30:('B','SE9NS1450')}
+ if any(rows.get(n,{}).get(col)!=value for n,(col,value) in expected.items()) or rows[30].get('A','').strip()!='All groups less food group, household energy subgroup, and vehicle fuels(2)':raise ValueError('core-cpi-definition')
+ points=[]
+ for col,label in rows[7].items():
+  addr=col+'30'
+  if addr not in cells:raise ValueError('core-cpi-cell')
+  period=quarter(label)
+  points.append(Point(period,period_end(period,'quarterly'),cell_number(cells[addr]),published[:10],published_at=published,
+   metadata={'sheet':'3.03','cell':addr,'xlsxRaw':cells[addr]['value'],'displayFormat':cells[addr]['format'],'publicationPrecision':'second','publisherTimezone':'Pacific/Auckland','historyBasis':'release-edition; published annual changes'}))
+ points.sort(key=lambda p:p.period)
+ months=[int(p.period[:4])*12+int(p.period[5:7]) for p in points]
+ if len(points)<5 or any(b-a!=3 for a,b in zip(months,months[1:])):raise ValueError('core-cpi-continuity')
+ return points
+
 def fetch(series,start,today,get,Point,Error,period_end):
  s=series[0];family=s.definition['family'];index_path,prefix,filename=INDEX[family]
  try:
@@ -198,22 +240,38 @@ def fetch(series,start,today,get,Point,Error,period_end):
   if family=='cpi':
    text=get(url,'binary');raw=base64.b64decode(text['base64'],validate=True)
    if hashlib.sha256(raw).hexdigest()!=text['sha256']:raise ValueError('file-hash')
-   rows=list(csv.DictReader(io.StringIO(raw.decode('cp1252'))));sheets=None
+   rows=list(csv.DictReader(io.StringIO(raw.decode('cp1252'))))
+   history_name='consumers-price-index-'+period_slug+'.xlsx'
+   history_links={obj['DocumentLink'] for obj in objects(page) if obj.get('FileName')==history_name and obj.get('DocumentLink')}
+   if len(history_links)!=1:raise ValueError('cpi-history-file')
+   history_url=urljoin(BASE,next(iter(history_links)))
+   if urlsplit(history_url).hostname!='www.stats.govt.nz' or not urlsplit(history_url).path.startswith('/assets/Uploads/'):raise ValueError('cpi-history-host')
+   sheets=workbook(get(history_url,'binary'))
   else:sheets=workbook(get(url,'binary'))
   result={};proofs={}
   for spec in series:
-   if family=='cpi':
+   if family=='cpi' and spec.indicator=='core-cpi':
+    points=cpi_core_history(sheets['3.03'],published,Point,period_end)
+    period=max(points,key=lambda p:p.period).period
+    # Bind the edition/period to the same native grouping in the publisher CSV.
+    rows_for_series=[r for r in rows if r['Series_Reference']=='CPIQ.SE9NS1450']
+    if len(rows_for_series)!=1 or rows_for_series[0]['Type']!='Non-standard series' or rows_for_series[0]['Period']!=period[:4]+'.'+str(int(period[5:7])+2).zfill(2):raise ValueError('core-cpi-edition')
+   elif family=='cpi':
     rows_for_series=[r for r in rows if r['Series_Reference']==spec.external]
     if len(rows_for_series)!=1:raise ValueError('cpi-series')
     r=rows_for_series[0]
     if (r['Type'],r['Group'],r['Description'],r['Status Code'])!=('Annual percentage change','All groups','All groups','FINAL'):raise ValueError('cpi-basis')
     year,month=r['Period'].split('.');period=date(int(year),int(month)-2,1).isoformat()
-    points=[Point(period,period_end(period,'quarterly'),Decimal(r['Data_Value']),published[:10],'FINAL',published_at=published,metadata={'publicationPrecision':'second','publisherTimezone':'Pacific/Auckland'})]
+    points=cpi_history(sheets['1'],published,Point,period_end)
+    latest_point=max(points,key=lambda p:p.period)
+    if latest_point.period!=period or latest_point.value!=Decimal(r['Data_Value']):raise ValueError('cpi-history-latest-mismatch')
+    # FINAL is explicitly supplied by the CSV for this reference only.
+    points=[replace(p,flag='FINAL') if p.period==period else p for p in points]
    else:points=sheet_points(spec,sheets[spec.definition['sheet']],published,Point,period_end)
    points=[p for p in points if p.period>=start];last=max(points,key=lambda p:p.period)
    if last.period!=expected_period:raise ValueError('release-period')
    result[spec]=points
-   proofs[spec]={'method':'statsnz-latest-release-v1','publisherRelease':page['DateTaxonomyTerm']['PublicationDate'],'publishedAt':published,'publicationPrecision':'second','publisherTimezone':'Pacific/Auckland','nextReleaseDate':next_date,'latestPeriod':last.period,'latestPeriodEnd':last.end,'latestValue':str(last.value),'releasePhase':'FINAL' if family=='cpi' else 'published; revisions retained','identity':spec.external,'sourceUrl':BASE+path,'indexUrl':BASE+index_path,'fileUrl':url}
+   proofs[spec]={'method':'statsnz-latest-release-v1','publisherRelease':page['DateTaxonomyTerm']['PublicationDate'],'publishedAt':published,'publicationPrecision':'second','publisherTimezone':'Pacific/Auckland','nextReleaseDate':next_date,'latestPeriod':last.period,'latestPeriodEnd':last.end,'latestValue':str(last.value),'releasePhase':'FINAL' if family=='cpi' and spec.indicator=='cpi' else 'published; revisions retained','identity':spec.external,'sourceUrl':BASE+path,'indexUrl':BASE+index_path,'fileUrl':url,**({'historyFileUrl':history_url,'historyContract':spec.metadata['historyContract']} if family=='cpi' else {})}
   return result,proofs
  except (KeyError,TypeError,ValueError,ArithmeticError,ET.ParseError,zipfile.BadZipFile):
   raise Error('statsnz-definition-or-release-mismatch') from None

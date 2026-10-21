@@ -145,7 +145,7 @@ html[data-theme="light"] .news-coverage-live, html[data-theme="light"] .news-cov
 /* Daily tracker heading follows the shared theme. */
 .fx-page-heading { padding-bottom:0; }
 .fx-page-heading .fx-eyebrow { font-family:var(--font-geist-mono),monospace; font-size:.7rem; letter-spacing:.15em; color:var(--muted); }
-.fx-page-heading h1 { font-size:clamp(2.25rem,5vw,3.25rem); font-weight:500; letter-spacing:-.045em; margin:1rem 0; }
+.fx-page-heading h1 { font-size:clamp(2.25rem,5vw,3.25rem); font-weight:500; letter-spacing:-.045em; margin:0 0 1rem; }
 .fx-page-heading > p:last-child { color:var(--muted); font-size:.9rem; line-height:1.8; }
 
 /* Country desks share the project line and type tokens in both themes. */

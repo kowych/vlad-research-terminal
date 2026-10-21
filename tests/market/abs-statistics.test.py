@@ -44,8 +44,8 @@ class Native(unittest.TestCase):
   self.assertTrue(all(b[s][-1].period=='2026-04-01' and b[s][-1].end=='2026-06-30' for s in ss))
   self.assertEqual(b.releases[ss[0]]['publishedAt'],'2026-09-02T01:30:00Z')
  def test_external_liability_sign_is_retained_with_explicit_indicator(self):
-  ss,b,_=self.fetch('external');self.assertEqual([str(b[s][-1].value) for s in ss],['-24803','638918'])
-  self.assertEqual(ss[1].indicator,'net-international-liability-position');self.assertEqual(ss[1].metadata['signConvention'],'liabilities minus assets; positive means net liability')
+  ss,b,_=self.fetch('external');self.assertEqual([str(b[s][-1].value) for s in ss],['-24803','-27220','638918'])
+  self.assertEqual(ss[1].unit,'million AUD, SA, quarterly flow');self.assertEqual(ss[2].indicator,'net-international-liability-position');self.assertEqual(ss[2].metadata['signConvention'],'liabilities minus assets; positive means net liability')
  def test_wrong_native_id_geography_adjustment_unit_or_frequency_fails(self):
   base=self.sheets('62020001.xlsx')
   for row,value in [(1,'Unemployment rate ; Males ;'),(2,'000'),(3,'Trend'),(5,'Quarter'),(10,'A84423050B')]:
@@ -112,14 +112,14 @@ class Storage(unittest.TestCase):
   def fetcher(ss,*_):return case.fetch(ss[0].definition['family'])[1]
   with psycopg.connect(self.url) as db,patch.object(w,'datetime',FixtureTime),contextlib.redirect_stdout(io.StringIO()):
    result=w.cycle(db,economy='au',source='abs',fetcher=fetcher)
-   self.assertEqual((result['updated'],result['failed'],result['observations']),(9,0,462))
+   self.assertEqual((result['updated'],result['failed'],result['observations']),(10,0,500))
    observations=db.execute('select id,value,period_start,period_end,published_at,raw_payload from observations order by id').fetchall()
    checks=db.execute('select id,source_series_id,observation_id,proof from macro_official_release_checks order by id').fetchall()
-   self.assertEqual(len(checks),9);self.assertTrue(all(r[3]['method']=='abs-current-workbook-v1' for r in checks));self.assertTrue(all(r[4] is not None for r in observations));db.commit()
+   self.assertEqual(len(checks),10);self.assertTrue(all(r[3]['method']=='abs-current-workbook-v1' for r in checks));self.assertTrue(all(r[4] is not None for r in observations));db.commit()
    for file in ['052_official_statistics.sql','053_stats_nz.sql','054_japan_cpi.sql','055_abs_statistics.sql']:db.execute((ROOT/'database/migrations'/file).read_text())
    self.assertEqual(db.execute('select id,value,period_start,period_end,published_at,raw_payload from observations order by id').fetchall(),observations)
    self.assertEqual(db.execute('select id,source_series_id,observation_id,proof from macro_official_release_checks order by id').fetchall(),checks)
-   self.assertEqual(w.cycle(db,economy='au',source='abs',fetcher=lambda *_:self.fail('Cooldown refetch'))['skipped'],9)
+   self.assertEqual(w.cycle(db,economy='au',source='abs',fetcher=lambda *_:self.fail('Cooldown refetch'))['skipped'],10)
    row=db.execute('select source_series_id,observation_id,dataset_key,valid_until,snapshot_ids,proof from macro_official_release_checks limit 1').fetchone();db.commit()
    with self.assertRaisesRegex(Exception,'binding mismatch'):db.execute('insert into macro_official_release_checks(source_series_id,observation_id,dataset_key,valid_until,snapshot_ids,proof) values(%s,%s,%s,%s,%s,%s)',(*row[:5],w.Jsonb({**row[5],'method':'sbj-estat-monthly-file-v1'})))
    db.rollback()

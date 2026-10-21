@@ -1,0 +1,27 @@
+{
+  "version": "daily-layered-bias-v3",
+  "scope": "HTF research screening; not order execution",
+  "technicalTimeframe": "D1",
+  "triggerTimeframe": "H4",
+  "maPeriod": 20,
+  "maSlopeBars": 5,
+  "efficiencyPeriod": 10,
+  "chopMaximum": 0.2,
+  "lookbackBars": 120,
+  "maximumD1AgeHours": 96,
+  "maximumH4AgeHours": 12,
+  "minimumScoreGap": 1,
+  "aPlusPlus": "all layers aligned; source, calendar, geopolitical and execution reviews current",
+  "entryRules": "Existing System 3.0 stays in force; no new order/stop/target rule",
+  "currencies": [
+    "USD",
+    "EUR",
+    "GBP",
+    "JPY",
+    "AUD",
+    "NZD",
+    "CAD",
+    "CHF",
+    "PLN"
+  ]
+}

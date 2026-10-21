@@ -1,0 +1,4 @@
+.section{margin:16px 0;font-variant-numeric:tabular-nums;min-width:0}
+.heading{display:inline-block;margin-bottom:6px;font:10px/1.5 var(--font-geist-mono,monospace);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.heading:hover{text-decoration:underline}
+.scores{display:flex;gap:24px;margin:0;font-size:12px;line-height:1.6}.scores strong{margin-left:6px;font-size:14px;font-weight:600}

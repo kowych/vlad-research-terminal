@@ -96,6 +96,13 @@ def country_summary(result):
     return 'Country series: '+', '.join(counts)
 
 
+def refresh_policy_publishers(conn,job_id,completed,failed):
+    try:
+        from currency_policy_news import refresh
+        return refresh(os.environ['DATABASE_URL'],lambda *_:progress(conn,job_id,'Checking policy publishers',completed,failed))
+    except Exception:
+        return {'checked':0,'failed':1,'skipped':0}
+
 def hourly_bars(rows):
     # Source labels are bar starts in Warsaw. Ambiguous DST folds are rejected.
     result = {}
@@ -235,6 +242,12 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
                 final='partial'
             elif final=='failed' and countries.get('updated',0)+countries.get('unchanged',0)>0:
                 final='partial'
+        if all_data:
+            publishers=refresh_policy_publishers(conn,job_id,completed,failed)
+            if publishers.get('failed'):
+                if final=='succeeded':final='partial'
+                phase += ' · Some policy feeds unavailable'
+            else:phase += ' · Policy feeds checked'
         conn.execute("""update fx_tracker_refresh_jobs set status=%s, phase=%s, completed=%s,
             failed_instruments=%s, finished_at=now(), updated_at=now() where id=%s and status='running'""",
                      (final, phase, completed, Jsonb(failed), job_id))

@@ -171,6 +171,10 @@ class WorkerTests(unittest.TestCase):
 
 
 class CombinedRefreshTests(unittest.TestCase):
+    def setUp(self):
+        self.policy_patch=patch.object(worker,'refresh_policy_publishers',return_value={'checked':7,'failed':0,'skipped':0})
+        self.policy=self.policy_patch.start();self.addCleanup(self.policy_patch.stop)
+
     def test_all_data_combines_prices_screening_and_country_offsets(self):
         conn=Connection()
         def poi(_conn,_mc,heartbeat):
@@ -179,6 +183,7 @@ class CombinedRefreshTests(unittest.TestCase):
         with patch.dict(sys.modules,{'price_location':SimpleNamespace(refresh=poi)}),patch.object(worker,'refresh_countries',return_value={'completed':1}) as countries:
             worker.run(conn,'job',fake_source(Path('/fixture')),all_data=True)
         self.assertEqual(countries.call_args.args[2],45)
+        self.policy.assert_called_once()
         final=[args for sql,args in conn.calls if "finished_at=now()" in sql][-1]
         self.assertEqual(final[0],'succeeded');self.assertEqual(final[2],46)
         self.assertTrue(any(args[3]==45 for sql,args in conn.calls if 'total = coalesce' in sql and len(args)>3))

@@ -1,0 +1,10 @@
+.bias { display:grid; gap:.45rem; margin:.85rem 0; }
+.bias p { margin:0; }
+.result,.layers { display:flex; flex-wrap:wrap; align-items:baseline; gap:.65rem; }
+.result { font-size:.95rem; }
+.result [data-direction="long"] { color:var(--success,#568870); }
+.result [data-direction="short"] { color:var(--danger,#b36b65); }
+.layers,.reason { font-size:.78rem; color:var(--muted,#71717a); }
+.layers { gap:1rem; }
+
+.asOf{margin-left:auto;color:var(--muted);font:11px var(--font-geist-mono,monospace);font-weight:400}

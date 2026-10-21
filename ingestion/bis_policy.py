@@ -7,7 +7,7 @@ from decimal import Decimal
 SOURCE = 'bis-policy-rates'
 DOC = 'https://www.bis.org/statistics/cbpol/cbpol_doc.pdf'
 AREAS = {'US':'Federal Reserve target midpoint','GB':'Bank Rate','NZ':'Official Cash Rate',
-         'JP':'BOJ short-term policy benchmark','AU':'Cash rate target','CA':'Target overnight rate'}
+         'JP':'BOJ short-term policy benchmark','AU':'Cash rate target','CA':'Target overnight rate','CH':'SNB policy rate','PL':'NBP reference rate'}
 
 def specs(Spec, countries):
     return [Spec(c,SOURCE,'policy-benchmark-rate','D.'+c,AREAS[c]+' · BIS','percent per annum','daily','bis:cbpol:'+c,

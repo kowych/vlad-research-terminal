@@ -27,7 +27,7 @@ export default async function Instrument({params,searchParams}:{params:Promise<{
   return <section className="page-shell"><h1>{instrument.label}</h1><p><I18nText>Instrument context unavailable. Saved dashboards remain accessible.</I18nText></p><Link href="/positions"><I18nText>Positions</I18nText></Link></section>;
  }
  if(!retained)notFound();
- const context=instrumentContext(instrument.id,retained.payload.snapshot,retained.payload.analysis,retained.manifest,retained,retained.asOf,retained.payload.calendarReasons?.[instrument.id],retained.payload.dailyRisk?.[instrument.id],retained.payload.h1Watch?.[instrument.id],retained.payload.priceLocation?.rows.find(r=>r.instrumentId===instrument.id),retained.payload.currencyBias?.[instrument.id]);
+ const context=instrumentContext(instrument.id,retained.payload.snapshot,retained.payload.analysis,retained.manifest,retained,retained.asOf,retained.payload.calendarReasons?.[instrument.id],retained.payload.dailyRisk?.[instrument.id],retained.payload.h1Watch?.[instrument.id],retained.payload.priceLocation?.rows.find(r=>r.instrumentId===instrument.id),retained.payload.currencyBias?.[instrument.id],retained.payload.dailyBias?.[instrument.id]);
  const card=context.card;
  const displayPrice=(value:number)=>instrument.assetClass==='fx'?value.toFixed(instrument.quoteCurrency==='JPY'?3:5):formatPrice(value);
  const technical=card?.verdict.split('\n')[0].replace('Bias - ','');

@@ -17,3 +17,9 @@ test('evidence enum cannot restrict unrelated review issue text',()=>{
  verifierSchema.properties.rows.items.properties.evidenceIds.items={type:'string',enum:['observation']};
  assert.deepEqual(verifierSchema.properties.issues.items,{type:'string'});
 });
+
+test('the declared nine-currency universe requires CHF/PLN and rejects partial or empty input',()=>{
+ const extra=['CHF','PLN'].map(currency=>({currency,evidence:[{id:currency}]})),p={...packet,universe:Array.from({length:9},(_,i)=>String(i)),rows:[...packet.rows,...extra]};
+ const a={rows:[...analysis.rows,...extra.map(r=>({currency:r.currency,summary:'Условная поддержка.',counterpoint:'Риск не оценён.',evidenceIds:[r.currency]}))]};
+ assert(checkMonetaryAnalysis(p,a));assert.equal(checkMonetaryAnalysis(p,analysis),false);assert.equal(checkMonetaryAnalysis({...p,rows:[]},{rows:[]}),false);
+});

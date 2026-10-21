@@ -1,7 +1,10 @@
 import "server-only";
+import {readPairResearch} from '@/lib/research/pair-research-store.server';
 import {createHash,randomUUID} from 'node:crypto';
 import type {PoolClient} from 'pg';
 import {query,databaseTransaction} from '@/lib/database';
+import {readSessionPlan} from './session.server';
+import {localDay} from '@/lib/calendar/view';
 import {resolveInstrument} from '@/lib/market/catalog';
 import {currentInstrumentContext,readContextVersion,instrumentContext} from '@/lib/market/context.server';
 import type {SavedInstrumentContext} from '@/lib/market/context-contract';
@@ -25,7 +28,7 @@ export async function readDashboard(slug:string) {
  return {dashboard,snapshots:snapshots.rows,followUps:followUps.rows,revisions:revisions.rows,attachments:attachments.rows};
 }
 async function revision(client:PoolClient,d:Dashboard,action:string){await client.query('insert into position_revisions(dashboard_id,version,content,status,action) values($1,$2,$3,$4,$5)',[d.id,d.version,d.content,d.status,action]);}
-async function capture(client:PoolClient,d:Dashboard,contextId?:string){if(!d.instrument_slug)throw new PositionError(400,'Market context is not available for this instrument');let payload;if(contextId){const retained=await readContextVersion(contextId);if(!retained)throw new PositionError(400,'Context version not found');payload=instrumentContext(d.instrument_slug,retained.payload.snapshot,retained.payload.analysis,retained.manifest,retained,retained.asOf,retained.payload.calendarReasons?.[d.instrument_slug],retained.payload.dailyRisk?.[d.instrument_slug],retained.payload.h1Watch?.[d.instrument_slug],retained.payload.priceLocation?.rows.find(r=>r.instrumentId===d.instrument_slug),retained.payload.currencyBias?.[d.instrument_slug]);}else payload=await currentContext(d.instrument_slug,client);await client.query('insert into position_context_snapshots(dashboard_id,payload) values($1,$2)',[d.id,payload]);}
+async function capture(client:PoolClient,d:Dashboard,contextId?:string){if(!d.instrument_slug)throw new PositionError(400,'Market context is not available for this instrument');let payload;if(contextId){const retained=await readContextVersion(contextId);if(!retained)throw new PositionError(400,'Context version not found');payload=instrumentContext(d.instrument_slug,retained.payload.snapshot,retained.payload.analysis,retained.manifest,retained,retained.asOf,retained.payload.calendarReasons?.[d.instrument_slug],retained.payload.dailyRisk?.[d.instrument_slug],retained.payload.h1Watch?.[d.instrument_slug],retained.payload.priceLocation?.rows.find(r=>r.instrumentId===d.instrument_slug),retained.payload.currencyBias?.[d.instrument_slug],retained.payload.dailyBias?.[d.instrument_slug]);}else payload=await currentContext(d.instrument_slug,client);const capturedAt=new Date().toISOString();const research=payload.pairResearch??(await readPairResearch(payload.contextVersion!.id,client,capturedAt))[d.instrument_slug];if(research?.current)payload={...payload,capturedAt,pairResearch:research};await client.query('insert into position_context_snapshots(dashboard_id,payload) values($1,$2)',[d.id,payload]);}
 export async function createDashboard(input:Record<string,unknown>) {
  if(!uuid(input.requestKey))throw new PositionError(400,'Invalid request key');
  const entered=instrumentLabelInput(input.instrument??input.instrumentId);const instrument=resolveInstrument(entered)??(/^[A-Z]{6}$/.test(entered)?resolveInstrument(entered.slice(0,3)+'/'+entered.slice(3)):null);const label=instrument?.label??entered;
@@ -37,6 +40,7 @@ export async function createDashboard(input:Record<string,unknown>) {
   await client.query('select pg_advisory_xact_lock(hashtextextended($1,0))',[input.requestKey]);
   const previous=(await client.query('select * from position_dashboards where create_key=$1',[input.requestKey])).rows[0];
   if(previous){if(previous.create_hash!==fingerprint)throw new PositionError(409,'Request key was already used for different content');return {slug:previous.slug,version:previous.version};}
+  if(status==='active'){const plan=await readSessionPlan(localDay(new Date()),client);if(plan.version)content.sessionPlan=plan;}
   const id=randomUUID();const d=(await client.query<Dashboard>('insert into position_dashboards(id,slug,instrument_slug,instrument_label,content,status,create_key,create_hash) values($1,$2,$3,$4,$5,$6,$7,$8) returning *',[id,`idea-${id}`,instrument?.id??null,label,content,status,input.requestKey,fingerprint])).rows[0];
   await revision(client,d,'create');if(d.instrument_slug)await capture(client,d,contextId);return {slug:d.slug,version:d.version};
  });
@@ -49,7 +53,7 @@ export async function updateDashboard(slug:string,input:Record<string,unknown>) 
   const previous=(await client.query('select input_hash from position_commands where dashboard_id=$1 and request_key=$2',[d.id,input.requestKey])).rows[0];if(previous){if(previous.input_hash!==fingerprint)throw new PositionError(409,'Request key was already used');return {slug:d.slug,version:d.version};}
   if(d.version!==input.version)throw new PositionError(409,'Dashboard changed. Reload before saving; your draft has been retained.');
   const action=input.action;
-  if(action==='edit'){d.content={...contentInput(input.content),...(d.content.legacyCanvas?{legacyCanvas:d.content.legacyCanvas}:{})};d.status=statusInput(input.status);}
+  if(action==='edit'){const next=statusInput(input.status),plan=d.content.sessionPlan;d.content={...contentInput(input.content),...(d.content.legacyCanvas?{legacyCanvas:d.content.legacyCanvas}:{}),...(plan?{sessionPlan:plan}:{})};if(!plan&&next==='active'&&d.status!=='active'){const p=await readSessionPlan(localDay(new Date()),client);if(p.version)d.content.sessionPlan=p;}d.status=next;}
   else if(action==='capture')await capture(client,d);
   else if(action==='follow-up') {
    if(typeof input.title!=='string'||!input.title.trim()||input.title.length>160||typeof input.note!=='string'||!input.note.trim()||input.note.length>10000)throw new PositionError(400,'Follow-up title and note are required');

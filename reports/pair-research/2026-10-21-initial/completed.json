@@ -1,0 +1,13 @@
+{
+  "completedAt": "2026-10-21T11:21:29.612Z",
+  "artifacts": {
+    "implementation.json": "d73991db9eb843416dba0b500daa66fe250511a02bb53ac6f928bbcc3378cc16",
+    "protocol.json": "9b96bb7b95c89c44427d5c5552ae9b4f6bb4e1c935a257d54a12493668a80f55",
+    "inputs.json": "8d4e26743f2710b223b85ca83792eb924cce1fa82f35a2eafe3132cef3f1714d",
+    "observations.json": "5f3709cfddff8bc7c7f1e67b37fb153aa8526244cb263925ded854ce758db526",
+    "summary.json": "212ae3bca5b5541e835b0ca178be0293b97b2146568e08ff2694bd33896934a4"
+  },
+  "modelCalls": 0,
+  "providerCalls": 0,
+  "productionWrites": 0
+}

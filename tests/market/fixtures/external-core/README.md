@@ -1,0 +1,3 @@
+Public official-source responses captured2026-10-17. Eurostat JSON-stat responses pin fixed EA21, extra-EA21 counterpart and total-economy sectors; IIP ends2026Q1 while GDP/current account reachQ2. BEA/FRED metadata and observations retain native units and quarter-start date labels. No API key or request URL containing credentials is retained.
+
+Sources: https://fred.stlouisfed.org/series/GDP · https://fred.stlouisfed.org/series/IEABC · https://fred.stlouisfed.org/series/IIPUSNETIQ · https://ec.europa.eu/eurostat/databrowser/view/bop_eu6_q/default/table · https://ec.europa.eu/eurostat/databrowser/view/bop_iip6_q/default/table

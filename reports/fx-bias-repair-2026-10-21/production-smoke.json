@@ -1,0 +1,15 @@
+{
+  "httpStatus": 200,
+  "currentPairs": [
+    "gbp-usd",
+    "eur-jpy",
+    "eur-nzd",
+    "aud-jpy",
+    "aud-usd",
+    "eur-cad"
+  ],
+  "fxStates": 14,
+  "sourceRefreshEnabled": false,
+  "modelCalls": 0,
+  "build": "/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-check-build-VGcoj4"
+}

@@ -1,0 +1,3098 @@
+{
+  "cutoff": "2026-10-21T12:06:51.506Z",
+  "contract": "SMA of exactly20 confirmed D1 closes, weekends excluded; five-bar MA slope; H4 closed candle trigger, no H4 MA20",
+  "fixes": [
+    "Legacy10-19-bar average no longer labelled MA20",
+    "Cached forming OHLC cannot become closed merely as time passes",
+    "First unchanged post-close source confirmation retained",
+    "D1 MA type/window/source IDs explicit; H4 scope separate",
+    "Date-label closure uses conservative UTC cutoff, not Warsaw midnight"
+  ],
+  "migration": {
+    "before": 92068,
+    "after": 92083,
+    "added": 15,
+    "appliedAt": "2026-10-21T12:04:48.768Z",
+    "change": "Additive source-confirmation references; original OHLC/knowledge times retained"
+  },
+  "pairs": [
+    {
+      "id": "xau-usd",
+      "ma20": 4169.078245,
+      "independentDecimal": "4169.078245",
+      "oldMa20": 4169.078245,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "489ac493-8383-426d-9399-4fd4949ed270",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 4286.97334,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "de4a6eeb-2efc-4a6e-adb7-4c8d28269e8a",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 4275.2841,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "0f557c91-e3ab-47fb-9031-775793fe7b69",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 4286.73973,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "b2356440-115c-4e69-8bf1-bca9fcbe29ae",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 4115.07518,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "40aabd8e-b782-4fe1-bde3-ff9c2cda5846",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 4181.99954,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "edf35c62-36b0-4366-94b8-94f7395dee98",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 4156.46018,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "ef99430f-f39e-493d-86e1-ea2d86b5e037",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 4177.44582,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "8f3095bd-3b16-42e0-bc3d-79ff51f1c81c",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 4141.52795,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "90b5269f-d33e-4298-8617-02e973f688e9",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 4141.04567,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "ce11ea6a-108d-46a7-bd1c-726bc4f689a0",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 4169.38893,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "c86bbcc3-1363-4ce2-a68b-de4f198bcfd5",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 4100.53054,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "c15e1d24-545f-4654-9cb2-b0717ddc7524",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 4131.91573,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "11a450a8-ff87-4e67-a3f9-8ea1f823f146",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 4195.23193,
+          "availableAt": "2026-10-15 15:43:27.669111+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "b6cc0177-c8a9-4092-8624-1893587b20f2",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 4171.68994,
+          "availableAt": "2026-10-17 09:07:13.88477+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "64da9f17-9783-4734-ad69-b12a73a64ae2",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 4157.9502,
+          "availableAt": "2026-10-17 09:07:13.88477+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "e98907e5-70b5-4c43-a285-a5aa4198a42f",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 4105.7002,
+          "availableAt": "2026-10-17 09:07:13.88477+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "3545da37-92b9-4623-92a7-9ab1294658e3",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 4156.10986,
+          "availableAt": "2026-10-17 09:07:13.88477+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "7711f087-620b-4e5e-9069-c6f482925ede",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 4168.16566,
+          "availableAt": "2026-10-17 09:07:13.88477+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "f55efe56-8478-46bd-be17-13f48577af0f",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 4141.53484,
+          "availableAt": "2026-10-21 10:52:05.765547+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        },
+        {
+          "id": "d471579d-bf1f-4e64-a167-f2cc55a8ee58",
+          "series": "xau-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 4120.79556,
+          "availableAt": "2026-10-21 10:52:05.765547+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        }
+      ]
+    },
+    {
+      "id": "eur-usd",
+      "ma20": 1.125981,
+      "independentDecimal": "1.125981",
+      "oldMa20": 1.125981,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "65c3e4f7-1190-46ba-863f-22d24fa1aa25",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 1.13847,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "405521f3-8468-42e9-9981-c5cf1c768ce4",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 1.13811,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "36ea5445-ccb1-4c3a-b1e0-3270ad7e2023",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 1.13913,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "05699aec-fd79-4fc1-9d00-ed78285de7d9",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 1.13716,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "7aaba9f3-acc1-47cc-8a09-6bb30b9c7d9e",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 1.13432,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "647f2190-222c-4913-ab52-6b642a80dfa5",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 1.133,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "3b450fe8-4709-4a56-ad4d-efab46f057cb",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 1.12428,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "497dcd4d-fade-4b5b-80f4-b0e27b2fbf8c",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 1.12521,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "3ac52c16-e75e-454b-8f2c-c75e0cc7c1b7",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 1.122,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "7aba41a3-3c5a-4f82-af28-be39cb9271fc",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 1.12602,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "cff16c94-001d-45e8-ab47-b3dd26ef7df1",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 1.11951,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "b905c876-3df6-4076-8c83-ae2f2041396c",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 1.12135,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "47e4e69a-bffe-4e2d-8bd3-d703c88246ed",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 1.12008,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "8efba0c5-69bf-44b3-b848-cc6de8e7c751",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 1.11543,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "7125d49b-94e1-4945-8ae0-133955015086",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 1.11981,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "679bc93d-4e3d-44bb-9e4a-41e84da437a7",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 1.11571,
+          "availableAt": "2026-10-15 15:32:49.792294+00",
+          "collectedAt": "2026-10-15 15:32:49.760369+00"
+        },
+        {
+          "id": "7d26b3b7-1b38-448a-9ffb-40c8df439e63",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 1.12149,
+          "availableAt": "2026-10-16 08:51:40.627512+00",
+          "collectedAt": "2026-10-16 08:51:40.601873+00"
+        },
+        {
+          "id": "061d9fd0-83dc-4898-bac5-2998cd2dd54b",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 1.1239,
+          "availableAt": "2026-10-17 09:07:13.896594+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "443f6cbb-417d-43ba-b107-fb2c61310aaf",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 1.12113,
+          "availableAt": "2026-10-21 10:52:05.774133+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        },
+        {
+          "id": "8658bed6-7cab-4777-a51e-39135aef22f7",
+          "series": "eur-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 1.12351,
+          "availableAt": "2026-10-21 10:52:05.774133+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        }
+      ]
+    },
+    {
+      "id": "gbp-usd",
+      "ma20": 1.325083,
+      "independentDecimal": "1.325083",
+      "oldMa20": 1.325083,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "97039139-daab-4614-abd8-cb09c2297ac4",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 1.32405,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "5c8dc6ab-891b-4fca-908c-4ea1fe79f92a",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 1.322,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "dcb16320-2d5a-4582-8a9c-ac017ae49e07",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 1.32466,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "53c6b93d-94ae-4550-a6af-5344849ac4a4",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 1.32549,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "f823a0b5-43e3-4ec9-a7ea-1c35dfa68e46",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 1.32318,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "8143c143-64d1-41d4-b751-c377b6a02e7f",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 1.32639,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "801405d3-b8ff-4cd9-b73f-2a544a7b12ff",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 1.3195,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "8ed4b10b-f93f-4507-aaea-0e8a1872b023",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 1.324,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "063f9cdd-428a-484f-acbc-a18ee83596c7",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 1.32229,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "9ef20282-d006-44ae-b5e4-7f0709775035",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 1.32769,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "53cb3eed-c3de-44a2-be7c-3c08a4180202",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 1.32129,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "bc17d402-3952-40ab-ac44-de58f0c4e731",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 1.32308,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "caaaa543-6211-402c-b913-bc11f99eb425",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 1.32412,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "5c3dc092-a2be-4708-a1ed-e72dd0938c94",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 1.3206,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "748f6c6e-122c-4d2b-a29a-9701c352df66",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 1.32529,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "fefb7151-64c8-4adb-bb83-691fc8752c55",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 1.31929,
+          "availableAt": "2026-10-15 15:43:27.789753+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "93b16851-c6db-4285-baaa-20af05028a63",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 1.3275,
+          "availableAt": "2026-10-16 08:51:40.632347+00",
+          "collectedAt": "2026-10-16 08:51:40.601873+00"
+        },
+        {
+          "id": "e51d5ecb-561a-4382-86cb-b644ca868724",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 1.33287,
+          "availableAt": "2026-10-17 09:07:13.898549+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "a085ed50-f5f6-4dd6-ac21-e5b40ec7019c",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 1.33039,
+          "availableAt": "2026-10-21 10:52:05.783112+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        },
+        {
+          "id": "0dcf078f-80cc-44f6-a3b6-ca3547401102",
+          "series": "gbp-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 1.33798,
+          "availableAt": "2026-10-21 10:52:05.783112+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        }
+      ]
+    },
+    {
+      "id": "usd-jpy",
+      "ma20": 158.05670800000001,
+      "independentDecimal": "158.056708",
+      "oldMa20": 158.05670800000001,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "399c2763-b654-4f4c-8387-98d4ba94647b",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 158.34676,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "cf5633c6-ba7f-44da-87fe-047473f8fff0",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 158.85957,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "d74be216-1115-47fb-bfbe-da22ec55ae41",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 157.29533,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "4d8f4302-ea6b-45c8-affb-f92ede327723",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 157.38131,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "68c08aef-7531-4146-9d0c-390ca3e362a1",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 157.28428,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "e333792a-5d96-48f5-969a-65b4c40c9fb5",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 157.42028,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "832ab72c-28d6-4b84-be57-9fa9ac3a8a92",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 158.09256,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "eff00fa2-93aa-4a47-a276-07c5b01f224b",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 157.86515,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "158963ba-fb63-42a5-bf18-1f80e133a8a7",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 157.97139,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "5c803773-bf65-4d0d-921d-4665b7a88166",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 158.17334,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "a4fb4fee-8f18-4e5f-9c99-3e3dd0a5b5e9",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 158.07016,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "9b220f53-db48-4c92-9886-42daacd4af19",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 157.87402,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "284fb838-8c57-4285-a048-419553ea3ef0",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 158.24862,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "1fccc936-8c7d-44f2-9f5d-093536f89e0b",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 158.65373,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "e22c2eac-b3b9-4fa9-b1b2-62a4095631fc",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 158.36506,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "0bb423a9-78d3-4867-b50e-fa14f982fa3e",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 158.31177,
+          "availableAt": "2026-10-15 15:43:27.907271+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "e504afc9-c9a8-415c-9d85-6e0078b91122",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 158.10307,
+          "availableAt": "2026-10-16 08:51:40.637541+00",
+          "collectedAt": "2026-10-16 08:51:40.601873+00"
+        },
+        {
+          "id": "486dfd30-cfdc-4636-9f6f-cdff05b615e5",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 157.99996,
+          "availableAt": "2026-10-17 09:07:13.90049+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "ab0406f1-aec2-407c-a3d4-406995e1af41",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 158.54888,
+          "availableAt": "2026-10-21 10:52:05.787752+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        },
+        {
+          "id": "7b28af3e-f6c1-4441-a851-9b39b2da15d3",
+          "series": "usd-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 158.26892,
+          "availableAt": "2026-10-21 10:52:05.787752+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        }
+      ]
+    },
+    {
+      "id": "usd-chf",
+      "ma20": 0.8302775,
+      "independentDecimal": "0.8302775",
+      "oldMa20": 0.8302775,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "cc957248-87e8-4bd1-913f-4b5a3800f884",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 0.82527,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "9b263539-3799-4907-a82a-e4a224d21043",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 0.82788,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "9107b376-1b29-4c59-aa0b-563d29fd0659",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 0.82854,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "1913578d-9131-4e25-9b7e-6b7681e70a1a",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 0.83209,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "424b3c6e-2d0b-45b9-844a-22e921ae58ba",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 0.83375,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "de521f7f-12e3-4ebb-b33a-e626a527964d",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 0.83581,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "ccf44e79-1ad0-41de-a278-b34c2dc0a24f",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 0.83108,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "8e6fcf47-fa1e-4d31-bb84-4446a36d10be",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 0.8288,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "8bce9c4b-c561-4a89-a2ff-f81362f81cc1",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 0.83067,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "ce634561-ac5f-40a4-a763-f8d581bba4a7",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 0.83162,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "9c596b9f-85b3-463d-a4bd-d9136d545a43",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 0.83362,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "89eaabbd-764f-4722-80c3-f0db00dbe2a4",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 0.83152,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "785d60f1-6a1f-4310-aff2-f87772a1b97f",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 0.82984,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "e681e031-9fea-4b5b-8145-68911ace83ca",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 0.83476,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "c9191802-b0c6-4978-bb3c-c6fca5c450f8",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 0.83277,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "734a540a-57be-421f-891e-05fc26631787",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 0.83487,
+          "availableAt": "2026-10-15 15:43:28.027288+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "b83c1ede-e602-44c9-a2de-08a891bdfae0",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 0.82719,
+          "availableAt": "2026-10-16 08:51:40.640859+00",
+          "collectedAt": "2026-10-16 08:51:40.601873+00"
+        },
+        {
+          "id": "cd3ccd1b-1163-49ce-a04a-cdff0b8d99fa",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 0.82406,
+          "availableAt": "2026-10-17 09:07:13.903144+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "403bc1af-c4a7-458c-b1eb-5e3142cbe4aa",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 0.82672,
+          "availableAt": "2026-10-21 10:52:05.79204+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        },
+        {
+          "id": "0b6eb4a3-65ec-465a-9636-6179e694b4c0",
+          "series": "usd-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 0.82469,
+          "availableAt": "2026-10-21 10:52:05.79204+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        }
+      ]
+    },
+    {
+      "id": "usd-cad",
+      "ma20": 1.4195035,
+      "independentDecimal": "1.4195035",
+      "oldMa20": 1.4195035,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "c98ba547-1310-44f4-9bf0-240e2384184a",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 1.41037,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "059635fc-b523-44fb-9e42-ba058ce450b7",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 1.41379,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "d4bbb268-f579-40c8-8e5d-7f3eb0c467aa",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 1.41413,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "34a60e89-bcca-4bf7-a465-8d883201aecb",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 1.41743,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "41bba3e3-90e5-42ca-bd95-8aa0c07c8ac3",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 1.41901,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "246b9e15-5ea6-4cd0-b700-3239757a9310",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 1.42327,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "dbdbf0d5-b986-4986-ba19-6a8a08ece453",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 1.42223,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "5e1b7dfa-1b9c-4133-82f4-b121b75464fd",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 1.42513,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "98522eef-4124-4616-8656-355294ea89fd",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 1.42592,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "b1f84fbd-1cef-4375-8f88-fcc6470eb1e6",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 1.42107,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "e330451e-4b24-4680-924d-389cc92a4392",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 1.42591,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "709ee223-3770-4a0a-bf4d-79c5b83e47e9",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 1.42192,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "ae016e06-76b1-4b40-9a6e-e914985caeb9",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 1.42644,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "2a317ce7-d382-4fa0-9e9f-e531d369751f",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 1.42845,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "b2b26563-1ea4-48e2-b495-7ad55354f9d2",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 1.42177,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "06c45ae4-c268-4d06-83ce-4bd29378b27e",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 1.42362,
+          "availableAt": "2026-10-15 15:43:28.141286+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "aa0e01f2-20b8-4ec4-a86f-e5e7bb501019",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 1.4186,
+          "availableAt": "2026-10-16 08:51:40.645344+00",
+          "collectedAt": "2026-10-16 08:51:40.601873+00"
+        },
+        {
+          "id": "e7df8bc2-278e-411b-a601-3ba93e91375e",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 1.41405,
+          "availableAt": "2026-10-17 09:07:13.905364+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "2b65e393-ccc3-4ab3-9d52-d4942b1b45c9",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 1.41113,
+          "availableAt": "2026-10-21 10:52:05.794941+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        },
+        {
+          "id": "a628bc77-2216-4d68-8eb6-18234b5d2daa",
+          "series": "usd-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 1.40583,
+          "availableAt": "2026-10-21 10:52:05.794941+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        }
+      ]
+    },
+    {
+      "id": "aud-usd",
+      "ma20": 0.6976755000000001,
+      "independentDecimal": "0.6976755",
+      "oldMa20": 0.6976755000000001,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "f1227d74-6bdb-4c66-b5f9-4947a72645da",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 0.70402,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "51cc851a-a4dd-4b5d-b7d3-6dd1ba73334c",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 0.70122,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "16e1f7c4-1e9f-4b4c-83dc-5ac1156ff602",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 0.70257,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "48ac447a-d9b6-49f9-9334-d7fca0f4b555",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 0.70174,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "266a94be-1f7b-4f88-a2af-2caa0654c2d5",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 0.6987,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "7a40650e-d0fc-42a2-9656-f6e37545f983",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 0.69449,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "8d225f16-d18f-4edd-b25d-2f577ab3ab68",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 0.69311,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "3d19e20c-9b14-407c-892a-c35435aac2cc",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 0.69554,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "92703dde-ba3b-4fc8-899b-4ba1e7da114c",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 0.69708,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "0be608e3-99b7-41d1-bb83-bb5473305d12",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 0.69831,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "d15e0cfb-b105-40fe-a91d-1b3e561aeb53",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 0.69633,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "ba39fe8d-2399-4599-9df0-835f387f398f",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 0.69592,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "542aca03-b64d-4efd-8539-9b0d799a0903",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 0.6988,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "23b1ca60-f129-4c8a-b383-9708df7ba15d",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 0.6957,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "183bcb93-feb1-44dc-b2d8-1a568c8325a1",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 0.69827,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "d31dc35c-7f98-433a-944c-93f9053552ed",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 0.69719,
+          "availableAt": "2026-10-15 15:43:28.309354+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "a4bd202b-3a26-4179-a8c7-c7e14182735f",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 0.69189,
+          "availableAt": "2026-10-16 08:51:40.650942+00",
+          "collectedAt": "2026-10-16 08:51:40.601873+00"
+        },
+        {
+          "id": "a2e44bc6-9e37-4b91-a333-88155930a2f2",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 0.69458,
+          "availableAt": "2026-10-17 09:07:13.90716+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "5c83784a-6a0d-4751-a746-8f57008b9087",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 0.69792,
+          "availableAt": "2026-10-21 10:52:05.798373+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        },
+        {
+          "id": "2fe22a0b-5165-4b3f-93a7-e1416e080070",
+          "series": "aud-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 0.70013,
+          "availableAt": "2026-10-21 10:52:05.798373+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        }
+      ]
+    },
+    {
+      "id": "nzd-usd",
+      "ma20": 0.5630005000000001,
+      "independentDecimal": "0.5630005",
+      "oldMa20": 0.5630005000000001,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "333e5d5b-618b-4b66-8ed4-7534b278715b",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 0.56731,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "d03544df-6cc7-434b-9ec8-4654d4658817",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 0.56619,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "483e219f-9323-49e4-a542-a09409cf9cfc",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 0.5665,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "51445e42-c444-433f-a37a-4ae95ddff5c8",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 0.56668,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "b308f7c8-c7fa-420b-9699-4ad3e4e85ffa",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 0.56421,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "63bc4221-fa61-4ed4-8c44-86ea3c06dd2a",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 0.56333,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "858a1609-29cd-408a-9f2b-7c4b780c0a03",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 0.56049,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "11748d20-00ca-4101-81a7-e6d117c88b3b",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 0.56142,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "6ce454a6-a747-4da8-a3b2-158bc7d7945f",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 0.5598,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "2c33f188-8b04-4ae0-8650-53bd9dbd7c2b",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 0.56246,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "960e0f3c-5bfa-4594-957b-c5d379909bc4",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 0.55998,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "c1cf32e4-c4c4-4782-9f3d-c0eff833e46a",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 0.56027,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "f456611c-cd6f-4d32-b3f0-2820503dece0",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 0.56151,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "4e10be3b-a3e9-41ae-b8e5-340c65f11b7b",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 0.55857,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "56c44b90-afc0-40a0-9780-15e2a9ae2db0",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 0.56126,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "1363acd7-c14f-4bf4-9bd6-34c17091f35a",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 0.55911,
+          "availableAt": "2026-10-15 15:43:28.422494+00",
+          "collectedAt": "2026-10-15 15:43:27.646774+00"
+        },
+        {
+          "id": "9ac56349-b4cb-4a5d-8398-d2de8dfb011e",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 0.56152,
+          "availableAt": "2026-10-16 08:51:40.656289+00",
+          "collectedAt": "2026-10-16 08:51:40.601873+00"
+        },
+        {
+          "id": "5e90e74b-a563-44ed-80f8-c12477b4877f",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 0.5652,
+          "availableAt": "2026-10-17 09:07:13.908181+00",
+          "collectedAt": "2026-10-17 09:07:13.878063+00"
+        },
+        {
+          "id": "82ae67f8-d032-4234-8a3d-cf4f401c69ab",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 0.5661,
+          "availableAt": "2026-10-21 10:52:05.803802+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        },
+        {
+          "id": "c78f983a-1336-49fa-a85b-423a542d1c07",
+          "series": "nzd-usd.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 0.5681,
+          "availableAt": "2026-10-21 10:52:05.803802+00",
+          "collectedAt": "2026-10-21 10:52:05.754641+00"
+        }
+      ]
+    },
+    {
+      "id": "eur-jpy",
+      "ma20": 177.96397899999997,
+      "independentDecimal": "177.963979",
+      "oldMa20": 177.96397899999997,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "7424a4ab-b532-41c5-bec6-f2748bd33d4a",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 180.26573,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "766652d5-3b17-408f-b9e3-449afd406384",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 180.79677,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "3127fa3e-64b5-4fab-96e5-921b0a991708",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 179.17191,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "10b02b03-f21b-4930-8a0f-e3fd8a8e8e78",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 178.96325,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "c110e91e-1c4f-4741-870b-0f20d41027bd",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 178.42058,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "84f1f833-1ff2-4587-b6b9-873dbb191f86",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 178.35629,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "9565f67c-9796-4fbb-87d7-9bcdf7f9e0c1",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 177.7339,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "28f871f2-cb9d-46d9-89af-9c965eefc869",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 177.62672,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "84be5ac5-9ad7-4c3c-9afa-3aad45805289",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 177.24227,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "4da25805-68d4-4a22-9a10-e8593b4d6ea7",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 178.10174,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "ced86665-9d9d-4d97-a6ad-0b6b4dad9690",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 176.96166,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "76f2167f-46a8-45f9-aac3-38d759e9c181",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 177.02154,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "47c40d91-d2c0-4afa-b1ea-f1f0d8551f37",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 177.24762,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "80c67197-ecf5-42a9-ad65-12fc35e10d24",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 176.96854,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "9aa5614b-c1ab-4078-bd1b-75a6589a4945",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 177.34174,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "0cb3381a-27f4-4ac3-ad6b-39b33958d74e",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 176.61676,
+          "availableAt": "2026-10-15 15:39:00.400599+00",
+          "collectedAt": "2026-10-15 15:39:00.368285+00"
+        },
+        {
+          "id": "5a26eaa4-e6a5-4179-a59d-8e69f1353ec6",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 177.29537,
+          "availableAt": "2026-10-16 08:52:41.317071+00",
+          "collectedAt": "2026-10-16 08:52:41.276956+00"
+        },
+        {
+          "id": "b4d4f36c-5451-4423-8023-e3db8220245e",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 177.57731,
+          "availableAt": "2026-10-17 09:08:14.449122+00",
+          "collectedAt": "2026-10-17 09:08:14.445328+00"
+        },
+        {
+          "id": "2d7df446-10f1-4fa7-9fda-1e6adb655f5d",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 177.7549,
+          "availableAt": "2026-10-21 10:53:06.268427+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        },
+        {
+          "id": "9d4c203f-aa7c-400f-a183-d58608f52299",
+          "series": "eur-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 177.81498,
+          "availableAt": "2026-10-21 10:53:06.268427+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        }
+      ]
+    },
+    {
+      "id": "eur-chf",
+      "ma20": 0.9348560000000001,
+      "independentDecimal": "0.934856",
+      "oldMa20": 0.9348560000000001,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "0ff40410-5a7f-479d-9852-13addc3c447a",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 0.93957,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "b74ce83e-a323-44cf-a2d5-436ca126c68c",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 0.94219,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "fe91471f-f794-4bfd-9a79-c157e1086dbe",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 0.94379,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "de4abfea-70a8-4ad4-b81c-c0450aa84ea0",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 0.94621,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "53f0b0f6-8a9e-4ba5-bd06-030fd6d38ac8",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 0.94562,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "67e0d9b1-3afd-485a-a1c3-e2b26451526b",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 0.94696,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "d82c23af-6853-4f08-8198-348c2d4312dc",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 0.9343,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "37be9690-a2d1-49a6-ae92-6c2bdcb49bd8",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 0.93258,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "d15eaaad-f344-4a67-9472-ab9e37b8ed67",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 0.93203,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "5f30474c-cdfd-4852-8127-026a463c5b7c",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 0.9364,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "58915ed0-e659-409b-a750-01ca38ebb141",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 0.93326,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "ae9c4573-d87f-4259-b15c-e1ea650e77d4",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 0.9324,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "49b9f2d7-8a41-4f19-805f-d54daa1f3e63",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 0.9295,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "8fb90a20-f1e8-43d4-98ee-40352cbf2b47",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 0.93106,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "d693a2d8-b59c-4182-8d60-0f290976a825",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 0.93256,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "ccc12c9b-6c50-4481-8074-b1819387b16f",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 0.9315,
+          "availableAt": "2026-10-15 15:44:28.212837+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "555c6029-7239-4298-9d6a-6682500da197",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 0.92768,
+          "availableAt": "2026-10-16 08:52:41.333139+00",
+          "collectedAt": "2026-10-16 08:52:41.276956+00"
+        },
+        {
+          "id": "62653fb9-9cd3-499d-a5ce-a7657f1dfe08",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 0.92612,
+          "availableAt": "2026-10-17 09:08:14.455723+00",
+          "collectedAt": "2026-10-17 09:08:14.445328+00"
+        },
+        {
+          "id": "f5dfdba4-ca35-4687-ba83-45694e673409",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 0.92688,
+          "availableAt": "2026-10-21 10:53:06.28159+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        },
+        {
+          "id": "4ff3d061-1522-4e3e-a309-0c6ff212eefc",
+          "series": "eur-chf.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 0.92651,
+          "availableAt": "2026-10-21 10:53:06.28159+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        }
+      ]
+    },
+    {
+      "id": "eur-cad",
+      "ma20": 1.5982920000000003,
+      "independentDecimal": "1.598292",
+      "oldMa20": 1.5982920000000003,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "7d398491-929b-4f51-9b0e-70069d934f6d",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 1.6057,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "5b516e0a-e7c6-4831-9083-1faa6b17e21f",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 1.60901,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "676b2e37-0ee7-4d5a-84c3-c96465423201",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 1.61083,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "4c65baeb-6b0b-47db-be0c-4cf0499aceb6",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 1.6118,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "8a68a5f3-5fb3-4326-979d-8868ea6d376f",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 1.60962,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "2e53a1e9-1869-4871-b8b4-87f57c3720b7",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 1.61255,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "68367f0b-0cae-4e68-aee5-6103652b8b1c",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 1.59889,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "69fa61fb-4eae-4a70-b476-30365e0ce8bf",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 1.60358,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "aa9a8e05-2ccd-4a7c-9f01-304653113abb",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 1.59984,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "d82c7894-32fc-4f60-a8f2-531a054d5292",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 1.60013,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "a4f9aed7-71e9-48c7-9e6f-0380d11a6a9a",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 1.59631,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "79e2bc8b-1b87-4310-9c36-a5ca197eb7fe",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 1.59439,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "45271e4c-e449-4454-ad49-f557cfdd9272",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 1.59771,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "c121b058-cf1c-46c6-b3a3-9afd361f0462",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 1.59334,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "9f7a5d04-4f24-4680-8eeb-47b742109ea6",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 1.59211,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "998ad9f9-3c0d-45a7-bc58-582ce94ec9cc",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 1.58821,
+          "availableAt": "2026-10-15 15:44:28.32529+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "25aee3bb-b954-4fdf-8693-cfabe4b9dd77",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 1.591,
+          "availableAt": "2026-10-16 08:52:41.350375+00",
+          "collectedAt": "2026-10-16 08:52:41.276956+00"
+        },
+        {
+          "id": "08a2d15e-88d3-468f-ab64-e6777c2478e3",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 1.5893,
+          "availableAt": "2026-10-17 09:08:14.458426+00",
+          "collectedAt": "2026-10-17 09:08:14.445328+00"
+        },
+        {
+          "id": "c99d7341-85ca-41cb-9f3e-c6791b5230de",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 1.58208,
+          "availableAt": "2026-10-21 10:53:06.287816+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        },
+        {
+          "id": "2caee7d4-b412-4310-89e8-b42d7d9540ee",
+          "series": "eur-cad.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 1.57944,
+          "availableAt": "2026-10-21 10:53:06.287816+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        }
+      ]
+    },
+    {
+      "id": "eur-nzd",
+      "ma20": 1.9999910000000003,
+      "independentDecimal": "1.999991",
+      "oldMa20": 1.9999910000000003,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "e52ff3af-891f-45d9-82bc-bab330310c48",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 2.00683,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "c77ea8d7-b9a6-4b7b-8f41-a0f8fd196c53",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 2.01018,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "fdfe4734-8766-4fd5-bc19-df06d2b0bd88",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 2.01079,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "ca23db82-e63a-4a40-aa88-80364bf6a2e3",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 2.00675,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "1b859d24-dda3-4aa6-83f2-f133fd882249",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 2.01056,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "9c25dcb2-970b-457f-a104-0b7e4d85590a",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 2.0113,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "54152b4a-a199-444a-ae18-36447d3a2ffc",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 2.0059,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "bb17d2f1-c7f9-46f1-aa7a-bd5a5454b826",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 2.00414,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "bcbc8635-3d1e-4246-8c2d-3cfb9253cb4f",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 2.00455,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "748f05bd-8634-4de9-bdbc-97d980ae0133",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 2.00202,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "b70e3b62-a0b7-42eb-acc7-062b61f8c8cb",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 1.99921,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "a7e5ee15-030f-48e6-94fa-9ea253830f61",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 2.00129,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "08781efb-8ac5-4d96-b9ab-5e85c3f806fd",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 1.99497,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "36ba1a86-8927-4f40-ac02-ac4d4dd207f8",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 1.99694,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "6b9dbb39-a9a4-46e3-b66e-19c2aacd842f",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 1.9952,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "e784d5b4-9ce9-4b52-87e9-e267aee5ce3d",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 1.99532,
+          "availableAt": "2026-10-15 15:44:28.438319+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "bcb57678-014b-41bc-acc4-0b2fb5ccfb22",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 1.99723,
+          "availableAt": "2026-10-16 08:52:41.360987+00",
+          "collectedAt": "2026-10-16 08:52:41.276956+00"
+        },
+        {
+          "id": "f96c7af2-e2c2-48d7-8d99-e60bffcbfaee",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 1.98843,
+          "availableAt": "2026-10-17 09:08:14.460749+00",
+          "collectedAt": "2026-10-17 09:08:14.445328+00"
+        },
+        {
+          "id": "86a95b8e-3f27-471d-9ea4-cf508beddf93",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 1.98053,
+          "availableAt": "2026-10-21 10:53:06.29256+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        },
+        {
+          "id": "71555741-1f71-4427-8e12-85453957fb6d",
+          "series": "eur-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 1.97768,
+          "availableAt": "2026-10-21 10:53:06.29256+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        }
+      ]
+    },
+    {
+      "id": "aud-nzd",
+      "ma20": 1.2392290000000001,
+      "independentDecimal": "1.239229",
+      "oldMa20": 1.2392290000000001,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "cac3e306-ae75-4ccb-a690-27cfaea0b820",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 1.24092,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "50a8c310-84fe-48ed-9a8b-5a3b19e93db1",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 1.23851,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "ef51ddca-4449-498d-badc-65c2bf5d2415",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 1.24011,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "e5c33209-dd1d-43a5-91d2-401aa4de08df",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 1.23838,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "d651cd43-e3d3-42f1-bb96-a6b3971dfdd6",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 1.23836,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "2cd0d606-818e-4c03-94f5-f47e95fe25ec",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 1.23287,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "9eb8c522-f6aa-4a62-9a21-17fcd2f29f93",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 1.23673,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "f686a5ac-3c94-493d-90bd-d26630ac167a",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 1.23895,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "7a01e787-204b-4735-9869-82a7b7ef849f",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 1.24536,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "d398fc13-1cf2-458e-b0d0-d004fd8ce802",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 1.24155,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "3d82753f-d779-4437-bc91-43f8fc73c3b6",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 1.24344,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "e83666e1-97d0-445c-bcd3-400cd115db17",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 1.24208,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "1c35fde4-fc2b-4e97-a0f9-86873e862cec",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 1.24458,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "f3c1fcf8-b2f8-4491-bb9b-5fac7f979019",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 1.24549,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "ca2e4548-69c6-485f-ad5f-d98dadfd54bf",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 1.24407,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "e9c8b289-37a3-4490-b650-852e6bcb60fa",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 1.24695,
+          "availableAt": "2026-10-15 15:44:28.550625+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "c0f11607-cd8e-4a0a-8011-a77434b99e13",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 1.23216,
+          "availableAt": "2026-10-16 08:52:41.380078+00",
+          "collectedAt": "2026-10-16 08:52:41.276956+00"
+        },
+        {
+          "id": "759ec5e2-767a-4f79-acc0-cde4601be82c",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 1.2288,
+          "availableAt": "2026-10-17 09:08:14.463467+00",
+          "collectedAt": "2026-10-17 09:08:14.445328+00"
+        },
+        {
+          "id": "cc3be58b-3ef7-4d84-92ea-534b436fcd56",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 1.23286,
+          "availableAt": "2026-10-21 10:53:06.29925+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        },
+        {
+          "id": "1ab3fddb-d770-48dd-9c99-3da6307e5d25",
+          "series": "aud-nzd.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 1.23241,
+          "availableAt": "2026-10-21 10:53:06.29925+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        }
+      ]
+    },
+    {
+      "id": "aud-jpy",
+      "ma20": 110.27093800000003,
+      "independentDecimal": "110.270938",
+      "oldMa20": 110.27093800000003,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "1ae000d3-00d4-4fdc-b27d-b2e2fd524b46",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 111.47657,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "633efcdd-3c8d-4767-99d0-8b2b0a957f4b",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 111.39524,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "5441cf73-f3a9-46ee-894c-e6bf80e5a034",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 110.49763,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "234a0c04-9ef9-4c12-9820-92ff462c40ce",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 110.44164,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "9944d047-f3e7-42c3-a56e-bd6e72b436fd",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 109.89944,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "5d395bf8-7c75-446c-974e-411c910b5b0f",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 109.32268,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "cbd603aa-48c3-41d2-9cf0-51d7a4a70e5a",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 109.57267,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "4f693dd2-6609-4b42-bdf9-d76434d6dffd",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 109.80799,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "f30d221f-2a34-44a3-ab8d-b4111c48e4c1",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 110.1176,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "2554579a-46fe-431d-91c7-42e87b6a716a",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 110.45152,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "c8a9af46-8736-400b-81a6-e8d3793252a4",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 110.06553,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "b3847cba-bf31-43cd-b0e9-000bcb610906",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 109.87002,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "286e3ba2-75bc-4302-a3e2-07f6fd483a28",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 110.58817,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "39678248-9e33-4661-a59a-70c5c5ede7d7",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 110.37399,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "8c0836e7-3ede-41cf-b747-d6ad2399b571",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 110.57781,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "41707768-0b69-4269-9fa9-c4da92acd4b5",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 110.36761,
+          "availableAt": "2026-10-15 15:44:28.663586+00",
+          "collectedAt": "2026-10-15 15:44:28.179344+00"
+        },
+        {
+          "id": "4373cbfd-74b4-485d-8413-a6ccf075553e",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 109.39158,
+          "availableAt": "2026-10-16 08:52:41.391959+00",
+          "collectedAt": "2026-10-16 08:52:41.276956+00"
+        },
+        {
+          "id": "3b38cc6f-e93c-4326-b733-71aaf4b479a2",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 109.74144,
+          "availableAt": "2026-10-17 09:08:14.465696+00",
+          "collectedAt": "2026-10-17 09:08:14.445328+00"
+        },
+        {
+          "id": "292940ea-3492-431c-a6ee-44736c4cc9c0",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 110.65295,
+          "availableAt": "2026-10-21 10:53:06.305807+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        },
+        {
+          "id": "50994dff-0c22-4a75-b7ee-70df3b4f9e1d",
+          "series": "aud-jpy.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 110.80668,
+          "availableAt": "2026-10-21 10:53:06.305807+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        }
+      ]
+    },
+    {
+      "id": "usd-pln",
+      "ma20": 3.8856569999999997,
+      "independentDecimal": "3.885657",
+      "oldMa20": 3.8856569999999997,
+      "changed": false,
+      "lastClosedD1": "2026-10-21T00:00:00.000Z",
+      "lastClosedH4": "2026-10-21T08:00:00.000Z",
+      "window": [
+        {
+          "id": "c4402fc4-ab56-4645-9b8f-00bef0ac5b76",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-09-23 00:00:00+00",
+          "end": "2026-09-24 00:00:00+00",
+          "close": 3.84412,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "1b537d93-8a2b-4a54-aa37-9d529f3a10d3",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-09-24 00:00:00+00",
+          "end": "2026-09-25 00:00:00+00",
+          "close": 3.85208,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "eecad72b-27bf-4b09-9052-d6e71d5e4e3d",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-09-25 00:00:00+00",
+          "end": "2026-09-26 00:00:00+00",
+          "close": 3.8379,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "88954063-6659-4fde-bbeb-6c2d07dd83eb",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-09-28 00:00:00+00",
+          "end": "2026-09-29 00:00:00+00",
+          "close": 3.84261,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "08e91224-781e-4d99-9cf7-7525ed4853cb",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-09-29 00:00:00+00",
+          "end": "2026-09-30 00:00:00+00",
+          "close": 3.85279,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "5d613070-aca6-4832-85b7-58f51ec0fca3",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-09-30 00:00:00+00",
+          "end": "2026-10-01 00:00:00+00",
+          "close": 3.85138,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "a4785858-59d4-484c-b1a6-4423e54c8de1",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-01 00:00:00+00",
+          "end": "2026-10-02 00:00:00+00",
+          "close": 3.89327,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "938173a2-b3d3-4fee-a271-9d40d0cdb844",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-02 00:00:00+00",
+          "end": "2026-10-03 00:00:00+00",
+          "close": 3.89779,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "1e6a9d94-1565-4f26-948c-31bede8fb9a1",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-05 00:00:00+00",
+          "end": "2026-10-06 00:00:00+00",
+          "close": 3.90607,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "999446cc-616d-4954-a4cc-5366bd5b3533",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-06 00:00:00+00",
+          "end": "2026-10-07 00:00:00+00",
+          "close": 3.88304,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "6cd7a044-49a6-4714-bccb-3eb230bb8f5e",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-07 00:00:00+00",
+          "end": "2026-10-08 00:00:00+00",
+          "close": 3.91082,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "b4003d80-da35-44f3-a409-869f92eb24ac",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-08 00:00:00+00",
+          "end": "2026-10-09 00:00:00+00",
+          "close": 3.90384,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "777176d3-06a8-442b-b9cd-b1b3cfde2c3e",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-09 00:00:00+00",
+          "end": "2026-10-10 00:00:00+00",
+          "close": 3.91647,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "c12d622a-7497-41d9-bd9c-4bf45057cb5f",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-12 00:00:00+00",
+          "end": "2026-10-13 00:00:00+00",
+          "close": 3.93098,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "284c31a6-ddb6-4584-9fec-ff618809967f",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-13 00:00:00+00",
+          "end": "2026-10-14 00:00:00+00",
+          "close": 3.90342,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "4562c7e5-6429-4eeb-85ca-35cf79693d4a",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-14 00:00:00+00",
+          "end": "2026-10-15 00:00:00+00",
+          "close": 3.91816,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "2502cc7d-69eb-4f3a-8eb3-846e6a5c3809",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-15 00:00:00+00",
+          "end": "2026-10-16 00:00:00+00",
+          "close": 3.89467,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "97b5b5fe-3a97-4057-9965-86b673d7959d",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-16 00:00:00+00",
+          "end": "2026-10-17 00:00:00+00",
+          "close": 3.88838,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "2c290bcd-619a-4c48-82a7-373ba1321283",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-19 00:00:00+00",
+          "end": "2026-10-20 00:00:00+00",
+          "close": 3.89898,
+          "availableAt": "2026-10-20 17:02:51.820384+00",
+          "collectedAt": "2026-10-20 17:02:51.778629+00"
+        },
+        {
+          "id": "1163b1ef-b30f-40d1-a505-614f97e31eca",
+          "series": "usd-pln.twelvedata.poi.d1.v1",
+          "start": "2026-10-20 00:00:00+00",
+          "end": "2026-10-21 00:00:00+00",
+          "close": 3.88637,
+          "availableAt": "2026-10-21 10:53:06.308656+00",
+          "collectedAt": "2026-10-21 10:53:06.262548+00"
+        }
+      ]
+    }
+  ],
+  "liveProviderCrossCheck": [
+    {
+      "symbol": "GBP/USD",
+      "independentProviderSma": "1.325083",
+      "matchesRetainedWindow": true
+    },
+    {
+      "symbol": "EUR/JPY",
+      "independentProviderSma": "177.963979",
+      "matchesRetainedWindow": true
+    },
+    {
+      "symbol": "USD/JPY",
+      "independentProviderSma": "158.056708",
+      "matchesRetainedWindow": true
+    }
+  ],
+  "legacy": [
+    {
+      "pair": "DXY",
+      "ma20": 101.70574999999998,
+      "closedCount": 42
+    },
+    {
+      "pair": "SP500",
+      "ma20": 7732.939526367188,
+      "closedCount": 65
+    },
+    {
+      "pair": "NAS100",
+      "ma20": 30414.45703125,
+      "closedCount": 65
+    },
+    {
+      "pair": "XAG/USD",
+      "ma20": 59.990299987792966,
+      "closedCount": 65
+    },
+    {
+      "pair": "AUD/USD",
+      "ma20": 0.6976755,
+      "closedCount": 42
+    },
+    {
+      "pair": "USD/JPY",
+      "ma20": 158.056708,
+      "closedCount": 42
+    },
+    {
+      "pair": "USOIL",
+      "ma20": 93.69250030517578,
+      "closedCount": 65
+    },
+    {
+      "pair": "GBP/USD",
+      "ma20": 1.3250830000000002,
+      "closedCount": 42
+    },
+    {
+      "pair": "USD/CHF",
+      "ma20": 0.8302775,
+      "closedCount": 42
+    },
+    {
+      "pair": "GER40",
+      "ma20": 25269.8388671875,
+      "closedCount": 66
+    },
+    {
+      "pair": "USD/PLN",
+      "ma20": 3.8856570000000006,
+      "closedCount": 42
+    },
+    {
+      "pair": "EU50",
+      "ma20": 6218.597973632813,
+      "closedCount": 66
+    },
+    {
+      "pair": "BTC/USD",
+      "ma20": 83280.394,
+      "closedCount": 59
+    },
+    {
+      "pair": "XAU/USD",
+      "ma20": 4169.85678575,
+      "closedCount": 42
+    },
+    {
+      "pair": "NZD/USD",
+      "ma20": 0.5630005,
+      "closedCount": 42
+    },
+    {
+      "pair": "USD/CAD",
+      "ma20": 1.4195034999999998,
+      "closedCount": 42
+    },
+    {
+      "pair": "EUR/USD",
+      "ma20": 1.1259810000000003,
+      "closedCount": 42
+    },
+    {
+      "pair": "ETH/USD",
+      "ma20": 2533.9715000000006,
+      "closedCount": 59
+    }
+  ],
+  "modelCalls": 0,
+  "research": [
+    {
+      "id": "eur-chf",
+      "current": false,
+      "cutoff": "2026-10-21T11:27:01.454Z",
+      "priceBias": "short"
+    },
+    {
+      "id": "gbp-usd",
+      "current": false,
+      "cutoff": "2026-10-21T11:27:01.454Z",
+      "priceBias": "long"
+    },
+    {
+      "id": "usd-chf",
+      "current": false,
+      "cutoff": "2026-10-21T11:23:00.827Z",
+      "priceBias": "short"
+    },
+    {
+      "id": "usd-pln",
+      "current": false,
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "priceBias": "neutral"
+    },
+    {
+      "id": "nzd-usd",
+      "current": false,
+      "cutoff": "2026-10-21T11:11:16.232Z",
+      "priceBias": "neutral"
+    },
+    {
+      "id": "eur-cad",
+      "current": false,
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "priceBias": "short"
+    },
+    {
+      "id": "eur-usd",
+      "current": false,
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "priceBias": "short"
+    },
+    {
+      "id": "usd-cad",
+      "current": false,
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "priceBias": "short"
+    },
+    {
+      "id": "aud-nzd",
+      "current": false,
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "priceBias": "short"
+    },
+    {
+      "id": "eur-nzd",
+      "current": false,
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "priceBias": "short"
+    },
+    {
+      "id": "aud-usd",
+      "current": false,
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "priceBias": "long"
+    },
+    {
+      "id": "usd-jpy",
+      "current": false,
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "priceBias": "long"
+    },
+    {
+      "id": "eur-jpy",
+      "current": false,
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "priceBias": "short"
+    },
+    {
+      "id": "aud-jpy",
+      "current": false,
+      "cutoff": "2026-10-21T11:04:19.812Z",
+      "priceBias": "long"
+    }
+  ],
+  "checks": {
+    "node": 359,
+    "typescript": "pass",
+    "eslint": "pass",
+    "poiSql": "poi_test_dcbe79daa2cb45678a142740857bb0d7",
+    "researchSql": "pair_research_accept_d44b6b16871c42fcba35aa0f00cbcba8"
+  },
+  "limitations": [
+    "Provider D1 session boundaries remain unverified; labels are not proof of UTC market sessions",
+    "Twelve Data ignores timezone for daily intervals; do not promise equality with another broker/feed or EMA20",
+    "Correct arithmetic does not validate predictive edge",
+    "Old predictions were not regenerated or rewritten; changed context marks retained reviews previous"
+  ],
+  "sources": [
+    "https://support.twelvedata.com/en/articles/5745849-timezones",
+    "https://twelvedata.com/news/april-2026-updates"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "artifact": "live-status.json",
+  "previousHash": "3a354d678aca9d6741b2dcf56eceeac67e60291b1292180232e8e30e9fbe4129",
+  "currentHash": "8048cfa4668a6697c8d911940ff75759a280cde74f66bb7ee421ea1a00385671",
+  "reason": "Status regenerated at16:24UTC during allowance preflight. Derived validation timestamps/cutoff advanced; no source or model record was edited. Earlier six-current acceptance remains recorded in runtime-probes.json.",
+  "recordedAt": "2026-10-21T16:38:20.617141+00:00"
+}

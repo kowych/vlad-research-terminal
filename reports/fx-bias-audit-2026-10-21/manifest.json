@@ -1,0 +1,17 @@
+{
+  "completedAt": "2026-10-21T14:17:33.493580+00:00",
+  "artifacts": {
+    "daily-expanded-ax.txt": "a3334d18878ce6f4f291be907fa9c94ae585dc4720f2b98bd99dcbca4d3f5c0a",
+    "daily-gbp.png": "1372d01ce1bc32def85f48f40cffabfbac44d932cee4933abdd2521c401d2ef4",
+    "evidence.json": "314e3539f5c7de58668cfe43335d07249518f451feea9293f5bf735ad6a0f283",
+    "full-check.log": "52138124b2020cfce186276f3b22d58819f0585851b4f37a2d2335aa2da6323f",
+    "remaining-checks.log": "38455d119113ffb4f6b1bb0049947f0856757f7d4501305e48f7de0ba29f4acf",
+    "reproduce-numeric.py": "ea981d174520758711d09534b8bb2ec97fdaf4c00a34207c914af4e86a3a8eed",
+    "reproduce-sql.mjs": "64805b02b944df7fa4f3b8f84c154f8c984634a868322418d051eaa6fe8a66b6",
+    "reproduce.mjs": "dce027312d93cbd321d317dadaab90db557ae83857d3987f347e02cba3a267f9"
+  },
+  "reportSha256": "4883832406d3c1d167733f1cbc88c7b506bd1a40931b686f3185183c010f839a",
+  "productionLogicChanged": false,
+  "newPaidModelCalls": 0,
+  "newPriceProviderCalls": 0
+}

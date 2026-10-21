@@ -110,4 +110,10 @@ class Database(unittest.TestCase):
    self.assertEqual(states[0]['last_http_status'],403);self.assertIsNone(states[0]['last_success_at'])
    self.assertEqual(states[1]['last_http_status'],304);self.assertIsNotNone(states[1]['last_success_at']);self.assertIsNone(states[1]['last_error'])
 
+class DublinDateContract(unittest.TestCase):
+ def test_rss2_dublin_core_date_preserves_publisher_instant(self):
+  from rss_news import parse_feed
+  raw=b'<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><item><title>Monetary policy assessment</title><link>https://www.snb.ch/en/decision</link><dc:date>2026-09-24T07:30:00Z</dc:date></item></channel></rss>'
+  self.assertEqual(parse_feed(raw)[0]['pub_date'],'2026-09-24T07:30:00Z')
+
 if __name__=='__main__':unittest.main()

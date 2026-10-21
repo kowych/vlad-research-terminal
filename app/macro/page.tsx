@@ -1,3 +1,6 @@
+import {Suspense} from 'react';
+import I18nText from '@/components/I18nText';
+import MacroSection from '@/components/MacroSection';
 import {readNewsContext} from '@/lib/news/context.server';
 import {newsCoverage} from '@/lib/news/context';
 import {decisionNews} from '@/lib/news/decision';
@@ -7,24 +10,27 @@ import PageHeader from "@/components/PageHeader";
 import GlobalMacroCalendar from "@/components/GlobalMacroCalendar";
 import MacroGlobe from "@/components/MacroGlobe";
 import GlobalRiskTape from "@/components/GlobalRiskTape";
-import { getCoverageDashboard } from "@/lib/coverage.server";
 
 export const metadata = { title: "Macro" };
 export const dynamic = "force-dynamic";
 
-export default async function MacroPage() {
-  const [coverage,news,rankings] = await Promise.all([getCoverageDashboard(),readNewsContext(),readMonetaryBoard()]);
-  const generatedAt=new Date().toISOString();
-  const tape={generatedAt,events:(news?.payload.events??[]).map(event=>({...event,decision:decisionNews(event)})),newsVersionId:news?.id??null,newsCoverage:newsCoverage(news,generatedAt)};
-
+function PanelLoading(){return <p className="evidence-empty" role="status"><I18nText>LOADING</I18nText></p>;}
+async function MacroRankings(){
+ let board;try{board=await readMonetaryBoard();}catch{return <p className="evidence-empty" role="status"><I18nText>UNAVAILABLE</I18nText></p>;}
+ return <CurrencyRankings board={board} embedded/>;
+}
+async function MacroNews(){
+ let news;try{news=await readNewsContext();}catch{return <GlobalRiskTape embedded/>;}
+ const generatedAt=new Date().toISOString();
+ const tape={generatedAt,events:(news?.payload.events??[]).map(event=>({...event,decision:decisionNews(event)})),newsVersionId:news?.id??null,newsCoverage:newsCoverage(news,generatedAt)};
+ return <GlobalRiskTape initial={tape} embedded/>;
+}
+export default function MacroPage() {
   return <section className="page-shell macro-page">
-    <PageHeader
-      number="04"
-      title="Macro"
-    />
-    <MacroGlobe coverage={coverage.countries.map(({ iso2, status, liveMetricCount }) => ({ iso2, status, liveMetricCount }))} />
-    <GlobalRiskTape initial={tape} />
-    <GlobalMacroCalendar />
-    <CurrencyRankings board={rankings} />
+    <PageHeader title="Macro"/>
+    <MacroGlobe/>
+    <MacroSection id="economic-calendar" title="ECONOMIC CALENDAR"><Suspense fallback={<PanelLoading/>}><GlobalMacroCalendar embedded/></Suspense></MacroSection>
+    <MacroSection id="currency-rankings" title="CURRENCY RANKINGS"><Suspense fallback={<PanelLoading/>}><MacroRankings/></Suspense></MacroSection>
+    <MacroSection id="world-news" title="WORLD NEWS"><Suspense fallback={<PanelLoading/>}><MacroNews/></Suspense></MacroSection>
   </section>;
 }

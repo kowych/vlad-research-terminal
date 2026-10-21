@@ -3,12 +3,13 @@
 .actions{flex-shrink:0;min-width:0;max-width:60%;margin-left:auto;text-align:right}
 .actions>div{justify-content:flex-end}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-top:1.25rem}
+.standaloneControls{margin-top:0}.controlActions{margin-left:auto;min-width:0;max-width:100%}.controls .controlActions{justify-content:flex-end}
 .controls>div{display:flex;flex-wrap:wrap;gap:.5rem}
 .controls button,.controls select,.actions button{min-height:2.075rem;border:1px solid var(--line);border-radius:0;padding:.45rem .6rem;background:transparent;color:var(--foreground);font:.58rem/1.5 var(--font-geist-mono,monospace);letter-spacing:.08em;cursor:pointer}
-.actions button{white-space:nowrap}
+.actions button,.controlActions button{white-space:nowrap}
 .controls button[aria-pressed=true]{background:var(--foreground);color:var(--background)}
-.controls button:hover,.actions button:not(:disabled):hover{border-color:var(--muted)}
-.actions button:disabled{opacity:.5;cursor:default}
+.controls button:not(:disabled):hover,.actions button:not(:disabled):hover{border-color:var(--muted)}
+.actions button:disabled,.controlActions button:disabled{opacity:.5;cursor:default}
 .controls button:focus-visible,.controls select:focus-visible,.actions button:focus-visible{outline:2px solid var(--foreground);outline-offset:3px}
 .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;margin:.75rem 0 1.25rem;color:var(--muted);font:.58rem/1.6 var(--font-geist-mono,monospace);letter-spacing:.05em}
 .meta>*{margin:0}

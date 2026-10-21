@@ -1,7 +1,7 @@
 # Fundamental Currency Analyzer — Execution Plan
 
 Date: 2026-10-15 · Europe/Warsaw  
-Status: **Owner approved staged work on 2026-10-15. Shared economy identities and first official USD/EUR facts delivered; release freshness and full research-readiness gates remain open.**
+Status: live rates-only calculations and separately reviewed policy context. Full fundamental ratings remain withheld. The proposed next stages are in the [comparison and roadmap](research-terminal-comparison-2026-10-16.md).
 
 ## 1. Intended workflow
 
@@ -13,7 +13,7 @@ Distinguish economic health from currency support. Inflation, growth and rates h
 
 Confirmed ranking scope: USD/United States, EUR/euro area, GBP/UK, NZD/New Zealand, JPY/Japan, AUD/Australia and CAD/Canada. All seven are now listed with shared profiles and source-readiness gates. CHF remains a future proposal. Treat the euro area as the currency's economic unit; member-country releases remain attributed subinputs. Other countries remain accessible but unscored until their contracts pass. Gold/indices/crypto are not economies/currencies to put into this ranking.
 
-Owner's holding horizon remains1–3 days. Propose a slower macro thesis over the coming weeks plus a separate next72h catalyst/risk view. A changed monthly statistic must not become a late instruction to buy after its price effect. Keep H4+ price-location screening and manual technical confirmation separate from this fundamental model.
+Owner clarification, 2026-10-16: the rating describes the broad HTF macro picture. It is separate from a trade's holding period. Use the available 12–36 months as economic context; proposed validation horizons are one, three and six months. Keep upcoming catalyst risk and technical entry timing separate. A new release must not become an unsupported instruction to chase its price reaction.
 
 ## Research reliability requirement — owner clarification, 2026-10-15
 
@@ -234,8 +234,98 @@ Standing budget remains $0.25 per UTC day/run. No scheduler is installed. Euro a
 
 Confirmed: dynamic fundamental strength with current level, historical change and explained drivers. Default context36 months, optional12/24. The JPY example tests monetary/funding-regime change; it must not hardcode JPY below USD or force an inverse USDJPY response.
 
-Delivered: historical source reader/API/viewer, actual coverage, time/unit lineage, strict temporal boundaries and history readiness blocking. Remaining: complete required series histories (native NZ CPI currently has one point), verify policy targets/paths, build compatible relative features with calculation lineage, bind bounded historical evidence into each separately reviewed assessment, validate a new method version, retain genuine assessment steps and add reviewed FX attribution. Two v2 prompt drafts remain inactive. Economic evidence changes, source-health changes and price-only updates need separate handling under the $0.25 cap. [Specification](fundamental-dynamic-strength.md).
+Delivered: historical source reader/API/viewer, actual coverage, time/unit lineage, strict temporal boundaries and history readiness blocking. Remaining: complete remaining required histories and policy continuity (NZ CPI backfilled on2026-10-16), verify policy targets/paths, build compatible relative features with calculation lineage, bind bounded historical evidence into each separately reviewed assessment, validate a new method version, retain genuine assessment steps and add reviewed FX attribution. Two v2 prompt drafts remain inactive. Economic evidence changes, source-health changes and price-only updates need separate handling under the $0.25 cap. [Specification](fundamental-dynamic-strength.md).
 
 ## Current pilot · 2026-10-16
 
 Seven monetary-only scores are published. Full fundamentals remain withheld. Profile history viewing was removed; history serves offline validation. The fixed-policy21-pair test found no stable predictive edge. See [test](fundamental-pair-backtest-2026-10-16.md) and [scope](fundamental-dynamic-strength.md). Next:expectation/vintage contracts and the remaining full-rating inputs, then frozen-method validation.
+
+
+## Comparable tools and next stages · 2026-10-16
+
+Public first-party research found close product analogues and a useful point-in-time FX scorecard reference. Proposed order: reliable source contracts → broader HTF model → separate review → usefulness validation → minimal shared workflow → operation/expansion. The existing USD0.25/day/run cap and current scope remain. No implementation, score/model call or automation was started. [Comparisons, evidence, stages and acceptance](research-terminal-comparison-2026-10-16.md).
+
+
+## Reliable inputs started · 2026-10-16
+
+Owner approved stage1 within the existing architecture. Delivered a read-only seven-economy source/actual-input view, observation lineage/latency and native NZ CPI history through existing shared readers/coordinator. NZ history gap cleared; current policy scores remain unchanged. Stage1 still needs remaining source/release/policy contracts, Japanese inputs, external comparisons and verified expectations access; no new UI, store, paid call or scheduler. [Evidence, checks and remaining work](fundamental-source-intake-2026-10-16.md#reliable-input-increment--2026-10-16).
+
+## Native external inputs · 2026-10-17
+
+USD/EA21/JPY contracts now join the existing shared intake and calculation path. Six economies calculate; EUR waits for matching NIIP quarter. No readiness gate or scoring weight changed. Next: remaining publisher-edition/policy/guidance contracts and Japanese activity/labour; verify comparable external definitions and expectations access; refresh risk evidence before a separate analyst/verifier run. [Results and limits](fundamental-source-intake-2026-10-16.md#native-usd-ea21-and-jpy-inputs--2026-10-17).
+
+## Rating availability repaired · 2026-10-17
+
+Separated source-gated numeric calculations from exact-input,24h interpretation approval. Calendar rollover or missing/expired review no longer hides current numbers. Unreviewed pairs retain only numeric comparisons; genuine source gaps still block them. Current seven-currency review restored for$0.021078; no automatic paid schedule. Full-factor source/review and HTF validation work remains. [Implementation/checks](fx-tracker-migration.md#rating-calculation-and-review-lifecycle--2026-10-17).
+
+## Market-implied rates — implementation plan, 2026-10-20
+
+Status: GBP source/calculation pilot implemented; remaining currency sources, shared assessment/UI integration and composite scoring remain proposed. Owner stopped technical-entry backtests. The POI experiments do not validate or reject the owner's actual trading process. Focus: an auditable HTF monetary backdrop.
+
+### 1. Prove data access
+
+Audit quotes, history, publication time, storage/derived-use rights, cost and liquidity before choosing a provider. Public product documentation is not a working or licensed feed. The $0.25 AI cap does not authorize a market-data subscription.
+
+| Currency | Candidate | Confirmed boundary |
+|---|---|---|
+| GBP | [BoE SONIA OIS curves](https://www.bankofengland.co.uk/statistics/yield-curves) | Public archive; no API; fitted/revisable, continuous compounding; target publication next business day noon. Validate actual files and short tenors. |
+| USD | [CME Fed Funds futures](https://www.cmegroup.com/markets/interest-rates/stirs/30-day-federal-fund.html) | References average effective overnight rates. Validate settlement-strip access, history and rights; distinguish EFFR from target midpoint. |
+| AUD | [ASX cash-rate futures](https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker) | Tracker uses cash futures and updates EOD. Full strip/history and collection rights still need proof. Public RBA F1 OIS columns last contain values on 1December2022 in the downloaded19October2026 edition. They are unusable for current expectations. |
+| EUR | [Eurex €STR futures](https://www.eurexgroup.com/ex-en/markets/int/mon/3m-euro-str-futures) or verified €STR OIS | Contract exists; usable quote/history access and liquidity not yet validated. ECB government curves are not OIS. |
+| JPY | [OSE TONA futures](https://www.jpx.co.jp/english/derivatives/products/interest-rate/3m-tona-futures/index.html) or verified TONA OIS | Compounded overnight reference; access, depth and usable history still need proof. |
+| CAD | [Montréal CORRA futures](https://www.m-x.ca/en/markets/interest-rate-derivatives/cra) or verified CORRA OIS | Quarter reference differs from delivery month. Access, history and depth still need proof. |
+| NZD | Verified NZD overnight/OCR OIS feed | Unresolved. [RBNZ B2](https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/wholesale-interest-rates) lists conventional interest-rate swaps; these cannot silently become OCR expectations. |
+
+Start with GBP's public OIS files. Add USD/AUD when actual access passes. Expand to all seven only with equivalent definitions. A partial pilot can show supported currencies but cannot produce a comparable seven-currency expectations score. If free sources fail, prepare provider coverage/cost options before any purchase.
+
+**Pass:** retain one current source sample plus a historical sample, exact contract/curve definitions, timestamp precision and rights for each enabled currency. An unavailable currency stays unavailable.
+
+### 2. Use the shared acquisition path
+
+Extend `ingestion/macro_adapters.py` and the existing explicit `macro-worker.mjs`, not a second scheduler. Reuse `sources`, `source_series`, `economy_source_series`, `macro_dataset_snapshots`, immutable `observations` and refresh-state/lock/backoff controls. Use additive migrations only for missing identities or required contract metadata.
+
+Native series identify benchmark, contract/reference window or curve/tenor; preserve settlement/bid/ask type, units, compounding, day count, exchange timezone, observation close, publisher availability, acquisition/vintage, revision and source breaks. Separate native quotes from derived curves. Snapshot original responses and retain hashes. Historical downloads are current-vintage unless original availability is proved. Start storing daily vintages now.
+
+**Pass:** Macro and research readers return identical original IDs at one cutoff. A source error retains prior evidence without marking it current. Tests cover revisions, DST, holidays, missing contracts, illiquidity, future-known data, source changes and idempotent acquisition. Page reads perform no network calls. Register new sources in the existing operational refresh command; a recurring worker remains a separate explicit operations decision.
+
+### 3. Calculate a comparable expectations layer
+
+First version: one precisely defined forward overnight-rate window, then additional horizons. Proposed standard: the annualized three-month forward overnight rate beginning six calendar months from valuation; later the same window beginning in three/twelve months. This is an implied future period rate, not the actual policy target on a particular date and not a probability.
+
+Build from verified discount factors or contract windows. Convert quote/day-count/compounding conventions explicitly. Futures prices imply averages over their actual reference windows; do not treat `100-price` as the post-meeting target. Handle realized days in partially elapsed contracts, known meeting/effective dates, effective-to-target basis, and any justified convexity adjustment. Use a versioned, tested curve method; unsupported interpolation/extrapolation or absent basis leaves the output missing. Record any unresolved premium/model assumption.
+
+Calculate in basis points:
+- Implied forward rate and change over5/20 trading sessions.
+- Forward minus matched current overnight benchmark; target difference only when its basis is supported.
+- Base-minus-quote forward differential and its5/20-session change for every covered pair, including AUD/NZD.
+
+Separate repricing of an unchanged future window from mechanical roll-down of a rolling horizon. Align comparisons to the latest common eligible market date/cutoff; never mix today's close with another currency's older quote as current. Freshness follows each publisher's calendar and release lag. Stale/missing expectations block only the affected expectations result; current-rate calculations retain their own gates.
+
+**Pass:** hand calculations reproduce at least two currencies and a cross. A second deterministic implementation checks conversions, signs and lineage. Arithmetic requires no LLM. This does not establish predictive power.
+
+### 4. Publish compact context, then assess scoring
+
+Add a versioned expectations result to the existing assessment packet and shared context reader. Macro, Daily and Positions reuse that result; saved Positions remain pinned. First UI: one forward-rate field and20-session repricing, with source/as-of details on expansion. No new page, composite weight or trading signal.
+
+Keep current rate-only scores unchanged during the pilot. Separate deterministic values from interpretation. If explanatory text is generated, use the existing independent analyst/verifier contexts and budget gates. They may explain cited changes and conflicts; they cannot supply absent quotes or probabilities.
+
+A single combined0–10 score requires a separate frozen method: scale, relative-peer universe, weights, missing-data rules and no double count of current rates versus forward levels. Fix these before evaluating outcomes. Until then show the two monetary dimensions separately.
+
+**Pass:** revisions change the right shared context once; unchanged evidence does not create repeated versions or calls. All values expose original evidence and actual dates. Missing coverage never silently changes the peer set.
+
+### 5. Check usefulness without inventing an entry system
+
+Observe daily inputs through policy/release changes and record stale days, corrections and evidence conflicts. If enough defensible history exists, freeze1/3-month FX direction comparisons against current rates alone on identical dates, including crosses. Use historical known times where available; label revised-history experiments. Compare repricing with subsequent returns, not same-period FX moves. No FVG, swing, stop or exit model. Uncertain results remain uncertain.
+
+This can establish data reliability and assess incremental association. It cannot promise a trading edge. The first concrete implementation task is the GBP OIS file/access contract and a reproducible forward-rate calculation, followed by a two-currency pilot.
+
+
+### GBP pilot checkpoint — 2026-10-20
+
+Implemented source intake and a read-only calculation for GBP. Public BoE archive/current-month files feed7 zero nodes through the existing Macro worker. No new store or scheduler.3-year retained history has757 curve dates/5,299 values; original historical availability remains unknown.
+
+Pilot window uses fixed year fractions0.5–0.75 under ACT/365F, rather than exact calendar-month target dates. Native continuously compounded zero rates produce a simple annualized period forward. Prior curves are compared over the same absolute future window via explicit linear log-discount interpolation, with no extrapolation. Rolling deltas and roll-down are separate.5/20 lookbacks count saved curve dates and report actual reference dates; absent/sparse history withholds deltas.
+
+On16October:6×9m forward4.63207493%;20-date rolling+3.70863bp, same-window−4.15842bp, roll-down+7.86706bp. Independent Decimal/source replay agrees. Results are diagnostics at `fundamental:expectations` and existing source API; no score/interpretation/UI change. The required second currency and cross comparison are still missing, so the full comparable-layer acceptance has not passed.
+
+First resolve existing NZD policy-source blockage (BIS9October; normal RBNZ HTML/XLSX403), then validate actual USD/AUD quote access. No provider subscription or paid request is authorized by the AI budget. No technical-entry experiment resumed.

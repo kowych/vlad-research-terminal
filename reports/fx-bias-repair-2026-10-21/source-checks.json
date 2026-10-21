@@ -1,0 +1,6 @@
+{
+  "cutoff": "2026-10-21T16:07:50.922Z",
+  "AUD": "AU cpi: http-503\nAU trimmed-mean-inflation-yoy: http-503\nabs:cpi: partial\nAU unemployment-rate: http-503\nAU employment-level: http-503\nabs:labour: partial\nAU real-gdp-growth: http-503\nAU real-gdp-level: http-503\nAU nominal-gdp-level: http-503\nabs:gdp: partial\nAU current-account-balance: http-503\nAU current-account-balance: http-503\nAU net-international-liability-position: http-503\nabs:external: partial\n{\"updated\": 0, \"unchanged\": 0, \"failed\": 10, \"skipped\": 113, \"observations\": 0, \"missing\": 0}\n",
+  "NZD": "NZ cpi: official-release-due\nNZ core-cpi: official-release-due\nstatsnz:cpi: partial\n{\"updated\": 0, \"unchanged\": 0, \"failed\": 2, \"skipped\": 116, \"observations\": 0, \"missing\": 0}\n",
+  "interpretation": "No observation was replaced. Failed/latest-release checks do not certify the stored release as current."
+}
