@@ -1,11 +1,13 @@
-// Pure retained-data read in a separate thread; never start refresh/research workers.
+// Local retained-data computation only. Loaded code is reused; each message
+// starts a new transaction and reads the current sources, never a prior result.
 import {parentPort} from 'node:worker_threads';
 import {moduleUrl} from './server-module-loader.mjs';
 if(!parentPort)throw Error('Daily snapshot worker requires a parent');
-try{
- const {readTrackerSnapshot}=await import(moduleUrl(new URL('../lib/fx-tracker/repository.server.ts',import.meta.url)));
- const {dailySnapshot}=await import(moduleUrl(new URL('../lib/fx-tracker/daily-snapshot.ts',import.meta.url)));
- const snapshot=dailySnapshot(await readTrackerSnapshot());
- parentPort.postMessage({ok:true,snapshot});
-}catch{parentPort.postMessage({ok:false});}
-finally{await globalThis.macroPool?.end();}
+let modules;
+parentPort.on('message',async()=>{
+ try{
+  modules??=Promise.all([import(moduleUrl(new URL('../lib/fx-tracker/repository.server.ts',import.meta.url))),import(moduleUrl(new URL('../lib/fx-tracker/daily-snapshot.ts',import.meta.url)))]);
+  const [{readTrackerSnapshot},{dailySnapshot}]=await modules;
+  parentPort.postMessage({ok:true,snapshot:dailySnapshot(await readTrackerSnapshot())});
+ }catch{parentPort.postMessage({ok:false});}
+});
