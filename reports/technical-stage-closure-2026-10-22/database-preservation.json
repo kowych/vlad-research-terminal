@@ -1,0 +1,829 @@
+{
+  "target": {
+    "host": "localhost",
+    "port": 5432,
+    "database": "muklanovich_research"
+  },
+  "workingPreview": {
+    "pid": 71811,
+    "status": 200,
+    "sockets": "COMMAND   PID            USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode    71811 vladmuklanovich   17u  IPv6 0x749152cedb7dfd58      0t0  TCP *:3000 (LISTEN)\nnode    71811 vladmuklanovich   28u  IPv6 0x72bde65c41fcf27d      0t0  TCP 127.0.0.1:3000->127.0.0.1:53905 (ESTABLISHED)\nnode    71811 vladmuklanovich   29u  IPv6 0x7b3c50081292cf92      0t0  TCP [::1]:3000->[::1]:64564 (ESTABLISHED)\nnode    71811 vladmuklanovich   31u  IPv6 0xdf7918191056481f      0t0  TCP [::1]:53906->[::1]:5432 (ESTABLISHED)\nnode    71811 vladmuklanovich   43u  IPv6 0x9ad5d8c8af2c9b2f      0t0  TCP [::1]:3000->[::1]:64529 (ESTABLISHED)\n",
+    "backends": [
+      {
+        "datname": "muklanovich_research",
+        "client_addr": "192.168.65.1/32",
+        "client_port": 55244,
+        "state": "idle",
+        "query": "market archive SELECT"
+      }
+    ]
+  },
+  "containers": [
+    {
+      "name": "muklanovich-research-postgres",
+      "startedAt": "2026-10-22T06:50:45.39605967Z",
+      "running": true,
+      "volumes": [
+        "vlad-research-terminal_macro_postgres_data"
+      ]
+    },
+    {
+      "name": "research-tests-postgres",
+      "startedAt": "2026-10-22T14:06:33.414079297Z",
+      "running": true,
+      "volumes": [
+        "research-tests_test_pgdata"
+      ]
+    }
+  ],
+  "snapshotReportTimesUTC": {
+    "before": "2026-10-22T14:53:22.509428+00:00",
+    "after": "2026-10-22T14:59:42.633332+00:00",
+    "final": "2026-10-22T15:04:07.896924+00:00"
+  },
+  "sequencesUnchanged": true,
+  "postmasterUnchanged": true,
+  "tables": [
+    {
+      "table": "ai_summaries",
+      "countBefore": "0",
+      "countIntermediate": "0",
+      "countFinal": "0",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_event_results",
+      "countBefore": "76",
+      "countIntermediate": "76",
+      "countFinal": "76",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_event_revisions",
+      "countBefore": "335",
+      "countIntermediate": "335",
+      "countFinal": "335",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_occurrences",
+      "countBefore": "284",
+      "countIntermediate": "284",
+      "countFinal": "284",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_period_refresh_state",
+      "countBefore": "1",
+      "countIntermediate": "1",
+      "countFinal": "1",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_period_source_snapshots",
+      "countBefore": "1",
+      "countIntermediate": "1",
+      "countFinal": "1",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_refresh_state",
+      "countBefore": "1",
+      "countIntermediate": "1",
+      "countFinal": "1",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_release_period_evidence",
+      "countBefore": "3",
+      "countIntermediate": "3",
+      "countFinal": "3",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_result_event_links",
+      "countBefore": "76",
+      "countIntermediate": "76",
+      "countFinal": "76",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_result_source_snapshots",
+      "countBefore": "10",
+      "countIntermediate": "10",
+      "countFinal": "10",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_snapshot_members",
+      "countBefore": "1012",
+      "countIntermediate": "1012",
+      "countFinal": "1012",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "calendar_source_snapshots",
+      "countBefore": "11",
+      "countIntermediate": "11",
+      "countFinal": "11",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "countries",
+      "countBefore": "38",
+      "countIntermediate": "38",
+      "countFinal": "38",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "country_profiles",
+      "countBefore": "0",
+      "countIntermediate": "0",
+      "countFinal": "0",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "currencies",
+      "countBefore": "18",
+      "countIntermediate": "18",
+      "countFinal": "18",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "daily_pair_research_runs",
+      "countBefore": "37",
+      "countIntermediate": "37",
+      "countFinal": "37",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "daily_pair_research_validations",
+      "countBefore": "23",
+      "countIntermediate": "23",
+      "countFinal": "23",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "daily_pair_research_withdrawals",
+      "countBefore": "3",
+      "countIntermediate": "3",
+      "countFinal": "3",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "daily_session_plan_revisions",
+      "countBefore": "0",
+      "countIntermediate": "0",
+      "countFinal": "0",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "daily_session_plans",
+      "countBefore": "0",
+      "countIntermediate": "0",
+      "countFinal": "0",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "economic_calendar_events",
+      "countBefore": "496",
+      "countIntermediate": "496",
+      "countFinal": "496",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "economies",
+      "countBefore": "39",
+      "countIntermediate": "39",
+      "countFinal": "39",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "economy_country_memberships",
+      "countBefore": "21",
+      "countIntermediate": "21",
+      "countFinal": "21",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "economy_source_series",
+      "countBefore": "303",
+      "countIntermediate": "303",
+      "countFinal": "303",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "events",
+      "countBefore": "0",
+      "countIntermediate": "0",
+      "countFinal": "0",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "fundamental_agent_responses",
+      "countBefore": "7",
+      "countIntermediate": "7",
+      "countFinal": "7",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "fundamental_ai_budget_events",
+      "countBefore": "82",
+      "countIntermediate": "82",
+      "countFinal": "82",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "fundamental_analysis_candidates",
+      "countBefore": "21",
+      "countIntermediate": "21",
+      "countFinal": "21",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "fundamental_assessment_runs",
+      "countBefore": "47",
+      "countIntermediate": "47",
+      "countFinal": "47",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "fundamental_claim_reviews",
+      "countBefore": "21",
+      "countIntermediate": "21",
+      "countFinal": "21",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "fundamental_ranking_publications",
+      "countBefore": "2",
+      "countIntermediate": "2",
+      "countFinal": "2",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "fx_tracker_cache",
+      "countBefore": "67",
+      "countIntermediate": "67",
+      "countFinal": "67",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "fx_tracker_refresh_jobs",
+      "countBefore": "51",
+      "countIntermediate": "51",
+      "countFinal": "51",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "indicators",
+      "countBefore": "36",
+      "countIntermediate": "36",
+      "countFinal": "36",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "ingestion_runs",
+      "countBefore": "1047",
+      "countIntermediate": "1066",
+      "countFinal": "1066",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "instrument_context_versions",
+      "countBefore": "347",
+      "countIntermediate": "348",
+      "countFinal": "348",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "macro_context_versions",
+      "countBefore": "6",
+      "countIntermediate": "6",
+      "countFinal": "6",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "macro_dataset_refresh_state",
+      "countBefore": "112",
+      "countIntermediate": "112",
+      "countFinal": "112",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "macro_dataset_snapshots",
+      "countBefore": "335",
+      "countIntermediate": "335",
+      "countFinal": "335",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "macro_official_release_checks",
+      "countBefore": "141",
+      "countIntermediate": "141",
+      "countFinal": "141",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "macro_refresh_runs",
+      "countBefore": "64",
+      "countIntermediate": "64",
+      "countFinal": "64",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "macro_series_refresh_state",
+      "countBefore": "267",
+      "countIntermediate": "267",
+      "countFinal": "267",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "market_bar_revisions",
+      "countBefore": "22195",
+      "countIntermediate": "22195",
+      "countFinal": "22195",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "market_input_revisions",
+      "countBefore": "876",
+      "countIntermediate": "876",
+      "countFinal": "876",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "market_instrument_aliases",
+      "countBefore": "43",
+      "countIntermediate": "43",
+      "countFinal": "43",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "market_instrument_exposures",
+      "countBefore": "86",
+      "countIntermediate": "86",
+      "countFinal": "86",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "market_instruments",
+      "countBefore": "31",
+      "countIntermediate": "31",
+      "countFinal": "31",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "market_interval_bar_revisions",
+      "countBefore": "92308",
+      "countIntermediate": "92308",
+      "countFinal": "92308",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "market_price_series",
+      "countBefore": "48",
+      "countIntermediate": "48",
+      "countFinal": "48",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "market_price_series_dependencies",
+      "countBefore": "5",
+      "countIntermediate": "5",
+      "countFinal": "5",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_articles",
+      "countBefore": "1369",
+      "countIntermediate": "1370",
+      "countFinal": "1370",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_case_revisions",
+      "countBefore": "6",
+      "countIntermediate": "6",
+      "countFinal": "6",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_cases",
+      "countBefore": "4",
+      "countIntermediate": "4",
+      "countFinal": "4",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_classification_state",
+      "countBefore": "1369",
+      "countIntermediate": "1370",
+      "countFinal": "1370",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_context_versions",
+      "countBefore": "66",
+      "countIntermediate": "67",
+      "countFinal": "67",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_editorial_assessments",
+      "countBefore": "9174",
+      "countIntermediate": "9176",
+      "countFinal": "9176",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_editorial_reviews",
+      "countBefore": "38",
+      "countIntermediate": "38",
+      "countFinal": "38",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_entities",
+      "countBefore": "7",
+      "countIntermediate": "7",
+      "countFinal": "7",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_event_articles",
+      "countBefore": "10235",
+      "countIntermediate": "10237",
+      "countFinal": "10237",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_event_clusters",
+      "countBefore": "10235",
+      "countIntermediate": "10237",
+      "countFinal": "10237",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_event_countries",
+      "countBefore": "11789",
+      "countIntermediate": "11790",
+      "countFinal": "11790",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_event_entities",
+      "countBefore": "1981",
+      "countIntermediate": "1981",
+      "countFinal": "1981",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_event_indicators",
+      "countBefore": "715",
+      "countIntermediate": "715",
+      "countFinal": "715",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_event_market_impacts",
+      "countBefore": "261",
+      "countIntermediate": "261",
+      "countFinal": "261",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_event_market_reactions",
+      "countBefore": "0",
+      "countIntermediate": "0",
+      "countFinal": "0",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_event_scores",
+      "countBefore": "10235",
+      "countIntermediate": "10237",
+      "countFinal": "10237",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_event_thread_clusters",
+      "countBefore": "10235",
+      "countIntermediate": "10237",
+      "countFinal": "10237",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_event_threads",
+      "countBefore": "10151",
+      "countIntermediate": "10153",
+      "countFinal": "10153",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_feeds",
+      "countBefore": "20",
+      "countIntermediate": "20",
+      "countFinal": "20",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_item_revisions",
+      "countBefore": "1410",
+      "countIntermediate": "1412",
+      "countFinal": "1412",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_occurrence_legacy_links",
+      "countBefore": "161",
+      "countIntermediate": "161",
+      "countFinal": "161",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_occurrence_reviews",
+      "countBefore": "16",
+      "countIntermediate": "16",
+      "countFinal": "16",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_occurrence_revisions",
+      "countBefore": "169",
+      "countIntermediate": "169",
+      "countFinal": "169",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_occurrences",
+      "countBefore": "144",
+      "countIntermediate": "144",
+      "countFinal": "144",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "news_refresh_state",
+      "countBefore": "1",
+      "countIntermediate": "1",
+      "countFinal": "1",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "observations",
+      "countBefore": "341138",
+      "countIntermediate": "341138",
+      "countFinal": "341138",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "owner_login_attempts",
+      "countBefore": "5",
+      "countIntermediate": "5",
+      "countFinal": "5",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "owner_sessions",
+      "countBefore": "5",
+      "countIntermediate": "5",
+      "countFinal": "5",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "position_attachments",
+      "countBefore": "0",
+      "countIntermediate": "0",
+      "countFinal": "0",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "position_commands",
+      "countBefore": "4",
+      "countIntermediate": "4",
+      "countFinal": "4",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "position_context_snapshots",
+      "countBefore": "1",
+      "countIntermediate": "1",
+      "countFinal": "1",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "position_dashboards",
+      "countBefore": "1",
+      "countIntermediate": "1",
+      "countFinal": "1",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "position_follow_ups",
+      "countBefore": "1",
+      "countIntermediate": "1",
+      "countFinal": "1",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "position_revisions",
+      "countBefore": "5",
+      "countIntermediate": "5",
+      "countFinal": "5",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "raw_documents",
+      "countBefore": "1369",
+      "countIntermediate": "1370",
+      "countFinal": "1370",
+      "unchangedAcrossInitialAudit": false,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "scenarios",
+      "countBefore": "0",
+      "countIntermediate": "0",
+      "countFinal": "0",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "source_series",
+      "countBefore": "303",
+      "countIntermediate": "303",
+      "countFinal": "303",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    },
+    {
+      "table": "sources",
+      "countBefore": "52",
+      "countIntermediate": "52",
+      "countFinal": "52",
+      "unchangedAcrossInitialAudit": true,
+      "unchangedAcrossStrictWindow": true
+    }
+  ],
+  "backgroundMetadata": {
+    "flags": {
+      "autoDataRefreshEnabled": "default",
+      "trackerRefreshEnabled": "1"
+    },
+    "ingestion_runs": [
+      {
+        "id": "c911ba60-851d-493a-9ff2-c53425afa49d",
+        "status": "completed",
+        "started_at": "2026-10-22T14:57:33.228Z"
+      },
+      {
+        "id": "e8e24aac-4dd4-49e8-999e-325708fa5cbf",
+        "status": "completed",
+        "started_at": "2026-10-22T14:57:33.026Z"
+      },
+      {
+        "id": "04693304-6e7f-4a77-8584-17a5411cffea",
+        "status": "completed",
+        "started_at": "2026-10-22T14:57:32.616Z"
+      },
+      {
+        "id": "98434780-0b58-4e5c-9d86-45498790cd4f",
+        "status": "completed",
+        "started_at": "2026-10-22T14:57:31.907Z"
+      }
+    ],
+    "news_refresh_state": [
+      {
+        "status": "completed",
+        "updated_at": "2026-10-22T14:57:35.484Z"
+      }
+    ],
+    "instrument_context_versions": [
+      {
+        "id": "9748a424-612c-4c15-9744-7b6af99e7bb7",
+        "as_of": "2026-10-22T14:57:50.031Z",
+        "published_at": "2026-10-22T14:57:55.832Z"
+      },
+      {
+        "id": "840f570b-b336-4d67-b6b5-ac0d892cd60c",
+        "as_of": "2026-10-22T14:42:12.749Z",
+        "published_at": "2026-10-22T14:42:17.103Z"
+      },
+      {
+        "id": "f25bfdff-804b-4d8b-a2fc-bbb03267f8ff",
+        "as_of": "2026-10-22T14:30:12.716Z",
+        "published_at": "2026-10-22T14:30:17.078Z"
+      },
+      {
+        "id": "ffa4664e-b4e7-456e-bae6-e6a3591e2fa0",
+        "as_of": "2026-10-22T14:25:42.698Z",
+        "published_at": "2026-10-22T14:25:48.121Z"
+      }
+    ],
+    "activity": []
+  },
+  "strictWindowHttp": {
+    "scope": "offline HTTP fixtures; not live-provider acceptance",
+    "origin": "http://127.0.0.1:3117",
+    "serverPid": 5713,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 55432,
+      "database": "research_test",
+      "role": "research_test_runner",
+      "schema": "market_http_f46a23bde204429e83e6c7ad3ef42db0"
+    },
+    "checks": [
+      "owned HTTP server verifies protected instance, constrained role and exact fixture search path",
+      "17 fixture markets plus synthetic DXY: exact Daily/archive price, timestamp and revision parity; four concurrent compact no-store responses",
+      "Positions HTML and GB Macro consume fixture archive without new context versions",
+      "no refresh jobs; collectors and credentials disabled, external network independently denied"
+    ],
+    "retained": "/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-http-isolated-FJvRAT"
+  },
+  "limitation": "16 news/ingestion/context tables changed earlier while working background loop remained enabled. Every table stayed identical between intermediate/final snapshots enclosing a strict fixture pass. Individual background writer attribution is not proven; no fixture mutation target was operational."
+}

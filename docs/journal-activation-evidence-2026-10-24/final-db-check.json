@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-10-23T22:14:11.912Z",
+  "counts": {
+    "public_tables": 92,
+    "legacy_positions": 1,
+    "journal_ideas": 1,
+    "public_journal_ideas": 0,
+    "months": 1,
+    "images": 2
+  },
+  "maintenanceSessions": {
+    "created": 3,
+    "revoked": 3
+  },
+  "backupPermissions": {
+    "backup": "600",
+    "manifest": "600",
+    "directory": "700"
+  }
+}

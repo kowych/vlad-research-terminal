@@ -1,0 +1,50 @@
+{
+  "prototype": false,
+  "fixtureOnly": true,
+  "origin": "http://127.0.0.1:3134",
+  "ideaId": "79850eaf-c4f8-488d-8848-c24a4209753c",
+  "entryIds": [
+    "e8287075-3f27-473b-9a1e-7d281a7d2a89",
+    "77981828-248f-402c-9998-3dda3618f27d"
+  ],
+  "verified": [
+    "UI create + two uploads, server acknowledgement, reload, edit, reopen",
+    "409 retains text + two images; month switch retains draft; retry after reconciliation",
+    "prop125USD + personal75USD; custom pattern; close40percent leaves60percent only on entry2; explicit0.8R",
+    "no-op after JSONB semantic fix keeps source revision4",
+    "manual EN revision, actual RU edit makes EN stale at source revision5",
+    "continuation to November preserves both entry IDs",
+    "dirty internal leave: Stay retains title; Leave reaches Positions without a second dialog",
+    "clean form Cancel + reload; saved entries remain",
+    "desktop1280 no overflow; mobile390 dialog347 no overflow"
+  ],
+  "nativeUnload": "standard mechanism offline-tested; native buttons/tab-close remain manual acceptance",
+  "devCopyNotice": "Resolved: clean-source restart has no hydration error; invalid canary fixture history was made coherent before final acceptance.",
+  "rendered": "Continued from October 2026\nOriginal · October 2026 ↗\nIDEA 02 · LONG\nFollowing the idea\nBrowser persistence QA\nOriginal RU · source revision 5\n23 Oct, 12:26 GMT+2 · Warsaw · original thought\n\n  Русский original / EURUSD / Flag / BnR / TPF 1.08000.\nИсправление после reload; исходный текст остаётся в истории.    Русский original / EURUSD / Flag / BnR / TPF 1.08000.\nМысль сохраняется вместе с условиями.  \nПроверка актуальности перевода после реального изменения.\n\nBefore an entry\n\nRetest 1.08000 и подтверждение структуры.\n\nWhat cancels the idea\n\nОтмена ниже 1.07500.\n\nOriginal level: 1.07500\nScreenshot 1\n↗\nScreenshot 2\n↗\nEarlier translation revisions\nRevision 5 · original thought preserved\n23 Oct, 12:54 GMT+2 · Warsaw\nENTRY 1 / Flag\nNo close recorded\nLONG at 1.08100\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount · private\nProp\nPlanned risk · private\n125 USD\nInitial risk\n1R · fixed initial base\nRealized result\nNot recorded / insufficient data\nInitial stop\n1.07500\nInitial targets\n1.09000 / 1.10000\nDaily at entry\nlong\n23 Oct, 17:01 GMT+2 · Warsaw\nENTRY 2 / Custom pattern\nOpen share: 60% of original entry\nLONG at 1.08200\n\nСвой паттерн sweep 1.08000\n\nEdit patternEdit translation\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount · private\nPersonal\nPlanned risk · private\n75 USD\nInitial risk\n1R · fixed initial base\nRealized result\n0.800R · manually recorded\nInitial stop\n1.07700\nInitial targets\n1.09200 / 1.10000\nDaily at entry\nlong\n23 Oct, 17:02 GMT+2 · Warsaw\n40% closed at 1.09200 · manual\nENTRY 2\n\nЗакрыл 40% первоначального объёма Entry 2. Вклад записан вручную как 0.8R.\n\nEdit follow-up textEdit translation\nEdit idea\nEdit translation\nRecord another entry ↗\nAdd follow-up ＋\nContinue in December 2026 →",
+  "cleanServer": {
+    "fixture": "research-journal-http-GzlGQ6",
+    "hydration": "pass; no warnings/errors",
+    "manualEnglishHistoryVisible": true,
+    "ownerLoginReturnsToJournal": true,
+    "gbpMonthlyCreateReload": true,
+    "logoutPublicProjection": true,
+    "publicR": "0.800R manually recorded; no Account or USD values",
+    "screenshots": [
+      "public-r.png",
+      "clean-public-en.png",
+      "mobile-form.png"
+    ]
+  },
+  "ownerBootstrap": {
+    "fixture": "research-journal-http-YwFSzU",
+    "ideaId": "8e5ea6ac-a817-4396-9047-6364f3b89392",
+    "createServerAck": true,
+    "reloadShowsLoadingThenPrivateAPI": true,
+    "editReloadReopenRevision2": true,
+    "bothSavedAccountsRestored": true,
+    "logoutGuestRWithoutUSD": true,
+    "consoleWarningsErrors": 0,
+    "ownerHTMLPrivacy": "automated HTTP assertion passed",
+    "user3000Untouched": true
+  }
+}

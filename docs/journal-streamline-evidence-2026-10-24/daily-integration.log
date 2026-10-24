@@ -1,0 +1,2 @@
+PASS fixture-clock expiry reconstruction 45ms; cache hit; thread reuse, methodology replacement and terminated-worker recovery
+PASS Daily cache SQL/thread: coalesced cold read, identical warm snapshot, macro/withdrawal invalidation, no source/model acquisition. Retained daily_read_accept_50f11b77e4a14b799f63b77cd4af64b3

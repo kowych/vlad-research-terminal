@@ -1,0 +1,419 @@
+{
+  "capturedAt": "2026-10-23T22:01:09.970Z",
+  "configured": {
+    "host": "localhost",
+    "port": "5432",
+    "database": "muklanovich_research",
+    "credentials": "not emitted"
+  },
+  "identity": {
+    "database": "muklanovich_research",
+    "role": "research",
+    "schema": "public",
+    "address": "172.18.0.2/32",
+    "port": 5432,
+    "version": "PostgreSQL 16.15 on aarch64-unknown-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "bytes": "1937054743",
+    "system_id": "7685436378219470882"
+  },
+  "migrationSha256": "00cef9e86d9f5d8c3409bd1e75654a15d1568718fadcaf5b625c0d693f1f204e",
+  "testedRuntimeSourceMatches": true,
+  "journalObjectsAbsent": true,
+  "journalRowsAbsent": true,
+  "counts": {
+    "dashboards": 1,
+    "revisions": 5,
+    "attachments": 0,
+    "commands": 4
+  },
+  "privileges": {
+    "can_create_database_objects": true,
+    "can_create_public": true,
+    "revisions_owner": "research"
+  },
+  "tableCount": 88,
+  "publicBytes": 727900160,
+  "tables": [
+    {
+      "relname": "ai_summaries",
+      "bytes": "24576"
+    },
+    {
+      "relname": "calendar_event_results",
+      "bytes": "122880"
+    },
+    {
+      "relname": "calendar_event_revisions",
+      "bytes": "311296"
+    },
+    {
+      "relname": "calendar_occurrences",
+      "bytes": "155648"
+    },
+    {
+      "relname": "calendar_period_refresh_state",
+      "bytes": "32768"
+    },
+    {
+      "relname": "calendar_period_source_snapshots",
+      "bytes": "114688"
+    },
+    {
+      "relname": "calendar_refresh_state",
+      "bytes": "32768"
+    },
+    {
+      "relname": "calendar_release_period_evidence",
+      "bytes": "65536"
+    },
+    {
+      "relname": "calendar_result_event_links",
+      "bytes": "49152"
+    },
+    {
+      "relname": "calendar_result_source_snapshots",
+      "bytes": "81920"
+    },
+    {
+      "relname": "calendar_snapshot_members",
+      "bytes": "188416"
+    },
+    {
+      "relname": "calendar_source_snapshots",
+      "bytes": "139264"
+    },
+    {
+      "relname": "countries",
+      "bytes": "65536"
+    },
+    {
+      "relname": "country_profiles",
+      "bytes": "24576"
+    },
+    {
+      "relname": "currencies",
+      "bytes": "32768"
+    },
+    {
+      "relname": "daily_pair_research_runs",
+      "bytes": "4939776"
+    },
+    {
+      "relname": "daily_pair_research_validations",
+      "bytes": "32768"
+    },
+    {
+      "relname": "daily_pair_research_withdrawals",
+      "bytes": "32768"
+    },
+    {
+      "relname": "daily_session_plan_revisions",
+      "bytes": "16384"
+    },
+    {
+      "relname": "daily_session_plans",
+      "bytes": "16384"
+    },
+    {
+      "relname": "economic_calendar_events",
+      "bytes": "622592"
+    },
+    {
+      "relname": "economies",
+      "bytes": "65536"
+    },
+    {
+      "relname": "economy_country_memberships",
+      "bytes": "32768"
+    },
+    {
+      "relname": "economy_source_series",
+      "bytes": "131072"
+    },
+    {
+      "relname": "events",
+      "bytes": "24576"
+    },
+    {
+      "relname": "fundamental_agent_responses",
+      "bytes": "98304"
+    },
+    {
+      "relname": "fundamental_ai_budget_events",
+      "bytes": "114688"
+    },
+    {
+      "relname": "fundamental_analysis_candidates",
+      "bytes": "90112"
+    },
+    {
+      "relname": "fundamental_assessment_runs",
+      "bytes": "4923392"
+    },
+    {
+      "relname": "fundamental_claim_reviews",
+      "bytes": "163840"
+    },
+    {
+      "relname": "fundamental_ranking_publications",
+      "bytes": "122880"
+    },
+    {
+      "relname": "fx_tracker_cache",
+      "bytes": "2457600"
+    },
+    {
+      "relname": "fx_tracker_refresh_jobs",
+      "bytes": "90112"
+    },
+    {
+      "relname": "indicators",
+      "bytes": "49152"
+    },
+    {
+      "relname": "ingestion_runs",
+      "bytes": "720896"
+    },
+    {
+      "relname": "instrument_context_versions",
+      "bytes": "310214656"
+    },
+    {
+      "relname": "macro_context_versions",
+      "bytes": "114688"
+    },
+    {
+      "relname": "macro_dataset_refresh_state",
+      "bytes": "73728"
+    },
+    {
+      "relname": "macro_dataset_snapshots",
+      "bytes": "63078400"
+    },
+    {
+      "relname": "macro_official_release_checks",
+      "bytes": "212992"
+    },
+    {
+      "relname": "macro_refresh_runs",
+      "bytes": "65536"
+    },
+    {
+      "relname": "macro_series_refresh_state",
+      "bytes": "81920"
+    },
+    {
+      "relname": "market_bar_revisions",
+      "bytes": "4087808"
+    },
+    {
+      "relname": "market_input_revisions",
+      "bytes": "4988928"
+    },
+    {
+      "relname": "market_instrument_aliases",
+      "bytes": "32768"
+    },
+    {
+      "relname": "market_instrument_exposures",
+      "bytes": "32768"
+    },
+    {
+      "relname": "market_instruments",
+      "bytes": "81920"
+    },
+    {
+      "relname": "market_interval_bar_revisions",
+      "bytes": "45973504"
+    },
+    {
+      "relname": "market_price_series",
+      "bytes": "81920"
+    },
+    {
+      "relname": "market_price_series_dependencies",
+      "bytes": "32768"
+    },
+    {
+      "relname": "news_articles",
+      "bytes": "778240"
+    },
+    {
+      "relname": "news_case_revisions",
+      "bytes": "65536"
+    },
+    {
+      "relname": "news_cases",
+      "bytes": "49152"
+    },
+    {
+      "relname": "news_classification_state",
+      "bytes": "311296"
+    },
+    {
+      "relname": "news_context_versions",
+      "bytes": "18276352"
+    },
+    {
+      "relname": "news_editorial_assessments",
+      "bytes": "3620864"
+    },
+    {
+      "relname": "news_editorial_reviews",
+      "bytes": "106496"
+    },
+    {
+      "relname": "news_entities",
+      "bytes": "106496"
+    },
+    {
+      "relname": "news_event_articles",
+      "bytes": "1277952"
+    },
+    {
+      "relname": "news_event_clusters",
+      "bytes": "3104768"
+    },
+    {
+      "relname": "news_event_countries",
+      "bytes": "1908736"
+    },
+    {
+      "relname": "news_event_entities",
+      "bytes": "385024"
+    },
+    {
+      "relname": "news_event_indicators",
+      "bytes": "147456"
+    },
+    {
+      "relname": "news_event_market_impacts",
+      "bytes": "139264"
+    },
+    {
+      "relname": "news_event_market_reactions",
+      "bytes": "16384"
+    },
+    {
+      "relname": "news_event_scores",
+      "bytes": "3784704"
+    },
+    {
+      "relname": "news_event_thread_clusters",
+      "bytes": "2613248"
+    },
+    {
+      "relname": "news_event_threads",
+      "bytes": "4972544"
+    },
+    {
+      "relname": "news_feeds",
+      "bytes": "90112"
+    },
+    {
+      "relname": "news_item_revisions",
+      "bytes": "2072576"
+    },
+    {
+      "relname": "news_occurrence_legacy_links",
+      "bytes": "73728"
+    },
+    {
+      "relname": "news_occurrence_reviews",
+      "bytes": "131072"
+    },
+    {
+      "relname": "news_occurrence_revisions",
+      "bytes": "540672"
+    },
+    {
+      "relname": "news_occurrences",
+      "bytes": "106496"
+    },
+    {
+      "relname": "news_refresh_state",
+      "bytes": "65536"
+    },
+    {
+      "relname": "observations",
+      "bytes": "234405888"
+    },
+    {
+      "relname": "owner_login_attempts",
+      "bytes": "40960"
+    },
+    {
+      "relname": "owner_sessions",
+      "bytes": "32768"
+    },
+    {
+      "relname": "position_attachments",
+      "bytes": "24576"
+    },
+    {
+      "relname": "position_commands",
+      "bytes": "32768"
+    },
+    {
+      "relname": "position_context_snapshots",
+      "bytes": "106496"
+    },
+    {
+      "relname": "position_dashboards",
+      "bytes": "81920"
+    },
+    {
+      "relname": "position_follow_ups",
+      "bytes": "32768"
+    },
+    {
+      "relname": "position_revisions",
+      "bytes": "32768"
+    },
+    {
+      "relname": "raw_documents",
+      "bytes": "2416640"
+    },
+    {
+      "relname": "scenarios",
+      "bytes": "24576"
+    },
+    {
+      "relname": "source_series",
+      "bytes": "499712"
+    },
+    {
+      "relname": "sources",
+      "bytes": "81920"
+    }
+  ],
+  "sessions": [],
+  "locks": [
+    {
+      "pid": 193330,
+      "application_name": "journal067-preflight-readonly",
+      "mode": "AccessShareLock",
+      "granted": true,
+      "relname": "position_attachments"
+    },
+    {
+      "pid": 193330,
+      "application_name": "journal067-preflight-readonly",
+      "mode": "AccessShareLock",
+      "granted": true,
+      "relname": "position_dashboards"
+    },
+    {
+      "pid": 193330,
+      "application_name": "journal067-preflight-readonly",
+      "mode": "AccessShareLock",
+      "granted": true,
+      "relname": "position_revisions"
+    }
+  ],
+  "ownerConfig": {
+    "configured": true,
+    "origin": "http://localhost:3000",
+    "writes": true
+  }
+}

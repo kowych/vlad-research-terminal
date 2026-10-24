@@ -1,0 +1,51 @@
+{
+  "nodeContracts": {
+    "pass": 98,
+    "log": "contracts.log"
+  },
+  "foundationContracts": {
+    "pass": 66,
+    "log": "foundation-contracts.log"
+  },
+  "providerOffline": {
+    "pass": 17,
+    "log": "provider-offline.log",
+    "networkAndBrainDenied": true
+  },
+  "positionsIntegration": {
+    "pass": true,
+    "schema": "positions_accept_40b34b9845ee4009b542290eee69b60f",
+    "log": "positions.log"
+  },
+  "typescript": {
+    "exit": 0,
+    "command": "node_modules/.bin/tsc --noEmit --incremental false",
+    "log": "tsc-final.log"
+  },
+  "fullLint": {
+    "exit": 0,
+    "errors": 0,
+    "warnings": 1,
+    "existingWarning": "docs/journal-ui-integration-evidence-2026-10-24/restart-preview.mjs:2 unused execFileSync (historical evidence retained)",
+    "log": "full-lint.log"
+  },
+  "candidates": [
+    {
+      "name": "candidate-C1-contracts",
+      "code": 0
+    },
+    {
+      "name": "candidate-C1-build",
+      "code": 0
+    },
+    {
+      "name": "candidate-C2-contracts",
+      "code": 0
+    },
+    {
+      "name": "candidate-C2-build",
+      "code": 0
+    }
+  ],
+  "noHistoricalFullGateOrCIClaim": true
+}

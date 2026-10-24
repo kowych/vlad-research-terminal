@@ -1,0 +1,276 @@
+- main:
+  - text: DESIGN STUDY
+  - generic: "02"
+  - navigation "Prototype screens":
+    - link "01 Feed":
+      - /url: /prototype/notebook?screen=feed
+      - generic: "01"
+      - text: Feed
+    - link "02 Reading":
+      - /url: /prototype/notebook?screen=read&post=before-the-entry
+      - generic: "02"
+      - text: Reading
+    - link "03 Trade journal":
+      - /url: /prototype/notebook?screen=trade&post=before-the-entry
+      - generic: "03"
+      - text: Trade journal
+  - link "m. Muklanovich RESEARCH & NOTES":
+    - /url: /prototype/notebook?screen=feed
+    - generic: m.
+    - text: Muklanovich
+    - generic: RESEARCH & NOTES
+  - navigation "Notebook navigation":
+    - link "Posts":
+      - /url: /prototype/notebook?screen=feed
+    - link "Trade journal":
+      - /url: /prototype/notebook?screen=trade&post=before-the-entry
+      - text: Trade journal ↗
+    - generic "Tools": Tools +
+  - generic: INTERACTIVE DEMO · Fictional records & Daily fixtures. Changes stay in this journal view; reload or leaving clears them.
+  - button "Reset demo ↺"
+  - navigation "Journal months":
+    - button "October 2026"
+    - button "November 2026"
+    - generic: EURUSD / ALL TIMES UTC
+  - paragraph: THE TRADING JOURNAL / MONTHLY NOTE
+  - heading "EURUSD · October 2026" [level=1]:
+    - text: EURUSD ·
+    - text: October 2026
+  - paragraph: Keep the thought. Record the attempt. Return to what changed.
+  - generic: m.
+  - text: Vlad Muklanovich
+  - generic: Fictional layout copy · no real trades or published views
+  - complementary:
+    - button "New idea" [active]:
+      - text: New idea
+      - generic: ＋
+    - generic "Daily fixture controls"
+    - text: Current Daily fixture
+    - combobox "Current Daily fixture":
+      - option "Signal + explanation"
+      - option "No signal" [selected]
+      - option "Signal, no explanation"
+      - option "Snapshot unavailable"
+    - paragraph: Changes affect new entries only. Existing snapshots stay frozen. Before22 Oct09:00UTC, historical Daily is unavailable.
+  - status: Added to this demo view. Nothing was published or sent to Positions.
+  - generic: 5 IDEAS / THE MONTH AS IT UNFOLDS
+  - button "Add a thought ↗"
+  - article:
+    - generic: IDEA 01 · LONG
+    - generic: Following the idea
+    - heading "A pullback, then a second attempt" [level=2]
+    - time: 21 Oct, 08:00 UTC · original thought
+    - paragraph: "A fictional journal study: wait for a controlled return rather than chase the first move. Keep the original thought visible if the first entry fails."
+    - heading "Before an entry" [level=3]
+    - paragraph: A return to the area, followed by a Flag, BnR or TPF. Record the actual pattern at entry.
+    - heading "What cancels the idea" [level=3]
+    - paragraph: The idea ends if the marked cancellation level is lost.
+    - generic: "Original level: 1.07500"
+    - button "Open image Original context.svg":
+      - img "Original context.svg"
+      - generic: Original context.svg
+    - button "Open image Area of interest.svg":
+      - img "Area of interest.svg"
+      - generic: Area of interest.svg
+    - time: 22 Oct, 09:30 UTC
+    - generic: ENTRY 1 / Flag
+    - generic: Closed · 100% recorded
+    - heading "LONG at 1.08000" [level=4]
+    - paragraph: Original parameters · preserved
+    - term: Initial stop
+    - definition: "1.07500"
+    - term: Initial targets
+    - definition: 1.08800 / 1.09600
+    - generic "+ Daily at entry Long scenario":
+      - text: + Daily at entry
+      - generic: Long scenario
+    - button "Open image First entry.svg":
+      - img "First entry.svg"
+      - generic: First entry.svg
+    - time: 22 Oct, 10:00 UTC
+    - heading "100% closed at 1.07500 · stop-loss" [level=4]
+    - generic: ENTRY 1
+    - paragraph: The first attempt stopped. This closes the entry, not the identity or history of the idea.
+    - time: 22 Oct, 10:30 UTC
+    - generic: ENTRY 2 / BnR
+    - generic: 60% remaining
+    - heading "LONG at 1.08100" [level=4]
+    - paragraph: Original parameters · preserved
+    - term: Initial stop
+    - definition: "1.07700"
+    - term: Initial targets
+    - definition: 1.09000 / 1.09600
+    - paragraph:
+      - text: Current stop 1.08100 · current targets 1.09000 / 1.09600
+      - generic: from dated follow-ups below
+    - paragraph: "Repeat-entry stop: manually recorded; policy not defined."
+    - generic "+ Daily at entry Long scenario":
+      - text: + Daily at entry
+      - generic: Long scenario
+    - time: 22 Oct, 11:00 UTC
+    - heading "40% closed at 1.09000 · target" [level=4]
+    - generic: ENTRY 2
+    - paragraph: A partial execution is recorded separately. The initial targets and stop remain unchanged.
+    - button "Open image Partial close.svg":
+      - img "Partial close.svg"
+      - generic: Partial close.svg
+    - time: 22 Oct, 11:10 UTC
+    - heading "Stop moved to 1.08100" [level=4]
+    - generic: ENTRY 2
+    - paragraph: A manual stop adjustment, preserved as a dated event. No rule for repeat-entry stops is inferred.
+    - button "Record another entry ↗"
+    - button "Add follow-up ＋"
+    - button "See November continuation →"
+  - article:
+    - generic: IDEA 02 · SHORT
+    - generic: Cancelled before entry
+    - heading "The setup that never became a trade" [level=2]
+    - time: 19 Oct, 09:00 UTC · original thought
+    - paragraph: This sample never met its entry conditions. An observation is not an execution.
+    - heading "Before an entry" [level=3]
+    - paragraph: A clean retest with confirmation. Do not record an entry if the conditions are absent.
+    - heading "What cancels the idea" [level=3]
+    - paragraph: Cancel if the context changes before confirmation.
+    - generic: "Original level: not recorded"
+    - time: 20 Oct, 08:00 UTC
+    - heading "Cancelled before entry · no trade result" [level=4]
+    - paragraph: The conditions changed before entry. No trade, stop-loss or loss is recorded.
+    - paragraph: No entry was taken. This is not a stop-loss or a losing trade.
+    - button "Add follow-up ＋"
+  - article:
+    - generic: IDEA 03 · LONG
+    - generic: Following the idea
+    - 'heading "Demo: a patient return" [level=2]'
+    - time: 22 Oct, 10:00 UTC · original thought
+    - paragraph: "Demonstration only: wait for a return, then preserve what was known before the outcome."
+    - heading "Before an entry" [level=3]
+    - paragraph: A clean break and retest with confirmation.
+    - heading "What cancels the idea" [level=3]
+    - paragraph: Cancel the idea if the marked level is lost before entry.
+    - generic: "Original level: 1.07500"
+    - button "Open image Demo chart 1.svg":
+      - img "Demo chart 1.svg"
+      - generic: Demo chart 1.svg
+    - button "Open image demo-chart-a.png":
+      - img "demo-chart-a.png"
+      - generic: demo-chart-a.png
+    - button "Open image demo-chart-b.png":
+      - img "demo-chart-b.png"
+      - generic: demo-chart-b.png
+    - time: 22 Oct, 11:00 UTC
+    - generic: ENTRY 1 / Flag
+    - generic: Closed · 100% recorded
+    - heading "LONG at 1.08000" [level=4]
+    - paragraph: Original parameters · preserved
+    - term: Initial stop
+    - definition: "1.07500"
+    - term: Initial targets
+    - definition: 1.08800 / 1.09600
+    - paragraph:
+      - text: Current stop 1.07900 · current targets 1.09700 / 1.10000
+      - generic: from dated follow-ups below
+    - generic "+ Daily at entry Long scenario":
+      - text: + Daily at entry
+      - generic: Long scenario
+    - button "Open image Demo chart 1.svg":
+      - img "Demo chart 1.svg"
+      - generic: Demo chart 1.svg
+    - time: 22 Oct, 11:20 UTC
+    - heading "Stop moved to 1.07900" [level=4]
+    - generic: ENTRY 1
+    - paragraph: "Demo follow-up: move the stop manually, keeping the original stop visible."
+    - button "Open image Demo chart 1.svg":
+      - img "Demo chart 1.svg"
+      - generic: Demo chart 1.svg
+    - button "Open image Demo chart 2.svg":
+      - img "Demo chart 2.svg"
+      - generic: Demo chart 2.svg
+    - time: 22 Oct, 11:30 UTC
+    - heading "40% closed at 1.08800 · target" [level=4]
+    - generic: ENTRY 1
+    - paragraph: "Demo: close forty percent of the original entry size."
+    - time: 22 Oct, 11:40 UTC
+    - heading "Targets revised to 1.09700 / 1.10000" [level=4]
+    - generic: ENTRY 1
+    - paragraph: "Demo: revise current targets; preserve the originals."
+    - time: 22 Oct, 11:50 UTC
+    - heading "60% closed at 1.07900 · stop-loss" [level=4]
+    - generic: ENTRY 1
+    - paragraph: "Demo: close the remaining position on the manually moved stop."
+    - time: 22 Oct, 12:00 UTC
+    - generic: ENTRY 2 / BnR
+    - generic: 100% remaining
+    - heading "LONG at 1.08100" [level=4]
+    - paragraph: Original parameters · preserved
+    - term: Initial stop
+    - definition: "1.07600"
+    - term: Initial targets
+    - definition: 1.09000 / 1.10000
+    - paragraph: "Repeat-entry stop: manually recorded; policy not defined."
+    - generic "+ Daily at entry No signal":
+      - text: + Daily at entry
+      - generic: No signal
+    - button "Record another entry ↗"
+    - button "Add follow-up ＋"
+    - button "See November continuation →"
+  - article:
+    - generic: IDEA 04 · LONG
+    - generic: Following the idea
+    - 'heading "Demo: recorded after the fact" [level=2]'
+    - time: 15 Oct, 10:00 UTC · original thought
+    - paragraph: A retrospective demonstration. Current Daily must not be presented as historical evidence.
+    - heading "Before an entry" [level=3]
+    - paragraph: Record a TPF attempt from the historical journal.
+    - heading "What cancels the idea" [level=3]
+    - paragraph: Cancel at the original level.
+    - generic: "Original level: 1.07000"
+    - button "Open image clipboard.png":
+      - img "clipboard.png"
+      - generic: clipboard.png
+    - time: 16 Oct, 10:00 UTC
+    - generic: ENTRY 1 / TPF
+    - generic: 100% remaining
+    - heading "LONG at 1.07800" [level=4]
+    - paragraph: Original parameters · preserved
+    - term: Initial stop
+    - definition: "1.07000"
+    - term: Initial targets
+    - definition: 1.08500 / 1.09000
+    - generic "+ Daily at entry Historical snapshot unavailable":
+      - text: + Daily at entry
+      - generic: Historical snapshot unavailable
+    - button "Open image demo-drop.png":
+      - img "demo-drop.png"
+      - generic: demo-drop.png
+    - time: 17 Oct, 12:00 UTC
+    - heading "Follow-up / reflection" [level=4]
+    - generic: ENTRY 1
+    - paragraph: Demo retrospective reflection. The missing historical context remains explicitly unknown.
+    - button "Open image Demo chart 1.svg":
+      - img "Demo chart 1.svg"
+      - generic: Demo chart 1.svg
+    - button "Record another entry ↗"
+    - button "Add follow-up ＋"
+    - button "Continue in November →"
+  - article:
+    - generic: IDEA 05 · SHORT
+    - generic: Cancelled before entry
+    - 'heading "Demo: cancelled before entry" [level=2]'
+    - time: 22 Oct, 10:00 UTC · original thought
+    - paragraph: An observation only, with no executed entry.
+    - heading "Before an entry" [level=3]
+    - paragraph: Wait for a retest.
+    - heading "What cancels the idea" [level=3]
+    - paragraph: Cancel if the retest never forms.
+    - generic: "Original level: not recorded"
+    - time: 22 Oct, 11:00 UTC
+    - heading "Cancelled before entry · no trade result" [level=4]
+    - paragraph: "Demo: conditions changed before entry. No stop-loss or loss exists."
+    - paragraph: No entry was taken. This is not a stop-loss or a losing trade.
+    - button "Add follow-up ＋"
+  - generic: MUKLANOVICH RESEARCH ↗
+  - paragraph: Interactive prototype · demo data · no publication or database writes
+  - link "Open existing Positions ↗":
+    - /url: /positions
+- button "Open Next.js Dev Tools":
+- alert

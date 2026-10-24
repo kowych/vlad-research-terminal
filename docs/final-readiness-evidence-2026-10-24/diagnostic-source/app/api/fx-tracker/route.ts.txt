@@ -1,0 +1,17 @@
+import {readDailyDiagnostic,dailyDiagnosticAllowed} from '@/lib/fx-tracker/daily-diagnostic.server';
+import {readDailySnapshot} from "@/lib/fx-tracker/daily-read.server";
+import { readTrackerSnapshot } from "@/lib/fx-tracker/repository.server";
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export async function GET(request:Request) {
+  const url=new URL(request.url);
+  if(url.searchParams.has('diagnostic')){
+   if(url.searchParams.get('diagnostic')!=='read-only'||!dailyDiagnosticAllowed(request.headers.get('host')??url.host,request.headers.get('origin')))return new Response('Not found',{status:404});
+   try{const result=await readDailyDiagnostic();return Response.json(result,{headers:{'Cache-Control':'no-store','X-Daily-Read-Only':'1','Server-Timing':`daily;dur=${Number(result.metrics.totalMs).toFixed(1)}`}});}catch{return Response.json({status:'unavailable',message:'Read-only Daily diagnostic unavailable'},{status:503,headers:{'Cache-Control':'no-store','X-Daily-Read-Only':'1'}});}
+  }
+  try {
+    if(new URL(request.url).searchParams.get('view')==='daily'){const result=await readDailySnapshot();return Response.json(result.snapshot,{headers:{'Cache-Control':'no-store','X-Daily-Cache':result.cache}});}
+    return Response.json(await readTrackerSnapshot(),{headers:{'Cache-Control':'no-store'}});
+  }
+  catch { return Response.json({ status: "unavailable", message: "Tracker cache is unavailable. Check database configuration and migration 029." }, { status: 503, headers: { "Cache-Control": "no-store" } }); }
+}

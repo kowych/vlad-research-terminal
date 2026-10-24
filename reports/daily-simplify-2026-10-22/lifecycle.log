@@ -1,0 +1,25 @@
+PASS cold start without source/cache returns explicit missing data
+PASS GET has no source import; explicit ingestion publishes all 17 canonical markets
+PASS concurrent requests share one job and real worker completes
+PASS Daily job also checks country data through the real coordinator
+PASS second Daily refresh respects country cooldown without provider calls or duplicates
+PASS country-source failure is visible while prices and last-good country data remain
+PASS automatic price-gap scope does not collect country data
+PASS invalid scope is rejected before creating a job
+PASS lean Daily refresh updates prices and screening without macro acquisition
+PASS Daily HTTP projection omits full bars and macro/news payloads
+PASS explicit analysis worker leaves source stores untouched with model budget disabled
+PASS combined refresh checks legacy prices, screening and due countries under one worker
+PASS screening failure preserves prices and country checks in the combined job
+PASS corrupt source does not erase last-good PostgreSQL cache
+PASS partial provider failure keeps failed instrument and updates successful ones
+PASS offline provider failure preserves all last-good bars and records failure
+PASS rate-limit provider failure preserves all last-good bars and records failure
+PASS terminated worker releases lock and reports interruption immediately
+PASS abandoned queued job still reconciles its expired heartbeat
+PASS retry after terminated worker completes without duplicate lock
+PASS Next restart with unavailable source retains durable cache
+PASS database outage returns explicit 503 rather than empty successful data
+PASS service returns to last-good snapshot after database access is restored
+PASS missing Python runtime finishes the queued job explicitly without erasing data
+PASS 24 process checks; artifacts /var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/fx-lifecycle-m4gYhu

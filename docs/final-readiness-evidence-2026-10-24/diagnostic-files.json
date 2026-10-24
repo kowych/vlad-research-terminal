@@ -1,0 +1,67 @@
+[
+  {
+    "path": "components/FxTracker.tsx",
+    "kind": "diagnostic hunks only",
+    "sha256": "c244bb2c77362eef2e626250d3bb53fb48df61c9262903926362c27d8b42031d"
+  },
+  {
+    "path": "scripts/daily-snapshot-worker.mjs",
+    "kind": "diagnostic hunks only",
+    "sha256": "c062ce28e4934613674e25e4e1e370c5f4e0c663db1b8be618254928ce545bdb"
+  },
+  {
+    "path": "lib/journal/i18n.ts",
+    "kind": "diagnostic hunks only",
+    "sha256": "438fab4e15f1261448426e418fb051f6631cfd863c6e7e4c64b6477ebd332e1a"
+  },
+  {
+    "path": "lib/fx-tracker/daily-read-cache.ts",
+    "kind": "diagnostic hunks only",
+    "sha256": "f0cecb096100a4d7436aa9b1e68d8a4b58ab974cde916fcd92cec2466ec9841f"
+  },
+  {
+    "path": "lib/fx-tracker/daily-snapshot.ts",
+    "kind": "diagnostic hunks only",
+    "sha256": "a9c636472bb223b5cb209dfc2371ddc79edc7528118b43cd9889460887a4226f"
+  },
+  {
+    "path": "lib/fx-tracker/daily-read.server.ts",
+    "kind": "diagnostic hunks only",
+    "sha256": "7c4cbb4ef00c217558315a6bfa8727b3f079bb751f70ad6e3722e8ac16e3c0c3"
+  },
+  {
+    "path": "app/daily/page.tsx",
+    "kind": "diagnostic hunks only",
+    "sha256": "045de56104b9896f552eb34c55985c96075d6caaea787a4b6e2c34720d3b2b39"
+  },
+  {
+    "path": "app/api/fx-tracker/route.ts",
+    "kind": "diagnostic hunks only",
+    "sha256": "4829799d85f7ef0fbde7dccf3921fdb793f52ea6ec1b1c09fbd41f1f6311f9f2"
+  },
+  {
+    "path": "lib/fx-tracker/daily-diagnostic.server.ts",
+    "kind": "created only for temporary diagnostic",
+    "sha256": "c408fc32c6d4df81125192b8da1dfabd9213c02c749a603745709606de49b49c"
+  },
+  {
+    "path": "lib/fx-tracker/daily-diagnostic-compute.server.ts",
+    "kind": "created only for temporary diagnostic",
+    "sha256": "e7114713cba3377c83e5fba25713b0b8a61c1faa152bbd2c00586c613c447294"
+  },
+  {
+    "path": "components/DailyDiagnosticTiming.tsx",
+    "kind": "created only for temporary diagnostic",
+    "sha256": "da734d3d36b8600db60900c0e0e41a35967e6875fa462583a757b824b6aefbd2"
+  },
+  {
+    "path": "tests/fx-tracker/daily-diagnostic.test.mjs",
+    "kind": "created only for temporary diagnostic",
+    "sha256": "0dcb8a02c193c0119598d03b703c200b87bb934f67ea105279c3c7f2067b79ea"
+  },
+  {
+    "path": "tests/fx-tracker/daily-diagnostic.integration.mjs",
+    "kind": "created only for temporary diagnostic",
+    "sha256": "efe87a3abd1d624afdfa16adf0d1e09044bfe75c518d283c3e80b9894cc43279"
+  }
+]

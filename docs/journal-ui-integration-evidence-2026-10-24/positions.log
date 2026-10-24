@@ -1,0 +1,5 @@
+Owner acceptance passed: anonymous/forged/cross-origin denied, login, write kill switch, rotation, expiry, logout revocation and persistent throttling.
+Read-only market acceptance: exact Daily/DXY parity, historical availability, unchanged context count and compute/persist separation.
+Context acceptance passed: honest availability, stable IDs, concurrency, retained replay, revision isolation, canonical source mismatch, DXY dependency and future boundary.
+Session/process SQL: no defaults, same-content reuse, midnight/version conflicts, concurrent saves, immutable history, pinned entry plan, unforgeable plan and P&L-independent review pass.
+Positions acceptance passed: local access, concurrent/idempotent create, version conflict, revisions, follow-ups, immutable captures, original attachments, filters and legacy gold. Retained schema: positions_accept_dc93d7aabbad4b83a91cdb48c5fb784f

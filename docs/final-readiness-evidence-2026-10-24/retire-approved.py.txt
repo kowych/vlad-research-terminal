@@ -1,0 +1,17 @@
+from pathlib import Path
+import json,hashlib,shutil,subprocess
+r=Path('/Users/vladmuklanovich/Desktop/vlad-research-terminal');t=Path('/tmp/research-final-readiness-2026-10-24');baseline=json.loads((t/'source-before.json').read_text());owned=json.loads((t/'diagnostic-files.json').read_text());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+# Human explicitly approved retiring these five task-created files and only diagnostic hunks.
+for item in owned:assert sha(r/item['path'])==item['sha256'],('Concurrent edit: stop',item['path'])
+m=json.loads((t/'http-result.json').read_text());app=Path(m['work'])/'app';result=[]
+for item in owned:
+ p=item['path'];archive=t/'diagnostic-source'/(p+'.txt');assert sha(archive)==item['sha256']
+ if p in baseline:
+  before=t/'before'/p;assert sha(before)==baseline[p];(r/p).write_bytes(before.read_bytes());shutil.copy2(r/p,app/p);action='reverted only approved diagnostic delta; exact earlier WIP hash restored'
+ else:
+  assert item['kind']=='created only for temporary diagnostic';(r/p).unlink()
+  if (app/p).is_file():(app/p).unlink()
+  action='removed human-approved temporary task-created file; exact source retained in evidence'
+ result.append({'path':p,'action':action})
+(t/'diagnostic-retirement.json').write_text(json.dumps(result,indent=2));print('Approved diagnostic cleanup complete; all preceding WIP preserved.')
+listener=subprocess.check_output(['lsof','-nP','-iTCP:3000','-sTCP:LISTEN']).decode();pid=int(listener.splitlines()[1].split()[1]);old=json.loads((t/'working-process-before.json').read_text());assert pid==old['listenerPid'];cmd=subprocess.check_output(['ps','-p',str(pid),'-o','pid=,ppid=,lstart=,command=']).decode().strip();parent=int(cmd.split()[1]);parentCommand=subprocess.check_output(['ps','-p',str(parent),'-o','command=']).decode().strip();(t/'working-process-after.json').write_text(json.dumps({'listenerPid':pid,'samePid':True,'process':cmd,'parentCommand':parentCommand},indent=2));print('Same working listener PID:',pid)

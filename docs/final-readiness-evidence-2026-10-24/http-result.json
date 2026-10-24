@@ -1,0 +1,25 @@
+{
+  "runnerPid": 78713,
+  "serverPid": 78732,
+  "scope": "journal production code, isolated PostgreSQL + HTTP only",
+  "origin": "http://127.0.0.1:3141",
+  "work": "/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-journal-http-XkJ8qw",
+  "schema": "market_http_00c5062a31894f4a815ef1f4dd45e9be",
+  "checks": [
+    "migration067 additive; protected test identity; monthly creation is unique; owner-only + same-origin writes",
+    "create/reload exact text + two images; two private USD accounts; explicit custom Flag; partial/full close and stop leave initial entry + R base intact",
+    "edit/reopen immutable original history; manual EN revisions and stale source refusal; continuation references one idea across months",
+    "atomic image failure rolls back; wrong units/conflicts rejected; Daily known-time/missing + immutable; GBP/other month and no-trade cancellation; cross-idea attachment refused",
+    "legacy guest routes redirect to owner login without content; files404; owner-only retained archive/history/image stay readable; no legacy create link or current-context reconstruction",
+    "guest API/HTML/export projection strips account+USD; private ideas/files404; legacy file path cannot bypass journal policy; existing legacy Positions unchanged",
+    "nested financial canaries stripped; immutable journal revisions; parallel replay has one effect; stale concurrent command409",
+    "FX + BTC/metals/ETH/WTI reuse catalog; empty added instruments persist owner-only without record indicators; ongoing ideas need no copied membership; dated entry/close persist month membership; closed ideas do not carry forward; hidden month and public-to-private strip/file privacy",
+    "application restart retains all records, revisions and exact image bytes; all server SQL targets only verified test instance/schema"
+  ],
+  "ideaId": "3dc98840-1ffe-400a-b9c2-f6245c1a2b79",
+  "version": 16,
+  "legacyUnchanged": true,
+  "migration": "067_journal.sql",
+  "workingDatabaseAccess": false,
+  "acquisition": false
+}

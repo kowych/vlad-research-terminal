@@ -1,0 +1,18 @@
+{
+  "policy": "htf-retention-v1",
+  "artifacts": {
+    "aud-restored.png": "1c1b707c43513cbdfc42e42ae15470bdc3a629a612216c6a68af4920d570d155",
+    "positions-sql.log": "f3b65774f6102fa5b07ca940ff4aa7b563fae47189cb9b0fe89a0b7139428b5e",
+    "tests.log": "83637f1503e83df6c9538bcabdc7d1b48288b966ef29cc8579c42089582b4432",
+    "verify.py": "d904ca0d09c09298cf48b39565ca9809d03050321959d6c01c05b87d3795df0b",
+    "research-sql.log": "ea3ae7491160a242cac3ea44d5f2d6d07ac6418dfe54ffff96407282a305f922",
+    "status.json": "b37a4d37fe12ccc7ec735eeb610d94332fa29262441aa7dc011a755cf6e85f0d",
+    "build.log": "a3d644687b68fd3784084c11d59368d19ab1c2711ae2cbc7c15fb4c750cf1fea"
+  },
+  "sources": {
+    "lib/research/pair-research-validity.ts": "b213c710e040f20b6d7e7539a59b7a4036a77b3f46be3deefa8b96a505f2f82b",
+    "lib/research/pair-research-store.server.ts": "5b73c819d763a1327782222fcb0faf11dcac84bfbb2402f30d6c51f47dff9287",
+    "tests/market/pair-research-validity.test.mjs": "bc6b083127f38ec3c258adecac4ff21375577f38c106faa37e25a20665051197",
+    "tests/market/pair-research.integration.mjs": "105e5fbde90a2253166e4949be57e56e6160857346d7ef99ef56580bb4680b3c"
+  }
+}

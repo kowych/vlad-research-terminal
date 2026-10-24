@@ -1,0 +1,1 @@
+PASS diagnostic: identical market/analysis snapshot with frozen fixture clock; absent context stays unpersisted; existing context exact parity; injected write refused25006; no refresh job. Retained diag_accept_7d9a070222d64edabb92935fd3707ce3

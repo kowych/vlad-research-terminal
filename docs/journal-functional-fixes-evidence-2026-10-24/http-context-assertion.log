@@ -1,0 +1,20 @@
+Failure evidence retained at /var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-journal-http-ENINWb
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Journal reads/saves never materialize current Daily
+
+3 !== 2
+
+    at file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/journal/persistence-http.mjs:151:107
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 3,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0

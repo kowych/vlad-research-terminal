@@ -1,0 +1,17 @@
+{
+  "dependency": "react-zoom-pan-pinch@4.2.0",
+  "alreadyInstalled": true,
+  "license": "MIT",
+  "newDependencies": 0,
+  "viewer": "next/dynamic; mounted only on open",
+  "libraryChunks": [
+    {
+      "path": ".next/static/chunks/a417929f-3b4d6763d0e8d0e2.js",
+      "bytes": 45856,
+      "gzipBytes": 13874
+    }
+  ],
+  "journalEntryChunks": [
+    ".next/static/chunks/app/journal/page-1ce711ff168834a5.js"
+  ]
+}

@@ -1,0 +1,220 @@
+TAP version 13
+# Subtest: JSON and legacy bridge agree, without evaluating scripts
+ok 1 - JSON and legacy bridge agree, without evaluating scripts
+  ---
+  duration_ms: 2.6105
+  type: 'test'
+  ...
+# Subtest: malformed OHLC is rejected, valid strings preserved, duplicates normalised
+ok 2 - malformed OHLC is rejected, valid strings preserved, duplicates normalised
+  ---
+  duration_ms: 0.891917
+  type: 'test'
+  ...
+# Subtest: all 17 markets retain saved raw bars and source labels
+ok 3 - all 17 markets retain saved raw bars and source labels
+  ---
+  duration_ms: 54.8905
+  type: 'test'
+  ...
+# Subtest: new calendar never makes old prices fresh; partial imports retain last good markets
+ok 4 - new calendar never makes old prices fresh; partial imports retain last good markets
+  ---
+  duration_ms: 38.841334
+  type: 'test'
+  ...
+# Subtest: newer source wins, an older digest cannot overwrite manual refresh
+ok 5 - newer source wins, an older digest cannot overwrite manual refresh
+  ---
+  duration_ms: 1.330542
+  type: 'test'
+  ...
+# Subtest: gaps are checked independently, missing constituent remains missing
+ok 6 - gaps are checked independently, missing constituent remains missing
+  ---
+  duration_ms: 39.294542
+  type: 'test'
+  ...
+# Subtest: calendar/market payloads do not expose scanner, Roy or arbitrary source fields
+ok 7 - calendar/market payloads do not expose scanner, Roy or arbitrary source fields
+  ---
+  duration_ms: 0.143209
+  type: 'test'
+  ...
+# Subtest: Warsaw midnight/DST and FX versus crypto weekend expectations
+ok 8 - Warsaw midnight/DST and FX versus crypto weekend expectations
+  ---
+  duration_ms: 0.169083
+  type: 'test'
+  ...
+# Subtest: refresh requires explicit enablement and same-origin local development or token
+ok 9 - refresh requires explicit enablement and same-origin local development or token
+  ---
+  duration_ms: 7.488958
+  type: 'test'
+  ...
+# Subtest: stale calendar fallback keeps acquisition time and failed feed does not replace last-good
+ok 10 - stale calendar fallback keeps acquisition time and failed feed does not replace last-good
+  ---
+  duration_ms: 0.958542
+  type: 'test'
+  ...
+# Subtest: prompt calendar strings never replace the full structured calendar
+ok 11 - prompt calendar strings never replace the full structured calendar
+  ---
+  duration_ms: 1.382584
+  type: 'test'
+  ...
+# Subtest: structured stale calendar can be bootstrapped with honest source age
+ok 12 - structured stale calendar can be bootstrapped with honest source age
+  ---
+  duration_ms: 0.668334
+  type: 'test'
+  ...
+# Subtest: production browser refresh requires explicit local mode and matching loopback origin
+ok 13 - production browser refresh requires explicit local mode and matching loopback origin
+  ---
+  duration_ms: 0.22275
+  type: 'test'
+  ...
+# Subtest: Next production normalised hostname respects direct Host, not forwarded Host
+ok 14 - Next production normalised hostname respects direct Host, not forwarded Host
+  ---
+  duration_ms: 0.1755
+  type: 'test'
+  ...
+# Subtest: Screening is a subset of one24market list with the same cards/order and no duplicates
+ok 15 - Screening is a subset of one24market list with the same cards/order and no duplicates
+  ---
+  duration_ms: 4.127709
+  type: 'test'
+  ...
+# Subtest: touched, partly filled, stale, missing and expired points never receive a screening badge
+ok 16 - touched, partly filled, stale, missing and expired points never receive a screening badge
+  ---
+  duration_ms: 0.157625
+  type: 'test'
+  ...
+# Subtest: native calculation parity: saved-live-d1
+ok 17 - native calculation parity: saved-live-d1
+  ---
+  duration_ms: 13.617916
+  type: 'test'
+  ...
+# Subtest: native calculation parity: saved-closed-d1
+ok 18 - native calculation parity: saved-closed-d1
+  ---
+  duration_ms: 3.865916
+  type: 'test'
+  ...
+# Subtest: native calculation parity: weekend
+ok 19 - native calculation parity: weekend
+  ---
+  duration_ms: 6.083
+  type: 'test'
+  ...
+# Subtest: native calculation parity: missing-usdjpy
+ok 20 - native calculation parity: missing-usdjpy
+  ---
+  duration_ms: 5.363
+  type: 'test'
+  ...
+# Subtest: native calculation parity: stale-cache
+ok 21 - native calculation parity: stale-cache
+  ---
+  duration_ms: 4.140916
+  type: 'test'
+  ...
+# Subtest: native calculation parity: quiet-with-catalyst
+ok 22 - native calculation parity: quiet-with-catalyst
+  ---
+  duration_ms: 1.263291
+  type: 'test'
+  ...
+# Subtest: stale context/calendar remain displayable but cannot score current catalysts
+ok 23 - stale context/calendar remain displayable but cannot score current catalysts
+  ---
+  duration_ms: 0.13475
+  type: 'test'
+  ...
+# Subtest: native synthetic DXY calculation never mutates source bars
+ok 24 - native synthetic DXY calculation never mutates source bars
+  ---
+  duration_ms: 2.049166
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: saved-live-d1
+ok 25 - state filters preserve ranked markets: saved-live-d1
+  ---
+  duration_ms: 8.3595
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: saved-closed-d1
+ok 26 - state filters preserve ranked markets: saved-closed-d1
+  ---
+  duration_ms: 1.652833
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: weekend
+ok 27 - state filters preserve ranked markets: weekend
+  ---
+  duration_ms: 1.61325
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: missing-usdjpy
+ok 28 - state filters preserve ranked markets: missing-usdjpy
+  ---
+  duration_ms: 1.316125
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: stale-cache
+ok 29 - state filters preserve ranked markets: stale-cache
+  ---
+  duration_ms: 5.207291
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: quiet-with-catalyst
+ok 30 - state filters preserve ranked markets: quiet-with-catalyst
+  ---
+  duration_ms: 3.350208
+  type: 'test'
+  ...
+# Subtest: presentation labels are plain and every classifier state is selectable
+ok 31 - presentation labels are plain and every classifier state is selectable
+  ---
+  duration_ms: 0.169625
+  type: 'test'
+  ...
+# Subtest: only populated state filters appear, with accurate counts
+ok 32 - only populated state filters appear, with accurate counts
+  ---
+  duration_ms: 0.140625
+  type: 'test'
+  ...
+# Subtest: volatility label cannot imply permission to enter
+ok 33 - volatility label cannot imply permission to enter
+  ---
+  duration_ms: 0.107375
+  type: 'test'
+  ...
+# Subtest: asset filters use canonical identities, including crosses and DXY
+ok 34 - asset filters use canonical identities, including crosses and DXY
+  ---
+  duration_ms: 0.120709
+  type: 'test'
+  ...
+# Subtest: asset, state and search filters intersect without replacing the source list
+ok 35 - asset, state and search filters intersect without replacing the source list
+  ---
+  duration_ms: 0.068584
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 451.526

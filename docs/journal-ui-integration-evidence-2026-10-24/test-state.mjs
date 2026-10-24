@@ -1,0 +1,12 @@
+import '/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/_support/database-test.mjs';
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import pg from '/Users/vladmuklanovich/Desktop/vlad-research-terminal/node_modules/pg/lib/index.js';
+const dir='/tmp/research-journal-ui-2026-10-24',info=JSON.parse(await readFile(dir+'/http-result.json','utf8')),url=new URL(process.env.TEST_DATABASE_URL);url.searchParams.set('options','-c search_path='+info.schema+',public');
+const db=new pg.Pool({connectionString:url.href});
+try{const {rows:[r]}=await db.query('select content,version from position_dashboards where id=$1',['6b813c22-a3ed-40a3-a5c1-f95f8e0684f6']);const idea=r.content.idea;
+assert.equal(idea.isPublic,false);assert.equal(idea.sourceLanguage,'ru');assert.equal(idea.revision,3);assert.equal(idea.translation.sourceRevision,2);assert.equal(idea.entries.length,2);assert.equal(idea.entries[0].accountId,'prop');assert.equal(idea.entries[0].pattern.kind,'custom');assert.equal(idea.entries[1].accountId,'personal');assert.equal(idea.entries[1].pattern.kind,'standard');assert.equal(idea.followUps[0].change.percent,40);assert.equal(idea.followUps[0].change.resultR,.6);assert.equal(idea.images.length,2);
+const images=[];for(const image of idea.images){const {rows:[file]}=await db.query('select bytes,mime_type from position_attachments where id=$1',[image.id]);const hash=createHash('sha256').update(file.bytes).digest('hex');assert.equal(hash,createHash('sha256').update(await readFile(dir+'/'+(images.length?'fixture-portrait.png':'fixture-wide.png'))).digest('hex'));images.push({id:image.id,sha256:hash,mime:file.mime_type});}
+const guest=await(await fetch(info.origin+'/api/journal?instrument=eur-usd&month=2026-10')).json();assert(!JSON.stringify(guest).includes(idea.id));for(const image of images)assert.equal((await fetch(info.origin+'/api/journal/files/'+image.id)).status,404);
+const out={schema:info.schema,ideaId:idea.id,version:r.version,isPublic:false,sourceRevision:idea.revision,translationSourceRevision:idea.translation.sourceRevision,accounts:idea.entries.map(e=>e.accountId),patternKinds:idea.entries.map(e=>e.pattern.kind),close:idea.followUps[0].change,images,guestPrivateIdeaAndFilesDenied:true};await writeFile(dir+'/browser-persistence.json',JSON.stringify(out,null,2));console.log(JSON.stringify(out,null,2));}finally{await db.end();}

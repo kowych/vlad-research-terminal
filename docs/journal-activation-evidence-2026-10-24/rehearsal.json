@@ -1,0 +1,190 @@
+{
+  "checkedAt": "2026-10-23T22:04:29.163Z",
+  "restoreDatabase": "research_journal_restore_1792793030099_e8923b4a",
+  "migrationSha256": "00cef9e86d9f5d8c3409bd1e75654a15d1568718fadcaf5b625c0d693f1f204e",
+  "appliedOnly067": true,
+  "all88OriginalTablesUnchanged": true,
+  "journalTablesEmpty": true,
+  "observedLocks": [
+    {
+      "relname": "instrument_context_versions",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "instrument_context_versions",
+      "mode": "ShareRowExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "instrument_context_versions_pkey",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_entry_contexts",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_entry_contexts",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_entry_contexts",
+      "mode": "ShareLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_entry_contexts",
+      "mode": "ShareRowExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_entry_contexts_pkey",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_image_links",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_image_links",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_image_links",
+      "mode": "ShareLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_image_links",
+      "mode": "ShareRowExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_image_links_pkey",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_image_lookup",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_membership_idea",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_memberships",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_memberships",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_memberships",
+      "mode": "ShareLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_memberships",
+      "mode": "ShareRowExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_memberships_pkey",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_months",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_months",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_months",
+      "mode": "ShareLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_months",
+      "mode": "ShareRowExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_months_owner_key_instrument_slug_month_key",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "journal_months_pkey",
+      "mode": "AccessExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "market_instruments",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "market_instruments",
+      "mode": "ShareRowExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "market_instruments_slug_key",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "position_attachments",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "position_attachments",
+      "mode": "ShareRowExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "position_attachments_pkey",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "position_dashboards",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "position_dashboards",
+      "mode": "ShareRowExclusiveLock",
+      "granted": true
+    },
+    {
+      "relname": "position_dashboards_pkey",
+      "mode": "AccessShareLock",
+      "granted": true
+    },
+    {
+      "relname": "position_revisions",
+      "mode": "ShareRowExclusiveLock",
+      "granted": true
+    }
+  ]
+}

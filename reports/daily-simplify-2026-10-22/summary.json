@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-10-22T07:17:00.903Z",
+  "leanBytes": 83649,
+  "baselineFullSnapshotBytes": 1820130,
+  "current": [
+    "aud-nzd",
+    "aud-usd",
+    "eur-cad",
+    "eur-chf",
+    "eur-jpy",
+    "eur-nzd",
+    "usd-pln",
+    "eur-usd",
+    "gbp-usd",
+    "usd-cad"
+  ],
+  "withheld": [
+    "aud-jpy",
+    "nzd-usd",
+    "usd-chf",
+    "usd-jpy"
+  ],
+  "newRunActualUsd": 0.094933,
+  "dayActualUsd": 0.163228,
+  "dailyCapUsd": 0.25,
+  "nodeTests": 422,
+  "pythonTests": 215,
+  "limits": [
+    "No demonstrated trading edge",
+    "Source latest-release proof remains incomplete",
+    "Four analyses withheld; no reroll",
+    "Server context computation is still expensive; measured lean GET about6s in dev",
+    "Calendar/news auto collection only while enabled server runs; no new macro scheduler"
+  ]
+}

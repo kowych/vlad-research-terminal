@@ -1,0 +1,53 @@
+{
+  "runtime": "isolated production; collection disabled",
+  "cold": {
+    "status": 200,
+    "firstByteMs": 75,
+    "totalMs": 6407,
+    "bytes": 134873
+  },
+  "statusDuringColdCalculation": {
+    "status": 200,
+    "firstByteMs": 33,
+    "totalMs": 34,
+    "bytes": 441
+  },
+  "warmApi": {
+    "status": 200,
+    "firstByteMs": 35,
+    "totalMs": 35,
+    "bytes": 83729,
+    "cache": "hit"
+  },
+  "warmPage": {
+    "status": 200,
+    "firstByteMs": 4,
+    "totalMs": 30,
+    "bytes": 134873
+  },
+  "observedAt": "2026-10-22T10:04:50.001Z",
+  "currentPairs": [
+    "aud-nzd",
+    "aud-usd",
+    "eur-cad",
+    "eur-chf",
+    "eur-jpy",
+    "eur-nzd",
+    "usd-pln",
+    "eur-usd",
+    "gbp-usd",
+    "usd-cad"
+  ],
+  "validUntil": {
+    "aud-nzd": "2026-10-22T12:10:00.000Z",
+    "aud-usd": "2026-10-22T12:10:00.000Z",
+    "eur-cad": "2026-10-22T12:10:00.000Z",
+    "eur-chf": "2026-10-22T12:10:00.000Z",
+    "eur-jpy": "2026-10-22T12:10:00.000Z",
+    "eur-nzd": "2026-10-22T12:10:00.000Z",
+    "usd-pln": "2026-10-22T12:10:00.000Z",
+    "eur-usd": "2026-10-22T12:10:00.000Z",
+    "gbp-usd": "2026-10-22T12:10:00.000Z",
+    "usd-cad": "2026-10-22T12:10:00.000Z"
+  }
+}

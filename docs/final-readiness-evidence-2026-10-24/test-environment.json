@@ -1,0 +1,18 @@
+{
+  "externalTestPort": 55432,
+  "postgresInternalPort": 5432,
+  "serverIdentity": {
+    "database": "research_test",
+    "role": "research_test_runner",
+    "schema": "market_http_00c5062a31894f4a815ef1f4dd45e9be",
+    "port": 5432,
+    "instance": "f33d27bf-c343-4a6e-aca6-b52c0bdf29d3"
+  },
+  "serverConnectionPreflights": 37,
+  "allConnectionsVerifiedBeforeApplicationSQL": true,
+  "runtimeCopyFilesCompared": 322,
+  "runtimeCopyDifferences": [],
+  "networkPolicy": "offline.sb allows only localhost55432/3141, denies external network, Brain and operational provider state",
+  "previewClosed": true,
+  "existing3000and3134Preserved": true
+}

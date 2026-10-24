@@ -1,0 +1,7 @@
+{
+  "guestJournalRemoved": true,
+  "allThreePrivateFiles404": true,
+  "legacyRiskAbsentFromGuestHTML": true,
+  "legacyFileRouteRejectsJournal": true,
+  "syntheticOnly": true
+}

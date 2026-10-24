@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-10-22T13:44:44.078178+00:00",
+  "scope": "Documentation and value-free static evidence only; no runtime/config/state/DB activation.",
+  "ownerAccountSnapshot": {
+    "source": "Owner-pasted Dashboard text in this chat on 2026-10-22; observation time unspecified.",
+    "plan": "Basic 8",
+    "dailyUsed": 67,
+    "dailyCap": 800,
+    "arithmeticRemainingAtSnapshot": 733,
+    "minutelyAverage": 6,
+    "minutelyMaximum": 8,
+    "snapshotIsNotLiveBalanceOrPermission": true
+  },
+  "providerDocumentation": [
+    {
+      "url": "https://twelvedata.com/docs",
+      "verified": "time_series cost1 per symbol, sizes1..5000, header authentication; exact key rotation control not verified."
+    },
+    {
+      "url": "https://support.twelvedata.com/en/articles/5615854-credits",
+      "verified": "Basic daily800 reset00:00UTC, calendar-minute allowance."
+    },
+    {
+      "url": "https://support.twelvedata.com/en/articles/5713553-control-over-api-usage",
+      "verified": "Dashboard may lag; api_usage costs1; credit headers documented."
+    },
+    {
+      "url": "https://twelvedata.com/contact",
+      "verified": "Customers Get support route."
+    }
+  ],
+  "implementationGapsBeforeLive": [
+    "Current prices-only is not one symbol.",
+    "Current adapter allows three HTTP attempts on429.",
+    "General budget confirmation opens ordinary acquisition; a job-bound one-use scope must leave accountBudget null.",
+    "Header authentication/allowlisted credit evidence/no redirect need bounded fixtures.",
+    "Old-key revocation and dated explicit one-credit permission not confirmed."
+  ],
+  "databaseDesign": {
+    "status": "Proposed, not applied or runtime-verified.",
+    "separatePostgres16Instance": true,
+    "proposedLoopbackPort": 55432,
+    "newVolumeOnly": true,
+    "workingDatabaseUnchangedByTask": true,
+    "runner": "Non-superuser with own-fixture DDL, no DB/role creation or memberships.",
+    "staticCounts": {
+      "loadsRootEnv": 17,
+      "operationalURLFallback": 4,
+      "createsSchema": 31,
+      "schemaDDL": 25,
+      "databaseTestEntrypoints": 35
+    },
+    "additionalSqlOnlyPath": "tests/fx-tracker/cache.integration.sql",
+    "sqlOrTestsRun": false
+  },
+  "checks": {
+    "documentationLinks": "No new broken local links. Known prior refresh-discipline manifest gap retained.",
+    "whitespace": "git diff --check passed.",
+    "secretEntryCommand": "Syntax parsed only; never executed with real or replacement key.",
+    "secretPlacement": "Existing key absent from all changed docs/static evidence; no value/hash output.",
+    "workerEnv": "Fresh exact macro-worker-env loader: no TD key/state override; no declaration in five inspected Research env files; running-server environment not inspected.",
+    "staticInventory": "Recorded source hashes match; no dynamic completeness claim."
+  },
+  "preservation": {
+    "research": {
+      "baselineFiles": 823,
+      "changedFiles": [
+        "docs/technical-foundation-plan.md",
+        "docs/twelvedata-runtime.md",
+        "AGENTS.md",
+        "database/README.md",
+        "docs/operations.md",
+        "docs/project-overview.md"
+      ],
+      "newFiles": [
+        "docs/test-database-isolation-plan.md",
+        "docs/twelvedata-live-acceptance-plan.md",
+        "reports/activation-preparation-2026-10-22/database-test-entrypoints.json"
+      ],
+      "indexUnchanged": true,
+      "headUnchanged": true,
+      "allOtherBaselineFilesUnchanged": true
+    },
+    "brain": {
+      "baselineFiles": 775,
+      "changedFiles": [],
+      "newFiles": [],
+      "indexUnchanged": true,
+      "headUnchanged": true,
+      "allOtherBaselineFilesUnchanged": true
+    },
+    "privateFiles": {
+      "checked": 37,
+      "allHashesAndModesUnchanged": true,
+      "secretHashesNotPublished": true
+    },
+    "provider": {
+      "accountBudgetUnknown": true,
+      "reservationsRetained": 3,
+      "secretMode": "0600",
+      "directoryMode": "0700"
+    }
+  },
+  "actionsNotPerformed": [
+    "Credential rotation/replacement or account API request",
+    "Live acceptance or general budget confirmation",
+    "Provider/runtime/UI/Brain code changes",
+    "Working or test SQL connection/mutation/bootstrap",
+    "Role/HBA/CI/container changes or dependency installation",
+    "Migration baseline",
+    "Full/fast gate or production build",
+    "Git index/history/commit/push or scheduler mutation"
+  ],
+  "limits": [
+    "Authenticated provider account/control not inspected; snapshot comes from owner.",
+    "Current roles/HBA/port not SQL-tested.",
+    "Direct crontab read was sandbox-denied; no scheduler mutation attempted.",
+    "Broad production worker packaging and migration replay remain separate stages.",
+    "NZD/USD remains unconfirmed."
+  ],
+  "changedFiles": [
+    {
+      "path": "AGENTS.md",
+      "reason": "Current authorization boundary: snapshot is not live permission; link prepared acceptance and DB designs.",
+      "beforeSha256": "ffde70aefb2602a0e6f7b3dd4c1b137d96e2cb32beb95e5764ddcf3ea77793bf",
+      "afterSha256": "a02f811b34e99d7d8fa2dc6dc85c250e907f16f36c65e56de10c56d27049e947"
+    },
+    {
+      "path": "database/README.md",
+      "reason": "Route test isolation work to the unactivated separate-instance/role proposal.",
+      "beforeSha256": "29437ede30f379732e53f2c265590e5db225db4683e4c0ffe70ed86d38c6d02d",
+      "afterSha256": "75c4952016c68cb1e07de8045f1d2a32c7a2c9872383882b07c2285b26fdd4fb"
+    },
+    {
+      "path": "docs/project-overview.md",
+      "reason": "Primary current checkpoint with owner snapshot, limits, preparation evidence and next actions.",
+      "beforeSha256": "479fb3ae9a4a3a4333cc88b3cd18138bae6cf0f924b58e6516af85a763e96011",
+      "afterSha256": "0de7ae09b14cb42b799f93d3583aff52ef96846f2802daa672ca22511c63fe83"
+    },
+    {
+      "path": "docs/twelvedata-runtime.md",
+      "reason": "Separate later routine budget activation from the unimplemented one-request acceptance scope.",
+      "beforeSha256": "6b1a00ec585f2869bb067714b2a6908ea2bbd9b2c17e06dbc9ba151fa069dd56",
+      "afterSha256": "d950d23a3fbebf0a93ebdbdf126ef6d49b8f350958c2260e255cb80a36b692ed"
+    },
+    {
+      "path": "docs/technical-foundation-plan.md",
+      "reason": "Link current preparation and independent test DB design while retaining historical stages.",
+      "beforeSha256": "4c6d51375d39ccc5c7edd430f90ae63c45a28f783ad41b32e4e1c8f08b78a141",
+      "afterSha256": "127ca506babb310a41091119f96d0226fcda8d7cecfdfe7a685fa1c8c48c0a06"
+    },
+    {
+      "path": "docs/operations.md",
+      "reason": "Prevent ordinary budget/refresh commands from being mistaken for bounded live acceptance.",
+      "beforeSha256": "1ced23500ca8549067e94271af950eb20e3329281b3f8ac93c0d0ded8a0d4cd0",
+      "afterSha256": "999a41a7a9e46e75abd6e506dd7c4065ff5a3d9d662f37b1f0f67ea13e432e23"
+    },
+    {
+      "path": "docs/twelvedata-live-acceptance-plan.md",
+      "reason": "Exact cost, owner account/key workflow, secure hidden local input and required bounded-worker changes/verification/rollback.",
+      "beforeSha256": null,
+      "afterSha256": "6f20b3e74e675a3dc308337dd81591ab360cfc12f32cc1faa9e82cdd1c8ed0af"
+    },
+    {
+      "path": "docs/test-database-isolation-plan.md",
+      "reason": "Concrete isolated PG16 deployment, minimum roles/grants, direct-entrypoint guards, CI and acceptance/rollback.",
+      "beforeSha256": null,
+      "afterSha256": "898278e3655f04d99ff4219e57cb947950dc93f474b70404692095fde26cb5ed"
+    },
+    {
+      "path": "reports/activation-preparation-2026-10-22/database-test-entrypoints.json",
+      "reason": "Value-free static source/entrypoint inventory with hashes and explicit limits.",
+      "beforeSha256": null,
+      "afterSha256": "b17fa4728e47f4db12065e5f68dc775700ce229c6e945205b8dfe64f2efa963a"
+    },
+    {
+      "path": "reports/activation-preparation-2026-10-22/manifest.json",
+      "reason": "Value-free preparation scope, verification and preservation evidence. No self hash."
+    }
+  ]
+}

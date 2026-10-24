@@ -1,0 +1,56 @@
+{
+  "totalMs": 3979,
+  "queryMs": 348,
+  "queries": [
+    {
+      "ms": 201,
+      "rows": 91948,
+      "sql": "select distinct on(v.series_slug,v.bar_start) v.id::text,v.input_revision_id::text input_id,v.series_slug,v.bar_start::text,v.bar_end::text,v.open,v.h"
+    },
+    {
+      "ms": 60,
+      "rows": 67,
+      "sql": "select distinct on(cache_key) id::text,cache_key,generated_at::text,available_at::text,provider,transport,case when cache_key like 'poi:%' then payloa"
+    },
+    {
+      "ms": 28,
+      "rows": 280,
+      "sql": " with known as ( select distinct on (r.occurrence_id) r.*, o.source_key, o.identity_quality from calendar_event_revisions r join calendar_occurrences "
+    },
+    {
+      "ms": 17,
+      "rows": 642,
+      "sql": " with native as(select ss.id,e.slug economy,e.currency_code currency,s.slug source,ss.external_id external,ss.unit,st.status,st.checked_at from source"
+    },
+    {
+      "ms": 16,
+      "rows": 1,
+      "sql": "select id::text,as_of::text,published_at::text,payload from news_context_versions where as_of<=$1 and published_at<=$1 order by published_at desc,id d"
+    },
+    {
+      "ms": 13,
+      "rows": 27,
+      "sql": " with native_nz as(select exists( select 1 from source_series ns join sources src on src.id=ns.source_id join economy_source_series nx on nx.source_se"
+    },
+    {
+      "ms": 4,
+      "rows": 1046,
+      "sql": "select input_revision_id::text,session_date::text,open,high,low,close from market_bar_revisions where input_revision_id=any($1::uuid[]) order by sessi"
+    },
+    {
+      "ms": 3,
+      "rows": 1,
+      "sql": "select distinct on(country_iso2) id::text,country_iso2,as_of::text,published_at::text,payload from macro_context_versions where as_of<=$1 and publishe"
+    },
+    {
+      "ms": 3,
+      "rows": 18,
+      "sql": " with native_nz as(select exists( select 1 from source_series ns join sources src on src.id=ns.source_id join economy_source_series nx on nx.source_se"
+    },
+    {
+      "ms": 1,
+      "rows": 1,
+      "sql": "select last_successful_check_at::text from calendar_refresh_state where source_slug='forex-factory' and last_successful_check_at<=$1 and updated_at<=$"
+    }
+  ]
+}

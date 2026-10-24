@@ -1,0 +1,33 @@
+{
+  "stageStartFiles": 1209,
+  "unchangedInitialFiles": 1208,
+  "modifiedInitialFiles": [
+    "docs/project-overview.md"
+  ],
+  "missingInitialFiles": [],
+  "headBefore": "268f3c973b8d95282a9b8193110440e2db7b1411",
+  "headAfter": "268f3c973b8d95282a9b8193110440e2db7b1411",
+  "indexBeforeSha256": "49ad3085226a34181f578dcd0b222dccaf927efda14fc8d959060e95e8983c23",
+  "indexAfterSha256": "49ad3085226a34181f578dcd0b222dccaf927efda14fc8d959060e95e8983c23",
+  "headAndIndexUnchanged": true,
+  "migration067Unchanged": true,
+  "tsconfigUnchanged": true,
+  "allPreexistingRuntimeSourceUnchanged": true,
+  "workingProcessPid": 71811,
+  "workingRestarted": false,
+  "workingCacheCleared": false,
+  "testPreviewStopped": true,
+  "ignoredPrivatePathsVerified": [
+    ".env.local",
+    "ingestion/.env",
+    "var/providers/twelvedata/api-key",
+    "var/providers/twelvedata/quota.json",
+    "var/test-db/client.json",
+    "backups/probe/.keep",
+    ".next/probe",
+    ".venv/probe",
+    "node_modules/probe",
+    "probe.tsbuildinfo"
+  ],
+  "noWorkingMutationClaim": "All diagnostic SQL READ ONLY; no working normal Daily/refresh/poll API requested by this pass. This does not fingerprint unrelated background writes."
+}

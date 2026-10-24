@@ -1,0 +1,44 @@
+[
+  {
+    "phase": "cold-api",
+    "ms": 846,
+    "status": 200,
+    "cache": "miss",
+    "bytes": 37033
+  },
+  {
+    "phase": "repeat-api",
+    "ms": 13,
+    "status": 200,
+    "cache": "hit",
+    "bytes": 37033
+  },
+  {
+    "phase": "warm-api",
+    "ms": 13,
+    "status": 200,
+    "cache": "hit",
+    "bytes": 37033
+  },
+  {
+    "phase": "cold-page",
+    "ms": 128,
+    "status": 200,
+    "cache": null,
+    "bytes": 74671
+  },
+  {
+    "phase": "repeat-page",
+    "ms": 47,
+    "status": 200,
+    "cache": null,
+    "bytes": 74671
+  },
+  {
+    "phase": "manual-refresh-blocked",
+    "ms": 5,
+    "status": 403,
+    "cache": null,
+    "bytes": 67
+  }
+]

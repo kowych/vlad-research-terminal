@@ -1,0 +1,1 @@
+PASS HTTP diagnostic: API/page read-only; local Host gate; all92 table digests identical; no contexts/jobs persisted.

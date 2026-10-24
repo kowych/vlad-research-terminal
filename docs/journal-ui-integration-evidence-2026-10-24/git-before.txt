@@ -1,0 +1,393 @@
+ M .env.local.example
+ M .github/workflows/check.yml
+ M .gitignore
+ M AGENTS.md
+ M README.md
+ M app/api/fx-tracker/refresh/route.ts
+ M app/api/fx-tracker/route.ts
+ M app/api/position-files/[id]/route.ts
+ M app/daily/page.tsx
+ M app/owner/page.tsx
+ M app/positions/[slug]/page.tsx
+ M app/positions/page.tsx
+ M components/FxTracker.module.css
+ M components/FxTracker.tsx
+ M components/OwnerAccess.tsx
+ M components/PairResearch.tsx
+ M components/PositionActions.tsx
+ M components/PositionEditor.tsx
+ M database/README.md
+ M docs/fx-tracker-migration.md
+ M docs/operations.md
+ M docs/pair-research-methodology.md
+ M docs/project-overview.md
+ M eslint.config.mjs
+ M ingestion/fx_tracker_refresh.py
+ M ingestion/price_location.py
+ M lib/fx-tracker/repository.server.ts
+ M lib/i18n-ru.ts
+ M lib/positions/repository.server.ts
+ M lib/positions/session.server.ts
+ M lib/research/pair-research-store.server.ts
+ M lib/research/pair-research-view.ts
+ M lib/research/pair-research.ts
+ D public/file.svg
+ D public/globe.svg
+ D public/next.svg
+ D public/vercel.svg
+ D public/window.svg
+ M scripts/check-db-init.mjs
+ M scripts/check.mjs
+ M scripts/daily-worker.mjs
+ M scripts/macro-worker-env.mjs
+ M scripts/server-module-loader.mjs
+ M tests/calendar/cpi-release.integration.mjs
+ M tests/calendar/repository.integration.mjs
+ M tests/calendar/test_cpi_period.py
+ M tests/calendar/test_ff_import.py
+ M tests/calendar/test_ff_refresh.py
+ M tests/calendar/test_ff_results.py
+ M tests/calendar/weekly-refresh.integration.mjs
+ M tests/fx-tracker/cache.integration.sql
+ M tests/fx-tracker/lifecycle.integration.mjs
+ M tests/fx-tracker/worker.test.py
+ M tests/market/abs-statistics.test.py
+ M tests/market/currency-ranking.integration.mjs
+ M tests/market/economies.integration.mjs
+ M tests/market/economy-history.integration.mjs
+ M tests/market/fundamental-audit.integration.mjs
+ M tests/market/japan-cpi.test.py
+ M tests/market/japan-external.test.py
+ M tests/market/macro-native.integration.mjs
+ M tests/market/macro-reader.integration.mjs
+ M tests/market/macro-refresh.test.py
+ M tests/market/macro-regime.integration.mjs
+ M tests/market/macro-release.test.py
+ M tests/market/monetary-support.integration.mjs
+ M tests/market/news-context.integration.mjs
+ M tests/market/news-quality.test.py
+ M tests/market/news-refresh.integration.mjs
+ M tests/market/news-timelines.integration.mjs
+ M tests/market/official-statistics.test.py
+ M tests/market/pair-research-view.test.mjs
+ M tests/market/pair-research.integration.mjs
+ M tests/market/pair-research.test.mjs
+ M tests/market/price-location.integration.mjs
+ M tests/market/price-location.test.py
+ M tests/market/prices-http.mjs
+ M tests/market/rate-expectations.integration.mjs
+ M tests/market/rss-news.test.py
+ M tests/market/stats-nz.test.py
+ M tests/market/world-news.integration.mjs
+ M tests/positions/integration.mjs
+ M tsconfig.json
+?? app/api/journal/files/[id]/route.ts
+?? app/api/journal/ideas/route.ts
+?? app/api/journal/route.ts
+?? app/journal/page.tsx
+?? app/prototype/notebook/AuthorContent.tsx
+?? app/prototype/notebook/JournalImages.tsx
+?? app/prototype/notebook/MemoryLeaveDialog.tsx
+?? app/prototype/notebook/MonthlyJournal.module.css
+?? app/prototype/notebook/MonthlyJournal.tsx
+?? app/prototype/notebook/NotebookPrototype.module.css
+?? app/prototype/notebook/NotebookPrototype.tsx
+?? app/prototype/notebook/PatternPicker.tsx
+?? app/prototype/notebook/journal-model.test.mjs
+?? app/prototype/notebook/journal-model.ts
+?? app/prototype/notebook/memory-guard.ts
+?? app/prototype/notebook/page.tsx
+?? app/prototype/notebook/preview.mjs
+?? app/prototype/notebook/useMemoryGuard.ts
+?? components/journal/AuthorContent.tsx
+?? components/journal/JournalAccess.tsx
+?? components/journal/JournalImages.tsx
+?? components/journal/MemoryLeaveDialog.tsx
+?? components/journal/MonthlyJournal.module.css
+?? components/journal/MonthlyJournal.tsx
+?? components/journal/OwnerJournal.tsx
+?? components/journal/PatternPicker.tsx
+?? components/journal/memory-guard.ts
+?? components/journal/useMemoryGuard.ts
+?? compose.test.yml
+?? database/migrations/067_journal.sql
+?? database/test/entrypoint.sh
+?? database/test/init.sql
+?? database/test/pg_hba.conf
+?? docs/bounded-worker-test-db.md
+?? docs/brain-research-boundary.md
+?? docs/handoff-2026-10-22.md
+?? docs/journal-activation-2026-10-24.md
+?? docs/journal-activation-evidence-2026-10-24/baseline.json
+?? docs/journal-activation-evidence-2026-10-24/before/AGENTS.md
+?? docs/journal-activation-evidence-2026-10-24/before/docs/journal-persistence-plan-2026-10-23.md
+?? docs/journal-activation-evidence-2026-10-24/before/docs/journal-persistence-verification-2026-10-23.md
+?? docs/journal-activation-evidence-2026-10-24/before/docs/operations.md
+?? docs/journal-activation-evidence-2026-10-24/before/docs/project-overview.md
+?? docs/journal-activation-evidence-2026-10-24/check-reader.mjs
+?? docs/journal-activation-evidence-2026-10-24/final-db-check.json
+?? docs/journal-activation-evidence-2026-10-24/manifest.json
+?? docs/journal-activation-evidence-2026-10-24/preflight.json
+?? docs/journal-activation-evidence-2026-10-24/reader-check.json
+?? docs/journal-activation-evidence-2026-10-24/rehearsal.json
+?? docs/journal-activation-evidence-2026-10-24/restore-verified.json
+?? docs/journal-activation-evidence-2026-10-24/runtime-read.json
+?? docs/journal-activation-evidence-2026-10-24/safe-reader-snapshot/app/api/position-files/[id]/route.ts
+?? docs/journal-activation-evidence-2026-10-24/safe-reader-snapshot/lib/positions/repository.server.ts
+?? docs/journal-activation-evidence-2026-10-24/safe-reader-snapshot/lib/positions/session.server.ts
+?? docs/journal-activation-evidence-2026-10-24/smoke-404-diagnosis.json
+?? docs/journal-activation-evidence-2026-10-24/smoke-assertion-diagnosis.json
+?? docs/journal-activation-evidence-2026-10-24/smoke-result.json
+?? docs/journal-activation-evidence-2026-10-24/working-applied.json
+?? docs/journal-activation-evidence-2026-10-24/working-journal-public.png
+?? docs/journal-activation-evidence-2026-10-24/working-positions-before.json
+?? docs/journal-functional-fixes-2026-10-24.md
+?? docs/journal-functional-fixes-evidence-2026-10-24/500-draft-retained.png
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/app/journal/page.tsx.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/app/owner/page.tsx.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/app/positions/[slug]/page.tsx.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/app/positions/page.tsx.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/OwnerAccess.tsx.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/PositionActions.tsx.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/PositionEditor.tsx.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/journal/JournalImages.tsx.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/journal/MemoryLeaveDialog.tsx.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/journal/MonthlyJournal.tsx.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/journal/memory-guard.ts.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/journal/useMemoryGuard.ts.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/docs/project-overview.md.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/lib/journal/client.ts.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/lib/journal/repository.server.ts.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/lib/positions/repository.server.ts.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/tests/journal/persistence-http.mjs.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/tests/positions/integration.mjs.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/before-text/tsconfig.json.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/browser-checks.json
+?? docs/journal-functional-fixes-evidence-2026-10-24/cleanup.json
+?? docs/journal-functional-fixes-evidence-2026-10-24/editor-layout-fixed.png
+?? docs/journal-functional-fixes-evidence-2026-10-24/git-before.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/http-context-assertion.log
+?? docs/journal-functional-fixes-evidence-2026-10-24/http-first-failure.log
+?? docs/journal-functional-fixes-evidence-2026-10-24/http-fixture-failure.log
+?? docs/journal-functional-fixes-evidence-2026-10-24/http-result.json
+?? docs/journal-functional-fixes-evidence-2026-10-24/http.log
+?? docs/journal-functional-fixes-evidence-2026-10-24/images-before-restart.json
+?? docs/journal-functional-fixes-evidence-2026-10-24/isolated.sb
+?? docs/journal-functional-fixes-evidence-2026-10-24/layout-final.json
+?? docs/journal-functional-fixes-evidence-2026-10-24/legacy-back-forward-retains.png
+?? docs/journal-functional-fixes-evidence-2026-10-24/lint-final.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/lint-layout.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/manifest.json
+?? docs/journal-functional-fixes-evidence-2026-10-24/mobile-editor-layout-fixed.png
+?? docs/journal-functional-fixes-evidence-2026-10-24/pending-save-blocked.png
+?? docs/journal-functional-fixes-evidence-2026-10-24/pending-save-layout-fixed.png
+?? docs/journal-functional-fixes-evidence-2026-10-24/positions-integration.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/privacy-browser-support.json
+?? docs/journal-functional-fixes-evidence-2026-10-24/reconciled-saved.png
+?? docs/journal-functional-fixes-evidence-2026-10-24/restart-verified.json
+?? docs/journal-functional-fixes-evidence-2026-10-24/runtime-final-check.json
+?? docs/journal-functional-fixes-evidence-2026-10-24/source-before.json
+?? docs/journal-functional-fixes-evidence-2026-10-24/types-final.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/unit-final.txt
+?? docs/journal-functional-fixes-evidence-2026-10-24/withdrawn-removed.png
+?? docs/journal-functional-fixes-evidence-2026-10-24/working-preserved.json
+?? docs/journal-persistence-evidence-2026-10-23/baseline.json
+?? docs/journal-persistence-evidence-2026-10-23/before/AGENTS.md
+?? docs/journal-persistence-evidence-2026-10-23/before/app/api/position-files/[id]/route.ts
+?? docs/journal-persistence-evidence-2026-10-23/before/app/owner/page.tsx
+?? docs/journal-persistence-evidence-2026-10-23/before/app/positions/page.tsx
+?? docs/journal-persistence-evidence-2026-10-23/before/app/prototype/notebook/AuthorContent.tsx
+?? docs/journal-persistence-evidence-2026-10-23/before/app/prototype/notebook/MemoryLeaveDialog.tsx
+?? docs/journal-persistence-evidence-2026-10-23/before/app/prototype/notebook/MonthlyJournal.tsx
+?? docs/journal-persistence-evidence-2026-10-23/before/app/prototype/notebook/PatternPicker.tsx
+?? docs/journal-persistence-evidence-2026-10-23/before/app/prototype/notebook/journal-model.test.mjs
+?? docs/journal-persistence-evidence-2026-10-23/before/app/prototype/notebook/journal-model.ts
+?? docs/journal-persistence-evidence-2026-10-23/before/app/prototype/notebook/memory-guard.ts
+?? docs/journal-persistence-evidence-2026-10-23/before/app/prototype/notebook/useMemoryGuard.ts
+?? docs/journal-persistence-evidence-2026-10-23/before/docs/journal-persistence-plan-2026-10-23.md
+?? docs/journal-persistence-evidence-2026-10-23/before/docs/project-overview.md
+?? docs/journal-persistence-evidence-2026-10-23/before/lib/positions/repository.server.ts
+?? docs/journal-persistence-evidence-2026-10-23/before/lib/positions/session.server.ts
+?? docs/journal-persistence-evidence-2026-10-23/before/scripts/check.mjs
+?? docs/journal-persistence-evidence-2026-10-23/before/scripts/server-module-loader.mjs
+?? docs/journal-persistence-evidence-2026-10-23/before/tests/_support/database-entrypoints.json
+?? docs/journal-persistence-evidence-2026-10-23/before/tests/positions/integration.mjs
+?? docs/journal-persistence-evidence-2026-10-23/browser-checks.json
+?? docs/journal-persistence-evidence-2026-10-23/build-result.json
+?? docs/journal-persistence-evidence-2026-10-23/build.log
+?? docs/journal-persistence-evidence-2026-10-23/build.mjs
+?? docs/journal-persistence-evidence-2026-10-23/checks.json
+?? docs/journal-persistence-evidence-2026-10-23/clean-public-en.png
+?? docs/journal-persistence-evidence-2026-10-23/http-result.json
+?? docs/journal-persistence-evidence-2026-10-23/manifest.json
+?? docs/journal-persistence-evidence-2026-10-23/mobile-form.png
+?? docs/journal-persistence-evidence-2026-10-23/node-contracts-final.log
+?? docs/journal-persistence-evidence-2026-10-23/offline.sb
+?? docs/journal-persistence-evidence-2026-10-23/public-r.png
+?? docs/journal-persistence-evidence-2026-10-23/server-database.jsonl
+?? docs/journal-persistence-plan-2026-10-23.md
+?? docs/journal-persistence-verification-2026-10-23.md
+?? docs/journal-prototype-evidence-2026-10-22/before/NotebookPrototype.tsx.txt
+?? docs/journal-prototype-evidence-2026-10-22/before/page.tsx.txt
+?? docs/journal-prototype-evidence-2026-10-22/before/project-overview.md.txt
+?? docs/journal-prototype-evidence-2026-10-22/browser-checks.json
+?? docs/journal-prototype-evidence-2026-10-22/browser-clean.json
+?? docs/journal-prototype-evidence-2026-10-22/browser-session.txt
+?? docs/journal-prototype-evidence-2026-10-22/desktop-continuation.jpg
+?? docs/journal-prototype-evidence-2026-10-22/desktop-editor.jpg
+?? docs/journal-prototype-evidence-2026-10-22/desktop-journal.jpg
+?? docs/journal-prototype-evidence-2026-10-22/desktop-overview.jpg
+?? docs/journal-prototype-evidence-2026-10-22/http-boundary.json
+?? docs/journal-prototype-evidence-2026-10-22/isolation.json
+?? docs/journal-prototype-evidence-2026-10-22/lint.log
+?? docs/journal-prototype-evidence-2026-10-22/manifest.json
+?? docs/journal-prototype-evidence-2026-10-22/mobile-daily.jpg
+?? docs/journal-prototype-evidence-2026-10-22/mobile-editor.jpg
+?? docs/journal-prototype-evidence-2026-10-22/mobile-historical.jpg
+?? docs/journal-prototype-evidence-2026-10-22/mobile-overview.jpg
+?? docs/journal-prototype-evidence-2026-10-22/model-tests.log
+?? docs/journal-prototype-evidence-2026-10-22/offline.sb
+?? docs/journal-prototype-evidence-2026-10-22/process-before.json
+?? docs/journal-prototype-evidence-2026-10-22/review-preview.json
+?? docs/journal-prototype-evidence-2026-10-22/server.log
+?? docs/journal-prototype-evidence-2026-10-22/types.log
+?? docs/monthly-journal-prototype-2026-10-22.md
+?? docs/notebook-pass3-evidence-2026-10-23/before/MonthlyJournal.module.css.txt
+?? docs/notebook-pass3-evidence-2026-10-23/before/MonthlyJournal.tsx.txt
+?? docs/notebook-pass3-evidence-2026-10-23/before/journal-model.test.mjs.txt
+?? docs/notebook-pass3-evidence-2026-10-23/before/journal-model.ts.txt
+?? docs/notebook-pass3-evidence-2026-10-23/before/project-overview.md.txt
+?? docs/notebook-pass3-evidence-2026-10-23/browser-before-warning-fix.json
+?? docs/notebook-pass3-evidence-2026-10-23/browser-checks.json
+?? docs/notebook-pass3-evidence-2026-10-23/browser-session-final.json
+?? docs/notebook-pass3-evidence-2026-10-23/browser-session-main.json
+?? docs/notebook-pass3-evidence-2026-10-23/checks.json
+?? docs/notebook-pass3-evidence-2026-10-23/editor-ru-original-en-preview.jpg
+?? docs/notebook-pass3-evidence-2026-10-23/final-en-overview.jpg
+?? docs/notebook-pass3-evidence-2026-10-23/final-en-reading.jpg
+?? docs/notebook-pass3-evidence-2026-10-23/leave-warning.jpg
+?? docs/notebook-pass3-evidence-2026-10-23/manifest.json
+?? docs/notebook-pass3-evidence-2026-10-23/mobile-entry-risk.jpg
+?? docs/notebook-prototype-assessment-2026-10-22.md
+?? docs/notebook-ru-en-accounts-2026-10-23.md
+?? docs/notebook-ux-evidence-2026-10-23/before/JournalImages.tsx.txt
+?? docs/notebook-ux-evidence-2026-10-23/before/MonthlyJournal.module.css.txt
+?? docs/notebook-ux-evidence-2026-10-23/before/MonthlyJournal.tsx.txt
+?? docs/notebook-ux-evidence-2026-10-23/before/NotebookPrototype.module.css.txt
+?? docs/notebook-ux-evidence-2026-10-23/before/NotebookPrototype.tsx.txt
+?? docs/notebook-ux-evidence-2026-10-23/before/journal-model.test.mjs.txt
+?? docs/notebook-ux-evidence-2026-10-23/before/journal-model.ts.txt
+?? docs/notebook-ux-evidence-2026-10-23/before/monthly-journal-prototype-2026-10-22.md.txt
+?? docs/notebook-ux-evidence-2026-10-23/before/project-overview.md.txt
+?? docs/notebook-ux-evidence-2026-10-23/browser-checks.json
+?? docs/notebook-ux-evidence-2026-10-23/browser-session-before-dst-fix.json
+?? docs/notebook-ux-evidence-2026-10-23/browser-session-final.json
+?? docs/notebook-ux-evidence-2026-10-23/checks.json
+?? docs/notebook-ux-evidence-2026-10-23/desktop-overview.jpg
+?? docs/notebook-ux-evidence-2026-10-23/manifest.json
+?? docs/notebook-ux-evidence-2026-10-23/mobile-daily.jpg
+?? docs/notebook-ux-evidence-2026-10-23/mobile-editor.jpg
+?? docs/notebook-ux-evidence-2026-10-23/mobile-overview.jpg
+?? docs/notebook-ux-evidence-2026-10-23/mobile-portrait-viewer.jpg
+?? docs/notebook-ux-review-2026-10-23.md
+?? docs/technical-foundation-plan.md
+?? docs/technical-stage-closure-2026-10-22.md
+?? docs/test-database-isolation-plan.md
+?? docs/twelvedata-live-acceptance-plan.md
+?? docs/twelvedata-runtime.md
+?? docs/twelvedata-single-consumer-plan.md
+?? ingestion/provider_config.py
+?? ingestion/provider_quota.py
+?? ingestion/twelve_data.py
+?? lib/fx-tracker/daily-read-cache.ts
+?? lib/fx-tracker/daily-read.server.ts
+?? lib/fx-tracker/daily-snapshot.ts
+?? lib/journal/client.ts
+?? lib/journal/contracts.ts
+?? lib/journal/http.server.ts
+?? lib/journal/model.ts
+?? lib/journal/public.ts
+?? lib/journal/repository.server.ts
+?? lib/positions/public.ts
+?? lib/positions/return-to.ts
+?? lib/research/pair-research-validity.ts
+?? reports/activation-preparation-2026-10-22/database-test-entrypoints.json
+?? reports/activation-preparation-2026-10-22/manifest.json
+?? reports/bounded-worker-test-db-2026-10-22/build.log
+?? reports/bounded-worker-test-db-2026-10-22/gate.log
+?? reports/bounded-worker-test-db-2026-10-22/manifest.json
+?? reports/daily-simplify-2026-10-22/daily-aud.png
+?? reports/daily-simplify-2026-10-22/full-check.log
+?? reports/daily-simplify-2026-10-22/lifecycle.log
+?? reports/daily-simplify-2026-10-22/manifest.json
+?? reports/daily-simplify-2026-10-22/summary.json
+?? reports/daily-simplify-2026-10-22/verify.py
+?? reports/daily-speed-2026-10-22/build.log
+?? reports/daily-speed-2026-10-22/cache-sql.log
+?? reports/daily-speed-2026-10-22/daily.png
+?? reports/daily-speed-2026-10-22/development.json
+?? reports/daily-speed-2026-10-22/manifest.json
+?? reports/daily-speed-2026-10-22/positions-sql.log
+?? reports/daily-speed-2026-10-22/production.json
+?? reports/daily-speed-2026-10-22/profile-before.json
+?? reports/daily-speed-2026-10-22/research-sql.log
+?? reports/daily-speed-2026-10-22/status.json
+?? reports/daily-speed-2026-10-22/tests.log
+?? reports/daily-speed-2026-10-22/verify.py
+?? reports/htf-validity-2026-10-22/aud-restored.png
+?? reports/htf-validity-2026-10-22/build.log
+?? reports/htf-validity-2026-10-22/manifest.json
+?? reports/htf-validity-2026-10-22/positions-sql.log
+?? reports/htf-validity-2026-10-22/research-sql.log
+?? reports/htf-validity-2026-10-22/status.json
+?? reports/htf-validity-2026-10-22/tests.log
+?? reports/htf-validity-2026-10-22/verify.py
+?? reports/nzd-review-2026-10-22.json
+?? reports/provider-runtime-2026-10-22/manifest.json
+?? reports/technical-stage-closure-2026-10-22/acceptance.log
+?? reports/technical-stage-closure-2026-10-22/arbitrary-preview-denied.log
+?? reports/technical-stage-closure-2026-10-22/autonomy.log
+?? reports/technical-stage-closure-2026-10-22/database-preservation.json
+?? reports/technical-stage-closure-2026-10-22/guards.log
+?? reports/technical-stage-closure-2026-10-22/http-final.log
+?? reports/technical-stage-closure-2026-10-22/http.json
+?? reports/technical-stage-closure-2026-10-22/manifest.json
+?? reports/technical-stage-closure-2026-10-22/offline.sb
+?? reports/technical-stage-closure-2026-10-22/provider.log
+?? reports/technical-stage-closure-2026-10-22/server-database.jsonl
+?? reports/technical-stage-closure-2026-10-22/server.log
+?? reports/technical-stage-closure-2026-10-22/strict-deny-probe.json
+?? reports/technical-stage-closure-2026-10-22/worker-db.log
+?? reports/workspace-audit-2026-10-22/inventory.json
+?? reports/workspace-audit-2026-10-22/twelvedata-consumers.json
+?? scripts/check-environment.mjs
+?? scripts/daily-analysis-worker.mjs
+?? scripts/daily-snapshot-worker.mjs
+?? scripts/test-db.mjs
+?? tests/_support/database-entrypoints.json
+?? tests/_support/database-test.mjs
+?? tests/_support/preview-database.mjs
+?? tests/_support/preview-faults.mjs
+?? tests/_support/test_database.py
+?? tests/fx-tracker/daily-read-cache.test.mjs
+?? tests/fx-tracker/daily-read.integration.mjs
+?? tests/fx-tracker/daily-snapshot.test.mjs
+?? tests/journal/functional-regressions.test.mjs
+?? tests/journal/model.test.mjs
+?? tests/journal/persistence-http.mjs
+?? tests/market/pair-research-validity.test.mjs
+?? tests/providers/acceptance.integration.mjs
+?? tests/providers/acceptance.test.py
+?? tests/providers/autonomy.test.py
+?? tests/providers/legacy-guards.test.py
+?? tests/providers/legacy_html_reference.txt
+?? tests/providers/legacy_provider_reference.py
+?? tests/providers/provenance.json
+?? tests/providers/provider.test.py
+?? tests/providers/worker-fixture/no-network.cjs
+?? tests/providers/worker-fixture/sitecustomize.py
+?? tests/tooling/check-environment.test.mjs
+?? tests/tooling/database-isolation.integration.mjs
+?? tests/tooling/legacy-html.test.mjs
+?? tests/tooling/server-loader.test.mjs
+?? tests/tooling/test-database.test.mjs

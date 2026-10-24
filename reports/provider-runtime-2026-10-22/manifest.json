@@ -1,0 +1,401 @@
+{
+  "task": "Approved A: Research-owned Twelve Data runtime; local implementation only",
+  "recordedUTC": "2026-10-22T13:11:43.521626+00:00",
+  "roots": {
+    "Research": "/Users/vladmuklanovich/Desktop/vlad-research-terminal",
+    "Brain": "/Users/vladmuklanovich/Documents/Brain"
+  },
+  "changes": [
+    {
+      "project": "Research",
+      "path": ".env.local.example",
+      "before": "be7b3b2329a7f03332c8e4f5335a2379249546e779750d3ba34cf983dbe85761",
+      "after": "6eb21065ce33568a44cc5948fcc10a1a4a86d35e16d407ff1a20ee577d2128a0",
+      "reason": "Document optional legacy input and server-only provider configuration precedence; no credentials."
+    },
+    {
+      "project": "Research",
+      "path": ".gitignore",
+      "before": "0e5aeb97a9080b617d27faec3737d17224a2983a5a5133710d04b1fc2bf33209",
+      "after": "b455da961b52140eba5f6f8c11e1206a6b3b96d71f82d09d4c492017b44f97f6",
+      "reason": "Exclude narrowly scoped private provider credentials/state/rollback artifacts from Git or lint."
+    },
+    {
+      "project": "Research",
+      "path": "ingestion/provider_quota.py",
+      "before": null,
+      "after": "c1549a4543bdbe6ac3699d9918b99705acfe556ee54dca6be3c5e9a490d0027b",
+      "reason": "Durable Research-owned rolling reservations and explicit expiring account remainder; unknown allowance blocks, one-time migration refuses reset."
+    },
+    {
+      "project": "Research",
+      "path": "ingestion/fx_tracker_refresh.py",
+      "before": "6fd0149344da6ffc4c5895f996766c5816756b29a2f0dee1d3f23c7627e07931",
+      "after": "4a896cdd2e9d48acd263068772a2d122e3c1af593bb43b564573a2de154b78b4",
+      "reason": "Replace Brain helper dependency with Research-local provider while preserving data/provider/session/publication behavior."
+    },
+    {
+      "project": "Research",
+      "path": "ingestion/provider_config.py",
+      "before": null,
+      "after": "e6bb400fd2a888c108824a8b491677f48580d982c6272d2a22752e3786d0a209",
+      "reason": "Research-only environment/private secret file; no Brain config fallback."
+    },
+    {
+      "project": "Research",
+      "path": "ingestion/price_location.py",
+      "before": "548cd96b19cf9a81d8bbbc5bb469852d6f26bc016a55f56b25948b888270bd3a",
+      "after": "83a4ac0f273b759d6d6d52352ea2f0972d132c989f813b8b2d8678cfa6a2aeeb",
+      "reason": "Replace Brain helper dependency with Research-local provider while preserving data/provider/session/publication behavior."
+    },
+    {
+      "project": "Research",
+      "path": "ingestion/twelve_data.py",
+      "before": null,
+      "after": "9eaf7f7828c4b0f740d15539083fa840025112bee7b8a152fdfc8ab567ea598c",
+      "reason": "Minimal TD/Yahoo HTTP/conversion helper with per-attempt reservation, bounded retries and redacted errors."
+    },
+    {
+      "project": "Research",
+      "path": "scripts/check.mjs",
+      "before": "067ed488962711f2638a03a9e46413bb7bea65bb42638c2a6dca2ccc76b76086",
+      "after": "13fcf222d4a49e71022b761460cc4cf23a30f28ea4d82648be826ba39a231dd2",
+      "reason": "Include self-contained provider/quota and autonomy checks in the existing quality gate."
+    },
+    {
+      "project": "Research",
+      "path": "tests/fx-tracker/lifecycle.integration.mjs",
+      "before": "c2f5d1fc3e2bbf18cc81864e8bfdfeb3f5940d69661292380800e4e91b671457",
+      "after": "dab2952800345baf21887f3c113ef038aca8e6b68a75bcd53633881e0e032dd1",
+      "reason": "Adapt existing offline lifecycle fixture to Research-local provider import, preserving prior lifecycle cases."
+    },
+    {
+      "project": "Research",
+      "path": "tests/tooling/legacy-html.test.mjs",
+      "before": null,
+      "after": "a590353ca348722d4e43a7d1e0f50cb9766351d42c1bbf721d5e4ecd1f517d7f",
+      "reason": "Offline parity/guards/configuration/UTC/concurrency/autonomy fixtures or regression coverage; no live inputs."
+    },
+    {
+      "project": "Research",
+      "path": "tests/providers/provenance.json",
+      "before": null,
+      "after": "2aaf41a7aaf4b29f67a3e947fd2e9abe64fb619c9dfbc296c24b67e5ef1a53c0",
+      "reason": "Offline parity/guards/configuration/UTC/concurrency/autonomy fixtures or regression coverage; no live inputs."
+    },
+    {
+      "project": "Research",
+      "path": "tests/providers/autonomy.test.py",
+      "before": null,
+      "after": "1cc81620106f04f2a76bbd2ee91ce3530d160dbd27a16ff3fa5a7f0c980868b3",
+      "reason": "Offline parity/guards/configuration/UTC/concurrency/autonomy fixtures or regression coverage; no live inputs."
+    },
+    {
+      "project": "Research",
+      "path": "tests/providers/legacy-guards.test.py",
+      "before": null,
+      "after": "9d8144fb884a349e34b83128aaa01bf05f7c4f3c662826bac3795067efca2a17",
+      "reason": "Offline parity/guards/configuration/UTC/concurrency/autonomy fixtures or regression coverage; no live inputs."
+    },
+    {
+      "project": "Research",
+      "path": "tests/providers/legacy_provider_reference.py",
+      "before": null,
+      "after": "c9b8065d919aa50cf96d5df29f79ff2694adcddc00888c0eb1cd51646b50752a",
+      "reason": "Offline parity/guards/configuration/UTC/concurrency/autonomy fixtures or regression coverage; no live inputs."
+    },
+    {
+      "project": "Research",
+      "path": "tests/providers/legacy_html_reference.txt",
+      "before": null,
+      "after": "0468ff05ef1d403af980a75058cb7e6ba92095c0d80e014e750f65821b43a713",
+      "reason": "Offline parity/guards/configuration/UTC/concurrency/autonomy fixtures or regression coverage; no live inputs."
+    },
+    {
+      "project": "Research",
+      "path": "tests/providers/provider.test.py",
+      "before": null,
+      "after": "8f404252a35394b7b60c4b83c8a50416cdba4c007e28190d3338c8949e2f6b49",
+      "reason": "Offline parity/guards/configuration/UTC/concurrency/autonomy fixtures or regression coverage; no live inputs."
+    },
+    {
+      "project": "Research",
+      "path": "tests/providers/worker-fixture/no-network.cjs",
+      "before": null,
+      "after": "1688c8fd3653260b4adae84956fc7a5ac797bf631e5fdfb058cc67548e5db3f7",
+      "reason": "Offline parity/guards/configuration/UTC/concurrency/autonomy fixtures or regression coverage; no live inputs."
+    },
+    {
+      "project": "Research",
+      "path": "tests/providers/worker-fixture/sitecustomize.py",
+      "before": null,
+      "after": "c5098214fb48c73d2d7fbffa545293c4f47640f9276fff86dbeb13cc23313303",
+      "reason": "Offline parity/guards/configuration/UTC/concurrency/autonomy fixtures or regression coverage; no live inputs."
+    },
+    {
+      "project": "Brain",
+      "path": "morning-digest/market_context.py",
+      "before": "784042b36f81cbaa5d6e385f2efc913ed527ba8fd8c136e1563b1c20dbbd6579",
+      "after": "e3944d4e848ca693f8769907b5719cfb93fa2b573bbf489fa39be42a97e1c476",
+      "reason": "Guard TD entrypoints; retain non-TD briefing without re-dating/replacing retained FX browser artifacts."
+    },
+    {
+      "project": "Brain",
+      "path": "morning-digest/backtest_m5_fetch.py",
+      "before": "ae4fb52ea5377aab06a30c7cd4008d4bed9c01d583aae9710244709d87f5b9cf",
+      "after": "076e3a9e39c0dbc6b0b927aef76468eecdef6b72360d462211b984be6c11feb6",
+      "reason": "Refuse legacy TD acquisition before HTTP; preserve original calculations/source and cached inputs."
+    },
+    {
+      "project": "Brain",
+      "path": "morning-digest/backtest_sma20.py",
+      "before": "637c95ecc53a1c61cdaf04da22c40e0f1ef7c999e4843b2a4caa3bd514245d1c",
+      "after": "3fca4f45c4925f11507fc6d0ecd44bb2b6b91c178de4617666593e726e94556d",
+      "reason": "Remove inline key; refuse cache-miss TD request while preserving cached calculations."
+    },
+    {
+      "project": "Brain",
+      "path": "morning-digest/backtest_hist_fetch.py",
+      "before": "714f578a30757af57119d261ca89d3c6fdc7e68248b8316c89ce647e917cbfdc",
+      "after": "ccd5f855f52981a125ecda6b8eb6b4dbbce771e9d4a2888114b9c1ba797a720b",
+      "reason": "Refuse legacy TD acquisition before HTTP; preserve original calculations/source and cached inputs."
+    },
+    {
+      "project": "Brain",
+      "path": "morning-digest/levels_tracker.html",
+      "before": "c6768680b2e3410b0056336db3f23c22a4f1e54e7e01ba69477260bde28e98c5",
+      "after": "06fd65463cc45caaacd39a6f05f2d58bead022bb467e57a7c717bd2be28f75b3",
+      "reason": "Remove inline key, block direct TD fetch, preserve cached candles and non-TD refresh without cache re-dating."
+    },
+    {
+      "project": "Brain",
+      "path": "morning-digest/backtest_v11_fetch_td.py",
+      "before": "e9491969bda3c92e231bd9602ac4c3278e45eef941ffe3fc8a0eb6bc9a9803e4",
+      "after": "a0f8c1af193a3e1e3ce18719bc4f420ffae866a92102be27005b6f107486ac69",
+      "reason": "Refuse legacy TD acquisition before HTTP; preserve original calculations/source and cached inputs."
+    },
+    {
+      "project": "Brain",
+      "path": "morning-digest/block_scanner_live.py",
+      "before": "a4afeb9f63396ef14683ea650d275a3db037df4ae5df828775fe576da03e83db",
+      "after": "b293712eff88aae1eb39f490f28ece581b23eafaa62cfbedd83d6482bafe658b",
+      "reason": "Refuse legacy TD acquisition before HTTP; preserve original calculations/source and cached inputs."
+    },
+    {
+      "project": "Brain",
+      "path": "morning-digest/morning_digest.py",
+      "before": "233cc28b51d9959cbfbba82bbb529154ddf3fba2c740beabc9884461f6ea7c5d",
+      "after": "530e4623569fa84304387b3ac0369de066073b4705aa46709d69bce09c72a594",
+      "reason": "Guard TD helpers; retain scheduled calendar/FRED/Roy/ritual/Markdown/dashboard without new TD prices."
+    },
+    {
+      "project": "Brain",
+      "path": "morning-digest/legacy_provider_guard.py",
+      "before": null,
+      "after": "042f35fbf7f5e7abe3a5d9cc5de1b204de37773537d9fb2f2905832654a62413",
+      "reason": "Single explicit denial of legacy Twelve Data acquisition; permits non-TD URL helpers."
+    },
+    {
+      "project": "Research",
+      "path": "tests/market/price-location.test.py",
+      "before": "38c934e8aa01f213b9279907c62e114087f62be789ca9c9e214e1493b564cee2",
+      "after": "78547a1c5dd9c7fcbf6179842c7161e508cb2238122bc436732cb902a9486af8",
+      "reason": "Offline parity/guards/configuration/UTC/concurrency/autonomy fixtures or regression coverage; no live inputs."
+    },
+    {
+      "project": "Research",
+      "path": "eslint.config.mjs",
+      "before": "870f1adccecf3051cbcd9fd307cef51d7633cf510979c181a81f4b1797273493",
+      "after": "169536c16ae039fa28e533249e16236b80b4903937888136bc776397ba38d438",
+      "reason": "Exclude narrowly scoped private provider credentials/state/rollback artifacts from Git or lint."
+    },
+    {
+      "project": "Research",
+      "path": "AGENTS.md",
+      "before": "e9ccbf4992969c087ba7ecff948d00da3fd0df09c9deba113aeaecb54f3b47b5",
+      "after": "ffde70aefb2602a0e6f7b3dd4c1b137d96e2cb32beb95e5764ddcf3ea77793bf",
+      "reason": "Record implemented authorization/boundary, state uncertainty, local verification and exact replacement/rollback instructions; retain history."
+    },
+    {
+      "project": "Research",
+      "path": "README.md",
+      "before": "e297acf1f6c643d27661eff230a16be7f4268ca223796d3b6e2bfe2b2384c914",
+      "after": "ebde4dc8540e5e4cd521e8d94e35d691d49f67fe1139a838523e644bb96cc12f",
+      "reason": "Record implemented authorization/boundary, state uncertainty, local verification and exact replacement/rollback instructions; retain history."
+    },
+    {
+      "project": "Research",
+      "path": "docs/project-overview.md",
+      "before": "fbccc5d5c0c92712f8bed1a79ddb50d533d241a92b55c601e457e1756bb9fa7b",
+      "after": "479fb3ae9a4a3a4333cc88b3cd18138bae6cf0f924b58e6516af85a763e96011",
+      "reason": "Record implemented authorization/boundary, state uncertainty, local verification and exact replacement/rollback instructions; retain history."
+    },
+    {
+      "project": "Research",
+      "path": "docs/operations.md",
+      "before": "559c6cb68ea0a162ce05763b0f2b56ee168a6d1f84e08855873a75ef3a57eb20",
+      "after": "1ced23500ca8549067e94271af950eb20e3329281b3f8ac93c0d0ded8a0d4cd0",
+      "reason": "Record implemented authorization/boundary, state uncertainty, local verification and exact replacement/rollback instructions; retain history."
+    },
+    {
+      "project": "Research",
+      "path": "docs/brain-research-boundary.md",
+      "before": "d1bdffc2dd868cb10d1fcc1079a2ec75e75eb7119d6161d2a5b5c2e38fd4754d",
+      "after": "fe13ee412fcd3a465a3c61b5a32bfdd8f462d49c47e717c8006e7c31c82347ab",
+      "reason": "Record implemented authorization/boundary, state uncertainty, local verification and exact replacement/rollback instructions; retain history."
+    },
+    {
+      "project": "Research",
+      "path": "docs/technical-foundation-plan.md",
+      "before": "8d5b8afee578f31ed4dc2da3790b3bef41dd1dfe6a17ab194c9286e24740485e",
+      "after": "4c6d51375d39ccc5c7edd430f90ae63c45a28f783ad41b32e4e1c8f08b78a141",
+      "reason": "Record implemented authorization/boundary, state uncertainty, local verification and exact replacement/rollback instructions; retain history."
+    },
+    {
+      "project": "Research",
+      "path": "docs/twelvedata-single-consumer-plan.md",
+      "before": "a048c597f208157d0b5f6b1a34fe3f6a48c7c8559a78c003c885b1adc59a35d5",
+      "after": "b2c913f3c518ed8e00160be181bd9ac9a5bc28d18df341b73d31adf2a17854c9",
+      "reason": "Record implemented authorization/boundary, state uncertainty, local verification and exact replacement/rollback instructions; retain history."
+    },
+    {
+      "project": "Research",
+      "path": "docs/twelvedata-runtime.md",
+      "before": null,
+      "after": "6b1a00ec585f2869bb067714b2a6908ea2bbd9b2c17e06dbc9ba151fa069dd56",
+      "reason": "Record implemented authorization/boundary, state uncertainty, local verification and exact replacement/rollback instructions; retain history."
+    },
+    {
+      "project": "Research",
+      "path": "reports/provider-runtime-2026-10-22/manifest.json",
+      "before": null,
+      "after": null,
+      "reason": "This value-free cutover/verification/file-purpose manifest; self hash omitted."
+    }
+  ],
+  "cutover": {
+    "atUTC": "2026-10-22T12:57:08.092212+00:00",
+    "noKnownAcquisitionProcessAtCutover": true,
+    "cron": {
+      "beforeSha256": "e5c71c22546c42631d7422195566d9fec738a6317fb9c823a72220ba1f1ce566",
+      "afterSha256": "62f02ef1da4beab81b09a85d37c42ea87263c01157016cc1dc46ae32dc62392f",
+      "disabledEntries": 1
+    },
+    "legacySourceSha256": "dea32fd0890019cc43773ea9fe58e1061cfdc721c89d9c12ad8ea06ba1c0b73f",
+    "transferredReservations": 3,
+    "allTimestampsPreserved": true,
+    "accountBudget": null,
+    "notBefore": 1792673889.089946,
+    "launchAgentUnchanged": true,
+    "oldCredentialRevoked": false
+  },
+  "preservation": {
+    "Research": {
+      "capturedFiles": 804,
+      "modifiedCapturedFiles": [
+        "docs/brain-research-boundary.md",
+        ".env.local.example",
+        ".gitignore",
+        "AGENTS.md",
+        "README.md",
+        "docs/operations.md",
+        "docs/project-overview.md",
+        "eslint.config.mjs",
+        "ingestion/fx_tracker_refresh.py",
+        "ingestion/price_location.py",
+        "scripts/check.mjs",
+        "tests/fx-tracker/lifecycle.integration.mjs",
+        "tests/market/price-location.test.py",
+        "docs/technical-foundation-plan.md",
+        "docs/twelvedata-single-consumer-plan.md"
+      ],
+      "allOutsideApprovedListUnchanged": true,
+      "gitIndexUnchanged": true,
+      "protectedApplicationFilesUnchanged": 284
+    },
+    "Brain": {
+      "capturedFiles": 774,
+      "modifiedCapturedFiles": [
+        "morning-digest/backtest_m5_fetch.py",
+        "morning-digest/backtest_hist_fetch.py",
+        "morning-digest/backtest_sma20.py",
+        "morning-digest/backtest_v11_fetch_td.py",
+        "morning-digest/block_scanner_live.py",
+        "morning-digest/levels_tracker.html",
+        "morning-digest/market_context.py",
+        "morning-digest/morning_digest.py"
+      ],
+      "allOutsideApprovedListUnchanged": true,
+      "gitIndexUnchanged": true,
+      "protectedApplicationFilesUnchanged": 0
+    },
+    "secrets": {
+      "existingKeyCopiedPrivately": true,
+      "apiKeyMode": "0600",
+      "stateDirectoryMode": "0700",
+      "keyAbsentFromTrackedAndUntrackedNonignoredResearchFiles": true,
+      "currentLegacyHTMLAndSMAKeyRemoved": true,
+      "existingBrainConfigAndHistoryPreserved": true,
+      "staticFilesChecked": 47,
+      "staticKeyMatches": 0,
+      "actualEnvFilesUnchanged": true,
+      "oldKeyRevoked": false
+    },
+    "verifiedAtUTC": "2026-10-22T13:10:25.620185+00:00"
+  },
+  "privateState": {
+    "directory": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/var/providers/twelvedata",
+    "files": [
+      "api-key",
+      "credits.json",
+      "credits.lock",
+      "cutover-2026-10-22/"
+    ],
+    "privateRollback": "cutover-2026-10-22/changes.json and original files/crontab definitions",
+    "keyValueRecorded": false,
+    "existingCredentialCopied": true,
+    "credentialRotatedOrRevoked": false,
+    "accountBudget": null,
+    "actualInstalledUnknownBudgetRejectedBeforeHTTP": true,
+    "ledgerUnchangedByDenialCheck": true
+  },
+  "verification": {
+    "providerConfigQuotaTests": 17,
+    "autonomyTests": 3,
+    "actualNodePythonFixtureScenarios": 6,
+    "targetedLegacyTests": 5,
+    "existingWorkerTests": 15,
+    "priceLocationTests": 11,
+    "nodeToolingTests": 17,
+    "existingBrainRuntimeSidecarRoyTests": 14,
+    "uniqueTestCases": 82,
+    "osSandbox": {
+      "brainReadProbeDenied": true,
+      "brainAndAllNetworkDeniedForWorkers": true,
+      "transport": "HTTP and PostgreSQL explicit fixtures"
+    },
+    "actualHTMLAlsoChecked": true,
+    "scopedESLint": true,
+    "pythonSyntax": true,
+    "diffWhitespace": true,
+    "externalRequestsPerformed": false,
+    "operationalSQLMutation": false,
+    "fullGateRun": false,
+    "productionBuildRun": false,
+    "liveProviderAcceptance": false,
+    "launchdExecutionAcceptance": false,
+    "expectedLegacyTestMessages": "Existing unclosed-fixture-config ResourceWarnings; deliberately simulated sidecar error messages."
+  },
+  "ownerActionsBeforeLive": [
+    "Separately authorize old-key revocation/replacement; copied/open pages remain outside local guards.",
+    "Verify real provider account remaining credits and period deadline; do not assume full budget or reset with a new key.",
+    "Only after external acquisition authorization, explicitly confirm a conservative remainder/deadline and run bounded live acceptance."
+  ],
+  "limits": [
+    "No factual whole-account exclusivity until old-key access is revoked and other clients excluded.",
+    "Current launchd definition retained; historical exit78 not diagnosed or repaired.",
+    "Complete production worker packaging and operational SQL acceptance are not claimed.",
+    "Optional legacy sidecar/dataset study inputs remain explicit; no knowledge search integration.",
+    "NZD/USD remains unconfirmed."
+  ]
+}

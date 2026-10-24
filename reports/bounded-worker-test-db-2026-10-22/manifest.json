@@ -1,0 +1,646 @@
+{
+  "schemaVersion": 1,
+  "completedAt": "2026-10-22T14:40:15.349972+00:00",
+  "scope": "Bounded worker + offline verification; independent test PostgreSQL/volume/role/direct-entrypoint guards. No live TD permission.",
+  "provider": {
+    "actualAccountBudget": null,
+    "actualPermitIssued": false,
+    "actualReservationsRetained": 3,
+    "actualKeyEnvLedgerUnchanged": true,
+    "maxCredits": 1,
+    "request": {
+      "endpoint": "/time_series",
+      "symbol": "EUR/USD",
+      "interval": "1day",
+      "outputsize": 60
+    },
+    "attempts": 1,
+    "redirects": false,
+    "ordinaryJobsBlocked": true,
+    "permitSecondsMaximum": 300,
+    "atomicConsumedBeforeHTTP": true,
+    "reauthorizeSameJob": false,
+    "oldKeyRevocationUnconfirmed": true,
+    "costSource": "https://twelvedata.com/docs"
+  },
+  "testInstance": {
+    "container": "research-tests-postgres",
+    "host": "127.0.0.1",
+    "hostPort": 55432,
+    "database": "research_test",
+    "volume": "research-tests_test_pgdata",
+    "imageFamily": "postgres:16-alpine",
+    "localImageId": "sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+    "localVersion": "16.15 aarch64",
+    "role": "research_test_runner",
+    "noSuperuserOrCreatedbOrCreateroleOrReplicationOrBypassrlsOrMembership": true,
+    "noInherit": true,
+    "fixtureDDLAllowed": true,
+    "protectedMarkerVerified": true,
+    "hbaOtherDatabaseAdminTcpDenied": true,
+    "currentPublicTables": 88,
+    "retainedFixtureSchemas": 52,
+    "privateConfigFiles": 4,
+    "privateDirectoryMode": "0700",
+    "privateFileModes": "0600",
+    "workingContainer": "muklanovich-research-postgres",
+    "workingVolume": "vlad-research-terminal_macro_postgres_data",
+    "workingStartedAtBeforeAndAfter": "2026-10-22T06:50:45.39605967Z",
+    "workingComposeSchemaAndDataNotModifiedByTask": true,
+    "migrationBaselineActivated": false
+  },
+  "verification": {
+    "boundedContracts": 8,
+    "autonomyTests": 5,
+    "autonomySubprocessScenarios": 8,
+    "actualBoundedWorkerPostgresFixture": "Passed: labels/timestamps/60 bars/cache/archive, replay/other-job denial, parallel exactly one use. HTTP mocked; OS denied Brain/external/operational5432. Retained bounded_accept_a9ef4fb5eb5b44f381de308625ba784e.",
+    "mainGateNode": 487,
+    "mainGatePython": 246,
+    "trackerLifecycleCases": 24,
+    "mainGateExit": 1,
+    "mainGateExitReason": "Every functional/SQL/lifecycle/type/lint stage passed; external-network-denied production build could not fetch Google Fonts.",
+    "productionBuildSeparate": "PASS with public font-host allowlist; provider credentials disabled, Brain and operational5432 denied.",
+    "productionBuildArtifact": "/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-check-build-bounded-Dws81j",
+    "postRefinementChecks": [
+      "8 bounded contracts",
+      "5 OS-sandboxed autonomy tests",
+      "actual bounded worker/PostgreSQL fixture",
+      "15 existing worker cases",
+      "50 Node environment/direct-entrypoint guards",
+      "global ESLint",
+      "Python parse",
+      "diff whitespace/local links",
+      "repeated bootstrap refused",
+      "own-volume up repeat passed",
+      "manual HTTP probe refused before HTTP",
+      "direct SQL missing marker/wrong role refused before fixture mutation; verified marker rollback-only suite passed"
+    ],
+    "ci": "Updated, not executed or pushed.",
+    "initialProvisioningIssue": "Trailing newline in secret/UUID input. Fixed btrim and completed only new instance initialization in place; no volume reset/deletion. Bootstrap then passed as runner.",
+    "staticArtifactSecretScanFiles": 257
+  },
+  "boundaries": [
+    "No Twelve Data API or paid model call; provider transports were fixtures. Public documentation and Google font assets were read.",
+    "No actual provider permit/key/budget/config change.",
+    "No UI/prototype/Positions/source-data edits; no Brain mutation.",
+    "No working PostgreSQL SQL access/mutation/restart by task; full functional gate denied5432 at OS level.",
+    "No old database/schema/volume/backup deletion. Fixture schemas and failure artifacts retained.",
+    "Standalone prices-http test intentionally blocked until preview DB identity contract exists; isolated lifecycle tests remain.",
+    "CI not executed; full production worker packaging remains a separate concern.",
+    "No Git index/history/commit/push or scheduler changes.",
+    "NZD/USD remains unconfirmed."
+  ],
+  "preservation": {
+    "research": {
+      "baselineFiles": 827,
+      "changedFiles": [
+        ".github/workflows/check.yml",
+        ".gitignore",
+        "AGENTS.md",
+        "README.md",
+        "database/README.md",
+        "docs/operations.md",
+        "docs/project-overview.md",
+        "docs/technical-foundation-plan.md",
+        "docs/test-database-isolation-plan.md",
+        "docs/twelvedata-live-acceptance-plan.md",
+        "docs/twelvedata-runtime.md",
+        "ingestion/fx_tracker_refresh.py",
+        "ingestion/provider_quota.py",
+        "ingestion/twelve_data.py",
+        "scripts/check-db-init.mjs",
+        "scripts/check-environment.mjs",
+        "scripts/check.mjs",
+        "scripts/daily-worker.mjs",
+        "scripts/macro-worker-env.mjs",
+        "tests/calendar/cpi-release.integration.mjs",
+        "tests/calendar/repository.integration.mjs",
+        "tests/calendar/test_cpi_period.py",
+        "tests/calendar/test_ff_import.py",
+        "tests/calendar/test_ff_refresh.py",
+        "tests/calendar/test_ff_results.py",
+        "tests/calendar/weekly-refresh.integration.mjs",
+        "tests/fx-tracker/cache.integration.sql",
+        "tests/fx-tracker/daily-read.integration.mjs",
+        "tests/fx-tracker/lifecycle.integration.mjs",
+        "tests/market/abs-statistics.test.py",
+        "tests/market/currency-ranking.integration.mjs",
+        "tests/market/economies.integration.mjs",
+        "tests/market/economy-history.integration.mjs",
+        "tests/market/fundamental-audit.integration.mjs",
+        "tests/market/japan-cpi.test.py",
+        "tests/market/japan-external.test.py",
+        "tests/market/macro-native.integration.mjs",
+        "tests/market/macro-reader.integration.mjs",
+        "tests/market/macro-refresh.test.py",
+        "tests/market/macro-regime.integration.mjs",
+        "tests/market/macro-release.test.py",
+        "tests/market/monetary-support.integration.mjs",
+        "tests/market/news-context.integration.mjs",
+        "tests/market/news-quality.test.py",
+        "tests/market/news-refresh.integration.mjs",
+        "tests/market/news-timelines.integration.mjs",
+        "tests/market/official-statistics.test.py",
+        "tests/market/pair-research.integration.mjs",
+        "tests/market/price-location.integration.mjs",
+        "tests/market/prices-http.mjs",
+        "tests/market/rate-expectations.integration.mjs",
+        "tests/market/rss-news.test.py",
+        "tests/market/stats-nz.test.py",
+        "tests/market/world-news.integration.mjs",
+        "tests/positions/integration.mjs",
+        "tests/providers/autonomy.test.py",
+        "tests/providers/worker-fixture/sitecustomize.py",
+        "tests/tooling/check-environment.test.mjs"
+      ],
+      "newFiles": [
+        "compose.test.yml",
+        "database/test/entrypoint.sh",
+        "database/test/init.sql",
+        "database/test/pg_hba.conf",
+        "docs/bounded-worker-test-db.md",
+        "reports/bounded-worker-test-db-2026-10-22/build.log",
+        "reports/bounded-worker-test-db-2026-10-22/gate.log",
+        "scripts/test-db.mjs",
+        "tests/_support/database-entrypoints.json",
+        "tests/_support/database-test.mjs",
+        "tests/_support/test_database.py",
+        "tests/providers/acceptance.integration.mjs",
+        "tests/providers/acceptance.test.py",
+        "tests/tooling/database-isolation.integration.mjs",
+        "tests/tooling/test-database.test.mjs"
+      ],
+      "allOtherBaselineFilesUnchanged": true,
+      "indexAndHeadUnchanged": true
+    },
+    "brain": {
+      "baselineFiles": 775,
+      "changedFiles": [],
+      "newFiles": [],
+      "allOtherBaselineFilesUnchanged": true,
+      "indexAndHeadUnchanged": true
+    }
+  },
+  "actualPrivateFiles": [
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/.env.local",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/.env",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/var/providers/twelvedata/credits.json",
+      "unchanged": true
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/var/providers/twelvedata/api-key",
+      "unchanged": true
+    }
+  ],
+  "changedFiles": [
+    {
+      "path": ".github/workflows/check.yml",
+      "reason": "CI provisioning reuses separate instance then passes constrained runner credentials only; not executed/pushed.",
+      "beforeSha256": "83948149d795a4452866923fb061d01a15bf87078f95023a2fcc9200b2b257e5",
+      "afterSha256": "362df73f843ae49b1ad2fdc298298bab80c21cf5876b2069d970717a5f82e95a"
+    },
+    {
+      "path": ".gitignore",
+      "reason": "Narrow private test-configuration ignore; no broad source/evidence hiding.",
+      "beforeSha256": "b455da961b52140eba5f6f8c11e1206a6b3b96d71f82d09d4c492017b44f97f6",
+      "afterSha256": "394fd2d62e26f3fa1e8eed9e30d82cc1e755e571407624a38e39343dbbeb5b9d"
+    },
+    {
+      "path": "AGENTS.md",
+      "reason": "Current implementation/operator checkpoint and historical plan status/activation instructions.",
+      "beforeSha256": "a02f811b34e99d7d8fa2dc6dc85c250e907f16f36c65e56de10c56d27049e947",
+      "afterSha256": "54b1ed77c28a0a859013d7298f2c4f90328457405bcda3bfc2a18d411971d6c0"
+    },
+    {
+      "path": "README.md",
+      "reason": "Current implementation/operator checkpoint and historical plan status/activation instructions.",
+      "beforeSha256": "ebde4dc8540e5e4cd521e8d94e35d691d49f67fe1139a838523e644bb96cc12f",
+      "afterSha256": "c68dd548d9adcee0d2e2c221284be4d0f28e36724ee79579e41df3883ff77dd1"
+    },
+    {
+      "path": "compose.test.yml",
+      "reason": "Separate test PostgreSQL/volume, test-only roles/grants/HBA/secret provisioning.",
+      "beforeSha256": null,
+      "afterSha256": "8d6a1e20e05db4dbf4e4449d6fe3e27e13a3b220370c069f8d18b3ffad62f279"
+    },
+    {
+      "path": "database/README.md",
+      "reason": "Current implementation/operator checkpoint and historical plan status/activation instructions.",
+      "beforeSha256": "75c4952016c68cb1e07de8045f1d2a32c7a2c9872383882b07c2285b26fdd4fb",
+      "afterSha256": "c12355afe8ac41f92c9c1ead49e7cf6a721f3d54142f3351e254e59958d11a9b"
+    },
+    {
+      "path": "database/test/entrypoint.sh",
+      "reason": "Separate test PostgreSQL/volume, test-only roles/grants/HBA/secret provisioning.",
+      "beforeSha256": null,
+      "afterSha256": "7f94fec179d9eb219f75bbb3baac89d0d7d7319d214fa0858e404b5e5c408151"
+    },
+    {
+      "path": "database/test/init.sql",
+      "reason": "Separate test PostgreSQL/volume, test-only roles/grants/HBA/secret provisioning.",
+      "beforeSha256": null,
+      "afterSha256": "9de83e62c27a5781a4f0bda7f3bde1a44938cef0e2cf612e0122097fa802b239"
+    },
+    {
+      "path": "database/test/pg_hba.conf",
+      "reason": "Separate test PostgreSQL/volume, test-only roles/grants/HBA/secret provisioning.",
+      "beforeSha256": null,
+      "afterSha256": "0f2c440b2b49911aa96a54230dbde7ba9216173351b7e51d3735c69cfb8d58f0"
+    },
+    {
+      "path": "docs/bounded-worker-test-db.md",
+      "reason": "Current implementation/operator checkpoint and historical plan status/activation instructions.",
+      "beforeSha256": null,
+      "afterSha256": "23c83cbb2e6b3bd9db667738d7d024e281f7dfdf33ec93cfd93d96ad9165c5e2"
+    },
+    {
+      "path": "docs/operations.md",
+      "reason": "Current implementation/operator checkpoint and historical plan status/activation instructions.",
+      "beforeSha256": "999a41a7a9e46e75abd6e506dd7c4065ff5a3d9d662f37b1f0f67ea13e432e23",
+      "afterSha256": "00bfda97db71823194db28b6bc0759bffc52fd3477c41c44890eba5cec1751d4"
+    },
+    {
+      "path": "docs/project-overview.md",
+      "reason": "Current implementation/operator checkpoint and historical plan status/activation instructions.",
+      "beforeSha256": "0de7ae09b14cb42b799f93d3583aff52ef96846f2802daa672ca22511c63fe83",
+      "afterSha256": "6585bd76803ad657e45f173984811939060a1f1a41b571dde57c9c6182251d30"
+    },
+    {
+      "path": "docs/technical-foundation-plan.md",
+      "reason": "Current implementation/operator checkpoint and historical plan status/activation instructions.",
+      "beforeSha256": "127ca506babb310a41091119f96d0226fcda8d7cecfdfe7a685fa1c8c48c0a06",
+      "afterSha256": "aab585872678cae0d0590e83041bda02823f0063c233910bf38faa19fee534a5"
+    },
+    {
+      "path": "docs/test-database-isolation-plan.md",
+      "reason": "Current implementation/operator checkpoint and historical plan status/activation instructions.",
+      "beforeSha256": "898278e3655f04d99ff4219e57cb947950dc93f474b70404692095fde26cb5ed",
+      "afterSha256": "befa155b39fc3303016d3176bc25b150d59fc485714b48221f9dedad292c74e7"
+    },
+    {
+      "path": "docs/twelvedata-live-acceptance-plan.md",
+      "reason": "Current implementation/operator checkpoint and historical plan status/activation instructions.",
+      "beforeSha256": "6f20b3e74e675a3dc308337dd81591ab360cfc12f32cc1faa9e82cdd1c8ed0af",
+      "afterSha256": "fe10443b3c178817852ab3b768d914b47bc67f1a2f60da9a45f63ef7b553c327"
+    },
+    {
+      "path": "docs/twelvedata-runtime.md",
+      "reason": "Current implementation/operator checkpoint and historical plan status/activation instructions.",
+      "beforeSha256": "d950d23a3fbebf0a93ebdbdf126ef6d49b8f350958c2260e255cb80a36b692ed",
+      "afterSha256": "3450431577acdde505af0c9db18d057f4705d4c496cbd06bbfb66603cf5e1cf9"
+    },
+    {
+      "path": "ingestion/fx_tracker_refresh.py",
+      "reason": "Bounded one-request job/permit/transport and failure/concurrency behavior; normal acquisition stays blocked.",
+      "beforeSha256": "4a896cdd2e9d48acd263068772a2d122e3c1af593bb43b564573a2de154b78b4",
+      "afterSha256": "5d0e55360d34ae37b40882be09b7511b6143636837b04677ea9888404baf5867"
+    },
+    {
+      "path": "ingestion/provider_quota.py",
+      "reason": "Bounded one-request job/permit/transport and failure/concurrency behavior; normal acquisition stays blocked.",
+      "beforeSha256": "c1549a4543bdbe6ac3699d9918b99705acfe556ee54dca6be3c5e9a490d0027b",
+      "afterSha256": "689fdc77ece3a0cb5ea72f043361f75a1ccb7309ff2e73ae74191cdf5ada31a4"
+    },
+    {
+      "path": "ingestion/twelve_data.py",
+      "reason": "Bounded one-request job/permit/transport and failure/concurrency behavior; normal acquisition stays blocked.",
+      "beforeSha256": "9eaf7f7828c4b0f740d15539083fa840025112bee7b8a152fdfc8ab567ea598c",
+      "afterSha256": "f2a3234742e2e76fa3119d7a3abb6a4d86922dcaed4a95aaca35b362b2114203"
+    },
+    {
+      "path": "reports/bounded-worker-test-db-2026-10-22/build.log",
+      "reason": "Value-free test outcome/change/preservation evidence; retained logs with no real keys/passwords.",
+      "beforeSha256": null,
+      "afterSha256": "20896cde740afbd2445edd79fc9dfc5febe447b09026c8be032654fe9d57684d"
+    },
+    {
+      "path": "reports/bounded-worker-test-db-2026-10-22/gate.log",
+      "reason": "Value-free test outcome/change/preservation evidence; retained logs with no real keys/passwords.",
+      "beforeSha256": null,
+      "afterSha256": "cde43454f0ca3117bd0a61a4ecda7bd238d099497351d8b49e2bb6d9226719e4"
+    },
+    {
+      "path": "scripts/check-db-init.mjs",
+      "reason": "Explicit isolated test setup/environment/bootstrap/runner; no operational fallback or env loading.",
+      "beforeSha256": "68e8de5bd6e44388efde82a44a29e4d2a4f5a12d809c91a2c634331ff6c6242a",
+      "afterSha256": "42b8390794b4b985adf5199170252be37d0aa0c33428a67ca9e2b1c063ecea61"
+    },
+    {
+      "path": "scripts/check-environment.mjs",
+      "reason": "Explicit isolated test setup/environment/bootstrap/runner; no operational fallback or env loading.",
+      "beforeSha256": "f5846f627a628bf21d74dd6723eeab6f982ca909d8cc340d360cd93bb7ce8943",
+      "afterSha256": "e5efabe4346e9610893f5bfb1040815a86d0a47d70e0090f1c9b37d895aabe12"
+    },
+    {
+      "path": "scripts/check.mjs",
+      "reason": "Explicit isolated test setup/environment/bootstrap/runner; no operational fallback or env loading.",
+      "beforeSha256": "13fcf222d4a49e71022b761460cc4cf23a30f28ea4d82648be826ba39a231dd2",
+      "afterSha256": "d17ad6682488acfd817be0e11b1ff816b19aa717bf96dee277a0068b3fd54f92"
+    },
+    {
+      "path": "scripts/daily-worker.mjs",
+      "reason": "Bounded one-request job/permit/transport and failure/concurrency behavior; normal acquisition stays blocked.",
+      "beforeSha256": "4650a6b6bde1205e157181073768dceb108367a194e51b280b61c0246d624fe9",
+      "afterSha256": "202ed365124eb7431e161a2f600fb8b5a259937a66ac4633e1febbe2063c4198"
+    },
+    {
+      "path": "scripts/macro-worker-env.mjs",
+      "reason": "Explicit isolated test setup/environment/bootstrap/runner; no operational fallback or env loading.",
+      "beforeSha256": "4c710d335b15bd6e184cc9cb515648543bca5e7378db4c9243ead21a9b47fec6",
+      "afterSha256": "e2394796d1d031bf230ea5b24eaff6d81410e83113f12811701b068765331263"
+    },
+    {
+      "path": "scripts/test-db.mjs",
+      "reason": "Explicit isolated test setup/environment/bootstrap/runner; no operational fallback or env loading.",
+      "beforeSha256": null,
+      "afterSha256": "b07a8ca509bf860c5dc5a59cd12da8c489da29443930d9a143aa78655793493e"
+    },
+    {
+      "path": "tests/_support/database-entrypoints.json",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": null,
+      "afterSha256": "51b912754d4d74029d8398de1643d82fad48cb5b3753be71b5188ff7458bba00"
+    },
+    {
+      "path": "tests/_support/database-test.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": null,
+      "afterSha256": "468c69a4d0a348692677bd61fc29723d4fde9cb057155f146d8172207bdeb4dc"
+    },
+    {
+      "path": "tests/_support/test_database.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": null,
+      "afterSha256": "6b128c800fecf79c9d08e7f1621a775e6fe0721fc2d1808f924ec0c9cf7dea1d"
+    },
+    {
+      "path": "tests/calendar/cpi-release.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "86ecacde6e84c09bf67051a51e57552c6e68dfb8f927670fda272ef1020b28fe",
+      "afterSha256": "fc5f28e7b3d3f8fe4d3f2f5fe2544452e6b553b58741a29350db015ff757407a"
+    },
+    {
+      "path": "tests/calendar/repository.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "6e137c991732da856d8ddaaa0a19569d06047e974c8e6aebceafbd1349e11ce4",
+      "afterSha256": "b4c2c726323a5f452d33bf8a3883ad2669f7a16a14a20fe1562c86ceacd19543"
+    },
+    {
+      "path": "tests/calendar/test_cpi_period.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "230af2e0365839f809aafb0e3f554c1665b7a03049ec957f01655b2b1bb2decb",
+      "afterSha256": "e295ca606521ae6dc29f6b7685e8601099320380aa6cebfd48dfbd1e4f81c4c3"
+    },
+    {
+      "path": "tests/calendar/test_ff_import.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "3044c1233115dc11b1f1c7ff9c01ede33cdca55aff9858a227cae95a3f74a03d",
+      "afterSha256": "07742ad6ad6707a371c356dee3b4ea6a98264372a6ff894a4e02638db98fb915"
+    },
+    {
+      "path": "tests/calendar/test_ff_refresh.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "d7492b9621b3f9f0e0c4483a1877759acccecde17c8015ddfda222c54bb6d521",
+      "afterSha256": "11c758f143c817498cc886787043d8821da4e4a4706e144460c5f322cbf876c0"
+    },
+    {
+      "path": "tests/calendar/test_ff_results.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "cc30a8816ffebff3a8479ad16a444665cd5147bd746cdf3d8fd001605c9e3323",
+      "afterSha256": "d1b9f76c8afda2ed57d32be231a5e9c92db19fafb6edb78d8296a2f5b2ef6dd3"
+    },
+    {
+      "path": "tests/calendar/weekly-refresh.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "f40b7c5829a7bc71589995896e58b830879e20d6360920bd16bd6874bd74cc74",
+      "afterSha256": "6a39604fab1bba5f1684656074d55450c497a0a9016d5bdd2758ed1df19909cf"
+    },
+    {
+      "path": "tests/fx-tracker/cache.integration.sql",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "7fd9680edc8fcf242c7f7c4d2fa1c24eb2a3b920ea383122ee243b93bc029d4b",
+      "afterSha256": "5456d76be4f73eb5de1bb2743c625dcd3f79690cf8c47d9aaae2f7eef1b430f8"
+    },
+    {
+      "path": "tests/fx-tracker/daily-read.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "8065fb9e6f5bf64f238359af7e5980862860f1c2c122ccc213034249f0c51da2",
+      "afterSha256": "460848df0a74c5006f638140eccfc845b73a8e1c6750d5bede97570455f4a158"
+    },
+    {
+      "path": "tests/fx-tracker/lifecycle.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "dab2952800345baf21887f3c113ef038aca8e6b68a75bcd53633881e0e032dd1",
+      "afterSha256": "b05141f54f73185b92532c61908dccc03563209206e011e08cbd90a56b5885d0"
+    },
+    {
+      "path": "tests/market/abs-statistics.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "1e0dfa83fd53bd22db01bda79b91fe4cc43dc9e339061629a86359978428eea0",
+      "afterSha256": "433ebe45e03f83b52c8b1da42072fa1b59c75271739aef40c56d4fdf3d77e05c"
+    },
+    {
+      "path": "tests/market/currency-ranking.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "65525333e28edf08917be3f3bed0202b5ce17391a2211d1529d6259ff71412e0",
+      "afterSha256": "6ae9fbf28efc900800675a8682be508f8d1f4c0f471b6826630369345b72c08a"
+    },
+    {
+      "path": "tests/market/economies.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "82162a6041e4668933ac0069c55447dc03be55e34035eff45fd338991f1d5bdc",
+      "afterSha256": "888bed46cc171f2ec487a50086d91d4edf57a3f542216a5a05f151d3f495d50a"
+    },
+    {
+      "path": "tests/market/economy-history.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "11ef2cf5dc97eac9d7e384e6d78ce9f4fc9189a58b9ff8422c20edf7079a7b15",
+      "afterSha256": "b26bacbab54695ccd35467bcd177706374ef1dd0f8c015f9b56c7eb9aeffd408"
+    },
+    {
+      "path": "tests/market/fundamental-audit.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "94ec7eb883e3ffa5d340928ed037c9b6564c8a463d0b1a9a12feb6c10e862ef5",
+      "afterSha256": "cf972f23d7aa28ad09ee4514150310b55091654fbbfd1664a1aa43fcef7d2002"
+    },
+    {
+      "path": "tests/market/japan-cpi.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "61adaddac81aa93a0aca4e6a9b6f9a5800c9c89d11982b866f709a502cf8b271",
+      "afterSha256": "66ad8fcaffce8e4625be3b369167aac01c51c1b17d421bbd2e23f6658099d717"
+    },
+    {
+      "path": "tests/market/japan-external.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "fd609f59b53acbabc8fb97d77a79eae0b758613cac6312b686b39401f10379f7",
+      "afterSha256": "4d86bc67cf116461781e1beddbc236ecb10b618e294945fb206439d966886b0e"
+    },
+    {
+      "path": "tests/market/macro-native.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "ccb5da986948a13ef988e545a9033cbcf570f42d8a007e4fe99476adfadbcf5c",
+      "afterSha256": "43d57c847479f70c5e24ed3a23e1e7236e924dca13e5f2b996da95866645c744"
+    },
+    {
+      "path": "tests/market/macro-reader.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "6b2659ed6263fe719cc83d7f270c4c6ed7e13875a33abda258551ab72045789f",
+      "afterSha256": "30bbcff21a6703a3d0bc07166c366e3266855cbe493e42e38e6c0e44ec353f88"
+    },
+    {
+      "path": "tests/market/macro-refresh.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "ef9eb8a7cb0d58ae4118e9999c4427441ba012f473dbe5966f3fa82b00e59b66",
+      "afterSha256": "fd6bcfc9bdc0d021c90d680c4b16e7984d6e8b9815f0c0a25125ccf2076314a3"
+    },
+    {
+      "path": "tests/market/macro-regime.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "d24907cc7c8a6e008a0f07e2cfe1bf87bba69a6533f4a23483174ad8d9425c9f",
+      "afterSha256": "727110b88789e2110e9a2540e82e7f2cc4e39c5ca22843a08c746ea9552fdf31"
+    },
+    {
+      "path": "tests/market/macro-release.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "9896ae8b62710ea8f63a4469ec2ee81f582d6e56ba07d87016e57c6668a029eb",
+      "afterSha256": "d8197ddc30937f1d7af6ff217cb42fdd3caf258b610889e079acccf89cc00ce1"
+    },
+    {
+      "path": "tests/market/monetary-support.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "49f48e490de075d75310a1af543ada6cf90a35133a9999293ba5b233aec3b068",
+      "afterSha256": "64049054770159b15d88be37ffbb4efe13683776539eceb8b2f0acb778e021c4"
+    },
+    {
+      "path": "tests/market/news-context.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "6756dd19e5e12a37ff8aff48629c37b4dcde74ca09246f8f7097366e5d536408",
+      "afterSha256": "c80fa75ad2e629e581b95aa0ea2a1d2c75781265153651259fa6b1cbcc2e8ce7"
+    },
+    {
+      "path": "tests/market/news-quality.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "4ca222da7b7904d1b3123c1a070919c601fa41cc8b8df4eedd7623d708f466ae",
+      "afterSha256": "3b4d891d97fe974dd610fba572207d13dd91237b6b2bd58b4e0839cc98377d68"
+    },
+    {
+      "path": "tests/market/news-refresh.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "00fe7342a33d3de8e1dcfa3278723a087224cce9ec6df0a84347a30328714fd4",
+      "afterSha256": "5e20f7cefdfe58fa6a1b42fad0439202c028441187a7b22c186e3891797d6109"
+    },
+    {
+      "path": "tests/market/news-timelines.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "ec1a4fc43e6bcb6b082bacec9d3dc0e0281fabe1a8bba4585122badade579dd1",
+      "afterSha256": "10de78dd01bd21e2bf82ba5cd08b9120374b3982cdfd83e6cc25b608e7073971"
+    },
+    {
+      "path": "tests/market/official-statistics.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "fbd918bbfc1b8e303cc15dcf62a3a56d08feaf2c954a2568cbc368fbba377d87",
+      "afterSha256": "aae46b05b07312468830ef2f97ed90262694626fb2dfe44d6af37d91ca12f9d9"
+    },
+    {
+      "path": "tests/market/pair-research.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "105e5fbde90a2253166e4949be57e56e6160857346d7ef99ef56580bb4680b3c",
+      "afterSha256": "d77e3ea357568c132a93d07b2bcafb5d561e1cc19d3e95283c58cfc240d33830"
+    },
+    {
+      "path": "tests/market/price-location.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "bf38114e5c8231a8ea78fc15f8d6f4b1ef828d3c8c844b360d8a33aa3b874bfa",
+      "afterSha256": "aa8cd533998e116ebc99b41c3927ced2acc98b6f8ebe0adaaf01de671eb439f9"
+    },
+    {
+      "path": "tests/market/prices-http.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "9c8db25fefaf5184515011819d48e196682f18fe203d27e07d8c31ef751fecc1",
+      "afterSha256": "0aaa56aa66958d6d311edd02d181c731bcc82ee3969af8ee1061e117ccd9665d"
+    },
+    {
+      "path": "tests/market/rate-expectations.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "c713c79566d69467e0a4c17d36138779976e0478c12f67c3a04fbc903b582f51",
+      "afterSha256": "76c67de2117720b69c9b7d33dc1d7d08ec719c44000515b61ac986176a67e883"
+    },
+    {
+      "path": "tests/market/rss-news.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "4812330fd354db7e45b160ae450df2910d420f5ec0fa2663ecb5419e6f5266a6",
+      "afterSha256": "81fe01de2d55efba4140bfc276aafb46cfae0204c9e6d5530a633b83525ae818"
+    },
+    {
+      "path": "tests/market/stats-nz.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "ab5a610aac90f805d366078ce60c5c22663f305dca63f64d1280343b88c601ae",
+      "afterSha256": "ee1af5f1aadd71b0bfd6599aaa5a6ea11f94e5264914b8d67632dc3dd411a157"
+    },
+    {
+      "path": "tests/market/world-news.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "4df64cde12f32586b5f3193789889176a8dba2c208d43fcb51b4b715d18b19fe",
+      "afterSha256": "5104f932540562111940e8ada3d0afd744faa53e314557cedcaa6d85849561fb"
+    },
+    {
+      "path": "tests/positions/integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "3f6acfef0b8f95ffb306865f3afae11102c278cfb80d0bb7c52958a67f1d751a",
+      "afterSha256": "3690e8e82ca433a4570d02bce49d8ac6872a45f2432cdca4471e3873b895dd76"
+    },
+    {
+      "path": "tests/providers/acceptance.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": null,
+      "afterSha256": "d3ea83f85a8c26194f6f70f3d6e3b468b154b0971e47892cf2bfb8d8d781cc94"
+    },
+    {
+      "path": "tests/providers/acceptance.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": null,
+      "afterSha256": "51fb96a38882fda1ddd9e9b08935bdc37e9e3d6e1e19a5abb69f5aaf4a0f24ce"
+    },
+    {
+      "path": "tests/providers/autonomy.test.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "1cc81620106f04f2a76bbd2ee91ce3530d160dbd27a16ff3fa5a7f0c980868b3",
+      "afterSha256": "74a9f3cefd499ff7f9a861dbd658f0ac721cb7a4ed9709f09d0a1e7c9f0b7564"
+    },
+    {
+      "path": "tests/providers/worker-fixture/sitecustomize.py",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "c5098214fb48c73d2d7fbffa545293c4f47640f9276fff86dbeb13cc23313303",
+      "afterSha256": "8108f29d1a7ae56fe35654d3e8a339848601758efb1a2b575b6d682fdf84466e"
+    },
+    {
+      "path": "tests/tooling/check-environment.test.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": "503ba856212ef79d50d0ea0210f7a48652ae9b62a5b161732289799463ce9028",
+      "afterSha256": "9550a56a381dbe29c85b83160b96f61843785ff397909786313e1e849e49dccb"
+    },
+    {
+      "path": "tests/tooling/database-isolation.integration.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": null,
+      "afterSha256": "31d2f728c2778e36810560b1433a9319e223b1813cc9200662b39f01d5b3e969"
+    },
+    {
+      "path": "tests/tooling/test-database.test.mjs",
+      "reason": "Offline bounded/DB fixtures or explicit isolated direct-test/connection guard; preserve existing assertions and historical inputs.",
+      "beforeSha256": null,
+      "afterSha256": "188d7c835bd17e9a9a54d4503ecebede4d13450afdc1565fbb7063d2d5afa593"
+    },
+    {
+      "path": "reports/bounded-worker-test-db-2026-10-22/manifest.json",
+      "reason": "This source/verification/preservation manifest; no self hash."
+    }
+  ]
+}

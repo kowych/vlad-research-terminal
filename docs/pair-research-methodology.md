@@ -105,3 +105,21 @@ Native closed-bar calculations require source collection after bar end and knowl
 Monetary v3 has one9-currency peer set and unchanged coefficients. CHF/PLN join the existing shared BIS history; no new evidence store. Absolute scores shift with the new peer medians. All11 previously scored pair gaps are unchanged at the audit cutoff; three CHF/PLN pairs gain numeric comparison. Full-fundamental rubric and historical v1/v2 configs stay unchanged. Both model prompts receive the same contract. Old results are not rewritten or reinterpreted with new scores; context-v16 marks them previous.
 
 `npm run daily:data` reads the same builder and prints a pair matrix. No source/model calls or UI panel. The no-call full-chain bound is$0.238973 at12:33UTC; the usual atomic day/run cap still applies. Source completion remains partial: forwards4/9, matching policy excerpts5/9, full news/positioning/latest-release proof incomplete. Do not claim total coverage or edge. [Audit](../reports/pair-data-standard-2026-10-21.json).
+
+## Omitted counter and Daily availability — 2026-10-22
+
+When an analyst row fails only the omitted-counter check, the host completes the counter from existing eligible opposite-direction non-H4 claim codes, prioritising monetary comparison, confirmed D1 relation/structure, then slope. Preserve any mandatory limitation and re-run every deterministic check. Do not change direction/summary or repair unsupported facts, dates, scope or identity. The raw analyst output remains retained; the independently checked candidate is reproducible from it and the frozen packet through `completeCounter`. The verifier receives the completed candidate; no rejected judgement is overridden or resampled for acceptance.
+
+Daily renders a current reviewed direction only. Non-current outputs remain archived but display no old Long/Short as current. Price and closed-D1 comparisons on the same side of MA20 combine into one sentence without removing the selected counter. Data collection and paid analysis are explicit separate Daily jobs; source freshness remains checked at analysis/publication.
+
+## Retained HTF thesis validity — 2026-10-22
+
+`htf-retention-v1` separates previously reviewed D1/fundamental direction from H4 execution context. Require identical active model/method/claim/data/horizon contracts and recheck the original typed accepted claims against their frozen packet. Current required coverage/identity must match, except the one-hour new-input quote age is replaced by a separately bounded H4 quote-cadence check. Quote age<=4h10m and current cutoff<=native interval end+10m; native end must lie in the actual four-hour acquisition window. Reject missing/future/quarantined/invalid quote or unproven current closed D1/H4. Other required macro/source coverage degradation still invalidates.
+
+Compare D1 MA window, MA/slope/ER/swings/structure, quote MA side, scores, macro values/periods/freshness and official policy/news. Changes require a new reviewed thesis. Exclude H4 candle/setup legs and calendar execution state from this retained HTF identity. Remove all H4-only codes/text from the currently rendered summary/counter; no replacement inference is added. Preserve remaining verified statements, direction, run, publication and original analysis cutoff. Original stored accepted output remains immutable and accessible. Calendar vetoes/entry readiness are separate and not cleared by renewal. Record the renewal policy/context/time in the returned research object.
+
+This does not regenerate a model analysis, promote a legacy contract or demonstrate predictive value. The model's new-input/publication validation, prompts, pricing and budget are unchanged.
+
+## Cached presentation deadline — 2026-10-22
+
+Reader outputs carry the exact `validUntil`: original strict quote gate or bounded native H4 renewal deadline, whichever applies. This is metadata, not a changed model contract/direction. Daily caches preserve the original observed/review times and cannot outlive that deadline or known proof/risk expiry. Live Daily rendering checks the deadline against the browser clock; archived contexts retain their own as-of view.

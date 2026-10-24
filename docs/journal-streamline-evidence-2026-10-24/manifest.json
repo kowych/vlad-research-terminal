@@ -1,0 +1,657 @@
+{
+  "scope": "Bounded Journal instruments/copy, safe legacy owner archive/login, Daily worker reuse. No new migration or working database access.",
+  "initialFiles": 1139,
+  "modifiedInitialFiles": [
+    {
+      "path": "app/journal/page.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/journal/page.tsx",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation.",
+      "beforeSha256": "eac45fbfc4a2243f2f5d26db2f32fa467724434a4ed4598434e4ddad306a17da",
+      "afterSha256": "060557ca290280ab9a6f031359625b538efdd501f1bfde12bd9ecadaae68a85e",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/app/journal/page.tsx.txt"
+    },
+    {
+      "path": "components/journal/AuthorContent.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/journal/AuthorContent.tsx",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation.",
+      "beforeSha256": "9cbf48666e3b41fc4bc69fd3fed8d3e79551699ca460132ba4e02fa277fc4749",
+      "afterSha256": "4aec4293d440d3bd506d98f831101cc3b689786352d492ee9d4f39f1f0b64c1f",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/AuthorContent.tsx.txt"
+    },
+    {
+      "path": "components/journal/JournalAccess.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/journal/JournalAccess.tsx",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation.",
+      "beforeSha256": "bfb932f2c343dda13ca22558f7b23c226f742a6491f748a0fd5dee5badc9d908",
+      "afterSha256": "d0f0ecd952394b50414e3a0bb8956e49c8878fe718b8b3ff561a5d6687042d9a",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/JournalAccess.tsx.txt"
+    },
+    {
+      "path": "components/journal/JournalImages.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/journal/JournalImages.tsx",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation.",
+      "beforeSha256": "913e11d157c29d84c6fa9e063c6e9aba2954a9277e546f3a2f4b2ae9af9455ac",
+      "afterSha256": "5dfdce7d5d2fb705ee8e0e46a58a5716c0e71dd519a9e60b70b2f4e0751a3b99",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/JournalImages.tsx.txt"
+    },
+    {
+      "path": "components/journal/MonthlyJournal.module.css",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/journal/MonthlyJournal.module.css",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation.",
+      "beforeSha256": "d674e67a78af8d053bcd8f607bf8fa065ccfb068256add71abc9140a43b623be",
+      "afterSha256": "9e9409bd97073db06e227dcd85be771c500c43aa46548106c0a94707ef3eb8c9",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/MonthlyJournal.module.css.txt"
+    },
+    {
+      "path": "components/journal/MonthlyJournal.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/journal/MonthlyJournal.tsx",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation.",
+      "beforeSha256": "9d3c2d51c87583745fab46cd789d73aed2134794b80f615fae13fc2bfec2aa89",
+      "afterSha256": "0b0ee3122c66f6bd0b939031bbb40eaac349753774bb4522a459ae851cd5f6ad",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/MonthlyJournal.tsx.txt"
+    },
+    {
+      "path": "components/journal/OwnerJournal.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/journal/OwnerJournal.tsx",
+      "why": "Shared owner login layout/localized states and safe contextual return, without auth policy changes.",
+      "beforeSha256": "462884634ad5ca9a7336514fd8bb940f789c86b64cb7a89f2754c8c2247a042c",
+      "afterSha256": "20a514363618fd535bf911651385128a0ac84ba18dea901a2adfa56f7c801075",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/OwnerJournal.tsx.txt"
+    },
+    {
+      "path": "components/journal/PatternPicker.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/journal/PatternPicker.tsx",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation.",
+      "beforeSha256": "c5c205aa9c4ff4eb7873bedf8aaef9bc4f033185eb54ea9df707ae77a499e768",
+      "afterSha256": "a090de5fccd934228e6426b900fefcceabb4d4542f328c7ed6f40df45a856913",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/PatternPicker.tsx.txt"
+    },
+    {
+      "path": "lib/fx-tracker/daily-read.server.ts",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/fx-tracker/daily-read.server.ts",
+      "why": "Reuse retained-data execution worker, source generation/timeout/idle safety; existing cache retained.",
+      "beforeSha256": "64849cb6d4ef47ca4d617df1e36863502c361b945036620afbc10a6333efa694",
+      "afterSha256": "58dd5e1b5e179f29a067e0fe8d8e9b829398093384492af3f5ed030af0a8c1c3",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/lib/fx-tracker/daily-read.server.ts.txt"
+    },
+    {
+      "path": "lib/journal/contracts.ts",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/journal/contracts.ts",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation.",
+      "beforeSha256": "e27b2ad40dc21551794f5b426b638d4553326546e97dee797fd2f78798beaf94",
+      "afterSha256": "f19d94d00e5c9508e6007ec360d0342d55a7724b8a0991e41dcac0de2126bfa5",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/lib/journal/contracts.ts.txt"
+    },
+    {
+      "path": "lib/journal/i18n.ts",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/journal/i18n.ts",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation.",
+      "beforeSha256": "404baaacd18e32f171254fb3df896fee18b65bd5c7fe659328d26a0cc25d5e7d",
+      "afterSha256": "c83780269785c1cd9af7ef87eb04ef5bace7530acd03fbe922419effaf426e74",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/lib/journal/i18n.ts.txt"
+    },
+    {
+      "path": "lib/journal/repository.server.ts",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/journal/repository.server.ts",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation.",
+      "beforeSha256": "27367a9feee6ec869897971e9802f4c3082ea403a5a307e294edd50e323d5fd5",
+      "afterSha256": "260e7fc2645ec6c170101527baff465f641babcbbc5681c15d63061e3add18e7",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/lib/journal/repository.server.ts.txt"
+    },
+    {
+      "path": "lib/positions/return-to.ts",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/positions/return-to.ts",
+      "why": "Shared owner login layout/localized states and safe contextual return, without auth policy changes.",
+      "beforeSha256": "59a3d92a53f7a9f48bf22617fe02fb5634347d1e9782fb2f8fbe955a116cd283",
+      "afterSha256": "f96e6f49f4c50ca89b6320ad28dacbe7715e91ab15ccebc1f15a85ab0a442537",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/lib/positions/return-to.ts.txt"
+    },
+    {
+      "path": "scripts/daily-snapshot-worker.mjs",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/scripts/daily-snapshot-worker.mjs",
+      "why": "Reuse retained-data execution worker, source generation/timeout/idle safety; existing cache retained.",
+      "beforeSha256": "ebdaf79c06211756859786cdd869946b78556c8e93d595b3c2256dfb4f8b6c9d",
+      "afterSha256": "9b7ca1150c508ee62c2073806ad64f11ef6437a517b977764564c9dafd6e33a8",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/scripts/daily-snapshot-worker.mjs.txt"
+    },
+    {
+      "path": "tests/fx-tracker/daily-read.integration.mjs",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/fx-tracker/daily-read.integration.mjs",
+      "why": "Regression coverage and isolated fixture/compatibility acceptance.",
+      "beforeSha256": "460848df0a74c5006f638140eccfc845b73a8e1c6750d5bede97570455f4a158",
+      "afterSha256": "737afdaef502ec1cb6c18725e0de297228b9e327d5db3f8116f75db7641a4d86",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/tests/fx-tracker/daily-read.integration.mjs.txt"
+    },
+    {
+      "path": "tests/journal/functional-regressions.test.mjs",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/journal/functional-regressions.test.mjs",
+      "why": "Regression coverage and isolated fixture/compatibility acceptance.",
+      "beforeSha256": "4193ab51d76053dac6a148a0a4f7e84056e744846fa42aed22ca18be2f521af7",
+      "afterSha256": "d3db97e13f735b2dfe8fc3411d096276753e0374913e2da5f0293338917446f2",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/tests/journal/functional-regressions.test.mjs.txt"
+    },
+    {
+      "path": "tests/journal/persistence-http.mjs",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/journal/persistence-http.mjs",
+      "why": "Regression coverage and isolated fixture/compatibility acceptance.",
+      "beforeSha256": "9f17207ac744d623f3b9a0d64d20edf74ffd2e290a9d0b854674f3e9024b45a6",
+      "afterSha256": "ba7c60a4289fc97a5480192ed07038b7ba581639026d87f40df4f2dacf978f3a",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/tests/journal/persistence-http.mjs.txt"
+    },
+    {
+      "path": "tests/journal/ui-contracts.test.mjs",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/journal/ui-contracts.test.mjs",
+      "why": "Regression coverage and isolated fixture/compatibility acceptance.",
+      "beforeSha256": "072c15ccea7fd32c49ce30a9cb5f0d1056234bad821c67b1ad0a4f436fb4dbe6",
+      "afterSha256": "91ed7d6242de67670efcf635014610f6f33ee3399d578efbc9e31b566d8a762f",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/tests/journal/ui-contracts.test.mjs.txt"
+    },
+    {
+      "path": "app/api/position-files/[id]/route.ts",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/api/position-files/[id]/route.ts",
+      "why": "Safe owner archive/redirect/file compatibility; preserve originals, history and guarded shared readers.",
+      "beforeSha256": "e47c7b92289874239c686e7dd778742fd6fc810f5af914e62b45d8e3b386c97e",
+      "afterSha256": "ddb57486b94af6311ea8a001295fc3940a641dd4c4f9ee32f61080bc91408b76",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/app/api/position-files/[id]/route.ts.txt"
+    },
+    {
+      "path": "app/instruments/[instrument]/page.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/instruments/[instrument]/page.tsx",
+      "why": "Use Journal in the normal product path, including supported non-FX, without legacy create links.",
+      "beforeSha256": "46c6235dfa122596c7807b6d32cc55a90d647e15f28e4ac9ff2d8d341324b231",
+      "afterSha256": "f57d4395bd4db8b6b53a53b40fad57e394551fedbaa4cac51b52a0da682532c3",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/app/instruments/[instrument]/page.tsx.txt"
+    },
+    {
+      "path": "app/owner/page.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/owner/page.tsx",
+      "why": "Shared owner login layout/localized states and safe contextual return, without auth policy changes.",
+      "beforeSha256": "7e5399529cd2533c9be6d7a8f5960a0699da5530182eb4282d774721d86a3bf4",
+      "afterSha256": "31d0138b3618bdf039f48c50cf84831afe5b4e6c19b6bf4c6418065517309a7e",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/app/owner/page.tsx.txt"
+    },
+    {
+      "path": "app/positions/[slug]/page.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/positions/[slug]/page.tsx",
+      "why": "Safe owner archive/redirect/file compatibility; preserve originals, history and guarded shared readers.",
+      "beforeSha256": "7a648b86ab15d83429c2c03f874a7ba812eec6acd3a74af8b8915e4e3eeb88d9",
+      "afterSha256": "549d385453c83a717bec16fc3a82d000d08809cb4d009382d1daad4510f6095a",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/app/positions/[slug]/page.tsx.txt"
+    },
+    {
+      "path": "app/positions/new/page.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/positions/new/page.tsx",
+      "why": "Safe owner archive/redirect/file compatibility; preserve originals, history and guarded shared readers.",
+      "beforeSha256": "00bbcef1e8d8a19cfd51b8106e52708fa1b975e902236ecd77ad2ba2a3e2773b",
+      "afterSha256": "c2b035881f54ae1aa495f440c72a6f69b3b85799594fe282a24e0dcdf853a561",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/app/positions/new/page.tsx.txt"
+    },
+    {
+      "path": "app/positions/page.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/app/positions/page.tsx",
+      "why": "Safe owner archive/redirect/file compatibility; preserve originals, history and guarded shared readers.",
+      "beforeSha256": "dd1d26150662c6373501c4c0c0adc2f0e87c3a754ad4f7acec82bbd35da12005",
+      "afterSha256": "9e904f637e6480a934df7c2c3756814806a219432c471b260c9b2d11d3dc130f",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/app/positions/page.tsx.txt"
+    },
+    {
+      "path": "components/FxTracker.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/FxTracker.tsx",
+      "why": "Use Journal in the normal product path, including supported non-FX, without legacy create links.",
+      "beforeSha256": "f116b35ccffad124e71e477e266b1d13e3d11426c39f08585d9349b95794e059",
+      "afterSha256": "f5b3920e9ec08c85f5e30d8ad11a204a15317a0499466e77188a8631bfb9414f",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/components/FxTracker.tsx.txt"
+    },
+    {
+      "path": "components/OwnerAccess.tsx",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/OwnerAccess.tsx",
+      "why": "Shared owner login layout/localized states and safe contextual return, without auth policy changes.",
+      "beforeSha256": "7c81cdd75bac60acb572b7c90dcd860eb49a5c5e2e7382afd6d45a4a0751f2e5",
+      "afterSha256": "65537bba67e4acb0a5e81454f1595487b5f0c2677a64abea7ca905f018abbb71",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/components/OwnerAccess.tsx.txt"
+    },
+    {
+      "path": "components/Positions.module.css",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/Positions.module.css",
+      "why": "Shared owner login layout/localized states and safe contextual return, without auth policy changes.",
+      "beforeSha256": "9bd4c539d9ec4c4f7183a12979af7df281a78d14d457b6b48b6432c96877c699",
+      "afterSha256": "cfddb8caaa12b53d984f734dcf0a5b2e1fc13da93ef1a36339050539f0d4a7e6",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/components/Positions.module.css.txt"
+    },
+    {
+      "path": "docs/project-overview.md",
+      "absolutePath": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/project-overview.md",
+      "why": "Current verified checkpoint; preserve earlier stage history.",
+      "beforeSha256": "bcbab3b14af6ecf6a793d48420b846b40428e62a89dc1da6f8d64a59df25fb44",
+      "afterSha256": "4c4d86c0bb0b4d5ad83a3d75477d0171d893156deffc5a20ebfc52d8c44c0021",
+      "beforeImage": "docs/journal-streamline-evidence-2026-10-24/before/docs-project-overview.md.txt"
+    }
+  ],
+  "unchangedInitialFiles": 1111,
+  "missingInitialFiles": [],
+  "newFiles": [
+    {
+      "path": "app/journal/archive/page.tsx",
+      "sha256": "3fda6fab34d816b6d55c13005d4afd3aeec4274672ae67f0a173d7fdd3261bf6",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation."
+    },
+    {
+      "path": "components/journal/InstrumentPicker.tsx",
+      "sha256": "b6e2e2dab2db4e72bb9ea394f54fd14d617cb8ee782bb9530f1b2d1b47a02aab",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation."
+    },
+    {
+      "path": "docs/journal-streamline-2026-10-24.md",
+      "sha256": "90d437d878ddc2d5e512dca8a9363e7451c0cada5e47d872a77781d1f87947ed",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before-http-result.json",
+      "sha256": "824522b7e7ba368e8568f76791b31770ff5ff6eb02100383bf09721765c5941a",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/app/api/position-files/[id]/route.ts.txt",
+      "sha256": "e47c7b92289874239c686e7dd778742fd6fc810f5af914e62b45d8e3b386c97e",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/app/instruments/[instrument]/page.tsx.txt",
+      "sha256": "46c6235dfa122596c7807b6d32cc55a90d647e15f28e4ac9ff2d8d341324b231",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/app/journal/archive/page.tsx.txt",
+      "sha256": "260fea7a4b72c76348a5a34e16f26767e6b7ee7d6fa58a16f906eb0e7ce72611",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/app/journal/page.tsx.txt",
+      "sha256": "eac45fbfc4a2243f2f5d26db2f32fa467724434a4ed4598434e4ddad306a17da",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/app/owner/page.tsx.txt",
+      "sha256": "7e5399529cd2533c9be6d7a8f5960a0699da5530182eb4282d774721d86a3bf4",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/app/positions/[slug]/page.tsx.txt",
+      "sha256": "7a648b86ab15d83429c2c03f874a7ba812eec6acd3a74af8b8915e4e3eeb88d9",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/app/positions/new/page.tsx.txt",
+      "sha256": "00bbcef1e8d8a19cfd51b8106e52708fa1b975e902236ecd77ad2ba2a3e2773b",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/app/positions/page.tsx.txt",
+      "sha256": "dd1d26150662c6373501c4c0c0adc2f0e87c3a754ad4f7acec82bbd35da12005",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/components/FxTracker.tsx.txt",
+      "sha256": "f116b35ccffad124e71e477e266b1d13e3d11426c39f08585d9349b95794e059",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/components/OwnerAccess.tsx.txt",
+      "sha256": "7c81cdd75bac60acb572b7c90dcd860eb49a5c5e2e7382afd6d45a4a0751f2e5",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/components/Positions.module.css.txt",
+      "sha256": "9bd4c539d9ec4c4f7183a12979af7df281a78d14d457b6b48b6432c96877c699",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/AuthorContent.tsx.txt",
+      "sha256": "9cbf48666e3b41fc4bc69fd3fed8d3e79551699ca460132ba4e02fa277fc4749",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/JournalAccess.tsx.txt",
+      "sha256": "bfb932f2c343dda13ca22558f7b23c226f742a6491f748a0fd5dee5badc9d908",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/JournalImages.tsx.txt",
+      "sha256": "913e11d157c29d84c6fa9e063c6e9aba2954a9277e546f3a2f4b2ae9af9455ac",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/MonthlyJournal.module.css.txt",
+      "sha256": "d674e67a78af8d053bcd8f607bf8fa065ccfb068256add71abc9140a43b623be",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/MonthlyJournal.tsx.txt",
+      "sha256": "9d3c2d51c87583745fab46cd789d73aed2134794b80f615fae13fc2bfec2aa89",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/OwnerJournal.tsx.txt",
+      "sha256": "462884634ad5ca9a7336514fd8bb940f789c86b64cb7a89f2754c8c2247a042c",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/components/journal/PatternPicker.tsx.txt",
+      "sha256": "c5c205aa9c4ff4eb7873bedf8aaef9bc4f033185eb54ea9df707ae77a499e768",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/docs-project-overview.md.txt",
+      "sha256": "bcbab3b14af6ecf6a793d48420b846b40428e62a89dc1da6f8d64a59df25fb44",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/lib/fx-tracker/daily-read.server.ts.txt",
+      "sha256": "64849cb6d4ef47ca4d617df1e36863502c361b945036620afbc10a6333efa694",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/lib/journal/contracts.ts.txt",
+      "sha256": "e27b2ad40dc21551794f5b426b638d4553326546e97dee797fd2f78798beaf94",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/lib/journal/i18n.ts.txt",
+      "sha256": "404baaacd18e32f171254fb3df896fee18b65bd5c7fe659328d26a0cc25d5e7d",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/lib/journal/repository.server.ts.txt",
+      "sha256": "27367a9feee6ec869897971e9802f4c3082ea403a5a307e294edd50e323d5fd5",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/lib/positions/return-to.ts.txt",
+      "sha256": "59a3d92a53f7a9f48bf22617fe02fb5634347d1e9782fb2f8fbe955a116cd283",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/scripts/daily-snapshot-worker.mjs.txt",
+      "sha256": "ebdaf79c06211756859786cdd869946b78556c8e93d595b3c2256dfb4f8b6c9d",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/tests/fx-tracker/daily-read.integration.mjs.txt",
+      "sha256": "460848df0a74c5006f638140eccfc845b73a8e1c6750d5bede97570455f4a158",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/tests/journal/functional-regressions.test.mjs.txt",
+      "sha256": "4193ab51d76053dac6a148a0a4f7e84056e744846fa42aed22ca18be2f521af7",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/tests/journal/persistence-http.mjs.txt",
+      "sha256": "9f17207ac744d623f3b9a0d64d20edf74ffd2e290a9d0b854674f3e9024b45a6",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/before/tests/journal/ui-contracts.test.mjs.txt",
+      "sha256": "072c15ccea7fd32c49ce30a9cb5f0d1056234bad821c67b1ad0a4f436fb4dbe6",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/benchmark-after.json",
+      "sha256": "b7fe8bdec5a9cb87c0e5109e7d4b724af7e81574801f8115d913d0a1c35691af",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/benchmark-before.json",
+      "sha256": "e159499da0f7079b5ff4bdb26dcc494081da494742c75772908aad805b464424",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/browser-after-restart.json",
+      "sha256": "9b85d3a90f4ec1e8f94abd1e575bdd5868786b0d97081ac9e7e815135f4ccaf5",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/browser-before-restart.json",
+      "sha256": "9b85d3a90f4ec1e8f94abd1e575bdd5868786b0d97081ac9e7e815135f4ccaf5",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/browser-checks.json",
+      "sha256": "299f991aa02ae2f2c3baa074aeea827d5672592ded6fc3d66a6898bd890a7e77",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/build-result.json",
+      "sha256": "eb8f46287ef27c40b3650b6db8bb6e77fc6fcc2bef2534811482935aa4c68a06",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/build.log",
+      "sha256": "8cece7154c10d8e03c280befa75058421f104e521b5e216f1d713f6c58e67d61",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/cleanup.json",
+      "sha256": "e67c45cfc23e129da39b82439b1841452673068f4aeaa1ae39cb3d213d76c330",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/daily-after.json",
+      "sha256": "1ccab17ef4d661daa75b8e80349d7105a7a7393cbd6665f8f9c0fa54dd1171c3",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/daily-before-corrected.json",
+      "sha256": "d6e94b0e4a43994a3d8efc943693a41d47be8cee6c5e4325c428562d6adb5cdc",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/daily-before.json",
+      "sha256": "b83f3c91f44c45c680911c5dab2d91400db7a1ccdcb95e8c07bea7d0b6a8be71",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/daily-contracts.log",
+      "sha256": "14ce06865619f27b28e8e5a7f30269beb1c30c0a039fce0c0c7b1e7311d5948f",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/daily-fixture.png",
+      "sha256": "b09a380503580ec708eb809a2122a989c74438a20ff8f32a6f03bf65b5d1f87d",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/daily-integration.log",
+      "sha256": "ab89f05cdc993c654bd022380c1e39c7e4012737355ae774aceb355ad9f598df",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/desktop1440-journal.png",
+      "sha256": "6a025a0c7090eafd53426fd15e666478dcba8871aa293bbd7fb68aac4653f95c",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/final-http-result.json",
+      "sha256": "70ac4f5ccc7a274a82fe2dfc912d4a5324f2388916fe8018ac28e64e52c389b0",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/final-http.log",
+      "sha256": "ef995ce1d1ddcd445ec8b47343f5996e56a10160fed78e0d23a80f87f4520780",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/git-after.txt",
+      "sha256": "a773419504399ba478093bb8ee5f624c7ac9bfc4f86ed0661063cc8584801584",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/git-before.txt",
+      "sha256": "66179b6e2e99663500b99a5caf86de81ca67f8dd1c2c8a0dfeb31d5f8176564b",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/http-result.json",
+      "sha256": "f26ceb3930e3cf29c152489680c7c8fe90242dac616e2ca119c085713ca8419b",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/job-dedup.log",
+      "sha256": "3d676bbf283fc1cfe614e03ea4b0745a1c7d119c50a17fa5ff0333f95ed64f2d",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/lint-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/mobile360-image-after-restart.png",
+      "sha256": "316ee8a722f5a1a0a18196b270671ad2e68a5fd74500fa304c31d842755fc33a",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/mobile360-instrument-search.png",
+      "sha256": "dade2fc67f2727b1f24f0692a4b0c28991d522989bc39797e14a5cd8a4cab068",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/mobile360-owner-error.png",
+      "sha256": "33f73ca54dd2d85966d48687e532d0dda253cd7c42eebeef8a858d37c0525749",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/mobile390-journal.png",
+      "sha256": "0358ba6c43b3ce20c6eb77a16713b999178ea39c4bac0d24db70f2bf6c089b48",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/positions.log",
+      "sha256": "a382a9c427d322f80762fabd4d523e4019bfffae798d46a9eb3a0bf7e566dd97",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/restart-runtime.json",
+      "sha256": "19667190ca2fa299eb5851fe0b21673f833ccf9d89cefc736d559e33e739a744",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/restart.log",
+      "sha256": "4f718dd9ea39fd8ca7fc638805155cb9508107746381296f379c0972accf31a6",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/save-error.png",
+      "sha256": "1ec7b96eed515e447475e7912b119198515f3dd774ecdd394c83c1cc9c419458",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/source-before.json",
+      "sha256": "9c2dde976a165466761ac635de3a5b6f6cbc9a99bb890bf8a80d152f57ede309",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/static-checks.json",
+      "sha256": "4460c395db97164811d92e3870d66fae94ca6b4594e5f5fac5306601ec55b553",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/tsc-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "docs/journal-streamline-evidence-2026-10-24/unit-final.log",
+      "sha256": "3f515726fe9206707a959b0abf44d7eddb90b411be134f176d66f0cf547c234f",
+      "why": "New bounded implementation report/evidence or exact prior source snapshot."
+    },
+    {
+      "path": "lib/journal/instruments.ts",
+      "sha256": "cdbf32b842690f4572fce651f042fe9e55b987a62673a33a9ba61799f9089b02",
+      "why": "Journal canonical instrument selection, visible authorized strip, short copy, continuation/privacy/context preservation."
+    },
+    {
+      "path": "tests/journal/instruments.test.mjs",
+      "sha256": "86c6533f44c118d6351622434f8aeddeec19ef45d791bd46e38fe77d1130d5a3",
+      "why": "Regression coverage and isolated fixture/compatibility acceptance."
+    }
+  ],
+  "workingDatabaseAccess": false,
+  "brainOrProviderChanges": false,
+  "runtimeSourceDifferences": [],
+  "runtimeConnections": 63,
+  "runtimeIdentities": [
+    {
+      "database": "research_test",
+      "role": "research_test_runner",
+      "schema": "market_http_c02e595e99784d4d9f6a0b1e4d937c3d",
+      "instance": "f33d27bf-c343-4a6e-aca6-b52c0bdf29d3"
+    }
+  ],
+  "migration067Sha256": "00cef9e86d9f5d8c3409bd1e75654a15d1568718fadcaf5b625c0d693f1f204e",
+  "migration067Unchanged": true,
+  "tsconfigUnchanged": true,
+  "checks": {
+    "nodeContracts": 98,
+    "static": [
+      {
+        "name": "tsc",
+        "code": 0
+      },
+      {
+        "name": "lint",
+        "code": 0
+      }
+    ],
+    "build": {
+      "build": "/tmp/research-journal-build-zRcr3y",
+      "code": 0,
+      "externalNetwork": "OS-denied",
+      "database": "none",
+      "fonts": "local fixture"
+    },
+    "browser": {
+      "environment": "owned preview3139 / protected test PostgreSQL55432 / synthetic records only",
+      "viewports": [
+        "1440x960",
+        "390x844",
+        "360x780"
+      ],
+      "passed": [
+        "New idea keyboard canonical BTC selection; changed from EUR/USD after author input",
+        "1242-character mixed RU/EN + image retained after instrument and locale selection",
+        "HTTP500 preserves draft; Cancel/reopen retains text/image/instrument",
+        "4000ms delayed save: disabled fieldset/inert, disabled Close; success opens BTC context",
+        "save/reload/edit/reopen preserves source ru and image; existing instrument not editable",
+        "two accounts, private USD, standard/custom patterns, manual 40% close and 0.4R",
+        "ongoing idea visible in November without copying; Back/Forward instrument/month",
+        "Add USD/JPY persists across reload with no dot until a first idea",
+        "internal leave cancel preserves FX draft; FX idea saved",
+        "guest sees no private BTC/XAU/owner empty choices, USD, fixture text or archive link",
+        "owner returnTo after login/logout preserves USD/JPY November; invalid-password RU observed; no password URL",
+        "real app restart: image1600x600 loaded under same fileID; Escape restores focus",
+        "Russian gold search selects XAU/USD with keyboard on mobile",
+        "archive only: old file/history reader; no legacy editor/create UI; Journal return preserves BTC November",
+        "one language control; no overflow1440/390/360; final Daily shows unavailable/missing with refresh disabled"
+      ],
+      "limits": [
+        "native unload controls and physical gestures not fully automated",
+        "no Safari/Firefox",
+        "no independent millisecond client hydration measurement",
+        "restart fixture regenerated test hash and required relogin; production auth unchanged"
+      ]
+    },
+    "cleanup": [
+      {
+        "port": 3138,
+        "server": "stopped verified own group",
+        "data": "retained"
+      },
+      {
+        "port": 3139,
+        "server": "stopped verified own group",
+        "data": "retained"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+✔ seed separates ideas/attempts/executions and pre-entry cancellation (12.881458ms)
+✔ first stop must equal cancellation, no silent substitute (1.081416ms)
+✔ adding a missing idea level preserves original unknown level and event (0.380333ms)
+✔ repeat stop is manually required and not assigned a strategy rule (0.347375ms)
+✔ only three owner patterns; no fabricated execution type (0.765209ms)
+✔ stop/targets events preserve initial parameters and are ordered by occurrence (0.210125ms)
+✔ partial/full closes use original size, refuse over-close and retain executions (0.156ms)
+✔ entry-linked followups cannot attach to another idea or predate entry (0.131917ms)
+✔ pre-entry cancellation creates no trade/loss and refuses later entry (0.100458ms)
+✔ cross-month continuation is a reference, idempotent and never duplicates entries (0.113375ms)
+✔ backdated entry never gets a newer Daily fixture (1.799833ms)
+✔ no signal, unavailable snapshot and missing explanation are distinct (0.209583ms)
+✔ later Daily fixture selection cannot rewrite saved entry evidence (0.217083ms)
+✔ images belong to their idea, entry or follow-up, with no shared mutable input (0.272125ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 250.970541

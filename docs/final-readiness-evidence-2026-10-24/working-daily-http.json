@@ -1,0 +1,23 @@
+{
+  "scope": "working saved data / existing server / diagnostic read-only only",
+  "http": {
+    "ttfbMs": 79.970542,
+    "totalMs": 4853.152958,
+    "contentMarkerMs": 4851.4490829999995,
+    "status": 200
+  },
+  "server": {
+    "readOnly": true,
+    "retainedContext": false,
+    "contextMs": 3334.4028330147266,
+    "researchMs": 498.8948329985142,
+    "queryMs": 796.6913766860962,
+    "queryCount": 85,
+    "computeMs": 3849.931832998991,
+    "cache": "bypass-miss",
+    "sourceMs": 123.9589170217514,
+    "workerBootstrapMs": 152.74899998307228,
+    "workerModuleMs": 623.5454159975052,
+    "totalMs": 4752.544334024191
+  }
+}

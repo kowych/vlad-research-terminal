@@ -1,0 +1,30 @@
+{
+  "environment": "IAB Chromium / fixture-only preview3136 / protected test PostgreSQL55432",
+  "checks": [
+    "HTTP500 retains original text and two selected images, no success notice",
+    "disconnected HTTP request retains text/images and remains retryable",
+    "delayed save blocks attempted fill, image editing, Cancel, duplicate submit and Escape close",
+    "Back during pending save warns; successful full save automatically dismisses a stale leave question; next clean Back succeeds",
+    "real two-tab409 blocks blind Save until latest revision is loaded, compared and explicitly selected",
+    "local title and two images survive reconciliation; a new third image added by the other tab is retained too",
+    "save/reload/edit/reopen restores exact authored content and media",
+    "pair/month/Back preserve an unsaved idea draft and two images",
+    "late November response cannot replace December URL/heading",
+    "Owner access and logout retain exact pair/month; unsafe redirects covered by contracts",
+    "legacy create: internal link, Back and Forward each show one warning; Stay retains entered values",
+    "legacy edit: Cancel asks before discard; Stay retains values",
+    "legacy note plus selected file survive cancelled navigation; upload failure retains selection; only saved targets become clean",
+    "legacy successful create/follow-up/valid PNG upload and clean navigation work",
+    "owner logout with dirty legacy edit asks before revoking session; Stay retains both edit and owner session",
+    "guest public-to-private: old content remains until a request, then a month refresh removes idea and image links",
+    "new private journal file requests and old-file-route bypass return404",
+    "after real application restart, all three image byte hashes and one idea across October/November survive",
+    "Final div scroll container plus display:contents disabled fieldset/inert: desktop and390px mobile footer begins exactly at body bottom; no page overflow; pending inputs remain disabled and save succeeds."
+  ],
+  "limitations": [
+    "Native beforeunload button automation unavailable: dirty reload retained input but getJsDialog exposed no native controls. Actual native close/reload confirmation buttons still require manual verification.",
+    "No Safari/Firefox/real-device acceptance; older-engine history fallback implemented but not claimed browser-tested.",
+    "No full production build/full historical gate or CI run.",
+    "Read-only working preservation check covers the eight Positions/session tables, not unrelated background activity."
+  ]
+}

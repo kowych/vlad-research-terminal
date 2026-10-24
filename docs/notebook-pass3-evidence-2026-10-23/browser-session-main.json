@@ -1,0 +1,60 @@
+[
+  {
+    "entries": [
+      {
+        "id": "demo-entry-1",
+        "text": "ENTRY 1 / Flag\nFully closed\nLONG at 1.08000\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.5%\nInitial stop\n1.07500\nInitial targets\n1.08800 / 1.09600\nDaily at entry\nLong\nScreenshot 1\n↗"
+      },
+      {
+        "id": "demo-entry-2",
+        "text": "ENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nPersonal demo · personal\nPlanned risk\n50 USD\nInitial stop\n1.07700\nInitial targets\n1.09000 / 1.09600\n\nCurrent stop 1.08100 · current targets 1.09000 / 1.09600\nfrom dated follow-ups below\n\nDaily at entry\nLong"
+      },
+      {
+        "id": "demo-custom-entry",
+        "text": "ENTRY 3 / Custom pattern\nNo close recorded\nLONG at 1.08200\n\nReturn to the zone after a sweep of 1.08000\nDemo translation · source revision 1\n\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.25%\nInitial stop\n1.07800\nInitial targets\n1.09200\nDaily at entry\nLong"
+      }
+    ],
+    "id": "demo-pullback",
+    "text": "IDEA 01 · LONG\nFollowing the idea\nA return to the zone and a second entry\nDemo translation · source revision 1\n21 Oct, 10:00 GMT+2 · Warsaw · original thought\n\nDemonstration record: I am waiting for a return to the marked area. I do not want to chase the first move.\nIf the first entry stops out, I will revisit the original thought and check whether the conditions still hold.\nDemo translation · source revision 1\n\nBefore an entry\n\nA return to the zone and confirmation with Flag, BnR or TPF. A touch alone is not enough.\nDemo translation · source revision 1\n\nWhat cancels the idea\n\nCancel the idea if the marked level is lost. Record each entry stop independently.\nDemo translation · source revision 1\n\nOriginal level: 1.07500\nScreenshot 1\n↗\nScreenshot 2\n↗\n22 Oct, 11:30 GMT+2 · Warsaw\nENTRY 1 / Flag\nFully closed\nLONG at 1.08000\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.5%\nInitial stop\n1.07500\nInitial targets\n1.08800 / 1.09600\nDaily at entry\nLong\nScreenshot 1\n↗\n22 Oct, 12:00 GMT+2 · Warsaw\n100% closed at 1.07500 · stop-loss\nENTRY 1\n\nThe first attempt stopped. This closes the entry, not the identity or history of the idea.\nDemo translation · source revision 1\n\nEdit follow-up text\n22 Oct, 12:30 GMT+2 · Warsaw\nENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nPersonal demo · personal\nPlanned risk\n50 USD\nInitial stop\n1.07700\nInitial targets\n1.09000 / 1.09600\n\nCurrent stop 1.08100 · current targets 1.09000 / 1.09600\nfrom dated follow-ups below\n\nDaily at entry\nLong\n22 Oct, 13:00 GMT+2 · Warsaw\n40% closed at 1.09000 · target\nENTRY 2\n\nA partial execution is recorded separately. The initial targets and stop remain unchanged.\nDemo translation · source revision 1\n\nScreenshot 1\n↗\nEdit follow-up text\n22 Oct, 13:10 GMT+2 · Warsaw\nStop moved to 1.08100\nENTRY 2\n\nA manual stop adjustment, preserved as a dated event. No rule for repeat-entry stops is inferred.\nDemo translation · source revision 1\n\nEdit follow-up text\n22 Oct, 14:00 GMT+2 · Warsaw\nENTRY 3 / Custom pattern\nNo close recorded\nLONG at 1.08200\n\nReturn to the zone after a sweep of 1.08000\nDemo translation · source revision 1\n\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.25%\nInitial stop\n1.07800\nInitial targets\n1.09200\nDaily at entry\nLong\n22 Oct, 14:30 GMT+2 · Warsaw\nFollow-up / reflection\nENTRY 2\n\nDemonstration review: I closed 40% of the original volume of Entry 2 at 1.09000. My confidence did not increase; this is not evidence of an edge.\nDemo translation · source revision 1\n\nEdit follow-up text\nEdit idea\nRecord another entry ↗\nAdd follow-up ＋\nSee November continuation →",
+    "times": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "entries": [],
+    "id": "demo-cancelled",
+    "text": "IDEA 02 · SHORT\nCancelled before entry\nThe setup that never became a trade\nOriginal EN · source revision 1\n19 Oct, 11:00 GMT+2 · Warsaw · original thought\n\nThis sample never met its entry conditions. An observation is not an execution.\n\nBefore an entry\n\nA clean retest with confirmation. Do not record an entry if the conditions are absent.\n\nWhat cancels the idea\n\nCancel if the context changes before confirmation.\n\nOriginal level: not recorded\n20 Oct, 10:00 GMT+2 · Warsaw\nCancelled before entry · no trade result\n\nThe conditions changed before entry. No trade, stop-loss or loss is recorded.\n\nEdit follow-up text\n\nNo entry was taken. This is not a stop-loss or a losing trade.\n\nEdit idea\nAdd follow-up ＋",
+    "times": [
+      null,
+      null
+    ]
+  },
+  {
+    "entries": [
+      {
+        "id": "1d711216-aeb7-4e18-9edb-475bb7344376",
+        "text": "ENTRY 1 / Flag\nNo close recorded\nLONG at 1.08000\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.5%\nInitial stop\n1.07400\nInitial targets\n1.09000\nDaily at entry\nLong\nEarlier pattern revisions"
+      },
+      {
+        "id": "4d16fe81-263b-46aa-b8c3-a071ebd6ec20",
+        "text": "ENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nPersonal demo · personal\nPlanned risk\n75 USD\nInitial stop\n1.07600\nInitial targets\n1.09200\nDaily at entry\nLong"
+      }
+    ],
+    "id": "b7e46de5-981c-44f3-a59b-209035106afe",
+    "text": "IDEA 03 · LONG\nFollowing the idea\nEnglish translation outdated.\nHide RU original\nOriginal RU · revision 3\nEURUSD 1.08000 — русский оригинал, revision 3\n23 Oct, 00:15 GMT+2 · Warsaw · original thought\n\nEnglish translation outdated.\nShow RU original\n\nBefore an entry\n\nEnglish translation outdated.\nShow RU original\n\nWhat cancels the idea\n\nEnglish translation outdated.\nShow RU original\n\nOriginal level: 1.07500\nScreenshot 1\n↗\nRevision 3 · original thought preserved\n23 Oct, 00:16 GMT+2 · Warsaw\nENTRY 1 / Flag\nNo close recorded\nLONG at 1.08000\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.5%\nInitial stop\n1.07400\nInitial targets\n1.09000\nDaily at entry\nLong\nEarlier pattern revisions\n23 Oct, 00:18 GMT+2 · Warsaw\nENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nPersonal demo · personal\nPlanned risk\n75 USD\nInitial stop\n1.07600\nInitial targets\n1.09200\nDaily at entry\nLong\n23 Oct, 00:20 GMT+2 · Warsaw\n40% closed at 1.09000 · manual\nENTRY 2\n\nEnglish translation outdated.\nShow RU original\n\nEdit follow-up text\nEarlier text revisions\n23 Oct, 00:22 GMT+2 · Warsaw\nFollow-up / reflection\n\nDemonstration: I did not increase confidence. EURUSD 1.08000 / Flag / BnR. Русская ремарка сохранена.\n\nEdit follow-up text\nEdit idea\nRecord another entry ↗\nAdd follow-up ＋\nSee November continuation →",
+    "times": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+]

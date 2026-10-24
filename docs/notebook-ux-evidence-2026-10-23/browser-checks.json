@@ -1,0 +1,34 @@
+{
+  "scope": "Isolated notebook only; browser interaction on synthetic state",
+  "browserPassed": [
+    "Russian create/edit and original revision retention",
+    "Editor Escape/Cancel draft retains text and images",
+    "Chooser multi-file + same-file reselection; 3 aspect ratios",
+    "Nested viewer Escape returns to editor, focus restored",
+    "Flag first stop independent / BnR repeated entry / TPF without idea level",
+    "Per-entry 40 percent close and stop event; 61 percent over-close denied with draft intact",
+    "Cancellation creates zero entries",
+    "October03 -> November02 with unchanged idea and entry IDs, return",
+    "Warsaw midnight instant round-trip and month validation",
+    "DST repeated hour +02/+01 creation/edit/first submit",
+    "RU/EN demo, missing and stale versions separate from English UI",
+    "No signal and missing-explanation Daily panels in Warsaw",
+    "1365x900 / 390x844 / 360x780 no horizontal overflow",
+    "360px Tab/Shift+Tab loop and Escape opener restoration",
+    "Required fields, zero price, invalid targets",
+    "Empty feed search and existing reader smoke",
+    "Clean reload: no new error logs"
+  ],
+  "fixtures": "22 passing offline contracts; see checks.json",
+  "nativePicker": {
+    "status": "manual acceptance pending",
+    "escape": "not verified in native OS picker",
+    "systemCancel": "not verified; native Codex surface unavailable",
+    "fileChooserAPI": "selection/reselection/multi-file passed; empty setFiles is unsupported"
+  },
+  "remainingLimits": [
+    "Native Finder drag not re-certified",
+    "Fully empty month not reachable via seeded controls",
+    "No production persistence, live Daily, external providers, translation AI or whole-DB snapshot"
+  ]
+}

@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: diagnostic cache inspection cannot load, mutate, extend TTL or accept a changed source
+ok 1 - diagnostic cache inspection cannot load, mutate, extend TTL or accept a changed source
+  ---
+  duration_ms: 0.402791
+  type: 'test'
+  ...
+# Subtest: diagnostic local Host/origin gate rejects external and malformed requests
+ok 2 - diagnostic local Host/origin gate rejects external and malformed requests
+  ---
+  duration_ms: 0.116875
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 356.335875

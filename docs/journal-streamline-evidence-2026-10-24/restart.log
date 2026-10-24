@@ -1,0 +1,39 @@
+▲ Next.js 16.3.4 (webpack)
+- Local:         http://127.0.0.1:3139
+- Network:       http://127.0.0.1:3139
+✓ Ready in 173ms
+✓ Running next.config.ts took 14ms
+
+ GET /api/journal?instrument=btc-usd&month=2026-10 200 in 1187ms (next.js: 1010ms, application-code: 177ms)
+ GET /journal?instrument=usd-jpy&month=2026-11 200 in 1197ms (next.js: 992ms, application-code: 205ms)
+ GET /journal?instrument=usd-jpy&month=2026-11 200 in 83ms (next.js: 6ms, application-code: 77ms)
+ GET /owner?next=%2Fjournal%3Finstrument%3Dusd-jpy%26month%3D2026-11 200 in 557ms (next.js: 425ms, application-code: 132ms)
+ GET /journal?instrument=usd-jpy&month=2026-11 200 in 66ms (next.js: 7ms, application-code: 59ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '2272612468'
+}
+ POST /api/owner/login 401 in 444ms (next.js: 246ms, application-code: 198ms)
+ POST /api/owner/login 200 in 218ms (next.js: 5ms, application-code: 214ms)
+ GET /journal?instrument=usd-jpy&month=2026-11 200 in 67ms (next.js: 32ms, application-code: 36ms)
+ GET /journal?instrument=usd-jpy&month=2026-11 200 in 15ms (next.js: 1.0ms, application-code: 14ms)
+ GET /api/journal?instrument=usd-jpy&month=2026-11 200 in 146ms (next.js: 119ms, application-code: 26ms)
+ GET /api/journal?instrument=btc-usd&month=2026-11 200 in 39ms (next.js: 1.7ms, application-code: 37ms)
+ GET /api/journal/files/4c808645-91ee-4501-8792-d781df71bfb4 200 in 627ms (next.js: 608ms, application-code: 19ms)
+ GET /api/journal/files/d4fc8327-4d18-45d1-9540-5e99d957ae08 200 in 384ms (next.js: 348ms, application-code: 36ms)
+ GET /journal?instrument=btc-usd&month=2026-11 200 in 172ms (next.js: 111ms, application-code: 61ms)
+ GET /api/journal?instrument=btc-usd&month=2026-11 200 in 225ms (next.js: 147ms, application-code: 78ms)
+ GET /journal?instrument=btc-usd&month=2026-11 200 in 66ms (next.js: 35ms, application-code: 31ms)
+ GET /journal/archive 200 in 639ms (next.js: 569ms, application-code: 69ms)
+ GET /positions/journal-legacy-fixture 200 in 958ms (next.js: 884ms, application-code: 74ms)
+ GET /positions/journal-legacy-fixture 200 in 321ms (next.js: 127ms, application-code: 194ms)
+ GET /journal?instrument=btc-usd&month=2026-11 200 in 192ms (next.js: 41ms, application-code: 151ms)
+ GET /api/journal?instrument=btc-usd&month=2026-11 200 in 308ms (next.js: 276ms, application-code: 32ms)
+ GET /api/journal/files/4c808645-91ee-4501-8792-d781df71bfb4 200 in 230ms (next.js: 166ms, application-code: 64ms)
+ GET /journal?instrument=btc-usd&month=2026-11 200 in 56ms (next.js: 34ms, application-code: 22ms)
+ GET /journal/archive?returnTo=%2Fjournal%3Finstrument%3Dbtc-usd%26month%3D2026-11 200 in 74ms (next.js: 19ms, application-code: 55ms)
+ GET /journal?instrument=btc-usd&month=2026-11 200 in 9ms (next.js: 0.9ms, application-code: 9ms)
+ GET /api/journal?instrument=btc-usd&month=2026-11 200 in 17ms (next.js: 4ms, application-code: 13ms)
+ GET /daily 200 in 2.2s (next.js: 1001ms, application-code: 1168ms)
+ GET /daily 200 in 229ms (next.js: 59ms, application-code: 169ms)
+[?25h

@@ -1,0 +1,17 @@
+{
+  "tree": "81b7a1c7845ebbbadf6a094d7970c4223a16e131",
+  "source": "actual Git index export; no worktree reset/stash/clean",
+  "dir": "/tmp/research-handoff-2026-10-25/C3-final-build",
+  "results": [
+    {
+      "kind": "typegen",
+      "code": 0
+    },
+    {
+      "kind": "types",
+      "code": 0
+    }
+  ],
+  "offline": true,
+  "noOperationalCredentials": true
+}

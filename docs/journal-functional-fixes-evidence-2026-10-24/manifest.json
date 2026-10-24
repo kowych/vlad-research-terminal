@@ -1,0 +1,511 @@
+{
+  "scope": "Owner-approved audit findings1\u20137 and12; no new migration/model/redesign",
+  "preservation": {
+    "initialFiles": 1008,
+    "unchangedInitialFiles": 990,
+    "ownedChangedInitialFiles": [
+      "app/journal/page.tsx",
+      "app/owner/page.tsx",
+      "app/positions/[slug]/page.tsx",
+      "app/positions/page.tsx",
+      "components/OwnerAccess.tsx",
+      "components/PositionActions.tsx",
+      "components/PositionEditor.tsx",
+      "components/journal/JournalImages.tsx",
+      "components/journal/MemoryLeaveDialog.tsx",
+      "components/journal/MonthlyJournal.tsx",
+      "components/journal/useMemoryGuard.ts",
+      "docs/project-overview.md",
+      "lib/journal/client.ts",
+      "lib/journal/repository.server.ts",
+      "lib/positions/repository.server.ts",
+      "tests/journal/persistence-http.mjs",
+      "tests/positions/integration.mjs",
+      "tsconfig.json"
+    ],
+    "missingInitialFiles": [],
+    "foreignChanges": [],
+    "allOwnedBeforeImagesExact": true,
+    "exactTsconfigExclusionsOnly": true,
+    "migration067Unchanged": true,
+    "noNewMigration": true
+  },
+  "checks": {
+    "nodeContracts": 49,
+    "typeScript": "pass",
+    "scopedLint": "pass",
+    "existingPositionsIntegration": "pass",
+    "isolatedHTTP": "pass",
+    "browser": "see browser-checks.json",
+    "restart": "three exact byte hashes match",
+    "working": "eight legacy table digests match; read-only verification only"
+  },
+  "runtime": {
+    "allRuntimeSourceMatches": true,
+    "runtimeFiles": 274,
+    "mismatches": [],
+    "ignoredNonSourceMetadata": [
+      ".DS_Store"
+    ],
+    "allConnectionsTestOnly": true,
+    "connectionChecks": 80,
+    "schema": "market_http_fa38c1d075644c3a9ddb029aeb86db37"
+  },
+  "files": [
+    {
+      "path": "app/journal/page.tsx",
+      "purpose": "Shared context-aware access links.",
+      "state": "changed",
+      "sha256": "f2b7874292e461c1b0cb50ca32c6878b1ed92ebeb3a554e3cc71ad32092aa160",
+      "beforeSha256": "0c140c49529f88b9c15a581580b55306ee1d7f4c159573a39abf5a69bad6a574"
+    },
+    {
+      "path": "app/owner/page.tsx",
+      "purpose": "Validated return destination and contextual Back.",
+      "state": "changed",
+      "sha256": "7e5399529cd2533c9be6d7a8f5960a0699da5530182eb4282d774721d86a3bf4",
+      "beforeSha256": "8923919cd7e1a9fa2c700818ce380e9aab0978f37735b75aa7acb08c9e10a2d6"
+    },
+    {
+      "path": "app/positions/[slug]/page.tsx",
+      "purpose": "Guest projection and owner-only legacy Risk display.",
+      "state": "changed",
+      "sha256": "15147a274841b07fcceebfc4c39a5a65f218e4e7e25e8ad2b161f02a1d1419b3",
+      "beforeSha256": "30f8533d907f34f4fc5fdb943afb67d5476135eb5efddc37cdf54f50acab4668"
+    },
+    {
+      "path": "app/positions/page.tsx",
+      "purpose": "Authenticated owner explicitly selects original content.",
+      "state": "changed",
+      "sha256": "ee8868c1a83fd24773f7480cd3406c359f3a4daafcd1320b4ba301101dfce042",
+      "beforeSha256": "409cc9c0d20b1255e7d541c8fda4c1f775a8932d9e5d10b4d20c2bb7fc8eea9f"
+    },
+    {
+      "path": "components/OwnerAccess.tsx",
+      "purpose": "Validated full returnTo and guarded logout before session revocation.",
+      "state": "changed",
+      "sha256": "56a498d99902703c7d41f294c21439ee4698ac423e1297b7f18cc4935ad29c5d",
+      "beforeSha256": "0cf5fdae591d979838a78b72cebc04c1668271cd4f50823ef5606a7802770130"
+    },
+    {
+      "path": "components/PositionActions.tsx",
+      "purpose": "Independent follow-up and attachment dirty states; freeze pending mutation.",
+      "state": "changed",
+      "sha256": "defac41b65d29e46bb8151a4fbded44f1529a78f9ca4e05e087728460b7ffac5",
+      "beforeSha256": "e53eafe8edde0625fca0799eb1d84b50c7e41dc971bdb3c5c9c0c939ff855045"
+    },
+    {
+      "path": "components/PositionEditor.tsx",
+      "purpose": "Legacy create/edit dirty guard and acknowledged-save baseline.",
+      "state": "changed",
+      "sha256": "9d3dccd1fc6b6d3c6a32882581084fa0b2753d9debc9f2b266e955f3bca4fef2",
+      "beforeSha256": "a1426aa059073600b81f881643ee929dad6dc25007f3dda9cafb0a7c913e8d72"
+    },
+    {
+      "path": "components/journal/JournalAccess.tsx",
+      "purpose": "Owner/login links follow current URL pair and month.",
+      "state": "new",
+      "sha256": "447e65115d07946e239080e6b675d7010eb6262f109eb620041d6fbd995f40af"
+    },
+    {
+      "path": "components/journal/JournalImages.tsx",
+      "purpose": "Reject all mutable image input while pending.",
+      "state": "changed",
+      "sha256": "8e35cbb3db405c04275ec9199ddd341e8d7725f360461419ba22c67bba16fba8",
+      "beforeSha256": "6a74b3757c0cae02e5b5127bc6b66a8af5e58db82b6c25be86ecb7127470a8eb"
+    },
+    {
+      "path": "components/journal/MemoryLeaveDialog.tsx",
+      "purpose": "Explicit discard confirmation for legacy editing.",
+      "state": "changed",
+      "sha256": "7dfaf953d436344c9be1c588aab1ac400539fc271a38a6d16ffa85d857ecdc3b",
+      "beforeSha256": "9ba3760d385d58b5072fadc0fcbb7be94c298d7517da990a9cd37c959daa083c"
+    },
+    {
+      "path": "components/journal/MonthlyJournal.tsx",
+      "purpose": "Pending form freeze, explicit conflict comparison/rebase, authoritative month/pair navigation and draft versions.",
+      "state": "changed",
+      "sha256": "9a940b21353382fcf0e0c88988dc414fb873321ec160034df0fc44a8a25f9975",
+      "beforeSha256": "46cf21eb3cf0c4500dddcf8105ab499cfdb74d8fc1f7c977980617e1296b3e93"
+    },
+    {
+      "path": "components/journal/useMemoryGuard.ts",
+      "purpose": "Shared leave suppression, traversal support, guarded actions and clean-save pending-dialog lifecycle.",
+      "state": "changed",
+      "sha256": "277e4ca8340775853fdf17c9bd563f0dfa02ee8745ba91719bd17102d72a44f6",
+      "beforeSha256": "10d6b4809f71c1299df2e27181089ddd9ba19263e801027aa58d2779965a701f"
+    },
+    {
+      "path": "docs/journal-functional-fixes-2026-10-24.md",
+      "purpose": "Canonical results, audit mapping, verification limits and safe rollback.",
+      "state": "new",
+      "sha256": "ba1b87289dad4f1886da067700e361d48ba1932c5cf0304b10be3e5d01690daf"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/500-draft-retained.png",
+      "purpose": "Bounded verification/preservation evidence: 500-draft-retained.png",
+      "state": "new",
+      "sha256": "f7b1806c1d5352657a8001edf12ecb9ba9c27b9d321098b7d27b736a2a0981e9"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/app/journal/page.tsx.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "0c140c49529f88b9c15a581580b55306ee1d7f4c159573a39abf5a69bad6a574"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/app/owner/page.tsx.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "8923919cd7e1a9fa2c700818ce380e9aab0978f37735b75aa7acb08c9e10a2d6"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/app/positions/[slug]/page.tsx.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "30f8533d907f34f4fc5fdb943afb67d5476135eb5efddc37cdf54f50acab4668"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/app/positions/page.tsx.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "409cc9c0d20b1255e7d541c8fda4c1f775a8932d9e5d10b4d20c2bb7fc8eea9f"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/OwnerAccess.tsx.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "0cf5fdae591d979838a78b72cebc04c1668271cd4f50823ef5606a7802770130"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/PositionActions.tsx.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "e53eafe8edde0625fca0799eb1d84b50c7e41dc971bdb3c5c9c0c939ff855045"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/PositionEditor.tsx.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "a1426aa059073600b81f881643ee929dad6dc25007f3dda9cafb0a7c913e8d72"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/journal/JournalImages.tsx.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "6a74b3757c0cae02e5b5127bc6b66a8af5e58db82b6c25be86ecb7127470a8eb"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/journal/MemoryLeaveDialog.tsx.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "9ba3760d385d58b5072fadc0fcbb7be94c298d7517da990a9cd37c959daa083c"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/journal/MonthlyJournal.tsx.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "46cf21eb3cf0c4500dddcf8105ab499cfdb74d8fc1f7c977980617e1296b3e93"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/journal/memory-guard.ts.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "720ab08a744915f3b4a816c13fe26a0aee3c9687aff729046105b2603a50ee49"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/components/journal/useMemoryGuard.ts.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "10d6b4809f71c1299df2e27181089ddd9ba19263e801027aa58d2779965a701f"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/docs/project-overview.md.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "01c5cfcd777f6a326b99f5d4bb7d8e2985985993ed076440190c368909881059"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/lib/journal/client.ts.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "9d6c0b8948c98f17bdc0813825ee2d7e62c81c92489cb4323dc6dcfef9bf17ea"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/lib/journal/repository.server.ts.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "3874ed01e2dee6bfabc6a56cf2d35fe7401ca0a14efb1cab34ea6eb39f5734d5"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/lib/positions/repository.server.ts.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "86062ba2c884a244c2d6fd54237cf0e00689948646c7422a64d0bb49ac7dfe7e"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/tests/journal/persistence-http.mjs.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "ab52db4c835e1140471559170e1077c68163d90b6683bbd4c355a6f298f81744"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/tests/positions/integration.mjs.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "21610e833d3f089600cc774032b8aa23bb3b50dc7ec9a8c9cdd6181ab96bad43"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/before-text/tsconfig.json.txt",
+      "purpose": "Exact owned before-image, preserved as .txt outside TypeScript globs.",
+      "state": "new",
+      "sha256": "be18523b23b78b6e1a876ddd107d330f0168bddf09d751b57e0b5edce69c66f3"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/browser-checks.json",
+      "purpose": "Bounded verification/preservation evidence: browser-checks.json",
+      "state": "new",
+      "sha256": "e77cb67593f02479d1ff886fa5decb99e574e7f4560252ed7d74804a732d4fe3"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/cleanup.json",
+      "purpose": "Bounded verification/preservation evidence: cleanup.json",
+      "state": "new",
+      "sha256": "36804028e53c599e275a8ba2d8ee58ea30ef5fbee95312fb20cf429c2796a5a0"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/editor-layout-fixed.png",
+      "purpose": "Bounded verification/preservation evidence: editor-layout-fixed.png",
+      "state": "new",
+      "sha256": "c9a9d97fd2d9454bba945acab8e0ede09de19d877b2c77ca395824b03b60d29b"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/git-before.txt",
+      "purpose": "Bounded verification/preservation evidence: git-before.txt",
+      "state": "new",
+      "sha256": "2c07d524a012acd5dfc522375d2a6bcf68b7f932fe3958405bee204937a15701"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/http-context-assertion.log",
+      "purpose": "Bounded verification/preservation evidence: http-context-assertion.log",
+      "state": "new",
+      "sha256": "c377a56ac9ba8aaead25b819a32617f899d97cabefd86d0878d6c225d0655513"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/http-first-failure.log",
+      "purpose": "Bounded verification/preservation evidence: http-first-failure.log",
+      "state": "new",
+      "sha256": "ecd486c10ec07d16c0bbf27e8da0c15b7853f774b0d74467eb85e757b0ca80bc"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/http-fixture-failure.log",
+      "purpose": "Bounded verification/preservation evidence: http-fixture-failure.log",
+      "state": "new",
+      "sha256": "0f83822e93b963ef9323faa3b24b57491e9bcf3af5e6504dbbe038a8d7f6d2a7"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/http-result.json",
+      "purpose": "Bounded verification/preservation evidence: http-result.json",
+      "state": "new",
+      "sha256": "b51e400a6b6e3735d638a3fa246dbedf7fb47b3b1d300adb850ba55f99f01dd1"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/http.log",
+      "purpose": "Bounded verification/preservation evidence: http.log",
+      "state": "new",
+      "sha256": "6716f12370fe220e32be28ac36fe743fe0fadbb5cd3188cffc75a80298b790c4"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/images-before-restart.json",
+      "purpose": "Bounded verification/preservation evidence: images-before-restart.json",
+      "state": "new",
+      "sha256": "0fe89222b5956f6bce36c60bc100088fc402d91704655f520c888b64dfdd71db"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/isolated.sb",
+      "purpose": "Bounded verification/preservation evidence: isolated.sb",
+      "state": "new",
+      "sha256": "c91d5a12a908d7839ffc3e6fd8561a685cf77d59cbf4ed1c116dcc7447de4cb4"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/layout-final.json",
+      "purpose": "Bounded verification/preservation evidence: layout-final.json",
+      "state": "new",
+      "sha256": "0ac490cdb6ad54d766a1540a1df05ea7aab5c90860b271c6c47da15a42a42526"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/legacy-back-forward-retains.png",
+      "purpose": "Bounded verification/preservation evidence: legacy-back-forward-retains.png",
+      "state": "new",
+      "sha256": "8ed91e49858dc2102fc581c38b8d8914c87f6b1f028e00424c78251aa83bec77"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/lint-final.txt",
+      "purpose": "Bounded verification/preservation evidence: lint-final.txt",
+      "state": "new",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/lint-layout.txt",
+      "purpose": "Bounded verification/preservation evidence: lint-layout.txt",
+      "state": "new",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/mobile-editor-layout-fixed.png",
+      "purpose": "Bounded verification/preservation evidence: mobile-editor-layout-fixed.png",
+      "state": "new",
+      "sha256": "82e487520cb6ecaf6496140c24813316e69c6cd2e82fbdbff01cd1405b9109f4"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/pending-save-blocked.png",
+      "purpose": "Bounded verification/preservation evidence: pending-save-blocked.png",
+      "state": "new",
+      "sha256": "5e6dbfd5fb65449f111f34d5ab357bf43d6371e05112b45637c8f01ba0523caf"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/pending-save-layout-fixed.png",
+      "purpose": "Bounded verification/preservation evidence: pending-save-layout-fixed.png",
+      "state": "new",
+      "sha256": "c517fa904f5e5560b1956ec590557079ee786e41f2cdb8d18fe7b70d23a4ff90"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/positions-integration.txt",
+      "purpose": "Bounded verification/preservation evidence: positions-integration.txt",
+      "state": "new",
+      "sha256": "c9d24edb2368718870e5b3f81f1aad6c0fdf247666c06501be1ed53db3038d8a"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/privacy-browser-support.json",
+      "purpose": "Bounded verification/preservation evidence: privacy-browser-support.json",
+      "state": "new",
+      "sha256": "7a16bbc03acfea94768dd54638e25f845e8b7a6c7cef8f8625eb06775ec702c7"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/reconciled-saved.png",
+      "purpose": "Bounded verification/preservation evidence: reconciled-saved.png",
+      "state": "new",
+      "sha256": "2bacc7ef9c1d07f348c75db8bf29f73adf89dc2afc0b7a630f130714498ddc79"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/restart-verified.json",
+      "purpose": "Bounded verification/preservation evidence: restart-verified.json",
+      "state": "new",
+      "sha256": "b105cb81e8d82118e2e2b1e45fb99cb8fa65e2b96ccbd6885df940702af17567"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/runtime-final-check.json",
+      "purpose": "Bounded verification/preservation evidence: runtime-final-check.json",
+      "state": "new",
+      "sha256": "642dfb026690f1cadbddc2735e10e7cf60952f1baa50acae3185b796b11fc361"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/source-before.json",
+      "purpose": "Bounded verification/preservation evidence: source-before.json",
+      "state": "new",
+      "sha256": "b4ee884d862726ca8f85d7b4b880b1ae97b692947cc1db8279e35217e3a7c484"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/types-final.txt",
+      "purpose": "Bounded verification/preservation evidence: types-final.txt",
+      "state": "new",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/unit-final.txt",
+      "purpose": "Bounded verification/preservation evidence: unit-final.txt",
+      "state": "new",
+      "sha256": "4c0cd59d87f06f72e138b94edf3f2268d16519a48a939527a67ca80d5ff362ec"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/withdrawn-removed.png",
+      "purpose": "Bounded verification/preservation evidence: withdrawn-removed.png",
+      "state": "new",
+      "sha256": "ae5a7d4760fcaa03fbf515c104b769339273d49a7ea85600aea5a5e0934883ca"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/working-preserved.json",
+      "purpose": "Bounded verification/preservation evidence: working-preserved.json",
+      "state": "new",
+      "sha256": "6ff90c62b2b55b79d80cf136098d4c5a4877c9468163e4af0ae440c89a34d938"
+    },
+    {
+      "path": "docs/project-overview.md",
+      "purpose": "Current bounded checkpoint; all earlier checkpoints retained.",
+      "state": "changed",
+      "sha256": "c2bd415fe14e3d1071fd72ca3c493d4c3f496a509f514c2f51158233171730b8",
+      "beforeSha256": "01c5cfcd777f6a326b99f5d4bb7d8e2985985993ed076440190c368909881059"
+    },
+    {
+      "path": "lib/journal/client.ts",
+      "purpose": "Canonical month reconciliation, latest-response fencing, conflict class and safe image reconciliation.",
+      "state": "changed",
+      "sha256": "b9ee482a0bdb42b283b7df4aa85c4e7bcea7721ace24e792c09b1b8511082abc",
+      "beforeSha256": "9d6c0b8948c98f17bdc0813825ee2d7e62c81c92489cb4323dc6dcfef9bf17ea"
+    },
+    {
+      "path": "lib/journal/repository.server.ts",
+      "purpose": "Correct409 recovery instruction; locking and persistence unchanged.",
+      "state": "changed",
+      "sha256": "27367a9feee6ec869897971e9802f4c3082ea403a5a307e294edd50e323d5fd5",
+      "beforeSha256": "3874ed01e2dee6bfabc6a56cf2d35fe7401ca0a14efb1cab34ea6eb39f5734d5"
+    },
+    {
+      "path": "lib/positions/public.ts",
+      "purpose": "Guest allowlist omits private structured financial fields without rewriting originals.",
+      "state": "new",
+      "sha256": "5874b4fdb1dfa0d404e4bf9efbac4680ecd7a504005887e96b34597011c7dbdc"
+    },
+    {
+      "path": "lib/positions/repository.server.ts",
+      "purpose": "Public-safe read default and guest revision projection; owner originals explicit.",
+      "state": "changed",
+      "sha256": "c3102b83ef34e3f6331d061eacb57add8fe84e2a7f2a0c9dedf70a6e84bcf598",
+      "beforeSha256": "86062ba2c884a244c2d6fd54237cf0e00689948646c7422a64d0bb49ac7dfe7e"
+    },
+    {
+      "path": "lib/positions/return-to.ts",
+      "purpose": "Local route allowlist rejects external/unsafe redirects.",
+      "state": "new",
+      "sha256": "59a3d92a53f7a9f48bf22617fe02fb5634347d1e9782fb2f8fbe955a116cd283"
+    },
+    {
+      "path": "tests/_support/preview-faults.mjs",
+      "purpose": "Test-only opt-in HTTP500/disconnect/delay while retaining actual DB identity guard.",
+      "state": "new",
+      "sha256": "bccfe2a8fc469cca4101f7a2f7efc7be26caa7861abb0443b8d4864e14088509"
+    },
+    {
+      "path": "tests/journal/functional-regressions.test.mjs",
+      "purpose": "Behavioral privacy, withdrawal, response-fencing, redirect and image-reconciliation contracts.",
+      "state": "new",
+      "sha256": "617e78063f91215998824c69726a0c4addc4c861a5424fe5c9520130292f1988"
+    },
+    {
+      "path": "tests/journal/persistence-http.mjs",
+      "purpose": "Isolated configurable port; guest legacy canaries; retained originals; separate legacy GET accounting.",
+      "state": "changed",
+      "sha256": "9f17207ac744d623f3b9a0d64d20edf74ffd2e290a9d0b854674f3e9024b45a6",
+      "beforeSha256": "ab52db4c835e1140471559170e1077c68163d90b6683bbd4c355a6f298f81744"
+    },
+    {
+      "path": "tests/positions/integration.mjs",
+      "purpose": "Owner-oriented original-data assertions explicitly request owner reads.",
+      "state": "changed",
+      "sha256": "d08dcc59d7c26ed938869666c57f86af1f5d33e2beac80ef82f349db080ec177",
+      "beforeSha256": "21610e833d3f089600cc774032b8aa23bb3b50dc7ec9a8c9cdd6181ab96bad43"
+    },
+    {
+      "path": "tsconfig.json",
+      "purpose": "Exactly the two owner-approved archived-source exclusions; no active source excluded.",
+      "state": "changed",
+      "sha256": "982f663673866976aea5e50dce8abb3f905ed76867f1e88b4f2949ed044a6999",
+      "beforeSha256": "be18523b23b78b6e1a876ddd107d330f0168bddf09d751b57e0b5edce69c66f3"
+    },
+    {
+      "path": "docs/journal-functional-fixes-evidence-2026-10-24/manifest.json",
+      "purpose": "Complete touched-file and preservation ledger (self-reference has no recursive hash).",
+      "state": "new"
+    }
+  ]
+}

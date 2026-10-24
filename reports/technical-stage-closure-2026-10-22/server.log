@@ -1,0 +1,15 @@
+▲ Next.js 16.3.4 (webpack)
+- Local:         http://127.0.0.1:3117
+- Network:       http://127.0.0.1:3117
+✓ Ready in 526ms
+✓ Running next.config.ts took 32ms
+
+✓ Generated AGENTS.md and CLAUDE.md for AI agents. Set `agentRules: false` in next.config to disable.
+ GET /api/market/prices 200 in 1983ms (next.js: 1708ms, application-code: 276ms)
+ GET /api/market/prices 200 in 100ms (next.js: 5ms, application-code: 95ms)
+ GET /api/market/prices 200 in 90ms (next.js: 1.9ms, application-code: 88ms)
+ GET /api/market/prices 200 in 86ms (next.js: 1.0ms, application-code: 85ms)
+ GET /api/market/prices 200 in 82ms (next.js: 1.2ms, application-code: 81ms)
+ GET /positions 200 in 2.7s (next.js: 2.5s, application-code: 195ms)
+ GET /api/macro/gb 200 in 829ms (next.js: 707ms, application-code: 122ms)
+[?25h

@@ -1,6 +1,10 @@
 # Data platform
 
-`schema.sql` is the canonical PostgreSQL schema for the Macro product. It is deliberately independent from the Next.js application so that ingestion can run in Python workers now and a hosted API later.
+`schema.sql` is the fresh-install bootstrap schema for the shared Research database, including Macro, calendar/news evidence and Positions. It is deliberately independent from the Next.js application so ingestion can run in Python workers. `migrations/` retains incremental changes for existing installations; the bootstrap also includes their accumulated schema. There is currently no applied-migration ledger/runner. Do not replay the bootstrap over an existing database or infer migration completeness from filenames alone. [Operation and recovery](../docs/operations.md).
+
+## Test isolation — implemented 2026-10-22
+
+[Separate PostgreSQL16 test instance, non-superuser role, exact grants, direct-entrypoint guard, CI and acceptance plan](../docs/test-database-isolation-plan.md). The separate instance/volume, constrained runner and direct-entrypoint/marker guards are implemented. [Current commands and verified limits](../docs/bounded-worker-test-db.md). Use `node scripts/test-db.mjs run npm run check`; do not use the operational service below for tests. No operational migration baseline is activated.
 
 ## Design choices
 

@@ -1,0 +1,293 @@
+--- before/components/FxTracker.tsx
++++ diagnostic/components/FxTracker.tsx
+@@ -11,13 +11,14 @@
+ import Link from "next/link";
+ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+ import type {AssessedTrackerSnapshot} from "@/lib/market/context-contract";
++import type {DailyDisplaySnapshot} from "@/lib/fx-tracker/daily-snapshot";
+ import type { TrackerJob } from "@/lib/fx-tracker/types";
+ import styles from "./FxTracker.module.css";
+ import {dailyRiskLabel,visibleDailyRisk} from '@/lib/market/daily-risk';
+ const riskTime=(date:string,locale:string)=>new Intl.DateTimeFormat(locale==='ru'?'ru-RU':'en-GB',{timeZone:'Europe/Warsaw',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(date));
+ import {availableMarketFilters, matchesMarketFilter, ASSET_FILTERS, matchesAssetFilter, type AssetFilter, type MarketFilter} from "@/lib/fx-tracker/presentation";
+ const active=(job:TrackerJob|null)=>!!job && ['queued','running'].includes(job.status);
+-function Card({row,snapshot,expanded,onExpanded,now}:{row:DailyMarket;snapshot:AssessedTrackerSnapshot;expanded:boolean;onExpanded:(open:boolean)=>void;now:string}) {
++function Card({row,snapshot,expanded,onExpanded,now,readOnly}:{row:DailyMarket;snapshot:DailyDisplaySnapshot;readOnly?:boolean;expanded:boolean;onExpanded:(open:boolean)=>void;now:string}) {
+  const {t,locale}=useLanguage();
+  const {card,point,instrumentId,symbol}=row;
+  const instrument=resolveInstrument(instrumentId);
+@@ -28,18 +29,19 @@
+  const bias=(lines[0]??'').replace('Bias - ','');
+  return <article className={styles.card} data-instrument={symbol} data-instrument-id={instrumentId} data-state={row.state} data-screening={row.screening}>
+   <details open={expanded} onToggle={e=>onExpanded(e.currentTarget.open)}><summary className={styles.cardTop}>
+-   <span className={styles.cardHeadline}><h2><I18nText>{symbol}</I18nText></h2>{risk?.state==='skip'&&<span className={styles.badge} data-risk={risk.state}><I18nText>{dailyRiskLabel(risk)}</I18nText></span>}<span className={styles.cardToggle} aria-hidden="true">{expanded?'−':'+'}</span></span>
++   <span className={styles.cardHeadline}><h2 {...(readOnly?{elementtiming:"daily-content"}:{})}><I18nText>{symbol}</I18nText></h2>{risk?.state==='skip'&&<span className={styles.badge} data-risk={risk.state}><I18nText>{dailyRiskLabel(risk)}</I18nText></span>}<span className={styles.cardToggle} aria-hidden="true">{expanded?'−':'+'}</span></span>
+    {point&&<span className={styles.poiTag} data-poi-tag={point.timeframe}><I18nText>{poiTag(point)}</I18nText></span>}
+    {firstRelease&&<span className={styles.riskSummary}><span className={styles.releaseTitle} title={t(firstRelease.title)}><I18nText>{firstRelease.currency+' · '+firstRelease.title}</I18nText></span><time dateTime={firstRelease.scheduledAt}>~{riskTime(firstRelease.scheduledAt,locale)}</time></span>}
+   </summary><div className={styles.cardBody}>
+   {isFx?<PairResearch research={snapshot.pairResearch?.[instrumentId]} now={now}/>:card?<section className={styles.verdict} aria-label={t('Bias')}><p><strong><I18nText>{bias||'Unavailable'}</I18nText></strong></p><p><I18nText>{technicalReasons(card.verdict).filter(line=>!line.startsWith('D1 close-bias')).slice(0,2).join('. ')}</I18nText></p></section>:<PairResearch/>}
+-  <p><Link href={`/instruments/${instrumentId}?context=${snapshot.contextVersion.id}`}><I18nText>{"Context"}</I18nText></Link>{journalInstrument(instrumentId)&&<><I18nText>{" · "}</I18nText><Link href={`/journal?instrument=${encodeURIComponent(instrumentId)}`}><I18nText>Record in journal</I18nText></Link></>}</p>
++  <p>{snapshot.contextVersion&&<Link href={`/instruments/${instrumentId}?context=${snapshot.contextVersion.id}`}><I18nText>{"Context"}</I18nText></Link>}{journalInstrument(instrumentId)&&<><I18nText>{" · "}</I18nText><Link href={`/journal?instrument=${encodeURIComponent(instrumentId)}`}><I18nText>Record in journal</I18nText></Link></>}</p>
+   </div></details>
+  </article>;
+ }
+-export default function FxTracker({initialSnapshot,refreshEnabled}:{initialSnapshot:AssessedTrackerSnapshot|null;refreshEnabled:boolean}) {
++export default function FxTracker({initialSnapshot,refreshEnabled,readOnly=false}:{initialSnapshot:DailyDisplaySnapshot|null;refreshEnabled:boolean;readOnly?:boolean}) {
+  const {t,locale}=useLanguage();
+  const [snapshot,setSnapshot]=useState(initialSnapshot);
++ refreshEnabled=refreshEnabled&&!readOnly;
+  const [now,setNow]=useState(initialSnapshot?.observedAt??new Date().toISOString());
+  useEffect(()=>{const tick=()=>setNow(new Date().toISOString());tick();const timer=setInterval(tick,30000);window.addEventListener('focus',tick);return()=>{clearInterval(timer);window.removeEventListener('focus',tick);};},[]);
+  const [job,setJob]=useState<TrackerJob|null>(null);
+@@ -56,6 +58,7 @@
+  const reviewing=active(job)&&job?.phase.startsWith('analysis');
+  const analysis=useMemo(()=>snapshot?.assessment??null,[snapshot]);
+  useEffect(()=>{
++  if(readOnly)return;
+   let disposed=false,first=true,wasBusy=false,polling=false,rerun=false;
+   let timer:ReturnType<typeof setTimeout>;
+   async function poll(){
+@@ -79,9 +82,9 @@
+   pollNow.current=()=>{clearTimeout(timer);void poll();};
+   void poll();
+   return ()=>{disposed=true;clearTimeout(timer);controller.current?.abort();pollNow.current=()=>{};};
+- },[initialSnapshot]);
++ },[initialSnapshot,readOnly]);
+  const refresh=useCallback(async(scope?:string)=>{
+-  if(inFlight.current || active(job))return;
++  if(readOnly||!refreshEnabled||inFlight.current || active(job))return;
+   inFlight.current=true;setStarting(true);setError('');
+   try{
+    const response=await fetch('/api/fx-tracker/refresh'+(scope?'?scope='+scope:''),{method:'POST'});
+@@ -90,7 +93,7 @@
+    setJob(result.job);pollNow.current();
+   }catch(err){setError(err instanceof Error?err.message:'Refresh failed.');}
+   finally{inFlight.current=false;setStarting(false);}
+- },[job]);
++ },[job,readOnly,refreshEnabled]);
+  useEffect(()=>{
+   if(!refreshEnabled || !initialSnapshot?.markets.some(m=>m.gap))return;
+   const loopback=['localhost','127.0.0.1','[::1]'].includes(window.location.hostname);
+@@ -120,7 +123,7 @@
+  const effectiveFilter=availableFilters.some(item=>item.value===filter)?filter:'all';
+  const allCollapsed=!rows.some(c=>expanded.has(c.symbol));
+  const cards=assetRows.filter(c=>matchesMarketFilter(c.state,effectiveFilter,c.screening) && c.symbol.toLowerCase().includes(search.trim().toLowerCase()));
+- return <div className={styles.tracker}>
++ return <div className={styles.tracker} data-daily-ready="true" data-read-only={readOnly||undefined}>
+   {error&&<p className={styles.error} role="alert"><I18nText>{error}</I18nText></p>}
+   <section className={styles.overview}><div className={styles.overviewHeader}>
+   {analysis&&analysis.strength.ranking.length>0&&<section className={styles.strength} aria-label={t("Currency strength")}><h2><I18nText>{"Currency strength · 5D"}</I18nText></h2>{analysis.strength.ranking.map((row)=><span className={`${styles.currencyChip} ${row.avg>0.15?styles.positive:row.avg< -0.15?styles.negative:styles.neutralChip}`} key={row.ccy}><I18nText>{row.ccy}</I18nText> <strong><I18nText>{row.avg>=0?'+':''}</I18nText><I18nText>{row.avg.toFixed(1)}</I18nText><I18nText>{"%"}</I18nText></strong></span>)}</section>}
+@@ -137,7 +140,7 @@
+    <span className={styles.marketCount}>{locale==='ru'?t(`${cards.length} markets`):`${cards.length} ${cards.length===1?'market':'markets'}`}</span>
+    <button type="button" disabled={!rows.length} onClick={()=>setExpanded(allCollapsed?new Set(rows.map(c=>c.symbol)):new Set())}><I18nText>{allCollapsed?"Expand all":"Collapse all"}</I18nText></button>
+   </div>
+-  <div className={styles.grid}>{snapshot&&cards.map(card=><Card key={card.instrumentId} row={card} snapshot={snapshot} expanded={expanded.has(card.symbol)} now={now} onExpanded={open=>setExpanded(previous=>{if(previous.has(card.symbol)===open)return previous;const next=new Set(previous);if(open)next.add(card.symbol);else next.delete(card.symbol);return next;})}/>)}</div>
++  <div className={styles.grid}>{snapshot&&cards.map(card=><Card key={card.instrumentId} row={card} snapshot={snapshot} readOnly={readOnly} expanded={expanded.has(card.symbol)} now={now} onExpanded={open=>setExpanded(previous=>{if(previous.has(card.symbol)===open)return previous;const next=new Set(previous);if(open)next.add(card.symbol);else next.delete(card.symbol);return next;})}/>)}</div>
+   {!cards.length&&<p className={styles.empty}><I18nText>{rows.length?'No markets match this filter.':'No market data yet. Use Refresh Data to load the Tracker.'}</I18nText></p>}
+   {snapshot?.markets.some(m=>m.status==='missing')&&<p className={styles.notice}><I18nText>{"Missing instruments: "}</I18nText><I18nText>{snapshot.markets.filter(m=>m.status==='missing').map(m=>m.instrument).join(', ')}</I18nText><I18nText>{". DXY needs all five basket constituents."}</I18nText></p>}
+   </div></section>
+--- before/scripts/daily-snapshot-worker.mjs
++++ diagnostic/scripts/daily-snapshot-worker.mjs
+@@ -1,8 +1,14 @@
+ // Local retained-data computation only. Loaded code is reused; each message
+ // starts a new transaction and reads the current sources, never a prior result.
+-import {parentPort} from 'node:worker_threads';
++import {parentPort,workerData} from 'node:worker_threads';
+ import {moduleUrl} from './server-module-loader.mjs';
+ if(!parentPort)throw Error('Daily snapshot worker requires a parent');
++if(workerData?.readOnlyDiagnostic){
++ parentPort.postMessage({ready:true});const start=performance.now();
++ try{const {computeDailyDiagnostic}=await import(moduleUrl(new URL('../lib/fx-tracker/daily-diagnostic-compute.server.ts',import.meta.url)));const moduleMs=performance.now()-start;parentPort.postMessage({ok:true,result:await computeDailyDiagnostic(),moduleMs});}
++ catch{parentPort.postMessage({ok:false});}
++ finally{await globalThis.macroPool?.end();parentPort.close();}
++}else{
+ let modules;
+ parentPort.on('message',async()=>{
+  try{
+@@ -11,3 +17,5 @@
+   parentPort.postMessage({ok:true,snapshot:dailySnapshot(await readTrackerSnapshot())});
+  }catch{parentPort.postMessage({ok:false});}
+ });
++
++}
+--- before/lib/journal/i18n.ts
++++ diagnostic/lib/journal/i18n.ts
+@@ -1,5 +1,7 @@
+ // Service copy only. Author text must never pass through this dictionary.
+ export const journalRussian:Record<string,string>={
++"Read-only Daily diagnostic unavailable":"Диагностика Daily недоступна",
++"Read-only diagnostic · no polling or acquisition.":"Диагностика только для чтения · без polling и сбора данных.",
+ "Invalid password.":"Неверный пароль.",
+ "Owner login is not configured.":"Вход владельца не настроен.",
+ "Too many login attempts. Try again in 15 minutes.":"Слишком много попыток входа. Повторите через 15 минут.",
+--- before/lib/fx-tracker/daily-read-cache.ts
++++ diagnostic/lib/fx-tracker/daily-read-cache.ts
+@@ -2,6 +2,9 @@
+ export class DailyReadCache<T>{
+  private entry?:{key:string;value:T;until:number};
+  private flight?:Promise<void>;
++ static peek<T>(cache:DailyReadCache<T>,key:string,sourceExpiry=Infinity):T|undefined{
++  const entry=cache.entry;return entry?.key===key&&cache.clock()<Math.min(entry.until,sourceExpiry)?entry.value:undefined;
++ }
+  constructor(private load:()=>Promise<T>,private expires:(value:T)=>number,private clock=Date.now){}
+  async read(key:string,force=false,sourceExpiry=Infinity):Promise<{value:T;state:'hit'|'miss'}>{
+   if(!force&&this.entry?.key===key&&this.clock()<this.entry.until)return {value:this.entry.value,state:'hit'};
+--- before/lib/fx-tracker/daily-snapshot.ts
++++ diagnostic/lib/fx-tracker/daily-snapshot.ts
+@@ -1,7 +1,10 @@
+ import type {AssessedTrackerSnapshot} from '../market/context-contract';
+ import {screeningPoint} from '../market/price-location';
+ // Daily transports only visible state. Full retained evidence stays in context APIs.
+-export function dailySnapshot(s:AssessedTrackerSnapshot):AssessedTrackerSnapshot{
++export type DailyDisplaySnapshot=Omit<AssessedTrackerSnapshot,'contextVersion'>&{contextVersion:AssessedTrackerSnapshot['contextVersion']|null};
++export function dailySnapshot(s:AssessedTrackerSnapshot):AssessedTrackerSnapshot;
++export function dailySnapshot(s:DailyDisplaySnapshot):DailyDisplaySnapshot;
++export function dailySnapshot(s:DailyDisplaySnapshot):DailyDisplaySnapshot{
+  return {schemaVersion:s.schemaVersion,identityContractVersion:s.identityContractVersion,observedAt:s.observedAt,status:s.status,marketStatus:s.marketStatus,derivedSeries:[],feeds:[],sourceIssues:[],
+   markets:s.markets.map(m=>({...m,bars:[]})),assessment:s.assessment,contextVersion:s.contextVersion,calendarReasons:{},dailyRisk:s.dailyRisk,pairResearch:s.pairResearch,
+   priceLocation:s.priceLocation?{rules:s.priceLocation.rules,asOf:s.priceLocation.asOf,nearAtr:s.priceLocation.nearAtr,rows:s.priceLocation.rows.map(row=>{const point=screeningPoint(row,s.observedAt);return {...row,points:point?[point]:[],nearest:null,news:null};})}:undefined};
+--- before/lib/fx-tracker/daily-read.server.ts
++++ diagnostic/lib/fx-tracker/daily-read.server.ts
+@@ -69,6 +69,10 @@
+  if(!shared.researchDailyRead||shared.researchDailyRead.version!=='daily-read-v2'){if(shared.researchDailyRead?.timer)clearInterval(shared.researchDailyRead.timer);const s:State={runtimeKey:'',version:'daily-read-v2',lastAccess:0,warming:false,cache:null!};s.cache=new DailyReadCache(()=>calculateDailyInWorker(s.runtimeKey),dailyCacheUntil);shared.researchDailyRead=s;}
+  return shared.researchDailyRead;
+ }
++export async function peekDailySnapshot(){
++ const source=await dailySourceKey(),existing=shared.researchDailyRead;
++ return existing?.version==='daily-read-v2'?DailyReadCache.peek(existing.cache,source.key,source.expiry):undefined;
++}
+ export async function readDailySnapshot(background=false){
+  const s=state();if(!background)s.lastAccess=Date.now();
+  // Check DB health and source generation even for a cache hit. A source change,
+--- before/app/daily/page.tsx
++++ diagnostic/app/daily/page.tsx
+@@ -1,3 +1,7 @@
++import {headers} from 'next/headers';
++import {notFound} from 'next/navigation';
++import {readDailyDiagnostic,dailyDiagnosticAllowed} from '@/lib/fx-tracker/daily-diagnostic.server';
++import DailyDiagnosticTiming from '@/components/DailyDiagnosticTiming';
+ import {Suspense} from 'react';
+ import SessionPlan from '@/components/SessionPlan';
+ import {isOwner} from '@/lib/positions/owner.server';
+@@ -8,10 +12,12 @@
+ export const metadata={title:'Daily · FX Tracker'};
+ export const dynamic='force-dynamic';
+ async function OwnerPlan(){const plan=await isOwner()?await readSessionPlan().catch(()=>null):null;return plan?<SessionPlan key={plan.day} initial={plan}/>:null;}
+-async function Markets(){
++async function Markets({readOnly=false}:{readOnly?:boolean}){
++ if(readOnly){const result=await readDailyDiagnostic().catch(()=>null);if(!result)return <p role="alert" data-daily-error="true"><I18nText>Read-only Daily diagnostic unavailable</I18nText></p>;return <div data-daily-server-metrics={JSON.stringify(result.metrics)}><FxTracker initialSnapshot={result?.snapshot??null} refreshEnabled={false} readOnly/><DailyDiagnosticTiming/></div>;}
+  const snapshot=await readDailySnapshot().then(r=>r.snapshot).catch(()=>null);
+  return <FxTracker initialSnapshot={snapshot} refreshEnabled={process.env.FX_TRACKER_REFRESH_ENABLED==='1'&&(process.env.NODE_ENV==='development'||process.env.FX_TRACKER_LOCAL_MODE==='1')}/>;
+ }
+-export default function DailyPage(){
+- return <section className="page-shell"><header className="fx-page-heading"><h1><I18nText>{'FX Tracker'}</I18nText></h1></header><Suspense fallback={null}><OwnerPlan/></Suspense><Suspense fallback={<p role="status"><I18nText>{'Loading…'}</I18nText></p>}><Markets/></Suspense></section>;
++export default async function DailyPage({searchParams}:{searchParams:Promise<{diagnostic?:string}>}){
++ const p=await searchParams,readOnly=p.diagnostic==='read-only';if(p.diagnostic&&!readOnly)notFound();if(readOnly){const h=await headers();if(!dailyDiagnosticAllowed(h.get('host'),h.get('origin')))notFound();}
++ return <section className="page-shell"><header className="fx-page-heading"><h1><I18nText>{'FX Tracker'}</I18nText></h1></header>{readOnly?<p><I18nText>Read-only diagnostic · no polling or acquisition.</I18nText></p>:<Suspense fallback={null}><OwnerPlan/></Suspense>}<Suspense fallback={<p role="status"><I18nText>{'Loading…'}</I18nText></p>}><Markets readOnly={readOnly}/></Suspense></section>;
+ }
+--- before/app/api/fx-tracker/route.ts
++++ diagnostic/app/api/fx-tracker/route.ts
+@@ -1,8 +1,14 @@
++import {readDailyDiagnostic,dailyDiagnosticAllowed} from '@/lib/fx-tracker/daily-diagnostic.server';
+ import {readDailySnapshot} from "@/lib/fx-tracker/daily-read.server";
+ import { readTrackerSnapshot } from "@/lib/fx-tracker/repository.server";
+ export const runtime = "nodejs";
+ export const dynamic = "force-dynamic";
+ export async function GET(request:Request) {
++  const url=new URL(request.url);
++  if(url.searchParams.has('diagnostic')){
++   if(url.searchParams.get('diagnostic')!=='read-only'||!dailyDiagnosticAllowed(request.headers.get('host')??url.host,request.headers.get('origin')))return new Response('Not found',{status:404});
++   try{const result=await readDailyDiagnostic();return Response.json(result,{headers:{'Cache-Control':'no-store','X-Daily-Read-Only':'1','Server-Timing':`daily;dur=${Number(result.metrics.totalMs).toFixed(1)}`}});}catch{return Response.json({status:'unavailable',message:'Read-only Daily diagnostic unavailable'},{status:503,headers:{'Cache-Control':'no-store','X-Daily-Read-Only':'1'}});}
++  }
+   try {
+     if(new URL(request.url).searchParams.get('view')==='daily'){const result=await readDailySnapshot();return Response.json(result.snapshot,{headers:{'Cache-Control':'no-store','X-Daily-Cache':result.cache}});}
+     return Response.json(await readTrackerSnapshot(),{headers:{'Cache-Control':'no-store'}});
+--- /dev/null
++++ diagnostic/lib/fx-tracker/daily-diagnostic.server.ts
+@@ -0,0 +1,20 @@
++import 'server-only';
++import path from 'node:path';
++import {Worker} from 'node:worker_threads';
++import type {DailyDisplaySnapshot} from './daily-snapshot';
++import {peekDailySnapshot} from './daily-read.server';
++export function dailyDiagnosticAllowed(host:string|null,origin:string|null){
++ try{const url=new URL('http://'+host);return ['localhost','127.0.0.1','[::1]'].includes(url.hostname)&&(!origin||new URL(origin).host===url.host);}catch{return false;}
++}
++export type DailyDiagnosticResult={snapshot:DailyDisplaySnapshot;metrics:Record<string,number|string|boolean>};
++export async function readDailyDiagnostic():Promise<DailyDiagnosticResult>{
++ const start=performance.now(),hit=await peekDailySnapshot(),sourceMs=performance.now()-start;
++ if(hit)return {snapshot:hit,metrics:{readOnly:true,cache:'hit',sourceMs,totalMs:performance.now()-start}};
++ return new Promise((resolve,reject)=>{
++  const workerStart=performance.now(),worker=new Worker(path.join(process.cwd(),'scripts/daily-snapshot-worker.mjs'),{workerData:{readOnlyDiagnostic:true}});let readyMs=0,done=false;
++  const finish=(error?:Error,result?:DailyDiagnosticResult)=>{if(done)return;done=true;clearTimeout(timer);if(error){void worker.terminate();reject(error);}else resolve(result!);};
++  const timer=setTimeout(()=>finish(Error('Read-only Daily diagnostic timed out')),30000);timer.unref();
++  worker.on('message',m=>{if(m.ready){readyMs=performance.now()-workerStart;return;}if(!m.ok){finish(Error('Read-only Daily diagnostic unavailable'));return;}finish(undefined,{snapshot:m.result.snapshot,metrics:{...m.result.metrics,cache:'bypass-miss',sourceMs,workerBootstrapMs:readyMs,workerModuleMs:m.moduleMs,totalMs:performance.now()-start}});});
++  worker.once('error',()=>finish(Error('Read-only Daily diagnostic worker unavailable')));worker.once('exit',()=>{if(!done)finish(Error('Read-only Daily diagnostic worker exited'));});
++ });
++}
+--- /dev/null
++++ diagnostic/lib/fx-tracker/daily-diagnostic-compute.server.ts
+@@ -0,0 +1,27 @@
++import 'server-only';
++import {databaseTransaction} from '../database';
++import {computeTrackerContext} from '../market/context.server';
++import {CONTEXT_HORIZON,CONTEXT_RULE_VERSION,type AssessedTrackerSnapshot,type ContextVersion} from '../market/context-contract';
++import {buildPairPacket,type PacketContext} from '../research/pair-packet.server';
++import {readPairResearch} from '../research/pair-research-store.server';
++import {dailySnapshot,type DailyDisplaySnapshot} from './daily-snapshot';
++// No source publication, cache replacement, refresh job or external acquisition.
++export async function computeDailyDiagnostic(){
++ const start=performance.now();return databaseTransaction(async client=>{
++  await client.query('set transaction isolation level repeatable read, read only');
++  if((await client.query('show transaction_read_only')).rows[0].transaction_read_only!=='on')throw Error('Read-only transaction required');
++  let queryMs=0,queryCount=0;
++  const run=async(sql:string,values?:unknown[])=>{const t=performance.now();try{return await client.query(sql,values);}finally{queryMs+=performance.now()-t;queryCount++;}};
++  const contextStart=performance.now(),c=await computeTrackerContext(new Date(),run),contextMs=performance.now()-contextStart;
++  const row=(await run('select id::text,as_of::text,published_at::text from instrument_context_versions where fingerprint=$1',[c.fingerprint])).rows[0];
++  const version:ContextVersion|null=row?{id:row.id,asOf:new Date(row.as_of).toISOString(),publishedAt:new Date(row.published_at).toISOString(),horizon:CONTEXT_HORIZON,ruleVersion:CONTEXT_RULE_VERSION}:null;
++  const snapshot:DailyDisplaySnapshot={...c.snapshot,assessment:c.analysis,currencyBias:c.payload.currencyBias,dailyBias:c.payload.dailyBias,contextVersion:version,dailyRisk:c.payload.dailyRisk,h1Watch:c.payload.h1Watch,priceLocation:c.payload.priceLocation,calendarReasons:c.calendarReasons,macroVersions:c.manifest.macroVersions,newsVersion:c.manifest.newsVersion,newsReasons:c.payload.newsReasons};
++  const researchStart=performance.now();
++  // Packet construction reads market fields, not contextVersion. Empty internal
++  // provenance is not a persisted ID; never expose it as a saved context/link.
++  const packet=await buildPairPacket({query:run},{version:{id:version?.id??''},manifest:c.manifest,snapshot:snapshot as AssessedTrackerSnapshot} satisfies PacketContext,c.asOf);
++  snapshot.pairResearch=await readPairResearch(version?.id??'',{query:run},c.asOf,packet);
++  if(!version)for(const item of Object.values(snapshot.pairResearch))delete item.validatedContextId;
++  return {snapshot:dailySnapshot(snapshot),metrics:{readOnly:true,retainedContext:!!version,contextMs,researchMs:performance.now()-researchStart,queryMs,queryCount,computeMs:performance.now()-start}};
++ });
++}
+--- /dev/null
++++ diagnostic/components/DailyDiagnosticTiming.tsx
+@@ -0,0 +1,13 @@
++"use client";
++import {useEffect,useState} from 'react';
++export default function DailyDiagnosticTiming(){
++ const [metrics,setMetrics]=useState('');
++ useEffect(()=>{
++  let observer:PerformanceObserver|undefined,firstContent=Infinity;
++  const navigation=()=>{const n=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined;return {responseStart:n?.responseStart,responseEnd:n?.responseEnd,domInteractive:n?.domInteractive,hydrationObservedMs:performance.now()};};
++  const frame=requestAnimationFrame(()=>setMetrics(JSON.stringify({...navigation(),elementTimingSupported:PerformanceObserver.supportedEntryTypes.includes('element')})));
++  if(PerformanceObserver.supportedEntryTypes.includes('element')){observer=new PerformanceObserver(list=>{const e=list.getEntries().filter(e=>(e as PerformanceEntry&{identifier?:string}).identifier==='daily-content').sort((a,b)=>a.startTime-b.startTime)[0];if(e&&e.startTime<firstContent){firstContent=e.startTime;setMetrics(JSON.stringify({...navigation(),firstMarketTextMs:e.startTime,elementTimingSupported:true}));}});observer.observe({type:'element',buffered:true});}
++  return()=>{cancelAnimationFrame(frame);observer?.disconnect();};
++ },[]);
++ return <output hidden data-daily-browser-metrics={metrics}/>;
++}
+--- /dev/null
++++ diagnostic/tests/fx-tracker/daily-diagnostic.test.mjs
+@@ -0,0 +1,4 @@
++import {test} from 'node:test';import assert from 'node:assert/strict';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
++const {DailyReadCache}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read-cache.ts',import.meta.url))),{dailyDiagnosticAllowed}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-diagnostic.server.ts',import.meta.url)));
++test('diagnostic cache inspection cannot load, mutate, extend TTL or accept a changed source',async()=>{let now=0,calls=0;const cache=new DailyReadCache(async()=>({n:++calls}),()=>100,()=>now);assert.equal(DailyReadCache.peek(cache,'a'),undefined);assert.equal(calls,0);const saved=await cache.read('a');assert.equal(DailyReadCache.peek(cache,'a'),saved.value);assert.equal(DailyReadCache.peek(cache,'b'),undefined);assert.equal(calls,1);now=100;assert.equal(DailyReadCache.peek(cache,'a'),undefined);assert.equal(calls,1);assert.equal((await cache.read('a')).state,'miss');});
++test('diagnostic local Host/origin gate rejects external and malformed requests',()=>{assert(dailyDiagnosticAllowed('localhost:3000',null));assert(dailyDiagnosticAllowed('127.0.0.1:3141','http://127.0.0.1:3141'));for(const [h,o] of [['example.com',null],['localhost.evil.test',null],['localhost:3000','https://evil.test'],[null,null]])assert.equal(dailyDiagnosticAllowed(h,o),false);});
+--- /dev/null
++++ diagnostic/tests/fx-tracker/daily-diagnostic.integration.mjs
+@@ -0,0 +1,10 @@
++import '../_support/database-test.mjs';import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import {writeFile} from 'node:fs/promises';import pg from 'pg';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
++const base=new pg.Pool({connectionString:process.env.DATABASE_URL}),schema='diag_accept_'+randomUUID().replaceAll('-','');await base.query('create schema '+schema);const u=new URL(process.env.DATABASE_URL);u.searchParams.set('options','-c search_path='+schema+',public');process.env.DATABASE_URL=u.href;const db=new pg.Pool({connectionString:u.href});const RealDate=Date;const instant='2026-10-24T12:00:00.000Z';globalThis.Date=class extends RealDate{constructor(...args){super(...(args.length?args:[instant]));}static now(){return RealDate.parse(instant);}};
++try{const tables=(await base.query("select tablename from pg_tables where schemaname='public' order by tablename")).rows;for(const {tablename:t} of tables){assert.match(t,/^[a-z0-9_]+$/);await db.query(`create table ${t} (like public.${t} including all)`);}for(const t of ['market_instruments','market_instrument_aliases','market_price_series'])await db.query(`insert into ${t} select * from public.${t}`);
++const {computeDailyDiagnostic}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-diagnostic-compute.server.ts',import.meta.url)));const {readTrackerSnapshot}=await import(moduleUrl(new URL('../../lib/fx-tracker/repository.server.ts',import.meta.url)));const {dailySnapshot}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-snapshot.ts',import.meta.url)));
++const before=(await db.query('select count(*)::int n from instrument_context_versions')).rows[0].n;const diagnostic=await computeDailyDiagnostic();assert.equal(diagnostic.metrics.readOnly,true);assert.equal(diagnostic.snapshot.contextVersion,null);assert.equal((await db.query('select count(*)::int n from instrument_context_versions')).rows[0].n,before);
++const normal=dailySnapshot(await readTrackerSnapshot());assert.deepEqual(diagnostic.snapshot,{...normal,contextVersion:null});const published=await computeDailyDiagnostic();assert.deepEqual(published.snapshot,normal);assert.equal(published.metrics.retainedContext,true);
++const query=pg.Client.prototype.query;let inject=true;pg.Client.prototype.query=function(...args){if(inject&&args[0]==='show transaction_read_only'){inject=false;return query.call(this,"insert into fx_tracker_refresh_jobs(status) values('queued')");}return query.apply(this,args);};try{await assert.rejects(computeDailyDiagnostic(),e=>e.code==='25006');}finally{pg.Client.prototype.query=query;}
++assert.equal((await db.query('select count(*)::int n from fx_tracker_refresh_jobs')).rows[0].n,0);console.log('PASS diagnostic: identical market/analysis snapshot with frozen fixture clock; absent context stays unpersisted; existing context exact parity; injected write refused25006; no refresh job. Retained '+schema);
++await writeFile('/tmp/research-final-readiness-2026-10-24/diagnostic-db-result.json',JSON.stringify({schema,readOnly:true,parity:true,injectedWrite:'25006',jobs:0}));
++}finally{globalThis.Date=RealDate;await globalThis.macroPool?.end();await db.end();await base.end();}

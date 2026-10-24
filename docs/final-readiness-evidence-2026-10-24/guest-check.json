@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "id": "usd-chf",
+      "guestIdeas": 0,
+      "privateIndicator": false
+    },
+    {
+      "id": "eth-usd",
+      "guestIdeas": 0,
+      "privateIndicator": false
+    }
+  ],
+  "files404": true,
+  "ownerOnlyWrite403": true,
+  "archiveAndOldUrlGuestContent": false
+}

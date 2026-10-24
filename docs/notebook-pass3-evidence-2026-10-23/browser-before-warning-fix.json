@@ -1,0 +1,24 @@
+[
+  {
+    "id": "demo-pullback",
+    "text": "IDEA 01 · LONG\nFollowing the idea\nВозврат к зоне и повторный вход\nOriginal RU · source revision 2\n21 Oct, 10:00 GMT+2 · Warsaw · original thought\n\nДемонстрационная запись: жду возврат к отмеченной области. Не хочу догонять первое движение.\nЕсли первый вход закроется по стопу, вернусь к исходной мысли и проверю, сохранились ли условия.\nДополнение: EURUSD 1.08000 / BnR / confidence умеренная. Не повышаю уверенность. \nДополнение: EURUSD 1.08000 / BnR / confidence умеренная. Не повышаю уверенность. \nДополнение: EURUSD 1.08000 / BnR / confidence умеренная. Не повышаю уверенность. \nДополнение: EURUSD 1.08000 / BnR / confidence умеренная. Не повышаю уверенность. \nДополнение: EURUSD 1.08000 / BnR / confidence умеренная. Не повышаю уверенность. \nДополнение: EURUSD 1.08000 / BnR / confidence умеренная. Не повышаю уверенность. \nДополнение: EURUSD 1.08000 / BnR / confidence умеренная. Не повышаю уверенность. \nДополнение: EURUSD 1.08000 / BnR / confidence умеренная. Не повышаю уверенность. \n\nBefore an entry\n\nВозврат к зоне и подтверждение Flag, BnR или TPF. Самого касания недостаточно.\n\nWhat cancels the idea\n\nОтмена идеи при потере отмеченного уровня. Стоп отдельного входа записываю независимо.\n\nOriginal level: 1.07500\nScreenshot 1\n↗\nScreenshot 2\n↗\nRevision 2 · original thought preserved\n22 Oct, 11:30 GMT+2 · Warsaw\nENTRY 1 / Flag\nFully closed\nLONG at 1.08000\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.5%\nInitial stop\n1.07500\nInitial targets\n1.08800 / 1.09600\nDaily at entry\nLong\nScreenshot 1\n↗\n22 Oct, 12:00 GMT+2 · Warsaw\n100% closed at 1.07500 · stop-loss\nENTRY 1\n\nПервый вход закрылся по стопу. Это закрывает вход, но сохраняет идею и её историю.\n\nEdit follow-up text\n22 Oct, 12:30 GMT+2 · Warsaw\nENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nPersonal demo · personal\nPlanned risk\n50 USD\nInitial stop\n1.07700\nInitial targets\n1.09000 / 1.09600\n\nCurrent stop 1.08100 · current targets 1.09000 / 1.09600\nfrom dated follow-ups below\n\nDaily at entry\nLong\n22 Oct, 13:00 GMT+2 · Warsaw\n40% closed at 1.09000 · target\nENTRY 2\n\nЧастичное закрытие записано отдельно. Первоначальные цели и стоп сохраняются.\n\nScreenshot 1\n↗\nEdit follow-up text\n22 Oct, 13:10 GMT+2 · Warsaw\nStop moved to 1.08100\nENTRY 2\n\nРучной перенос стопа записан отдельным событием. Правило для повторного входа не предполагается.\n\nEdit follow-up text\n22 Oct, 14:00 GMT+2 · Warsaw\nENTRY 3 / Custom pattern\nNo close recorded\nLONG at 1.08200\n\nВозврат к зоне после sweep 1.08000\n\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.25%\nInitial stop\n1.07800\nInitial targets\n1.09200\nDaily at entry\nLong\n22 Oct, 14:30 GMT+2 · Warsaw\nFollow-up / reflection\nENTRY 2\n\nДемонстрационный разбор: закрыл 40% первоначального объёма Entry 2 на 1.09000. Уверенность не повысилась; это не доказательство преимущества.\n\nEdit follow-up text\nEdit idea\nRecord another entry ↗\nAdd follow-up ＋\nSee November continuation →",
+    "times": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "id": "demo-cancelled",
+    "text": "IDEA 02 · SHORT\nCancelled before entry\nСетап, который не стал сделкой\nDemo translation · source revision 1\n19 Oct, 11:00 GMT+2 · Warsaw · original thought\n\nЭтот пример не выполнил условия входа. Наблюдение — не исполнение.\nDemo translation · source revision 1\n\nBefore an entry\n\nЧистый ретест с подтверждением. При отсутствии условий не записывать вход.\nDemo translation · source revision 1\n\nWhat cancels the idea\n\nОтменить при смене контекста до подтверждения.\nDemo translation · source revision 1\n\nOriginal level: not recorded\n20 Oct, 10:00 GMT+2 · Warsaw\nCancelled before entry · no trade result\n\nRussian translation unavailable.\nShow EN original\n\nEdit follow-up text\n\nNo entry was taken. This is not a stop-loss or a losing trade.\n\nEdit idea\nAdd follow-up ＋",
+    "times": [
+      null,
+      null
+    ]
+  }
+]

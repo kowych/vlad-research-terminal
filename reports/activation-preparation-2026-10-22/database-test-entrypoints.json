@@ -1,0 +1,434 @@
+{
+  "databaseTestEntrypoints": [
+    {
+      "path": "tests/calendar/repository.integration.mjs",
+      "databaseEnvironmentLines": [
+        8,
+        9
+      ],
+      "createsSchema": true,
+      "schemaDDL": false,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "6e137c991732da856d8ddaaa0a19569d06047e974c8e6aebceafbd1349e11ce4"
+    },
+    {
+      "path": "tests/calendar/test_cpi_period.py",
+      "databaseEnvironmentLines": [
+        34,
+        66
+      ],
+      "createsSchema": true,
+      "schemaDDL": false,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "230af2e0365839f809aafb0e3f554c1665b7a03049ec957f01655b2b1bb2decb"
+    },
+    {
+      "path": "tests/calendar/test_ff_import.py",
+      "databaseEnvironmentLines": [
+        71
+      ],
+      "createsSchema": true,
+      "schemaDDL": false,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "3044c1233115dc11b1f1c7ff9c01ede33cdca55aff9858a227cae95a3f74a03d"
+    },
+    {
+      "path": "tests/calendar/test_ff_refresh.py",
+      "databaseEnvironmentLines": [
+        48,
+        92
+      ],
+      "createsSchema": true,
+      "schemaDDL": false,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "d7492b9621b3f9f0e0c4483a1877759acccecde17c8015ddfda222c54bb6d521"
+    },
+    {
+      "path": "tests/calendar/test_ff_results.py",
+      "databaseEnvironmentLines": [
+        53
+      ],
+      "createsSchema": true,
+      "schemaDDL": false,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "cc30a8816ffebff3a8479ad16a444665cd5147bd746cdf3d8fd001605c9e3323"
+    },
+    {
+      "path": "tests/calendar/weekly-refresh.integration.mjs",
+      "databaseEnvironmentLines": [
+        2
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "f40b7c5829a7bc71589995896e58b830879e20d6360920bd16bd6874bd74cc74"
+    },
+    {
+      "path": "tests/fx-tracker/daily-read.integration.mjs",
+      "databaseEnvironmentLines": [
+        3,
+        19
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "8065fb9e6f5bf64f238359af7e5980862860f1c2c122ccc213034249f0c51da2"
+    },
+    {
+      "path": "tests/fx-tracker/lifecycle.integration.mjs",
+      "databaseEnvironmentLines": [
+        15,
+        18,
+        49
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "dab2952800345baf21887f3c113ef038aca8e6b68a75bcd53633881e0e032dd1"
+    },
+    {
+      "path": "tests/market/abs-statistics.test.py",
+      "databaseEnvironmentLines": [
+        98
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "1e0dfa83fd53bd22db01bda79b91fe4cc43dc9e339061629a86359978428eea0"
+    },
+    {
+      "path": "tests/market/currency-ranking.integration.mjs",
+      "databaseEnvironmentLines": [
+        9,
+        10,
+        11
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "65525333e28edf08917be3f3bed0202b5ce17391a2211d1529d6259ff71412e0"
+    },
+    {
+      "path": "tests/market/economies.integration.mjs",
+      "databaseEnvironmentLines": [
+        9,
+        11,
+        14
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "82162a6041e4668933ac0069c55447dc03be55e34035eff45fd338991f1d5bdc"
+    },
+    {
+      "path": "tests/market/economy-history.integration.mjs",
+      "databaseEnvironmentLines": [
+        4
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "11ef2cf5dc97eac9d7e384e6d78ce9f4fc9189a58b9ff8422c20edf7079a7b15"
+    },
+    {
+      "path": "tests/market/fundamental-audit.integration.mjs",
+      "databaseEnvironmentLines": [
+        8
+      ],
+      "createsSchema": false,
+      "schemaDDL": false,
+      "loadsRootEnv": true,
+      "operationalURLFallback": true,
+      "sha256": "94ec7eb883e3ffa5d340928ed037c9b6564c8a463d0b1a9a12feb6c10e862ef5"
+    },
+    {
+      "path": "tests/market/japan-cpi.test.py",
+      "databaseEnvironmentLines": [
+        98
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "61adaddac81aa93a0aca4e6a9b6f9a5800c9c89d11982b866f709a502cf8b271"
+    },
+    {
+      "path": "tests/market/japan-external.test.py",
+      "databaseEnvironmentLines": [
+        64
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "fd609f59b53acbabc8fb97d77a79eae0b758613cac6312b686b39401f10379f7"
+    },
+    {
+      "path": "tests/market/macro-native.integration.mjs",
+      "databaseEnvironmentLines": [
+        8,
+        9
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "ccb5da986948a13ef988e545a9033cbcf570f42d8a007e4fe99476adfadbcf5c"
+    },
+    {
+      "path": "tests/market/macro-reader.integration.mjs",
+      "databaseEnvironmentLines": [
+        4
+      ],
+      "createsSchema": false,
+      "schemaDDL": false,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "6b2659ed6263fe719cc83d7f270c4c6ed7e13875a33abda258551ab72045789f"
+    },
+    {
+      "path": "tests/market/macro-refresh.test.py",
+      "databaseEnvironmentLines": [
+        63
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "ef9eb8a7cb0d58ae4118e9999c4427441ba012f473dbe5966f3fa82b00e59b66"
+    },
+    {
+      "path": "tests/market/macro-regime.integration.mjs",
+      "databaseEnvironmentLines": [
+        5,
+        6
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "d24907cc7c8a6e008a0f07e2cfe1bf87bba69a6533f4a23483174ad8d9425c9f"
+    },
+    {
+      "path": "tests/market/macro-release.test.py",
+      "databaseEnvironmentLines": [
+        32
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "9896ae8b62710ea8f63a4469ec2ee81f582d6e56ba07d87016e57c6668a029eb"
+    },
+    {
+      "path": "tests/market/monetary-support.integration.mjs",
+      "databaseEnvironmentLines": [
+        4
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "49f48e490de075d75310a1af543ada6cf90a35133a9999293ba5b233aec3b068"
+    },
+    {
+      "path": "tests/market/news-context.integration.mjs",
+      "databaseEnvironmentLines": [
+        3,
+        4
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "6756dd19e5e12a37ff8aff48629c37b4dcde74ca09246f8f7097366e5d536408"
+    },
+    {
+      "path": "tests/market/news-quality.test.py",
+      "databaseEnvironmentLines": [
+        98
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "4ca222da7b7904d1b3123c1a070919c601fa41cc8b8df4eedd7623d708f466ae"
+    },
+    {
+      "path": "tests/market/news-refresh.integration.mjs",
+      "databaseEnvironmentLines": [
+        10,
+        18,
+        19,
+        28
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": true,
+      "sha256": "00fe7342a33d3de8e1dcfa3278723a087224cce9ec6df0a84347a30328714fd4"
+    },
+    {
+      "path": "tests/market/news-timelines.integration.mjs",
+      "databaseEnvironmentLines": [
+        12,
+        15,
+        16
+      ],
+      "createsSchema": true,
+      "schemaDDL": false,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "ec1a4fc43e6bcb6b082bacec9d3dc0e0281fabe1a8bba4585122badade579dd1"
+    },
+    {
+      "path": "tests/market/official-statistics.test.py",
+      "databaseEnvironmentLines": [
+        106
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "fbd918bbfc1b8e303cc15dcf62a3a56d08feaf2c954a2568cbc368fbba377d87"
+    },
+    {
+      "path": "tests/market/pair-research.integration.mjs",
+      "databaseEnvironmentLines": [
+        8,
+        10
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "105e5fbde90a2253166e4949be57e56e6160857346d7ef99ef56580bb4680b3c"
+    },
+    {
+      "path": "tests/market/price-location.integration.mjs",
+      "databaseEnvironmentLines": [
+        3
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": true,
+      "sha256": "bf38114e5c8231a8ea78fc15f8d6f4b1ef828d3c8c844b360d8a33aa3b874bfa"
+    },
+    {
+      "path": "tests/market/prices-http.mjs",
+      "databaseEnvironmentLines": [
+        8
+      ],
+      "createsSchema": false,
+      "schemaDDL": false,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "9c8db25fefaf5184515011819d48e196682f18fe203d27e07d8c31ef751fecc1"
+    },
+    {
+      "path": "tests/market/rate-expectations.integration.mjs",
+      "databaseEnvironmentLines": [
+        9,
+        10
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "c713c79566d69467e0a4c17d36138779976e0478c12f67c3a04fbc903b582f51"
+    },
+    {
+      "path": "tests/market/rss-news.test.py",
+      "databaseEnvironmentLines": [
+        69
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "4812330fd354db7e45b160ae450df2910d420f5ec0fa2663ecb5419e6f5266a6"
+    },
+    {
+      "path": "tests/market/stats-nz.test.py",
+      "databaseEnvironmentLines": [
+        131
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "ab5a610aac90f805d366078ce60c5c22663f305dca63f64d1280343b88c601ae"
+    },
+    {
+      "path": "tests/market/world-news.integration.mjs",
+      "databaseEnvironmentLines": [
+        3
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": true,
+      "sha256": "4df64cde12f32586b5f3193789889176a8dba2c208d43fcb51b4b715d18b19fe"
+    },
+    {
+      "path": "tests/positions/integration.mjs",
+      "databaseEnvironmentLines": [
+        11,
+        13
+      ],
+      "createsSchema": true,
+      "schemaDDL": true,
+      "loadsRootEnv": true,
+      "operationalURLFallback": false,
+      "sha256": "3f6acfef0b8f95ffb306865f3afae11102c278cfb80d0bb7c52958a67f1d751a"
+    },
+    {
+      "path": "tests/providers/worker-fixture/sitecustomize.py",
+      "databaseEnvironmentLines": [],
+      "createsSchema": false,
+      "schemaDDL": false,
+      "loadsRootEnv": false,
+      "operationalURLFallback": false,
+      "sha256": "c5098214fb48c73d2d7fbffa545293c4f47640f9276fff86dbeb13cc23313303"
+    }
+  ],
+  "privilegePatterns": [
+    {
+      "path": "database/schema.sql",
+      "line": 5,
+      "kind": "extension"
+    }
+  ],
+  "limits": "Static scan is not proof that dynamic/manual paths are absent. No tests or SQL run.",
+  "recordedDate": "2026-10-22",
+  "method": "Static constructor/env/DDL scan followed by targeted source reads; no test execution, DB connection or external acquisition.",
+  "counts": {
+    "loadsRootEnv": 17,
+    "operationalURLFallback": 4,
+    "createsSchema": 31,
+    "schemaDDL": 25,
+    "databaseTestEntrypoints": 35
+  },
+  "additionalSQLOnlyPath": "tests/fx-tracker/cache.integration.sql",
+  "additionalSourceHashes": {
+    "database/schema.sql": "cbb7242f8da3ce69cdc1130b04315870df59d0bff5b7a2369551b56d07565ed8",
+    "scripts/check-environment.mjs": "f5846f627a628bf21d74dd6723eeab6f982ca909d8cc340d360cd93bb7ce8943",
+    "scripts/check-db-init.mjs": "68e8de5bd6e44388efde82a44a29e4d2a4f5a12d809c91a2c634331ff6c6242a",
+    ".github/workflows/check.yml": "83948149d795a4452866923fb061d01a15bf87078f95023a2fcc9200b2b257e5",
+    "docker-compose.yml": "1c5ddf57ec337723d7eb06a02493e26ff9fa35c25e16826ec2bec50436f6a8f1",
+    "tests/fx-tracker/cache.integration.sql": "7fd9680edc8fcf242c7f7c4d2fa1c24eb2a3b920ea383122ee243b93bc029d4b"
+  }
+}

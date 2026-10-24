@@ -1,0 +1,157 @@
+ M .env.local.example
+ M .github/workflows/check.yml
+ M .gitignore
+ M AGENTS.md
+ M README.md
+ M app/api/fx-tracker/refresh/route.ts
+ M app/api/fx-tracker/route.ts
+ M app/api/position-files/[id]/route.ts
+ M app/daily/page.tsx
+ M app/globals.css
+ M app/instruments/[instrument]/page.tsx
+ M app/owner/page.tsx
+ M app/page.tsx
+ M app/positions/[slug]/page.tsx
+ M app/positions/new/page.tsx
+ M app/positions/page.tsx
+ M components/Footer.tsx
+ M components/FxTracker.module.css
+ M components/FxTracker.tsx
+ M components/LanguageProvider.tsx
+ M components/Navbar.tsx
+ M components/OwnerAccess.tsx
+ M components/PairResearch.tsx
+ M components/PositionActions.tsx
+ M components/PositionEditor.tsx
+ M components/Positions.module.css
+ M database/README.md
+ M docs/fx-tracker-migration.md
+ M docs/operations.md
+ M docs/pair-research-methodology.md
+ M docs/project-overview.md
+ M eslint.config.mjs
+ M ingestion/fx_tracker_refresh.py
+ M ingestion/price_location.py
+ M lib/fx-tracker/repository.server.ts
+ M lib/i18n-ru.ts
+ M lib/i18n.ts
+ M lib/positions/repository.server.ts
+ M lib/positions/session.server.ts
+ M lib/research/pair-research-store.server.ts
+ M lib/research/pair-research-view.ts
+ M lib/research/pair-research.ts
+ D public/file.svg
+ D public/globe.svg
+ D public/next.svg
+ D public/vercel.svg
+ D public/window.svg
+ M scripts/check-db-init.mjs
+ M scripts/check.mjs
+ M scripts/daily-worker.mjs
+ M scripts/macro-worker-env.mjs
+ M scripts/server-module-loader.mjs
+ M tests/calendar/cpi-release.integration.mjs
+ M tests/calendar/repository.integration.mjs
+ M tests/calendar/test_cpi_period.py
+ M tests/calendar/test_ff_import.py
+ M tests/calendar/test_ff_refresh.py
+ M tests/calendar/test_ff_results.py
+ M tests/calendar/weekly-refresh.integration.mjs
+ M tests/fx-tracker/cache.integration.sql
+ M tests/fx-tracker/lifecycle.integration.mjs
+ M tests/fx-tracker/worker.test.py
+ M tests/market/abs-statistics.test.py
+ M tests/market/currency-ranking.integration.mjs
+ M tests/market/economies.integration.mjs
+ M tests/market/economy-history.integration.mjs
+ M tests/market/fundamental-audit.integration.mjs
+ M tests/market/japan-cpi.test.py
+ M tests/market/japan-external.test.py
+ M tests/market/macro-native.integration.mjs
+ M tests/market/macro-reader.integration.mjs
+ M tests/market/macro-refresh.test.py
+ M tests/market/macro-regime.integration.mjs
+ M tests/market/macro-release.test.py
+ M tests/market/monetary-support.integration.mjs
+ M tests/market/news-context.integration.mjs
+ M tests/market/news-quality.test.py
+ M tests/market/news-refresh.integration.mjs
+ M tests/market/news-timelines.integration.mjs
+ M tests/market/official-statistics.test.py
+ M tests/market/pair-research-view.test.mjs
+ M tests/market/pair-research.integration.mjs
+ M tests/market/pair-research.test.mjs
+ M tests/market/price-location.integration.mjs
+ M tests/market/price-location.test.py
+ M tests/market/prices-http.mjs
+ M tests/market/rate-expectations.integration.mjs
+ M tests/market/rss-news.test.py
+ M tests/market/stats-nz.test.py
+ M tests/market/world-news.integration.mjs
+ M tests/positions/integration.mjs
+ M tsconfig.json
+?? app/api/journal/
+?? app/journal/
+?? app/prototype/
+?? components/journal/
+?? compose.test.yml
+?? database/migrations/067_journal.sql
+?? database/test/
+?? docs/bounded-worker-test-db.md
+?? docs/brain-research-boundary.md
+?? docs/handoff-2026-10-22.md
+?? docs/journal-activation-2026-10-24.md
+?? docs/journal-activation-evidence-2026-10-24/
+?? docs/journal-functional-fixes-2026-10-24.md
+?? docs/journal-functional-fixes-evidence-2026-10-24/
+?? docs/journal-persistence-evidence-2026-10-23/
+?? docs/journal-persistence-plan-2026-10-23.md
+?? docs/journal-persistence-verification-2026-10-23.md
+?? docs/journal-prototype-evidence-2026-10-22/
+?? docs/journal-streamline-2026-10-24.md
+?? docs/journal-streamline-evidence-2026-10-24/
+?? docs/journal-ui-integration-2026-10-24.md
+?? docs/journal-ui-integration-evidence-2026-10-24/
+?? docs/monthly-journal-prototype-2026-10-22.md
+?? docs/notebook-pass3-evidence-2026-10-23/
+?? docs/notebook-prototype-assessment-2026-10-22.md
+?? docs/notebook-ru-en-accounts-2026-10-23.md
+?? docs/notebook-ux-evidence-2026-10-23/
+?? docs/notebook-ux-review-2026-10-23.md
+?? docs/technical-foundation-plan.md
+?? docs/technical-stage-closure-2026-10-22.md
+?? docs/test-database-isolation-plan.md
+?? docs/twelvedata-live-acceptance-plan.md
+?? docs/twelvedata-runtime.md
+?? docs/twelvedata-single-consumer-plan.md
+?? ingestion/provider_config.py
+?? ingestion/provider_quota.py
+?? ingestion/twelve_data.py
+?? lib/fx-tracker/daily-read-cache.ts
+?? lib/fx-tracker/daily-read.server.ts
+?? lib/fx-tracker/daily-snapshot.ts
+?? lib/journal/
+?? lib/positions/public.ts
+?? lib/positions/return-to.ts
+?? lib/research/pair-research-validity.ts
+?? reports/activation-preparation-2026-10-22/
+?? reports/bounded-worker-test-db-2026-10-22/
+?? reports/daily-simplify-2026-10-22/
+?? reports/daily-speed-2026-10-22/
+?? reports/htf-validity-2026-10-22/
+?? reports/nzd-review-2026-10-22.json
+?? reports/provider-runtime-2026-10-22/
+?? reports/technical-stage-closure-2026-10-22/
+?? reports/workspace-audit-2026-10-22/
+?? scripts/check-environment.mjs
+?? scripts/daily-analysis-worker.mjs
+?? scripts/daily-snapshot-worker.mjs
+?? scripts/test-db.mjs
+?? tests/_support/
+?? tests/fx-tracker/daily-read-cache.test.mjs
+?? tests/fx-tracker/daily-read.integration.mjs
+?? tests/fx-tracker/daily-snapshot.test.mjs
+?? tests/journal/
+?? tests/market/pair-research-validity.test.mjs
+?? tests/providers/
+?? tests/tooling/

@@ -1,0 +1,34 @@
+{
+  "daily_session_plan_revisions": {
+    "n": "0",
+    "digest": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "daily_session_plans": {
+    "n": "0",
+    "digest": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "position_attachments": {
+    "n": "0",
+    "digest": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "position_commands": {
+    "n": "4",
+    "digest": "728cd48a9427d959c7280f645c2c9e8f"
+  },
+  "position_context_snapshots": {
+    "n": "1",
+    "digest": "e97d96eab73a8ee15621097e2235a359"
+  },
+  "position_dashboards": {
+    "n": "1",
+    "digest": "c54d1324fddc8834fd38a1a045b03c38"
+  },
+  "position_follow_ups": {
+    "n": "1",
+    "digest": "f900a40051a2ccfb4dfb5e21de59cbea"
+  },
+  "position_revisions": {
+    "n": "5",
+    "digest": "24ce0e297209476f017cf0bbe979535d"
+  }
+}

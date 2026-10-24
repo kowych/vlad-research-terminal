@@ -1,0 +1,6 @@
+{
+  "listenerPid": 71811,
+  "samePid": true,
+  "process": "71811 71810 Thu Oct 22 08:50:45 2026     next-server (v16.3.4)",
+  "parentCommand": "node /Users/vladmuklanovich/Desktop/vlad-research-terminal/node_modules/.bin/next dev --webpack"
+}

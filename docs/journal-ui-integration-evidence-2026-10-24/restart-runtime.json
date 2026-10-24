@@ -1,0 +1,27 @@
+{
+  "runnerPid": 68553,
+  "serverPid": 68555,
+  "schema": "market_http_0de1a2ab5a9345e6acee698a34658be4",
+  "work": "/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-journal-http-ydu0yi",
+  "origin": "http://127.0.0.1:3137",
+  "sourceFiles": [
+    "tsconfig.json",
+    "components/PositionEditor.tsx",
+    "components/PositionActions.tsx",
+    "components/OwnerAccess.tsx",
+    "components/journal/MonthlyJournal.tsx",
+    "components/journal/JournalImages.tsx",
+    "components/journal/MemoryLeaveDialog.tsx",
+    "components/journal/useMemoryGuard.ts",
+    "components/journal/JournalAccess.tsx",
+    "app/journal/page.tsx",
+    "app/owner/page.tsx",
+    "app/positions/page.tsx",
+    "app/positions/[slug]/page.tsx",
+    "lib/positions/repository.server.ts",
+    "lib/positions/public.ts",
+    "lib/positions/return-to.ts",
+    "lib/journal/client.ts",
+    "lib/journal/repository.server.ts"
+  ]
+}

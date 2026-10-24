@@ -1,0 +1,784 @@
+
+> vlad-research-terminal@0.1.0 check
+> node scripts/check.mjs
+
+CHECK Lint
+CHECK Next route types (no build)
+Generating route types...
+✓ Types generated successfully
+CHECK TypeScript
+CHECK Node contracts/parity
+✔ signed difference uses percentage points and zero is retained (0.462458ms)
+✔ quantity and index units remain explicit (0.134792ms)
+✔ unknown period, missing baseline, foreign currency and wrong units cannot compare (0.086292ms)
+✔ all reviewed currencies share one strict comparison contract (0.473167ms)
+✔ refresh identity follows Warsaw Monday, including the autumn DST rollover (49.994416ms)
+✔ stored week membership rather than the last event or six-hour timer defines coverage (2.0825ms)
+✔ future knowledge, malformed and incomplete week intervals cannot clear coverage (0.259375ms)
+✔ Warsaw whole day includes elapsed events and DST 23/25-hour days (56.842708ms)
+✔ week starts Monday; month uses civil month; medium is two dots (0.613208ms)
+✔ only Wednesday is open; past and future days are folded (0.233166ms)
+✔ today follows Warsaw civil dates across midnight, DST and month end (0.348167ms)
+✔ manual expansion/collapse overrides the default (0.053041ms)
+✔ JSON and legacy bridge agree, without evaluating scripts (5.75375ms)
+✔ malformed OHLC is rejected, valid strings preserved, duplicates normalised (15.522834ms)
+✔ all 17 markets retain saved raw bars and source labels (176.449167ms)
+✔ new calendar never makes old prices fresh; partial imports retain last good markets (85.234375ms)
+✔ newer source wins, an older digest cannot overwrite manual refresh (0.994458ms)
+✔ gaps are checked independently, missing constituent remains missing (113.779375ms)
+✔ calendar/market payloads do not expose scanner, Roy or arbitrary source fields (0.186709ms)
+✔ Warsaw midnight/DST and FX versus crypto weekend expectations (0.266583ms)
+✔ refresh requires explicit enablement and same-origin local development or token (24.750708ms)
+✔ stale calendar fallback keeps acquisition time and failed feed does not replace last-good (3.095583ms)
+✔ prompt calendar strings never replace the full structured calendar (5.195209ms)
+✔ structured stale calendar can be bootstrapped with honest source age (1.805875ms)
+✔ production browser refresh requires explicit local mode and matching loopback origin (0.381208ms)
+✔ Next production normalised hostname respects direct Host, not forwarded Host (1.0385ms)
+✔ frozen legacy parity: saved-live-d1 (39.035875ms)
+✔ frozen legacy parity: saved-closed-d1 (9.589542ms)
+✔ frozen legacy parity: weekend (9.190083ms)
+✔ frozen legacy parity: missing-usdjpy (7.868292ms)
+✔ frozen legacy parity: stale-cache (9.299375ms)
+✔ frozen legacy parity: quiet-with-catalyst (4.625542ms)
+✔ forming D1 is excluded from closed-bar count and ATR inputs (17.316042ms)
+✔ synthetic DXY is pinned and disappears when a constituent is missing (14.650542ms)
+✔ weekend FX excludes weekend bars while crypto retains Sunday (9.650584ms)
+✔ quiet markets remain under All; catalysts affect Active without supplying direction (6.20575ms)
+✔ Canonical instruments include6screening minors while legacy Tracker selection stays fixed (1.646916ms)
+✔ WTI/silver futures proxies, cash indices and crypto sessions remain explicit (0.158959ms)
+✔ fresh acquisition cannot conceal a missing closed bar or insufficient history (5.899583ms)
+✔ publication, acquisition, unknown timestamps and availability remain separate (0.306458ms)
+✔ provisional closed-date policy preserves DST/weekend and crypto differences (22.515166ms)
+✔ legacy caches gain IDs without changing bars; derived DXY inherits failed dependency quality (222.094167ms)
+✔ tagged cache cannot relabel bars from another series (128.604167ms)
+✔ the same freshness shape accepts explicit cadence-specific policy without a D1 history rule (0.119041ms)
+✔ DXY requires aligned dates, not merely five nonempty histories (100.330583ms)
+✔ Screening is a subset of one24market list with the same cards/order and no duplicates (9.8515ms)
+✔ touched, partly filled, stale, missing and expired points never receive a screening badge (5.383542ms)
+✔ lean Daily keeps displayed state, screening lifecycle and source gaps without full evidence (0.975042ms)
+(node:73949) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/fx-tracker/calculations.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/vladmuklanovich/Desktop/vlad-research-terminal/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ MA20 is absent until exactly twenty closed daily observations exist (4.413125ms)
+✔ Warsaw midnight cannot close the UTC-labelled D1 or include a future daily label (0.66575ms)
+✔ a cached forming D1 stays provisional after midnight until a later source acquisition (0.838458ms)
+✔ native calculation parity: saved-live-d1 (14.370125ms)
+✔ native calculation parity: saved-closed-d1 (4.694708ms)
+✔ native calculation parity: weekend (5.420416ms)
+✔ native calculation parity: missing-usdjpy (4.732458ms)
+✔ native calculation parity: stale-cache (11.730625ms)
+✔ native calculation parity: quiet-with-catalyst (2.352792ms)
+✔ stale context/calendar remain displayable but cannot score current catalysts (0.200041ms)
+✔ native synthetic DXY calculation never mutates source bars (4.050708ms)
+✔ state filters preserve ranked markets: saved-live-d1 (16.345875ms)
+✔ state filters preserve ranked markets: saved-closed-d1 (6.041125ms)
+✔ state filters preserve ranked markets: weekend (3.081666ms)
+✔ state filters preserve ranked markets: missing-usdjpy (1.889167ms)
+✔ state filters preserve ranked markets: stale-cache (1.896375ms)
+✔ state filters preserve ranked markets: quiet-with-catalyst (3.603083ms)
+✔ presentation labels are plain and every classifier state is selectable (0.321917ms)
+✔ only populated state filters appear, with accurate counts (0.281417ms)
+✔ volatility label cannot imply permission to enter (0.187459ms)
+✔ asset filters use canonical identities, including crosses and DXY (0.242167ms)
+✔ asset, state and search filters intersect without replacing the source list (0.16425ms)
+(node:73952) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/fx-tracker/calculations.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/vladmuklanovich/Desktop/vlad-research-terminal/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all14FX pairs use the same market-state classifier; unchanged legacy defaults exclude added crosses (8.677959ms)
+✔ a Sydney next-date forming session is included and never counted closed (1.500875ms)
+✔ Daily projects shared states for added crosses and keeps unavailable explicit (0.180958ms)
+✔ only enabled local servers can acquire; test/build/kill switches remain offline (0.400417ms)
+✔ calendar uses the guarded path; cooling/running news does not launch a provider (0.165042ms)
+✔ calendar failure cannot block due news; source failures are bounded results (0.107958ms)
+(node:73954) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/fx-tracker/calculations.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/vladmuklanovich/Desktop/vlad-research-terminal/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ reject conflicting overlap, preserve invalid-bar evidence and drop weekends (2.624208ms)
+✔ Warsaw decision clock crosses DST correctly; horizons skip weekends (11.290125ms)
+✔ partial D1 uses exactly ended hours and cannot see future OHLC or future validity (41.314917ms)
+✔ missing historical or current hour prevents fallback and forward-fill (47.289875ms)
+✔ gold with a missing DXY dependency is withheld; independent two-candle remains available (18.662791ms)
+✔ research ablation changes only scoring and does not mutate production inputs (22.124208ms)
+✔ outcome uses future opening, excludes exit-bar extremes and rejects invalid windows (14.307083ms)
+✔ availability includes publication and input acquisition; split boundaries purge outcomes (0.227833ms)
+✔ costs apply only to active signals; paired benchmark keeps neutral dates (0.847625ms)
+✔ calendar-block intervals are deterministic and preserve sparse dates (6.012166ms)
+✔ report escapes external metadata and CSV quotes; no remote scripts (0.561625ms)
+✔ native D1 study enters the next opening; it never reports general Bias (13.991ms)
+✔ FX exposures, USD-only DXY and commodity quote currency exclude unrelated releases (23.896458ms)
+✔ known revisions only; nearest +/-24h, medium/high; unique occurrence and priority cap (0.483041ms)
+✔ scheduled, elapsed-without-result and result facts preserve revision/baseline quality (9.281916ms)
+✔ coverage missing/stale/truncated never claims no risk; ambiguity stays explicit (0.19875ms)
+✔ cross-pair policy direction follows base minus quote; technical conflict stays explicit (1.251292ms)
+✔ USD as base and as quote keeps the same orientation (0.108917ms)
+✔ missing/stale/unpublished scores never become neutral or a directional policy bias (0.098792ms)
+✔ metal/index/different assets cannot use a fabricated two-currency comparison (0.061125ms)
+✔ ties, non-directional technical verdicts and unrounded inputs remain distinct (0.117333ms)
+✔ calculated scores feed numeric pair comparisons without an unreviewed direction (0.085542ms)
+✔ pair details compare observed rates, policy changes and only matched forwards (0.313625ms)
+✔ neutral band uses unrounded scores symmetrically; display rounding cannot cross the boundary (0.103333ms)
+✔ HTF policy context retains a dated decision beyond the daily news window (1.014416ms)
+✔ future, undated, stale-feed, wrong-host and unrelated items cannot become policy facts (0.414958ms)
+✔ dated policy changes remain evidence after feed cadence expiry (0.153875ms)
+✔ official HTTP citation from an HTTPS feed is metadata, never a fetch or invented HTTPS redirect (0.156916ms)
+✔ fixed weights reproduce hand-worked 7.1/10; factor bounds stay0–10 (2.151833ms)
+✔ unknown/missing is never neutral; no hidden weight redistribution (4.269625ms)
+✔ numeric/unit/period/identity errors and nonfinite scores reject independently of model acceptance (1.915792ms)
+✔ separate prompt/context/call, exact hashes and complete per-claim coverage are mandatory (1.877708ms)
+✔ conditional conclusions need explicit assumptions and retained labels (0.759792ms)
+✔ malformed payloads abstain instead of throwing or accepting partial review (0.346166ms)
+✔ canonical hashes ignore object key order; changed evidence/candidate/rubric needs review (0.165375ms)
+✔ ranking order cannot change scores; ties share rank and inputs remain unchanged (0.129542ms)
+✔ release watch catches due, delayed, failure, cutoff and unchanged checks without false official freshness (0.395ms)
+✔ verifier labels cannot introduce unchecked numeric claims (0.443042ms)
+✔ the seven-currency rubric rejects an older rubric binding without rewriting the packet (4.919875ms)
+✔ all nine currencies share all five categories, with missing observations explicit (1.132167ms)
+✔ US annualized growth converts to quarterly growth; never relabel the raw value (0.333208ms)
+✔ Canadian CPI and GDP use exact same-series denominators with both evidence IDs (1.623625ms)
+✔ wrong period, rebased units, future denominator and unavailable history abstain (0.14925ms)
+✔ native trimmed means and Japan labour survive exact-source selection (0.111459ms)
+✔ fresh collection does not disguise an old macro period; policy effective dates are different (0.096042ms)
+✔ release proof binds the exact observation, known check and unexpired verification window (0.221583ms)
+✔ an unexpired check cannot certify a different series, period, value or unsupported proof (0.156625ms)
+✔ transformed CPI proof binds the native index, never the calculated y/y number (0.123959ms)
+✔ seven requested currencies share one identity registry and a new rubric version (0.930958ms)
+✔ new currencies never inherit euro-area source requirements or readiness (0.351834ms)
+✔ annual backdrop, FX and effective overnight rates cannot complete a new policy contract (0.103875ms)
+✔ US critical checks include payrolls and exact source/indicator/frequency identity (0.502083ms)
+✔ a due US release is matched by currency without using a GBP event (0.335375ms)
+✔ native release proof passes only with the exact value, period, ID and validity window (0.473125ms)
+✔ a release during acquisition and an unchanged prior vintage after a same-period release remain blocked (0.353834ms)
+✔ date-only editions use the publisher timezone and retain the original release date across a revision (26.557916ms)
+✔ entry uses next boundary; Friday closure and Sunday reopening stay explicit (0.475167ms)
+✔ publication timing wins over earlier assessment; repeated versions do not multiply one pair-day (0.255ms)
+✔ unclosed/unacquired entry bar and future outcomes remain pending (0.151416ms)
+✔ signed return mirrors pair direction and zero is not a win (3.06375ms)
+✔ missing weekday outcomes cannot jump to a convenient later close (0.103333ms)
+✔ empty ready arm has no invented win rate, no review substitution (0.196417ms)
+✔ absent past entry bar is missing, not a zero return or an everlasting pending signal (0.077584ms)
+✔ PostgreSQL microseconds are preserved and control ordering within one millisecond (0.086958ms)
+✔ score orientation works for either side of any supported cross (2.051583ms)
+✔ a pullback or opposing candle waits without reversing fundamental direction (0.10075ms)
+✔ no single layer can compensate for missing or invalid evidence (0.137125ms)
+✔ calendar, independent risk review, reviewed scores and entry conditions are mandatory (0.147416ms)
+✔ a ready result expires on screen; direction survives (0.128292ms)
+✔ closed native bars produce exact MA20, five-bar slope and nondirectional ER10 (3.678792ms)
+✔ a trigger must touch a previously known FVG and close through its boundary (6.286583ms)
+✔ missing business bars, stale series and future acquisitions cannot create readiness (0.731917ms)
+✔ new calendar or news evidence invalidates prior clearance (0.079291ms)
+✔ supported FX keeps its layered screen when scores are missing; unsupported assets stay outside (0.409375ms)
+✔ small gaps are neutral, including gaps rounded to one point in presentation (0.212666ms)
+✔ a gap in an unrelated POI cannot veto an explicitly covered selected zone (0.1975ms)
+✔ mixed structure and pullback have their own waiting reasons (0.109209ms)
+✔ MA20 window is exactly twenty D1 closes; forming D1 and H4 cannot change it (2.487708ms)
+✔ elapsed time cannot promote an intraday snapshot into a confirmed D1 close (1.463333ms)
+✔ a forming H4 snapshot never becomes a candle trigger merely because its interval elapsed (3.063459ms)
+✔ October 14 CPI remains a veto in a retained current-week schedule, for FX and gold (20.796834ms)
+✔ full 72-hour selection precedes display limits; explicit earlier exit narrows veto (8.173958ms)
+✔ both FX currencies count; unrelated/medium/past releases do not veto (5.151042ms)
+✔ only locally known latest revisions count, including changed impact/currency/time (2.94325ms)
+✔ fresh current week cannot clear an unseen next week or unsupported currency (9.541417ms)
+✔ clock, missing calendar and future availability fail closed without a false risk-free result (1.914958ms)
+✔ D1 freshness does not clear an old decision snapshot or a missing forming bar (1.671041ms)
+✔ DXY propagates dependency ineligibility and current-day alignment failures (1.35925ms)
+✔ sleeping tab/poll failure removes old positive status but preserves known future risk (1.014042ms)
+✔ invalid release time remains an explicit data problem; duplicate occurrences do not inflate counts (0.887416ms)
+✔ 60 provider rows pass the unchanged history gate; shorter history is visibly ineligible (13.485042ms)
+✔ default holding window ends Friday 21:00 Warsaw; explicit weekend hold is refused (6.826625ms)
+✔ only whitelisted red news can skip; noncore High events stay context (11.725292ms)
+✔ minor uses its native H4 snapshot for data checks and both currencies for red news (5.186083ms)
+✔ current-week schedule remains usable after six hours; last week never clears today (1.102708ms)
+✔ calendar reference windows support one to three years across leap years (10.174458ms)
+✔ unsupported windows and invalid cutoffs fail rather than expanding acquisition (0.170042ms)
+✔ quarterly flows use four complete quarters and one quarter-end stock, with exact lineage (42.642916ms)
+✔ CAD SAAR GDP is divided by four before aggregation; liabilities are inverted only for AUD (0.301125ms)
+✔ native units, source, indicator, frequency, history gaps and duplicate references fail closed (1.364708ms)
+✔ future knowledge, publication, vintage, partial quarters and nonpositive GDP cannot enter a calculation (0.895458ms)
+✔ NZ published ratios must reconcile with the same reference and explicit published precision (0.372125ms)
+✔ unsupported economies return a specific refusal; exact decimal sums avoid binary float drift (0.212167ms)
+✔ USD preserves billion-unit SAAR GDP and converts scale and frequency explicitly (0.136625ms)
+✔ JPY sums twelve native months to the GDP quarter, preserving later available months and every scale (0.515708ms)
+✔ EA21 refuses mismatched latest quarters and other membership or partner series (0.18775ms)
+✔ zero/disabled/expired budgets block before reservation and network (1.971125ms)
+✔ reservation failure blocks network and no automatic retries follow provider failure (0.884666ms)
+✔ bounded, stateless, tool-free Responses request pins model and stores actual usage (12.574666ms)
+✔ refusal/incomplete/malformed result abstains after one billable attempt (0.694209ms)
+✔ oversized input and unreviewed model/rates reject before transport (0.415209ms)
+✔ two agents receive separate prompts and original evidence, with host-bound identities (4.636459ms)
+✔ incomplete source readiness withholds both agents without a network request (0.21525ms)
+✔ internal gaps preserve the actual month/quarter; daily holiday gaps stay unknown (1.407334ms)
+✔ audit uses one enforced read-only snapshot, one cutoff and always rolls back (0.693542ms)
+✔ source query failure still rolls back and returns no partial audit (0.650375ms)
+✔ audit refuses an unenforced read-only session (0.434959ms)
+✔ owner allowance raises only the selected feature for its UTC day (2.350291ms)
+✔ midnight expires the grant and cannot renew it automatically (0.481ms)
+✔ invalid, future, excessive or mismatched grants never raise the limit (0.388708ms)
+✔ six-month outcomes use July/January, never the three-month exit (91.867709ms)
+✔ future policy/FX changes cannot change score signals or prior momentum (172.288958ms)
+✔ score gap change is the difference of score changes; weak levels can improve (132.6125ms)
+✔ a missing policy regime is withheld, not zero or a subset comparison (115.488ms)
+✔ cross and currency baskets are invariant to a common time-varying numeraire (154.41875ms)
+✔ missing common exit is skipped and cannot create a synthetic price (142.751208ms)
+✔ cluster intervals do not tighten with duplicate pairs; six-date intervals are withheld (226.674041ms)
+✔ neutral controls are excluded from matched comparisons; neutral signals stay in coverage (0.447959ms)
+✔ floating-point zero returns are neutral outcomes, never a directional success (87.128ms)
+✔ compact evidence reconstructs the exact original packet without mutation or dropped news (4.00625ms)
+✔ unequal metadata is never treated as an alias or silently normalized (2.185875ms)
+✔ changed encoded facts, indexes or alias rules fail the original-hash check (0.669875ms)
+✔ packet compaction retains every original observation and its numeric string at larger input sizes (42.15775ms)
+✔ source and edition defaults retain unequal metadata and reject collisions or unbound indexes (5.062916ms)
+✔ typed external calculations and original inputs survive lossless model transport (0.813334ms)
+✔ seven currencies generate exactly 21 unique unordered pairs including AUD/NZD (1.361708ms)
+✔ as-of cannot select future policy; stale or absent regimes have no value (1.422167ms)
+✔ signals are unchanged by future policy and price outcomes; policy lag is enforced (23.847834ms)
+✔ level, change and agreement remain distinct and neutral below fixed thresholds (0.239292ms)
+✔ pair orientation uses quote units per base and reciprocal log returns cancel (19.480125ms)
+✔ monthly/quarterly windows do not overlap; all pairs have matched signal dates (231.407709ms)
+✔ duplicating dependent pairs does not manufacture narrower time-block intervals (65.849208ms)
+✔ monetary score is bounded, peer-relative and preserves raw gaps before clipping (0.577167ms)
+✔ one-run CLI requires an explicit bounded decimal allowance and retained run identity (0.958208ms)
+✔ one-run config leaves persistent and default zero budget unchanged (0.209ms)
+✔ preflight requires both economies ready before any comparison starts (0.137291ms)
+✔ changed evidence, expired or future cutoffs and changed universe withhold a run (0.122833ms)
+✔ H1 confirmation is bar END plus assumed publication lag; future prices cannot change old setups (2.756666ms)
+✔ consumed and target-first zones are never advertised as pending (0.248458ms)
+✔ missing history, current closed hour and quality are explicit failures (56.500166ms)
+✔ gap quarantine covers the H1 lookback; spikes remain distinct and raw rows are untouched (2.657375ms)
+✔ filters cannot replace a missing auction or accept the opposing trend (0.4275ms)
+✔ arrival-overlap touch is missed; no same-hour backdated fill (0.32125ms)
+✔ target before fill is not a winning trade; fill-target ambiguity is withheld (12.63175ms)
+✔ post-fill SL+TP is stop-first; stop gaps use the worse open; costs use identical risk (2.650833ms)
+✔ missing execution intervals never become synthetic fills (0.135584ms)
+✔ Warsaw windows respect DST, Monday/Wednesday evening and hard no-entry interval (0.1435ms)
+✔ Friday flat exits at21:00 OPEN, before that bar can influence the outcome (9.85625ms)
+✔ missing/future/malformed H1 records do not pass; known news veto survives (0.720292ms)
+✔ study scope/cost definitions match live constants (1.286542ms)
+✔ locale validates the cookie and keeps English/original content exact (0.944541ms)
+✔ Russian labels, country fields, counts and cadence preserve their meaning (1.812792ms)
+✔ display translation leaves canonical direction, URLs and form values in handlers (0.377083ms)
+✔ latest monthly and quarterly periods remain usable between releases (1.525209ms)
+✔ old quarterly data become delayed without claiming an exact release day (1.629083ms)
+✔ a fresh check cannot conceal missing releases or a daily series gap (0.246208ms)
+✔ weekend daily reference, unknown checks and failed collection remain distinct (0.282ms)
+✔ annual references retain their structural label, invalid dates fail closed (0.109625ms)
+✔ unchanged ECB effective-date series stays current after an actual source check (0.121791ms)
+✔ H.10 weekly publication does not falsely age daily reference points on Saturday (0.111083ms)
+✔ all supported currencies resolve their Daily instrument without changing quote direction (34.742083ms)
+✔ older official history retained; overlap removed; invalid/different units never spliced (0.139209ms)
+✔ no invented coverage, index substitution, double inversion or stale freshness (0.115375ms)
+✔ explicit mixed dimensions, unit-safe YoY/3M and pinned observations (21.7295ms)
+✔ future availability/vintage/publication, annual/wrong unit/provider cannot enter current context (0.879084ms)
+✔ freshness, exact reference-month bases and descriptive threshold boundaries (0.38375ms)
+✔ latest known vintage selected; historical context excludes revised observation (0.250834ms)
+✔ Inflation chart uses exact yearly dates, excluding missing and invalid bases (0.788917ms)
+✔ native annual inflation rates remain levels and monthly/quarterly changes cannot masquerade as annual rates (0.212375ms)
+✔ native percentage units preserve decimals on existing country cards (17.310875ms)
+✔ rolling labour periods display the full native window while ordinary months stay monthly (4.2275ms)
+✔ forward evidence never changes the nine-currency policy baseline, score or historical delta (2.529917ms)
+✔ failed, missing, future or invalid forwards stay absent without blocking policy scores (1.798083ms)
+✔ required policy blockers and exact cutoff remain binding (3.090333ms)
+✔ each forward retains its own source horizon rather than inheriting another currency contract (3.699417ms)
+✔ analyst must cover seven currencies with exact original evidence and no prose numbers (1.670291ms)
+✔ review requires independent context, all arithmetic/scope checks and every currency (0.553125ms)
+✔ evidence enum cannot restrict unrelated review issue text (0.552625ms)
+✔ the declared nine-currency universe requires CHF/PLN and rejects partial or empty input (0.182542ms)
+✔ News selects direct country/instrument evidence, keeps per-country scope and caps two (12.762917ms)
+✔ Unknown, stale, truncated or future publications never supply current reasons (0.298375ms)
+✔ Unverified/research-only/old/future facts are excluded and originals remain unchanged (1.403791ms)
+✔ Direct country alone cannot make an unrelated story an FX catalyst (0.22775ms)
+✔ Labour evidence gets USD and conditional gold exposure without a directional forecast (4.969ms)
+✔ A place, stale legacy score or explicit impact link cannot promote unrest or narrow sanctions (0.171625ms)
+✔ Only supported policy geography or release currency produces a currency tag (0.147708ms)
+✔ Quantified oil decisions and revised scenarios share WTI without fabricating execution or targets (0.5685ms)
+✔ Unchanged production, unquantified declarations, proposals, superseded and unverified reports stay outside Trading (0.105958ms)
+✔ An unchanged labour component does not hide changed payroll evidence (0.092916ms)
+✔ Reviewed energy risks and enacted product access admit four dated reports without lost-barrel claims (0.64225ms)
+✔ Explicit energy exposure rejects twelve misleading or unsupported inputs (0.186125ms)
+✔ A casualty count cannot satisfy the legacy oil-volume gate (0.083709ms)
+✔ FF association requires unique reviewed currency/kind/day and never copies a result (0.482834ms)
+✔ Default Essential shows one current case, preserves distinct threat/decision/history (0.448666ms)
+✔ One dated fresh primary input can support Daily, unknown ancillary metadata does not renew or block it (0.533125ms)
+✔ Euro-area primary activity evidence reaches EUR without labelling PMI as GDP (0.138041ms)
+✔ Reviewed action day survives republication and exact instants use Warsaw civil dates (35.985542ms)
+✔ Reviewed wire risk remains outside the primary-only Daily contract for v5 and v6 (0.17975ms)
+✔ Country checks describe configured scope; failed sibling and missing country remain visible (0.942667ms)
+✔ Fresh publication never renews stale source checks; a quiet current feed stays available (0.305708ms)
+✔ Unknown publisher time and failed event feed cannot produce Daily Reasons (0.502334ms)
+✔ Timeline never silently relabels a publisher time as an occurrence time (29.837708ms)
+✔ Day/week filters use Warsaw civil dates without an invented noon gate (1.1025ms)
+✔ Chronology retains prior distinct actions and unknown dates without current-headline suppression (6.135583ms)
+✔ Claimants/location do not manufacture an actor and country membership is deduplicated (0.20625ms)
+✔ Country developments survive missing macro metrics and keep country evidence separate from case scope (0.316583ms)
+✔ Legacy pinned publications keep their route and do not acquire current claims or cases (0.388792ms)
+✔ every currency gets the same seven numeric slots; missing values stay null (0.654625ms)
+✔ zero rates and zero scores are valid data; unavailable optional forwards/news do not fake a core gap (0.868125ms)
+✔ a missing or stale macro slot stays attached to its currency and blocks core readiness (0.157417ms)
+✔ future-known, wrong-currency and evidence-free observations cannot pass coverage (0.280334ms)
+✔ unconfirmed, duplicate MA-window and stale price state cannot pass the common standard (5.949875ms)
+✔ slot normalization preserves original provenance and never mutates source facts (1.4315ms)
+✔ only pairs with verified price facts can enter a paid batch (1.814833ms)
+✔ both stages and repeated overhead must fit the remaining shared allowance (71.268292ms)
+✔ only transient failures and allowance blocks retry automatically on explicit refresh (0.228334ms)
+✔ unrelated global-context/day identity cannot invalidate identical pair evidence (25.898208ms)
+✔ MA crossings, required macro, relevant policy and method changes invalidate the affected pair (31.634542ms)
+✔ metadata-only source rechecks keep the decision key; expiry does not (11.778334ms)
+✔ uncited foreign information cannot change the pair fingerprint (0.341125ms)
+✔ an obsolete stored contract never receives a current label (4.77975ms)
+✔ fresh quote updates on the same MA20 side reuse the review without changing its dates (8.773625ms)
+✔ new closed bars, revised MA, source quarantine and lost coverage still invalidate (56.545458ms)
+✔ a fresh quote restores eligibility after expiry only if the underlying facts still match (32.122458ms)
+✔ first published neutral/withheld decision cannot be replaced by a later favourable call (0.711625ms)
+✔ native H4 phase is preserved and entry is strictly after publication (0.147667ms)
+✔ future publication and future withdrawals never alter an earlier read; withdrawals do not erase predictions (0.148416ms)
+✔ method cohorts stay separate and legacy entry clocks never create measured returns (0.741083ms)
+✔ all controls use the same future entry/exit; unknown funding is not zero return (0.305875ms)
+✔ pending, missing and future-known outcome bars stay outside measured results (0.10275ms)
+✔ new session outcomes follow Sydney labels through DST; missing session remains missing (1.311542ms)
+✔ common sense: neutral rates and absent entry do not flip a reviewed price Long (1.855583ms)
+✔ common sense: opposing rates stay visible without reversing price direction (0.397041ms)
+✔ common sense: stale, neutral and missing research are not fabricated signals (0.176458ms)
+✔ typed conclusions retain the decisive counter in the compact reason (0.163334ms)
+✔ combine duplicate MA facts without dropping the counter (0.210125ms)
+✔ typed price lean, monetary label and entry readiness remain separate (3.091042ms)
+✔ false numerical relation, fabricated D1 candle and extra model prose reject (1.547708ms)
+✔ claim eligibility follows numeric values, not contradictory descriptive labels (0.868875ms)
+✔ actual withdrawn H4-to-D1 claims cannot enter the new output contract (13.724958ms)
+✔ cross-pair fact borrowing cannot establish a supported thesis (0.46375ms)
+✔ material opposing evidence cannot be hidden behind generic limitations (0.377916ms)
+✔ missing required macro permits only an explicitly limited price thesis (32.065375ms)
+✔ invalid date, negative MA, wrong ER and missing H4 identity cannot publish a direction (0.429375ms)
+✔ monetary orientation, allowed direction, invalidation and exact pair set are host-owned (0.339542ms)
+✔ review schema requires complete pairs, source membership and known issue codes (0.157708ms)
+✔ both calls reserve atomically and verifier sees the same packet plus typed candidate (1.71425ms)
+✔ insufficient shared budget blocks both calls (0.651375ms)
+✔ false analyst fact stops verifier even if a synthetic verifier would accept (0.853375ms)
+✔ rejection and unknown usage preserve results/accounting without hidden retries (1.704ms)
+✔ old free-prose contracts cannot start a paid analysis (0.096459ms)
+✔ an invalid pair does not block a separately reviewed valid pair (1.530625ms)
+✔ single-pair schemas constrain eligible claims and review can reuse a retained analyst (1.862084ms)
+✔ model projection preserves scope while compacting provenance and adding eligible claim codes (0.385375ms)
+✔ price freshness and source quarantine stay strict (1.247041ms)
+✔ production prompts require typed claims, contrary evidence and independent review (21.672875ms)
+✔ polling and automatic scopes cannot invoke paid research (2.297375ms)
+✔ complete only an omitted factual counter; never repair invented claims or change direction (1.263917ms)
+✔ completed counter still needs the independent verifier and raw analyst is retained (4.802459ms)
+✔ stop/target ambiguity produces bounds, not an invented winning path (35.038292ms)
+✔ intrabar limit fill cannot assume an earlier target happened after entry (0.143959ms)
+✔ opening stop gap slips and opening target gap is capped at limit target (0.105917ms)
+✔ missing weekday execution bar is unknown and weekend closure is allowed (0.441084ms)
+✔ a first touch before delayed availability is consumed, not deferred (0.45475ms)
+✔ D1 swing requires its right closed day; failed first raid cannot be retried (2.886583ms)
+✔ FVG formation matches production, retains sources and uses first touch only (1.339625ms)
+✔ quarantined candles cannot create formations or execution profits (0.218167ms)
+✔ calendar comparison includes Sunday FX entries and rejected trades stay zero (4.378208ms)
+✔ raw acquisition timestamps remain distinct from the reconstructed bar clock (0.3035ms)
+✔ overlapping H4 source intervals fail instead of moving backward in time (0.592458ms)
+✔ source anomaly uses only prior ranges, not later volatility (8.394125ms)
+✔ lag disagreement is tied to a real transition and its original observation IDs (0.766625ms)
+✔ missing, duplicated and incorrectly valued annotations cannot certify coverage (0.299875ms)
+✔ future announcements and unofficial evidence cannot pass (0.16725ms)
+✔ an effect cannot use a policy before its effective/announcement date (0.307875ms)
+✔ scope includes USD/PLN with the shared native source; near threshold frozen (1.022792ms)
+✔ D1 swing is strict1left/1right and needs the following CLOSED day (2.434875ms)
+✔ future acquisition and future OHLC cannot confirm historical points (0.34775ms)
+✔ weekend adjacency works, a missing business day blocks swing/FVG formation (0.197708ms)
+✔ H4 FVG bounds, first-touch retirement and full fill preserve causal source references (11.459458ms)
+✔ FVG cannot form from a forming third candle or across an H4 gap (3.235333ms)
+✔ taken D1 swing leaves active points, untouched levels remain (0.901625ms)
+✔ W1 needs five source days and a closed week; missing days never interpolate (3.541ms)
+✔ W1 FVG uses completed provider weeks only (1.701125ms)
+✔ price snapshot can be forming H4 but cannot create FVG; stale price is explicit (3.651125ms)
+✔ old archived weekend rows cannot re-enter the current normalization policy (0.3125ms)
+✔ a boundary touch retires an FVG even with zero fill and a forming H4 (0.916125ms)
+✔ D1 history rejects a touched weekly zone before H4 history starts (1.703042ms)
+✔ bearish FVG mirrors bullish bounds; equality is a touch, not a new gap (2.489166ms)
+✔ a missing lifecycle interval makes an otherwise untaken point ineligible (0.306834ms)
+✔ closed D1 bridges old H4 gaps but cannot disambiguate an intraday formation day (0.205375ms)
+✔ weekend closure is not a missing weekday and weekly helpers reject future-known/invalid days (0.152958ms)
+✔ ATR and observed lifecycle reject malformed duration/clock rows (0.151625ms)
+✔ post-close source acquisition is required for H4/D1 points and ATR (0.162416ms)
+✔ shared price parity without assessment: saved-live-d1 (161.167167ms)
+✔ shared price parity without assessment: saved-closed-d1 (112.702458ms)
+✔ shared price parity without assessment: weekend (66.843542ms)
+✔ shared price parity without assessment: missing-usdjpy (57.413167ms)
+✔ shared price parity without assessment: stale-cache (63.588042ms)
+✔ shared price parity without assessment: quiet-with-catalyst (6.858917ms)
+✔ bad identities/numeric prices excluded; stale quality and source IDs retained (52.176625ms)
+✔ compact quote contract omits OHLC and retains all synthetic input references (52.120167ms)
+✔ history readiness needs a full year and contiguous native references (1.938625ms)
+✔ historical base changes and uncontracted policy step continuity cannot pass silently (0.204208ms)
+✔ zero yields produce the forward period rate, not a zero yield or target (3.115583ms)
+✔ fixed-window repricing plus roll-down equals rolling change with full lineage (1.246209ms)
+✔ log-discount interpolation agrees with geometric discount-factor interpolation (0.880333ms)
+✔ missing and mixed curve revisions block without changing any rating (4.4855ms)
+✔ bad source, unit, benchmark, numeric value or date binding cannot produce an output (4.774041ms)
+✔ future acquisitions, vintages and publications never enter a cutoff (35.672208ms)
+✔ failed, future or expired source checks and old references block only expectations (6.020583ms)
+✔ short or sparse history leaves deltas absent while retaining the supported current value (0.305875ms)
+✔ overnight discount factors produce standardized forwards independently per currency (6.654208ms)
+✔ a missing, stale, misidentified or mixed revision blocks that currency only (8.537125ms)
+✔ future-known discount curves are excluded; sparse histories never invent deltas (3.06475ms)
+✔ red-news policy admits only consumer inflation/PCE, US NFP and decisions (0.612666ms)
+✔ High speeches, regional CPI, PPI, GDP, ADP, minutes and other jobs never veto (0.098416ms)
+✔ source latency uses retained publication precision and keeps first acquisition separate (0.44975ms)
+✔ an available labour release belongs to the assessment packet but not the current rate-only score (1.016458ms)
+✔ a registered series without an observation still exposes its collection failure and source ID (0.14775ms)
+✔ six native H4 intervals define an explicit labelled research day with exact provenance (2.504917ms)
+✔ missing, duplicate, invalid and future-known evidence cannot create a closed day (3.08725ms)
+✔ time passing cannot finalize a forming last H4 input (0.888875ms)
+✔ Sydney DST shifts both native H4 phase and research-day timestamps explicitly (1.428208ms)
+✔ weekend labels and incomplete holiday sessions stay absent (0.375459ms)
+✔ weekly aggregation waits for the next local week and preserves the DST-adjusted end (2.670125ms)
+✔ future entry clock follows source phase across the weekend DST transition (0.280583ms)
+✔ French school reporting becomes one navigable topic while all distinct reports survive (18.26275ms)
+✔ Distinct geography/topics stay separate and duplicated identities do not multiply evidence (0.118709ms)
+✔ signed percent and price change account for Long/Short and zero (1.508125ms)
+✔ missing entry/direction/quote and invalid numbers withhold return (0.197416ms)
+✔ entry parsing accepts decimal comma/point and preserves old empty content (0.808875ms)
+✔ Positions projects the shared price contract without changing values or quality (0.230083ms)
+✔ session plans have no invented limits and reject invalid units/times (1.05525ms)
+✔ profitable rule violations remain off-plan; clean losses remain on-plan (0.231208ms)
+✔ contradictory or vague process claims fail; entry plan cannot be forged by edits (0.257ms)
+ℹ tests 422
+ℹ suites 0
+ℹ pass 422
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4064.924333
+CHECK Tracker Python worker
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.031s
+
+OK
+CHECK Price-location normalization
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK
+CHECK Currency-gap research guards
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 1.255s
+
+OK
+CHECK POI execution resolution
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+CHECK News feed parsing/revision/recovery
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 0.420s
+
+OK
+Retained news feed acceptance schema: news_feed_accept_92180306ff15403bbe61beaa5e89c13c
+CHECK News editorial quality and reviewed evidence
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.265s
+
+OK
+Reviewed facts retained; publish/classify separately. Local knowledge time is now.
+Reviewed facts retained; publish/classify separately. Local knowledge time is now.
+Created 1 event clusters and enriched 1 evidence events
+Created or updated 1 canonical threads for 1 immutable event clusters
+Reviewed facts retained; publish/classify separately. Local knowledge time is now.
+Created 1 event clusters and enriched 1 evidence events
+Created or updated 1 canonical threads for 1 immutable event clusters
+Retained editorial acceptance schema: news_quality_accept_e6eb1b356f1f4830b85c56ce7037b0c2
+Labelled editorial examples checked: 46 (a bounded reference, not global recall)
+CHECK Retained case review contracts
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK
+CHECK BIS policy history contracts
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+CHECK RBNZ daily OCR contracts
+......
+----------------------------------------------------------------------
+Ran 6 tests in 3.899s
+
+OK
+CHECK RBA daily target contracts
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.023s
+
+OK
+CHECK Eurex OIS source contracts
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.007s
+
+OK
+CHECK BoE OIS source contracts
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.307s
+
+OK
+CHECK Shared economy source contracts
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.021s
+
+OK
+CHECK Official statistics and release bindings
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.338s
+
+OK
+Retained official statistics acceptance schema: official_stats_accept_7afc5f675ebc4568b098ea0126d30f33
+CHECK Stats NZ release/workbook contracts
+............
+----------------------------------------------------------------------
+Ran 12 tests in 1.745s
+
+OK
+Retained Stats NZ acceptance schema: statsnz_accept_f240a876069a41c89ba5f5ebb20f5d94
+CHECK ABS current release workbook contracts
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 3.174s
+
+OK
+Retained ABS acceptance schema: abs_accept_44c33f923cba4e96b7e448fd8b14de4a
+CHECK US and EA21 external source contracts
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.029s
+
+OK
+CHECK Japan external input contracts
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.256s
+
+OK
+Retained Japan external schema: jpexternal_accept_226b5ea0b0fd4894a82f8ee538edf662
+CHECK Japan national CPI source contracts
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 3.659s
+
+OK
+Retained Japan CPI acceptance schema: japan_cpi_accept_27f1a4f5377d474ba389011120e47b6e
+CHECK Scheduled release acquisition contracts
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.088s
+
+OK
+Retained release-watch schema: release_watch_8f22a3a5d5204ed09ab398cbfdcbb539
+CHECK Macro refresh contracts and PostgreSQL
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.162s
+
+OK
+Retained macro acceptance schema: macro_refresh_accept_514eaa81f7104cb38f125628b29dee7f
+CHECK Reviewed energy contract
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
+CHECK Post-ingestion publication
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
+CHECK Calendar test_ff_import.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.074s
+
+OK
+CHECK Calendar test_ff_refresh.py
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.287s
+
+OK
+CHECK Calendar test_ff_results.py
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.755s
+
+OK
+CHECK Calendar test_cpi_period.py
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.265s
+
+OK
+CHECK Tracker SQL cache/job invariants
+CHECK Weekly calendar refresh PostgreSQL
+PASS weekly calendar SQL: current week makes zero job changes; rollover has one atomic start; failed runtime preserves archive/backoff. Retained weekly_refresh_a076790671b948e79704476b55ec9049
+CHECK Calendar PostgreSQL reader
+Calendar repository: pagination/filtering, as-of availability/revisions, honest capability and input checks passed
+CHECK Automatic CPI reporting-period reader
+Automatic CPI reader acceptance passed: linked BLS snapshot, matching saved expectation, numeric outcome, and historical withholding. Retained fixture: {"schema":"cpi_period_test_832358422a14402b97e1a91fb1ed27b8","occurrence":"519a0dda-d5e5-566e-a7c3-485f0fc1064d","before":"2026-10-22T07:09:18.276559+00:00"}
+CHECK Owner/Positions/context PostgreSQL
+Owner acceptance passed: anonymous/forged/cross-origin denied, login, write kill switch, rotation, expiry, logout revocation and persistent throttling.
+Read-only market acceptance: exact Daily/DXY parity, historical availability, unchanged context count and compute/persist separation.
+Context acceptance passed: honest availability, stable IDs, concurrency, retained replay, revision isolation, canonical source mismatch, DXY dependency and future boundary.
+Session/process SQL: no defaults, same-content reuse, midnight/version conflicts, concurrent saves, immutable history, pinned entry plan, unforgeable plan and P&L-independent review pass.
+Positions acceptance passed: local access, concurrent/idempotent create, version conflict, revisions, follow-ups, immutable captures, original attachments, filters and legacy gold. Retained schema: positions_accept_de868cc553b14eda9f8fc39f7ee8c4ea
+CHECK Shared economy PostgreSQL
+PASS shared economy identities,21/20members,idempotent migration,preserved national series,scope constraints,read-only/as-of profiles. Retained schema: economy_accept_9e89abf58e4b40b89c81fd870b4a9077
+CHECK Historical economy evidence PostgreSQL
+PASS history: windows, immutable revisions, publication/known/vintage cutoff, partial-period withholding, native units, strict API and read-only access. Retained schema: history_accept_c7676f8fe3164dab92f166cb3aae0442
+CHECK Monetary support PostgreSQL
+PASS monetary SQL: monthly score arithmetic, missing/future monthly history and unchanged core approval; live arithmetic without review, expiry/date rollover, real rate changes, numeric-only pairs, zero-write reads, failed/stale sources, future revisions and immutable publications/agent output. Retained monetary_accept_6d72e7589b174606ab23dedbb122462b
+CHECK Rate expectations PostgreSQL
+PASS OIS SQL: idempotent identity migration; Macro/research observation parity; zero-write reads; coherent curve revisions; future cutoffs; failed sources. Retained ois_accept_2cbf01410d0047c685771ce0689452b2
+CHECK Daily pair research PostgreSQL
+Pair SQL: shared-budget race, unknown spend, immutable inputs/results, current/previous and known-at checks pass. Schema retained: pair_research_accept_db56a6e962d74652a66e70605ad5f9a6
+CHECK Currency ranking PostgreSQL
+PASS ranking migration idempotence, common-cutoff packet, zero-write GET, idempotent candidate, retained failed review, abstention, changed evidence and immutable history. Retained schema: ranking_accept_d5348deae3084516b803ac670f41d2a1
+CHECK Fundamental source audit PostgreSQL
+PASS fundamental audit: immutable revision selection, availability/publisher/vintage cutoff, invalid values; public data untouched.
+CHECK Macro evidence PostgreSQL
+Macro acceptance passed: read-only compute, explicit idempotent publication, exact version replay, as-of availability, revision isolation and immutable evidence. Retained schema: macro_accept_8b0ef66e86c1429ca80df7c8535bbfb6
+CHECK Country macro / Coverage parity
+PASS 21 country/Coverage source, period and freshness parity; no observations, refreshes, contexts or Positions written.
+CHECK Native country-unit and period compatibility
+PASS native country API: published YoY levels, exact rolling window, fractional GDP/labour values, retained index YoY and withheld unknown rate basis. Retained schema: native_macro_accept_7aee7d6c016b48abb0df4024c3148fa6
+CHECK Price-location PostgreSQL
+PASS POI PostgreSQL: as-of availability, interval revisions, unchanged-bar deduplication, source identity, D1 isolation and immutable history. Retained poi_test_edd19fe602d84a6a80b79f8174fde305
+CHECK Shared news PostgreSQL
+News acceptance passed: read-only computation, explicit publication, raw/article/thread identities, scope, known cutoffs, deduplication, immutable retained classifications and revision isolation. Retained schema: news_accept_2357ebe8aecb4576a3ac6fb9c98855c0
+CHECK Country/case timeline PostgreSQL
+PASS timeline acceptance: fresh 66-table schema, 4 distinct occurrences/2 cases, supported exact evidence, same-origin duplicates, disputed accounts, immutable history/as-of, correction, retry, failure and pure reads. Retained schema: timeline_accept_02d86ad6768d4bfca7f95fe0ca66a554
+CHECK World news read-only PostgreSQL
+PASS World saved-revision/country/search/unknown-date/future-cutoff/topic/read-only acceptance in world_news_accept_cdaa112f15724e878e3c6f9e4ae17175
+CHECK News manual refresh job and failure recovery
+PASS status GET reads without queueing or mutating
+PASS cross-origin acquisition is denied
+PASS concurrent starts share one persisted job and fixture cycle
+PASS source cooldown suppresses duplicate provider cycles
+PASS partial feed failure retains the last successful check
+PASS pipeline failure preserves previous source success
+PASS missing runtime finishes visibly without losing data
+PASS existing CLI cycle prevents overlapping UI collection
+PASS abandoned job is reported without a GET write
+PASS empty source universe cannot create a false successful refresh
+PASS 10 news refresh cases; fixture providers only; retained news_refresh_accept_9394c89d82b74e6abca8a6a7593cf3e5 and /var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/news-refresh-Zf7ZlJ
+CHECK Tracker failure/restart lifecycle
+PASS cold start without source/cache returns explicit missing data
+PASS GET has no source import; explicit ingestion publishes all 17 canonical markets
+PASS concurrent requests share one job and real worker completes
+PASS Daily job also checks country data through the real coordinator
+PASS second Daily refresh respects country cooldown without provider calls or duplicates
+PASS country-source failure is visible while prices and last-good country data remain
+PASS automatic price-gap scope does not collect country data
+PASS invalid scope is rejected before creating a job
+PASS combined refresh checks legacy prices, screening and due countries under one worker
+PASS screening failure preserves prices and country checks in the combined job
+PASS corrupt source does not erase last-good PostgreSQL cache
+PASS partial provider failure keeps failed instrument and updates successful ones
+PASS offline provider failure preserves all last-good bars and records failure
+PASS rate-limit provider failure preserves all last-good bars and records failure
+PASS terminated worker releases lock and reports interruption immediately
+PASS abandoned queued job still reconciles its expired heartbeat
+PASS retry after terminated worker completes without duplicate lock
+PASS Next restart with unavailable source retains durable cache
+PASS database outage returns explicit 503 rather than empty successful data
+PASS service returns to last-good snapshot after database access is restored
+PASS missing Python runtime finishes the queued job explicitly without erasing data
+PASS 21 process checks; artifacts /var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/fx-lifecycle-NknFzE
+CHECK Production build (separate directory)
+▲ Next.js 16.3.4 (webpack)
+✓ Running next.config.ts took 14ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 6.9s
+  Running TypeScript ...
+  Finished TypeScript in 2.6s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/31) ...
+  Generating static pages using 9 workers (7/31) 
+  Generating static pages using 9 workers (15/31) 
+  Generating static pages using 9 workers (23/31) 
+✓ Generating static pages using 9 workers (31/31) in 111ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /about
+├ ƒ /api/calendar
+├ ƒ /api/calendar/refresh
+├ ƒ /api/coverage
+├ ƒ /api/fx-tracker
+├ ƒ /api/fx-tracker/refresh
+├ ƒ /api/fx-tracker/research
+├ ƒ /api/instruments/[instrument]
+├ ƒ /api/instruments/[instrument]/evidence
+├ ƒ /api/macro/[country]
+├ ƒ /api/macro/economies/[economy]
+├ ƒ /api/macro/economies/[economy]/history
+├ ƒ /api/macro/rankings
+├ ƒ /api/macro/sources
+├ ƒ /api/market/prices
+├ ƒ /api/news-coverage
+├ ƒ /api/news/cases/[slug]
+├ ƒ /api/news/countries/[country]
+├ ƒ /api/news/events/[id]
+├ ƒ /api/news/refresh
+├ ƒ /api/news/world
+├ ƒ /api/owner/login
+├ ƒ /api/owner/logout
+├ ƒ /api/position-files/[id]
+├ ƒ /api/positions
+├ ƒ /api/positions/[slug]
+├ ƒ /api/positions/[slug]/attachments
+├ ƒ /api/risk-signals
+├ ƒ /api/session
+├ ƒ /calendar
+├ ƒ /calendar/[occurrenceId]
+├ ƒ /daily
+├ ● /daily/[slug]
+├ ƒ /instruments/[instrument]
+├ ƒ /macro
+├ ƒ /macro/[country]
+├ ƒ /macro/[country]/assessments/[id]
+├ ƒ /macro/cases/[slug]
+├ ƒ /macro/coverage
+├ ƒ /macro/economies/[economy]
+├ ƒ /macro/events/[id]
+├ ƒ /macro/news/[id]
+├ ƒ /macro/rankings
+├ ƒ /macro/world
+├ ƒ /owner
+├ ƒ /positions
+├ ƒ /positions/[slug]
+├ ƒ /positions/new
+├ ƒ /research
+└ ● /research/[slug]
+
+
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+Retained build: /var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-check-build-v5e7ba
+PASS full quality gate; no live provider calls.

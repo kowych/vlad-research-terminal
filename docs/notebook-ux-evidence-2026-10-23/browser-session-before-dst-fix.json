@@ -1,0 +1,51 @@
+[
+  {
+    "entries": [
+      "demo-entry-1",
+      "demo-entry-2"
+    ],
+    "id": "demo-pullback",
+    "text": "IDEA 01 · LONG\nFollowing the idea\nВозврат к зоне и повторный вход\n21 Oct, 10:00 GMT+2 · Warsaw · original thought\n\nУточнённый демонстрационный оригинал. EURUSD 1.07500: уверенность остаётся умеренной.\n\nBefore an entry\n\nВозврат к зоне и подтверждение Flag, BnR или TPF. Самого касания недостаточно.\n\nWhat cancels the idea\n\nОтмена идеи при потере отмеченного уровня. Стоп отдельного входа записываю независимо.\n\nOriginal level: 1.07500\nScreenshot 1\n↗\nScreenshot 2\n↗\nRevision 2 · original thought preserved\n22 Oct, 11:30 GMT+2 · Warsaw\nENTRY 1 / Flag\nFully closed\nLONG at 1.08000\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nInitial stop\n1.07500\nInitial targets\n1.08800 / 1.09600\nDaily at entry\nLong\nScreenshot 1\n↗\n22 Oct, 12:00 GMT+2 · Warsaw\n100% closed at 1.07500 · stop-loss\nENTRY 1\n\nThe first attempt stopped. This closes the entry, not the identity or history of the idea.\n\n22 Oct, 12:30 GMT+2 · Warsaw\nENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nInitial stop\n1.07700\nInitial targets\n1.09000 / 1.09600\n\nCurrent stop 1.08100 · current targets 1.09000 / 1.09600\nfrom dated follow-ups below\n\nDaily at entry\nLong\n22 Oct, 13:00 GMT+2 · Warsaw\n40% closed at 1.09000 · target\nENTRY 2\n\nA partial execution is recorded separately. The initial targets and stop remain unchanged.\n\nScreenshot 1\n↗\n22 Oct, 13:10 GMT+2 · Warsaw\nStop moved to 1.08100\nENTRY 2\n\nA manual stop adjustment, preserved as a dated event. No rule for repeat-entry stops is inferred.\n\nEdit idea\nRecord another entry ↗\nAdd follow-up ＋\nSee November continuation →",
+    "times": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "entries": [],
+    "id": "demo-cancelled",
+    "text": "IDEA 02 · SHORT\nCancelled before entry\nThe setup that never became a trade\n19 Oct, 11:00 GMT+2 · Warsaw · original thought\n\nThis sample never met its entry conditions. An observation is not an execution.\n\nBefore an entry\n\nA clean retest with confirmation. Do not record an entry if the conditions are absent.\n\nWhat cancels the idea\n\nCancel if the context changes before confirmation.\n\nOriginal level: not recorded\n20 Oct, 10:00 GMT+2 · Warsaw\nCancelled before entry · no trade result\n\nThe conditions changed before entry. No trade, stop-loss or loss is recorded.\n\nNo entry was taken. This is not a stop-loss or a losing trade.\n\nEdit idea\nAdd follow-up ＋",
+    "times": [
+      null,
+      null
+    ]
+  },
+  {
+    "entries": [
+      "d1fc3bcb-0467-4d36-8ab0-15c5dc5d96e8",
+      "8ea98cc7-d18d-4e62-8f92-6ecfe18d7627"
+    ],
+    "id": "3fb0fa10-79ae-4ae1-aec9-84760bb20cf9",
+    "text": "IDEA 03 · LONG\nFollowing the idea\nEURUSD: уточнённая русская мысль — контекст сохранён\n23 Oct, 00:14 GMT+2 · Warsaw · original thought\n\nСинтетический сценарий: жду возврат к 1.08000. Уверенность умеренная, касание само по себе не подтверждение.\nСохраняю исходную мысль, чтобы позже сравнить её с решением. Синтетический сценарий: жду возврат к 1.08000. Уверенность умеренная, касание само по себе не подтверждение.\nСохраняю исходную мысль, чтобы позже сравнить её с решением. Синтетический сценарий: жду возврат к 1.08000. Уверенность умеренная, касание само по себе не подтверждение.\nСохраняю исходную мысль, чтобы позже сравнить её с решением. Синтетический сценарий: жду возврат к 1.08000. Уверенность умеренная, касание само по себе не подтверждение.\nСохраняю исходную мысль, чтобы позже сравнить её с решением. Синтетический сценарий: жду возврат к 1.08000. Уверенность умеренная, касание само по себе не подтверждение.\nСохраняю исходную мысль, чтобы позже сравнить её с решением. Синтетический сценарий: жду возврат к 1.08000. Уверенность умеренная, касание само по себе не подтверждение.\nСохраняю исходную мысль, чтобы позже сравнить её с решением.\n\nBefore an entry\n\nВозврат, подтверждение структуры, затем запись Flag / BnR / TPF.\n\nWhat cancels the idea\n\nИдея отменяется при потере контекста; уровень 1.07500 независим от стопа входа.\n\nOriginal level: 1.07500\nScreenshot 1\n↗\nScreenshot 2\n↗\nScreenshot 3\n↗\nRevision 2 · original thought preserved\n23 Oct, 00:16 GMT+2 · Warsaw\nENTRY 1 / Flag\nNo close recorded\nLONG at 1.08000\n\nПервый вход: русская подпись Flag\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nInitial stop\n1.07400\nInitial targets\n1.09200 / 1.10000\nDaily at entry\nLong\n23 Oct, 00:18 GMT+2 · Warsaw\nENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\n\nПовторный вход после ретеста\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nInitial stop\n1.07600\nInitial targets\n1.09200 / 1.10000\n\nCurrent stop 1.08000 · current targets 1.09200 / 1.10000\nfrom dated follow-ups below\n\nDaily at entry\nLong\n23 Oct, 00:20 GMT+2 · Warsaw\n40% closed at 1.09200 · manual\nENTRY 2\n\nЗакрыл 40% первоначального объёма второго входа.\n\n23 Oct, 00:21 GMT+2 · Warsaw\nStop moved to 1.08000\nENTRY 2\n\nПереношу стоп; первоначальный 1.07600 остаётся неизменным.\n\nEdit idea\nRecord another entry ↗\nAdd follow-up ＋\nSee November continuation →",
+    "times": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "entries": [],
+    "id": "4885491f-40d4-4d58-a3e1-a8b2f3fad571",
+    "text": "IDEA 04 · LONG\nCancelled before entry\nОтмена без входа — проверка границы месяца\n31 Oct, 23:50 GMT+1 · Warsaw · original thought\n\nНаблюдение остаётся наблюдением. Сделки не было.\n\nBefore an entry\n\nПодтверждение так и не появилось.\n\nWhat cancels the idea\n\nКонтекст изменился до входа.\n\nOriginal level: not recorded\n31 Oct, 23:55 GMT+1 · Warsaw\nCancelled before entry · no trade result\n\nОтменяю наблюдение. Входа не было, убыток не записываю.\n\nNo entry was taken. This is not a stop-loss or a losing trade.\n\nEdit idea\nAdd follow-up ＋",
+    "times": [
+      null,
+      null
+    ]
+  }
+]

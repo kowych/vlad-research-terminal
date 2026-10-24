@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-22",
+  "beforeDevelopment": {
+    "pageFirstByteMs": 5107,
+    "pageTotalMs": 5108,
+    "apiMs": 4626
+  },
+  "targetedTests": 60,
+  "paidCallsThisTask": 0,
+  "dayActualMicrousd": 163228,
+  "budgetEvents": 8,
+  "modelAndSourceAcquisition": "unchanged; no call by cache/worker",
+  "cacheMaxMs": 60000,
+  "warmIntervalMs": 45000,
+  "idleStopMs": 120000,
+  "coldLimit": "CPU calculation remains about6\u20137s; shell streams independently",
+  "scope": "process-local public cache; private owner plan stays per request"
+}

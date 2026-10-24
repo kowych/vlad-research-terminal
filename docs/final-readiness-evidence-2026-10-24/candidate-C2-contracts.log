@@ -1,0 +1,598 @@
+TAP version 13
+# Subtest: seed: canonical entries on both account types, custom pattern and paired reflection
+ok 1 - seed: canonical entries on both account types, custom pattern and paired reflection
+  ---
+  duration_ms: 20.484708
+  type: 'test'
+  ...
+# Subtest: one pattern union: strict standard code vs independent custom text
+ok 2 - one pattern union: strict standard code vs independent custom text
+  ---
+  duration_ms: 0.286875
+  type: 'test'
+  ...
+# Subtest: first stop is editable and independent, even without cancellation level
+ok 3 - first stop is editable and independent, even without cancellation level
+  ---
+  duration_ms: 0.354125
+  type: 'test'
+  ...
+# Subtest: repeat entries keep separate original stops
+ok 4 - repeat entries keep separate original stops
+  ---
+  duration_ms: 0.184625
+  type: 'test'
+  ...
+# Subtest: both private account types use USD only
+ok 5 - both private account types use USD only
+  ---
+  duration_ms: 0.172083
+  type: 'test'
+  ...
+# Subtest: one idea, prop and personal entries: partial close is local to the selected entry
+ok 6 - one idea, prop and personal entries: partial close is local to the selected entry
+  ---
+  duration_ms: 0.227708
+  type: 'test'
+  ...
+# Subtest: over-close rejected; full close then stop rejected; history never rewrites originals
+ok 7 - over-close rejected; full close then stop rejected; history never rewrites originals
+  ---
+  duration_ms: 0.248625
+  type: 'test'
+  ...
+# Subtest: follow-up cannot predate or attach to foreign entry; cancellation is not a losing trade
+ok 8 - follow-up cannot predate or attach to foreign entry; cancellation is not a losing trade
+  ---
+  duration_ms: 0.347042
+  type: 'test'
+  ...
+# Subtest: month membership never duplicates canonical entries
+ok 9 - month membership never duplicates canonical entries
+  ---
+  duration_ms: 0.156458
+  type: 'test'
+  ...
+# Subtest: Warsaw summer/winter and midnight timestamps are exact
+ok 10 - Warsaw summer/winter and midnight timestamps are exact
+  ---
+  duration_ms: 0.514667
+  type: 'test'
+  ...
+# Subtest: DST missing hour rejects, repeated hour requires explicit choice
+ok 11 - DST missing hour rejects, repeated hour requires explicit choice
+  ---
+  duration_ms: 0.487834
+  type: 'test'
+  ...
+# Subtest: Daily stays frozen; retrospective unknown never receives a newer fixture
+ok 12 - Daily stays frozen; retrospective unknown never receives a newer fixture
+  ---
+  duration_ms: 0.158125
+  type: 'test'
+  ...
+# Subtest: missing EN never returns Russian as English; original remains independent
+ok 13 - missing EN never returns Russian as English; original remains independent
+  ---
+  duration_ms: 0.116334
+  type: 'test'
+  ...
+# Subtest: prepared EN covers every idea field and is bound to exact revision
+ok 14 - prepared EN covers every idea field and is bound to exact revision
+  ---
+  duration_ms: 0.171208
+  type: 'test'
+  ...
+# Subtest: unknown or long mixed input never gets an invented prepared translation
+ok 15 - unknown or long mixed input never gets an invented prepared translation
+  ---
+  duration_ms: 0.169833
+  type: 'test'
+  ...
+# Subtest: editing RU invalidates EN for all fields, original and old revision preserved
+ok 16 - editing RU invalidates EN for all fields, original and old revision preserved
+  ---
+  duration_ms: 0.292041
+  type: 'test'
+  ...
+# Subtest: no-op edit does not create a fake revision or stale translation
+ok 17 - no-op edit does not create a fake revision or stale translation
+  ---
+  duration_ms: 0.1705
+  type: 'test'
+  ...
+# Subtest: English original, Russian demo and missing RU are distinct
+ok 18 - English original, Russian demo and missing RU are distinct
+  ---
+  duration_ms: 0.340708
+  type: 'test'
+  ...
+# Subtest: a partial translation never substitutes original for an untranslated field
+ok 19 - a partial translation never substitutes original for an untranslated field
+  ---
+  duration_ms: 0.118208
+  type: 'test'
+  ...
+# Subtest: prepared translations preserve numerical precision and trading terms
+ok 20 - prepared translations preserve numerical precision and trading terms
+  ---
+  duration_ms: 0.130375
+  type: 'test'
+  ...
+# Subtest: custom pattern has its own paired version, editing never changes the entry execution
+ok 21 - custom pattern has its own paired version, editing never changes the entry execution
+  ---
+  duration_ms: 0.169041
+  type: 'test'
+  ...
+# Subtest: follow-up/reflection edit preserves event time, execution and earlier original/translation
+ok 22 - follow-up/reflection edit preserves event time, execution and earlier original/translation
+  ---
+  duration_ms: 0.770833
+  type: 'test'
+  ...
+# Subtest: images remain owned by their original record, not shared with mutable input
+ok 23 - images remain owned by their original record, not shared with mutable input
+  ---
+  duration_ms: 0.75
+  type: 'test'
+  ...
+# Subtest: file-picker cancel cannot dismiss parent; editor Escape can
+ok 24 - file-picker cancel cannot dismiss parent; editor Escape can
+  ---
+  duration_ms: 0.331792
+  type: 'test'
+  ...
+# Subtest: dirty unload invokes standard browser mechanism without custom text
+ok 25 - dirty unload invokes standard browser mechanism without custom text
+  ---
+  duration_ms: 0.1615
+  type: 'test'
+  ...
+# Subtest: cancel internal leave keeps current state; accepted leave avoids a second unload dialog
+ok 26 - cancel internal leave keeps current state; accepted leave avoids a second unload dialog
+  ---
+  duration_ms: 1.393125
+  type: 'test'
+  ...
+# Subtest: cancel history traversal prevents it; cleanup removes all listeners
+ok 27 - cancel history traversal prevents it; cleanup removes all listeners
+  ---
+  duration_ms: 0.22125
+  type: 'test'
+  ...
+# Subtest: parallel leave attempts share one pending confirmation
+ok 28 - parallel leave attempts share one pending confirmation
+  ---
+  duration_ms: 0.161875
+  type: 'test'
+  ...
+# Subtest: target follow-ups preserve initial targets and are ordered by occurrence
+ok 29 - target follow-ups preserve initial targets and are ordered by occurrence
+  ---
+  duration_ms: 1.060583
+  type: 'test'
+  ...
+# Subtest: dated idea level retains the original unknown cancellation level
+ok 30 - dated idea level retains the original unknown cancellation level
+  ---
+  duration_ms: 0.777208
+  type: 'test'
+  ...
+# Subtest: a later unavailable Daily selection cannot rewrite saved evidence
+ok 31 - a later unavailable Daily selection cannot rewrite saved evidence
+  ---
+  duration_ms: 0.377666
+  type: 'test'
+  ...
+# Subtest: entry date guards retain original chronology
+ok 32 - entry date guards retain original chronology
+  ---
+  duration_ms: 0.2065
+  type: 'test'
+  ...
+# Subtest: JSON and legacy bridge agree, without evaluating scripts
+ok 33 - JSON and legacy bridge agree, without evaluating scripts
+  ---
+  duration_ms: 4.938875
+  type: 'test'
+  ...
+# Subtest: malformed OHLC is rejected, valid strings preserved, duplicates normalised
+ok 34 - malformed OHLC is rejected, valid strings preserved, duplicates normalised
+  ---
+  duration_ms: 1.551916
+  type: 'test'
+  ...
+# Subtest: all 17 markets retain saved raw bars and source labels
+ok 35 - all 17 markets retain saved raw bars and source labels
+  ---
+  duration_ms: 104.384916
+  type: 'test'
+  ...
+# Subtest: new calendar never makes old prices fresh; partial imports retain last good markets
+ok 36 - new calendar never makes old prices fresh; partial imports retain last good markets
+  ---
+  duration_ms: 49.200125
+  type: 'test'
+  ...
+# Subtest: newer source wins, an older digest cannot overwrite manual refresh
+ok 37 - newer source wins, an older digest cannot overwrite manual refresh
+  ---
+  duration_ms: 0.966708
+  type: 'test'
+  ...
+# Subtest: gaps are checked independently, missing constituent remains missing
+ok 38 - gaps are checked independently, missing constituent remains missing
+  ---
+  duration_ms: 48.524875
+  type: 'test'
+  ...
+# Subtest: calendar/market payloads do not expose scanner, Roy or arbitrary source fields
+ok 39 - calendar/market payloads do not expose scanner, Roy or arbitrary source fields
+  ---
+  duration_ms: 0.175083
+  type: 'test'
+  ...
+# Subtest: Warsaw midnight/DST and FX versus crypto weekend expectations
+ok 40 - Warsaw midnight/DST and FX versus crypto weekend expectations
+  ---
+  duration_ms: 0.20825
+  type: 'test'
+  ...
+# Subtest: refresh requires explicit enablement and same-origin local development or token
+ok 41 - refresh requires explicit enablement and same-origin local development or token
+  ---
+  duration_ms: 9.193458
+  type: 'test'
+  ...
+# Subtest: stale calendar fallback keeps acquisition time and failed feed does not replace last-good
+ok 42 - stale calendar fallback keeps acquisition time and failed feed does not replace last-good
+  ---
+  duration_ms: 1.188709
+  type: 'test'
+  ...
+# Subtest: prompt calendar strings never replace the full structured calendar
+ok 43 - prompt calendar strings never replace the full structured calendar
+  ---
+  duration_ms: 1.666833
+  type: 'test'
+  ...
+# Subtest: structured stale calendar can be bootstrapped with honest source age
+ok 44 - structured stale calendar can be bootstrapped with honest source age
+  ---
+  duration_ms: 0.84725
+  type: 'test'
+  ...
+# Subtest: production browser refresh requires explicit local mode and matching loopback origin
+ok 45 - production browser refresh requires explicit local mode and matching loopback origin
+  ---
+  duration_ms: 0.2725
+  type: 'test'
+  ...
+# Subtest: Next production normalised hostname respects direct Host, not forwarded Host
+ok 46 - Next production normalised hostname respects direct Host, not forwarded Host
+  ---
+  duration_ms: 0.518334
+  type: 'test'
+  ...
+# Subtest: Screening is a subset of one24market list with the same cards/order and no duplicates
+ok 47 - Screening is a subset of one24market list with the same cards/order and no duplicates
+  ---
+  duration_ms: 5.236334
+  type: 'test'
+  ...
+# Subtest: touched, partly filled, stale, missing and expired points never receive a screening badge
+ok 48 - touched, partly filled, stale, missing and expired points never receive a screening badge
+  ---
+  duration_ms: 0.187083
+  type: 'test'
+  ...
+# Subtest: concurrent page/API reads share one calculation and never invent a newer observed time
+ok 49 - concurrent page/API reads share one calculation and never invent a newer observed time
+  ---
+  duration_ms: 0.571584
+  type: 'test'
+  ...
+# Subtest: source changes, proof expiry and TTL force new calculation instead of stale success
+ok 50 - source changes, proof expiry and TTL force new calculation instead of stale success
+  ---
+  duration_ms: 0.130542
+  type: 'test'
+  ...
+# Subtest: different source generations serialize expensive work; no competing workers
+ok 51 - different source generations serialize expensive work; no competing workers
+  ---
+  duration_ms: 0.468959
+  type: 'test'
+  ...
+# Subtest: failed calculation cannot clear a source failure with a previous result; retry is possible
+ok 52 - failed calculation cannot clear a source failure with a previous result; retry is possible
+  ---
+  duration_ms: 0.286041
+  type: 'test'
+  ...
+# Subtest: background replacement keeps a valid previous same-generation result available
+ok 53 - background replacement keeps a valid previous same-generation result available
+  ---
+  duration_ms: 0.121542
+  type: 'test'
+  ...
+# Subtest: cache lifetime is bounded by current HTF/native-source and calendar risk deadlines
+ok 54 - cache lifetime is bounded by current HTF/native-source and calendar risk deadlines
+  ---
+  duration_ms: 0.903958
+  type: 'test'
+  ...
+# Subtest: lean Daily keeps displayed state, screening lifecycle and source gaps without full evidence
+ok 55 - lean Daily keeps displayed state, screening lifecycle and source gaps without full evidence
+  ---
+  duration_ms: 2.536542
+  type: 'test'
+  ...
+# Subtest: native calculation parity: saved-live-d1
+ok 56 - native calculation parity: saved-live-d1
+  ---
+  duration_ms: 23.91925
+  type: 'test'
+  ...
+# Subtest: native calculation parity: saved-closed-d1
+ok 57 - native calculation parity: saved-closed-d1
+  ---
+  duration_ms: 6.759416
+  type: 'test'
+  ...
+# Subtest: native calculation parity: weekend
+ok 58 - native calculation parity: weekend
+  ---
+  duration_ms: 7.54425
+  type: 'test'
+  ...
+# Subtest: native calculation parity: missing-usdjpy
+ok 59 - native calculation parity: missing-usdjpy
+  ---
+  duration_ms: 3.368
+  type: 'test'
+  ...
+# Subtest: native calculation parity: stale-cache
+ok 60 - native calculation parity: stale-cache
+  ---
+  duration_ms: 3.860291
+  type: 'test'
+  ...
+# Subtest: native calculation parity: quiet-with-catalyst
+ok 61 - native calculation parity: quiet-with-catalyst
+  ---
+  duration_ms: 3.821958
+  type: 'test'
+  ...
+# Subtest: stale context/calendar remain displayable but cannot score current catalysts
+ok 62 - stale context/calendar remain displayable but cannot score current catalysts
+  ---
+  duration_ms: 3.423
+  type: 'test'
+  ...
+# Subtest: native synthetic DXY calculation never mutates source bars
+ok 63 - native synthetic DXY calculation never mutates source bars
+  ---
+  duration_ms: 6.212791
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: saved-live-d1
+ok 64 - state filters preserve ranked markets: saved-live-d1
+  ---
+  duration_ms: 14.581209
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: saved-closed-d1
+ok 65 - state filters preserve ranked markets: saved-closed-d1
+  ---
+  duration_ms: 3.412209
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: weekend
+ok 66 - state filters preserve ranked markets: weekend
+  ---
+  duration_ms: 6.329917
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: missing-usdjpy
+ok 67 - state filters preserve ranked markets: missing-usdjpy
+  ---
+  duration_ms: 4.164125
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: stale-cache
+ok 68 - state filters preserve ranked markets: stale-cache
+  ---
+  duration_ms: 2.6975
+  type: 'test'
+  ...
+# Subtest: state filters preserve ranked markets: quiet-with-catalyst
+ok 69 - state filters preserve ranked markets: quiet-with-catalyst
+  ---
+  duration_ms: 0.7625
+  type: 'test'
+  ...
+# Subtest: presentation labels are plain and every classifier state is selectable
+ok 70 - presentation labels are plain and every classifier state is selectable
+  ---
+  duration_ms: 0.175208
+  type: 'test'
+  ...
+# Subtest: only populated state filters appear, with accurate counts
+ok 71 - only populated state filters appear, with accurate counts
+  ---
+  duration_ms: 0.152542
+  type: 'test'
+  ...
+# Subtest: volatility label cannot imply permission to enter
+ok 72 - volatility label cannot imply permission to enter
+  ---
+  duration_ms: 0.117208
+  type: 'test'
+  ...
+# Subtest: asset filters use canonical identities, including crosses and DXY
+ok 73 - asset filters use canonical identities, including crosses and DXY
+  ---
+  duration_ms: 0.134375
+  type: 'test'
+  ...
+# Subtest: asset, state and search filters intersect without replacing the source list
+ok 74 - asset, state and search filters intersect without replacing the source list
+  ---
+  duration_ms: 0.073375
+  type: 'test'
+  ...
+# Subtest: authoritative month removes withdrawn ideas and their image references across cached months
+ok 75 - authoritative month removes withdrawn ideas and their image references across cached months
+  ---
+  duration_ms: 0.741292
+  type: 'test'
+  ...
+# Subtest: continuation refresh updates the single canonical idea, retaining unrelated months
+ok 76 - continuation refresh updates the single canonical idea, retaining unrelated months
+  ---
+  duration_ms: 0.08075
+  type: 'test'
+  ...
+# Subtest: late responses cannot publish after a newer context request, including errors
+ok 77 - late responses cannot publish after a newer context request, including errors
+  ---
+  duration_ms: 0.072417
+  type: 'test'
+  ...
+# Subtest: legacy guest projection drops financial/session/unknown fields and retains explicit R and authored text
+ok 78 - legacy guest projection drops financial/session/unknown fields and retains explicit R and authored text
+  ---
+  duration_ms: 0.194458
+  type: 'test'
+  ...
+# Subtest: owner returnTo retains local journal context and rejects external or unsupported redirects
+ok 79 - owner returnTo retains local journal context and rejects external or unsupported redirects
+  ---
+  duration_ms: 0.18025
+  type: 'test'
+  ...
+# Subtest: conflict reconciliation retains local uploads and unseen server images without undoing intentional local removals
+ok 80 - conflict reconciliation retains local uploads and unseen server images without undoing intentional local removals
+  ---
+  duration_ms: 0.085458
+  type: 'test'
+  ...
+# Subtest: native anchor popstate does not reload a month or clear its reading position
+ok 81 - native anchor popstate does not reload a month or clear its reading position
+  ---
+  duration_ms: 0.081917
+  type: 'test'
+  ...
+# Subtest: Journal selection uses canonical IDs and search names/aliases, excludes DXY and altcoins without breaking old DXY links
+ok 82 - Journal selection uses canonical IDs and search names/aliases, excludes DXY and altcoins without breaking old DXY links
+  ---
+  duration_ms: 1.279542
+  type: 'test'
+  ...
+# Subtest: R is never inferred from USD, price, close share, a stop or cancellation
+ok 83 - R is never inferred from USD, price, close share, a stop or cancellation
+  ---
+  duration_ms: 12.840375
+  type: 'test'
+  ...
+# Subtest: only explicit per-close R with known initial risk is reported; zero is valid
+ok 84 - only explicit per-close R with known initial risk is reported; zero is valid
+  ---
+  duration_ms: 0.492875
+  type: 'test'
+  ...
+# Subtest: public allowlist strips financial fields recursively, including revisions and translations
+ok 85 - public allowlist strips financial fields recursively, including revisions and translations
+  ---
+  duration_ms: 0.3715
+  type: 'test'
+  ...
+# Subtest: public R rendering retains the same explicit result with no private account data
+ok 86 - public R rendering retains the same explicit result with no private account data
+  ---
+  duration_ms: 0.18
+  type: 'test'
+  ...
+# Subtest: manual translation revisions are independent of aggregate commands and stale after source edit
+ok 87 - manual translation revisions are independent of aggregate commands and stale after source edit
+  ---
+  duration_ms: 0.363917
+  type: 'test'
+  ...
+# Subtest: adding another entry does not stale unchanged idea text
+ok 88 - adding another entry does not stale unchanged idea text
+  ---
+  duration_ms: 0.213625
+  type: 'test'
+  ...
+# Subtest: delta sends a minimal command, not trusted history or clock-dependent metadata
+ok 89 - delta sends a minimal command, not trusted history or clock-dependent metadata
+  ---
+  duration_ms: 0.599416
+  type: 'test'
+  ...
+# Subtest: all valid months use one model; continuations preserve entry identity
+ok 90 - all valid months use one model; continuations preserve entry identity
+  ---
+  duration_ms: 0.167667
+  type: 'test'
+  ...
+# Subtest: ISO input rejects normalized invalid calendar dates
+ok 91 - ISO input rejects normalized invalid calendar dates
+  ---
+  duration_ms: 0.077209
+  type: 'test'
+  ...
+# Subtest: JSONB key ordering cannot invent source/pattern/follow-up revisions
+ok 92 - JSONB key ordering cannot invent source/pattern/follow-up revisions
+  ---
+  duration_ms: 0.340125
+  type: 'test'
+  ...
+# Subtest: a draft reopened after an uncertain committed save cannot silently drop a duplicate entry/event
+ok 93 - a draft reopened after an uncertain committed save cannot silently drop a duplicate entry/event
+  ---
+  duration_ms: 0.243292
+  type: 'test'
+  ...
+# Subtest: localised select labels cannot change saved canonical values
+ok 94 - localised select labels cannot change saved canonical values
+  ---
+  duration_ms: 1.431083
+  type: 'test'
+  ...
+# Subtest: journal service copy is translated while technical symbols and timestamps retain their values
+ok 95 - journal service copy is translated while technical symbols and timestamps retain their values
+  ---
+  duration_ms: 1.153916
+  type: 'test'
+  ...
+# Subtest: preferred reading cannot relabel an original or stale translation as an English translation
+ok 96 - preferred reading cannot relabel an original or stale translation as an English translation
+  ---
+  duration_ms: 0.096167
+  type: 'test'
+  ...
+# Subtest: static service labels of the production journal have RU copy
+ok 97 - static service labels of the production journal have RU copy
+  ---
+  duration_ms: 1.213667
+  type: 'test'
+  ...
+# Subtest: owner credentials have a POST-only native fallback before hydration
+ok 98 - owner credentials have a POST-only native fallback before hydration
+  ---
+  duration_ms: 0.676083
+  type: 'test'
+  ...
+1..98
+# tests 98
+# suites 0
+# pass 98
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 705.720834

@@ -1,0 +1,90 @@
+{
+  "runtimeCommits": [
+    "5b9c64dabb20d8cafaf5d25301d40b1550fc790a perf(daily): reuse retained-data worker across cache rebuilds",
+    "f48e21f5e339a453cc41509b12ed7a7aa7ae42c3 feat(journal): persist the journal with private server projections"
+  ],
+  "newBlobSecurity": "C1/C2 changed blobs passed; no real TD/owner secret found.",
+  "historySecurity": {
+    "historyObjects": 2153,
+    "historyBlobs": 1672,
+    "historyKnownMatches": [
+      {
+        "oid": "02dbf9997d44ad9f1538fcd9024d8dea25c6d1b9",
+        "path": ".env.local.example",
+        "configuredValueKind": "DATABASE_URL"
+      },
+      {
+        "oid": "0f6e37fe425a76654766a80f3f5d8b02eb686e07",
+        "path": "ingestion/.env.example",
+        "configuredValueKind": "DATABASE_URL"
+      },
+      {
+        "oid": "1d97107973b54902e3b6bb5868ac850ed19a5be9",
+        "path": ".env.local.example",
+        "configuredValueKind": "DATABASE_URL"
+      },
+      {
+        "oid": "aabe98ba77c320a11c6c6efde140212465cba8d4",
+        "path": ".env.local.example",
+        "configuredValueKind": "DATABASE_URL"
+      },
+      {
+        "oid": "cf3b6b95adcbd1f39f22c0fd79558069c92398fd",
+        "path": ".env.local.example",
+        "configuredValueKind": "DATABASE_URL"
+      }
+    ],
+    "historyPatternCandidates": [],
+    "workingKnownMatches": [
+      {
+        "path": ".env.local.example",
+        "configuredValueKind": "DATABASE_URL"
+      },
+      {
+        "path": "ingestion/.env.example",
+        "configuredValueKind": "DATABASE_URL"
+      }
+    ],
+    "workingPatternCandidates": [],
+    "valuesPrinted": false,
+    "limit": "Exact locally configured values plus key/token patterns; no universal detection or image OCR. DATABASE_URL matches are separately reviewed as preexisting development defaults."
+  },
+  "pushStatus": "Not published. Existing origin SSH authentication failed with publickey; active local development DB URL matches old env-example history. Env-example delta held. No history rewrite or credential changes.",
+  "scope": "C1 atomic tested application/autonomy/guard baseline;C2 completed worker reuse. New retained-first Daily delivery stays local WIP.",
+  "heldPaths": [
+    ".env.local.example",
+    "app/daily/page.tsx",
+    "components/FxTracker.tsx",
+    "lib/fx-tracker/daily-read-cache.ts",
+    "lib/fx-tracker/daily-read.server.ts",
+    "lib/research/pair-research-store.server.ts",
+    "tests/fx-tracker/daily-read.integration.mjs",
+    "lib/fx-tracker/daily-retained.server.ts",
+    "tests/fx-tracker/daily-retained.test.mjs",
+    "public/file.svg",
+    "public/globe.svg",
+    "public/next.svg",
+    "public/vercel.svg",
+    "public/window.svg"
+  ],
+  "hooks": "No active non-sample repository hooks/core.hooksPath found; one trailing space corrected in the completed HTTP test and syntax rechecked.",
+  "documentationValidation": {
+    "tree": "81b7a1c7845ebbbadf6a094d7970c4223a16e131",
+    "source": "actual Git index export; no worktree reset/stash/clean",
+    "dir": "/tmp/research-handoff-2026-10-25/C3-final-build",
+    "results": [
+      {
+        "kind": "typegen",
+        "code": 0
+      },
+      {
+        "kind": "types",
+        "code": 0
+      }
+    ],
+    "offline": true,
+    "noOperationalCredentials": true
+  },
+  "historicalWhitespace": "Original archived sources and build logs retain their exact whitespace. Runtime staged diff check passed; new handoff sections are clean.",
+  "journalOverviewStatus": "Not implemented: current route remains one instrument/month with default EURUSD, no monthly author-summary field; existing automatic carry remains."
+}

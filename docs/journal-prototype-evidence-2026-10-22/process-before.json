@@ -1,0 +1,23 @@
+[
+  {
+    "pid": 4824,
+    "present": false
+  },
+  {
+    "pid": 5024,
+    "present": false
+  },
+  {
+    "pid": 5713,
+    "present": false
+  },
+  {
+    "pid": 6012,
+    "present": false
+  },
+  {
+    "pid": 71811,
+    "executable": "next-server (v16.3.4)",
+    "cwd": "/Users/vladmuklanovich/Desktop/vlad-research-terminal"
+  }
+]

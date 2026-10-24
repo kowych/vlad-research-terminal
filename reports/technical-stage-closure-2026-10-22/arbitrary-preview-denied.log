@@ -1,0 +1,9 @@
+file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/prices-http.mjs:14
+if(process.env.MARKET_TEST_ORIGIN)throw Error('An arbitrary preview origin is refused; this test owns its isolated server.');
+                                        ^
+
+Error: An arbitrary preview origin is refused; this test owns its isolated server.
+    at file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/market/prices-http.mjs:14:41
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.18.0

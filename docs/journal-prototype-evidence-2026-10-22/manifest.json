@@ -1,0 +1,346 @@
+{
+  "recordedAtUTC": "2026-10-22T16:11:13.512131+00:00",
+  "scope": "Existing isolated notebook extension and related documentation only",
+  "ownerContract": "Monthly pair post \u2192 canonical ideas \u2192 Flag/BnR/TPF entries \u2192 dated execution/follow-up/media history. No mandatory draft stage; no automatic legacy publication.",
+  "implementation": "React-memory-only fictional demonstration; production implementation requires approval",
+  "changedFiles": [
+    {
+      "path": "app/prototype/notebook/JournalImages.tsx",
+      "beforeSha256": null,
+      "afterSha256": "e2301e23397ae8ead3a1cd9852edcfc6a81289786cb7c4023f137e54dbf011d7",
+      "reason": "Extend/test/launch isolated monthly notebook prototype"
+    },
+    {
+      "path": "app/prototype/notebook/MonthlyJournal.module.css",
+      "beforeSha256": null,
+      "afterSha256": "9a9c6236f2d8654c80d0ef5c457d197acb7f0f7a91cf70a529a19f31c40c1056",
+      "reason": "Extend/test/launch isolated monthly notebook prototype"
+    },
+    {
+      "path": "app/prototype/notebook/MonthlyJournal.tsx",
+      "beforeSha256": null,
+      "afterSha256": "ceed15c55b12d8b7c322cc2ba053d447d566e0b09d79fe682489b88a05f2da95",
+      "reason": "Extend/test/launch isolated monthly notebook prototype"
+    },
+    {
+      "path": "app/prototype/notebook/NotebookPrototype.tsx",
+      "beforeSha256": "a95feaa6896ebb8c48c59fcbfc33572e60f771244fa029eda291d5db27634530",
+      "afterSha256": "fbdebb321ed40bd773471ee669c9bb3ad5e44df1e8603db87d7767d60c0bec01",
+      "reason": "Extend/test/launch isolated monthly notebook prototype"
+    },
+    {
+      "path": "app/prototype/notebook/journal-model.test.mjs",
+      "beforeSha256": null,
+      "afterSha256": "2e5c6e3ac7c674613e2e5e0eb1f0f3d4ca4518f6d1fac1a8fa279885db6110a4",
+      "reason": "Extend/test/launch isolated monthly notebook prototype"
+    },
+    {
+      "path": "app/prototype/notebook/journal-model.ts",
+      "beforeSha256": null,
+      "afterSha256": "0dec83108b07b1e2ac0b3f0279227eed0ad8e0b9ae2152dd50f032ab0ee0359a",
+      "reason": "Extend/test/launch isolated monthly notebook prototype"
+    },
+    {
+      "path": "app/prototype/notebook/page.tsx",
+      "beforeSha256": "978de039e6effdc2810e207394fbce50c5eaceea95200a099cc7d15634b6fa42",
+      "afterSha256": "2d9b61f24001fb39e80d4a8d2d7a7b6feec0ab12ff52c12be82b051c4d176914",
+      "reason": "Extend/test/launch isolated monthly notebook prototype"
+    },
+    {
+      "path": "app/prototype/notebook/preview.mjs",
+      "beforeSha256": null,
+      "afterSha256": "6bf03f92f6a5a53261d2eab0362556ce1ff1c5382169342d61bed1069c24403d",
+      "reason": "Extend/test/launch isolated monthly notebook prototype"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/before/NotebookPrototype.tsx.txt",
+      "beforeSha256": null,
+      "afterSha256": "a95feaa6896ebb8c48c59fcbfc33572e60f771244fa029eda291d5db27634530",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/before/page.tsx.txt",
+      "beforeSha256": null,
+      "afterSha256": "978de039e6effdc2810e207394fbce50c5eaceea95200a099cc7d15634b6fa42",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/before/project-overview.md.txt",
+      "beforeSha256": null,
+      "afterSha256": "7fdfbda13f0f6733a73be2d8444708ca239b909a02b3f53e6ced866c7a9610db",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/browser-checks.json",
+      "beforeSha256": null,
+      "afterSha256": "e256262d94d6d608d4f74fd14e38a6ebe0df12d78d8ce25ea697cc9cc596b8e6",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/browser-clean.json",
+      "beforeSha256": null,
+      "afterSha256": "2daa0c634e653cdffe263dc57a93e42910f585272ec4493d7931dadd3f0bd91f",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/browser-session.txt",
+      "beforeSha256": null,
+      "afterSha256": "c1b4a7daff58c0261e3401c8b32e050b90a50958a2d9a1652ba1f0004d08cece",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/desktop-continuation.jpg",
+      "beforeSha256": null,
+      "afterSha256": "ccdceea90aaf00a3f5431dd887060d2f948031fb21678da327029a3d91c89713",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/desktop-editor.jpg",
+      "beforeSha256": null,
+      "afterSha256": "fc63f32e38831667f925c806feba2878473283d406670367bf19a441f47e81f0",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/desktop-journal.jpg",
+      "beforeSha256": null,
+      "afterSha256": "3373e6e4b4230c29280fa1da83f1b4f8e523e492077405e3364c6487d5aea55d",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/desktop-overview.jpg",
+      "beforeSha256": null,
+      "afterSha256": "8e68839e9dc0dcbf953e6d52e5c3f791ee136ec93f2380f761d43426fb04f980",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/http-boundary.json",
+      "beforeSha256": null,
+      "afterSha256": "e20b3025db06bbfb652087d5c7fd16151467baa0540ec4d54aa3a79e5742c8c4",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/isolation.json",
+      "beforeSha256": null,
+      "afterSha256": "bd2ba4fc2416bf3b0d42408b85cd2f87dcf94d757abd6b1be4549f103e265023",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/lint.log",
+      "beforeSha256": null,
+      "afterSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/mobile-daily.jpg",
+      "beforeSha256": null,
+      "afterSha256": "1335a9e21c37621613e252bb5c6bf026fb7ff5238c95f3a5db9fc2ab65a144cb",
+      "reason": "Final mobile screenshot: original/current entry levels and explicitly unavailable Daily explanation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/mobile-editor.jpg",
+      "beforeSha256": null,
+      "afterSha256": "d23dd019267320902299a74b14bbff047a27bc618e480f0024ff7d061b2f344e",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/mobile-historical.jpg",
+      "beforeSha256": null,
+      "afterSha256": "351921f9f0e1bab0192b7639ab5d1c52940d523e4963e6fb89c8e112b44aec33",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/mobile-overview.jpg",
+      "beforeSha256": null,
+      "afterSha256": "d96d9885952469021e2005748240c04b216c95eb2b3ee9fb11cfe481edf414fc",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/model-tests.log",
+      "beforeSha256": null,
+      "afterSha256": "df3152639dab021f87234085502ffe816485cc9ae230020e3d052694237eca34",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/offline.sb",
+      "beforeSha256": null,
+      "afterSha256": "19c090c537d196835a857c0ee37b9ec11e79d192380b205e36c7f67183b39670",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/process-before.json",
+      "beforeSha256": null,
+      "afterSha256": "388d9cc6421e62e979b9af6de10e6563b653448494237f9ce8d65a68139d8ce5",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/review-preview.json",
+      "beforeSha256": null,
+      "afterSha256": "398732ff8a84efadeefb1f55d3b142f0311d8128e1984ac60ec06395ce7b6ac2",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/server.log",
+      "beforeSha256": null,
+      "afterSha256": "40b4a7fa62f70246766125970bc26d0036cdb6006635c06c68a6d71ae488d844",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/journal-prototype-evidence-2026-10-22/types.log",
+      "beforeSha256": null,
+      "afterSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/monthly-journal-prototype-2026-10-22.md",
+      "beforeSha256": null,
+      "afterSha256": "6bb49af9f0dc6b7a4113eb7acfd438f42433745c95c710a39df0d58e29453c82",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    },
+    {
+      "path": "docs/project-overview.md",
+      "beforeSha256": "7fdfbda13f0f6733a73be2d8444708ca239b909a02b3f53e6ced866c7a9610db",
+      "afterSha256": "36c07ae2d39631ddc9f71824d1d8ffbc20d8c0f9394442a937be1aee44740c16",
+      "reason": "Current agreed requirements, exact model comparison/backlog, reproducible verification, visual evidence or original WIP preservation"
+    }
+  ],
+  "preserved": {
+    "productionAppOutsidePrototype": true,
+    "allExistingPositionsCodeAndDataSources": true,
+    "noSqlExecuted": true,
+    "noProductionSchemaOrRecordChangesByThisTask": true,
+    "brainFilesUnchanged": 770,
+    "privateKeyQuotaEnvTestConfigFilesUnchanged": 8,
+    "gitHeadsAndIndexesUnchanged": true,
+    "existingWorkingProcessAndSchedulesUnchanged": true,
+    "noDeletesMovesCommitsPush": true
+  },
+  "technicalClosure": {
+    "acceptedByOwner": true,
+    "priorMandatoryChecksNotRepeated": true,
+    "liveTwelveData": "unverified and unauthorized; no requests",
+    "existingKey": "retained; regeneration not required",
+    "oldCopiedKeyRisk": "known limitation; no factual account exclusivity claim",
+    "oldTestLaunchers": "4824/5024/5713/6012 absent; no3117 test preview remains",
+    "workingNewsContext": "existing operational Next71811/3000; current review disables collection and cannot reach working DB; not every historical write attributed",
+    "backlog": "docs/monthly-journal-prototype-2026-10-22.md#accepted-technical-closure--bounded-backlog"
+  },
+  "verification": {
+    "modelContracts": 14,
+    "eslint": "passed",
+    "typescript": "passed",
+    "browserChecks": [
+      {
+        "check": "Desktop 1365x900; monthly post and pre-entry cancelled sample",
+        "passed": true
+      },
+      {
+        "check": "Create idea; multi-file chooser; preview and removal before save",
+        "passed": true
+      },
+      {
+        "check": "First entry Flag; stop 1.075 equals cancellation; targets/image/Daily frozen",
+        "passed": true
+      },
+      {
+        "check": "Follow-ups with screenshots; stop and target history; partial close; over-close refused with draft retained",
+        "passed": true
+      },
+      {
+        "check": "Repeated BnR entry with manual stop; existing Daily stays Long while new entry records No signal",
+        "passed": true
+      },
+      {
+        "check": "November continuation retains exact idea and entry IDs with no copied attempts",
+        "passed": true
+      },
+      {
+        "check": "Mobile390x844 no horizontal overflow; image clipboard paste confirmed",
+        "passed": true
+      },
+      {
+        "check": "Mobile TPF retrospective entry records unavailable historical Daily; preview corrected for date input",
+        "passed": true
+      },
+      {
+        "check": "File drop event fixture passed through real drop handler and FileReader; native Finder drag not verified",
+        "passed": true
+      },
+      {
+        "check": "Mobile follow-up with image; pre-entry cancellation yields zero entries and no entry action",
+        "passed": true
+      },
+      {
+        "check": "Mobile360x780 editor fits; first field focused; Escape closes and returns focus",
+        "passed": true
+      },
+      {
+        "check": "Visible canonical idea number remains03 in October and November, as do underlying IDs",
+        "passed": true
+      }
+    ],
+    "cleanReloadErrors": 0,
+    "osIsolation": {
+      "working-db": true,
+      "test-db": true,
+      "working-preview": true,
+      "external-network": true,
+      "Brain": true,
+      "provider-state": true,
+      "root-env": true
+    },
+    "httpBoundary": [
+      {
+        "route": "/prototype/notebook?screen=trade",
+        "method": "GET",
+        "status": 200
+      },
+      {
+        "route": "/api/positions",
+        "method": "POST",
+        "status": 403
+      },
+      {
+        "route": "/api/fx-tracker/refresh",
+        "method": "POST",
+        "status": 403
+      },
+      {
+        "route": "/api/fx-tracker",
+        "method": "GET",
+        "status": 403
+      },
+      {
+        "route": "/positions",
+        "method": "GET",
+        "status": 403
+      }
+    ],
+    "oldFullGateBuildCi": "not repeated",
+    "nativeFinderDrag": "not verified; file picker, image clipboard and File-drop event fixture verified",
+    "secretScanFiles": 73,
+    "visibleIdeaNumber": "stable across month views, browser-verified after refinement",
+    "screenshots": "Final overview/journal captures use synchronized responsive viewport; intermediate editor screenshots retained as development evidence."
+  },
+  "deliberatelyRetainedProcess": {
+    "purpose": "Foreground demo review only",
+    "url": "http://127.0.0.1:3130/prototype/notebook?screen=trade&month=2026-10",
+    "wrapperPid": 7699,
+    "serverPid": 7715,
+    "work": "/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-journal-review-hQWFk8",
+    "source": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/",
+    "databases": "none; empty DATABASE_URL; all DB ports denied",
+    "externalNetwork": "denied",
+    "secrets": "no application env/private state copied or inherited",
+    "storage": "React memory only; reload/navigation resets",
+    "createdAt": "2026-10-22T15:31:12.315Z"
+  },
+  "modelLimitations": [
+    "Only EURUSD and October/November2026 fixture months",
+    "Memory only; reload/leaving/reset loses demo state and images",
+    "No real Daily lookup, public/private enforcement, persistent media upload or statistics",
+    "Whole canonical timeline appears in both month views; no copied IDs",
+    "Repeat-entry stop policy undefined, manually recorded; no outcome formulas inferred",
+    "Historical reordering ahead of a first entry refused only as a conservative demo guard"
+  ],
+  "rollback": "Check exact before/after hashes; restore only NotebookPrototype/page/overview hunks from preserved before copies. Keep new source/evidence inactive if reverting; no dirty-worktree reset, data deletion, quota reset, legacy enablement or working service restart."
+}

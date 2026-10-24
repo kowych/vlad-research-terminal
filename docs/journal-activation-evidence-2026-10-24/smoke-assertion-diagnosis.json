@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "privateCanariesPresent": [],
+  "usdMatches": [
+    "r 2026<!-- --> →</button><span>EUR/USD<!-- --> / Europe/Warsaw</span></nav><details",
+    "-10\" style=\"margin-right:1rem\">EUR/USD</a><a href=\"/journal?instrument=gbp-usd&amp;",
+    "-10\" style=\"margin-right:1rem\">GBP/USD</a><a href=\"/journal?instrument=nzd-usd&amp;",
+    "-10\" style=\"margin-right:1rem\">NZD/USD</a><a href=\"/journal?instrument=aud-usd&amp;",
+    "-10\" style=\"margin-right:1rem\">AUD/USD</a><a href=\"/journal?instrument=usd-cad&amp;",
+    "2026-10\" style=\"margin-right:1rem\">USD/CAD</a><a href=\"/journal?instrument=usd-pln&",
+    "2026-10\" style=\"margin-right:1rem\">USD/PLN</a><a href=\"/journal?instrument=usd-jpy&",
+    "2026-10\" style=\"margin-right:1rem\">USD/JPY</a><a href=\"/journal?instrument=usd-chf&",
+    "2026-10\" style=\"margin-right:1rem\">USD/CHF</a><a href=\"/journal?instrument=dxy&amp;",
+    "um tracking-tight sm:text-5xl\">EUR/USD · October 2026</h1><p class=\"mt-5 max-w-2xl "
+  ],
+  "assertionFailure": "Previous test incorrectly treated USD in public pair label EUR/USD as private USD risk."
+}

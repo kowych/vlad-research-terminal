@@ -1,0 +1,50 @@
+[
+  {
+    "check": "Desktop 1365x900; monthly post and pre-entry cancelled sample",
+    "passed": true
+  },
+  {
+    "check": "Create idea; multi-file chooser; preview and removal before save",
+    "passed": true
+  },
+  {
+    "check": "First entry Flag; stop 1.075 equals cancellation; targets/image/Daily frozen",
+    "passed": true
+  },
+  {
+    "check": "Follow-ups with screenshots; stop and target history; partial close; over-close refused with draft retained",
+    "passed": true
+  },
+  {
+    "check": "Repeated BnR entry with manual stop; existing Daily stays Long while new entry records No signal",
+    "passed": true
+  },
+  {
+    "check": "November continuation retains exact idea and entry IDs with no copied attempts",
+    "passed": true
+  },
+  {
+    "check": "Mobile390x844 no horizontal overflow; image clipboard paste confirmed",
+    "passed": true
+  },
+  {
+    "check": "Mobile TPF retrospective entry records unavailable historical Daily; preview corrected for date input",
+    "passed": true
+  },
+  {
+    "check": "File drop event fixture passed through real drop handler and FileReader; native Finder drag not verified",
+    "passed": true
+  },
+  {
+    "check": "Mobile follow-up with image; pre-entry cancellation yields zero entries and no entry action",
+    "passed": true
+  },
+  {
+    "check": "Mobile360x780 editor fits; first field focused; Escape closes and returns focus",
+    "passed": true
+  },
+  {
+    "check": "Visible canonical idea number remains03 in October and November, as do underlying IDs",
+    "passed": true
+  }
+]

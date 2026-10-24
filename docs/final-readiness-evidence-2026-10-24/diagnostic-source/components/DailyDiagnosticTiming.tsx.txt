@@ -1,0 +1,13 @@
+"use client";
+import {useEffect,useState} from 'react';
+export default function DailyDiagnosticTiming(){
+ const [metrics,setMetrics]=useState('');
+ useEffect(()=>{
+  let observer:PerformanceObserver|undefined,firstContent=Infinity;
+  const navigation=()=>{const n=performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming|undefined;return {responseStart:n?.responseStart,responseEnd:n?.responseEnd,domInteractive:n?.domInteractive,hydrationObservedMs:performance.now()};};
+  const frame=requestAnimationFrame(()=>setMetrics(JSON.stringify({...navigation(),elementTimingSupported:PerformanceObserver.supportedEntryTypes.includes('element')})));
+  if(PerformanceObserver.supportedEntryTypes.includes('element')){observer=new PerformanceObserver(list=>{const e=list.getEntries().filter(e=>(e as PerformanceEntry&{identifier?:string}).identifier==='daily-content').sort((a,b)=>a.startTime-b.startTime)[0];if(e&&e.startTime<firstContent){firstContent=e.startTime;setMetrics(JSON.stringify({...navigation(),firstMarketTextMs:e.startTime,elementTimingSupported:true}));}});observer.observe({type:'element',buffered:true});}
+  return()=>{cancelAnimationFrame(frame);observer?.disconnect();};
+ },[]);
+ return <output hidden data-daily-browser-metrics={metrics}/>;
+}

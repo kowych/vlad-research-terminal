@@ -1,0 +1,18 @@
+[
+  {
+    "target": "/Users/vladmuklanovich/Desktop/vlad-research-terminal",
+    "exit": 0,
+    "expected": 0,
+    "stdout": "PASS: journal-aware legacy reader snapshot verified; no server was started.",
+    "stderr": "",
+    "serverStarted": false
+  },
+  {
+    "target": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/journal-persistence-evidence-2026-10-23/before",
+    "exit": 1,
+    "expected": 1,
+    "stdout": "",
+    "stderr": "Guarded reader mismatch: lib/positions/repository.server.ts\nSTOP before starting this checkout against a DB containing journal data.",
+    "serverStarted": false
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "allRuntimeSourceMatches": true,
+  "runtimeFiles": 274,
+  "mismatches": [],
+  "ignoredNonSourceMetadata": [
+    ".DS_Store"
+  ],
+  "allConnectionsTestOnly": true,
+  "connectionChecks": 80,
+  "schema": "market_http_fa38c1d075644c3a9ddb029aeb86db37"
+}

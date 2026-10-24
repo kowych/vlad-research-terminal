@@ -1,0 +1,42 @@
+{
+  "environment": "Node v24.18.0 / copied dev source / test PostgreSQL55432 / empty retained market-data fixtures; no acquisition",
+  "result": [
+    {
+      "name": "source-sql-and-contract",
+      "ms": 43
+    },
+    {
+      "name": "empty-thread-start",
+      "ms": 12
+    },
+    {
+      "name": "cold-process-read",
+      "ms": 743,
+      "cache": "miss"
+    },
+    {
+      "name": "cached-startup",
+      "ms": 2,
+      "cache": "hit"
+    },
+    {
+      "name": "fixture-cache-prime",
+      "ms": 686,
+      "cache": "miss"
+    },
+    {
+      "name": "first-after-fixture-expiry",
+      "ms": 690,
+      "cache": "miss"
+    },
+    {
+      "name": "repeat-after-expiry",
+      "ms": 0,
+      "cache": "hit"
+    },
+    {
+      "name": "forced-local-reconstruction",
+      "ms": 665
+    }
+  ]
+}

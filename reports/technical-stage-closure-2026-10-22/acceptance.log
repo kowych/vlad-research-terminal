@@ -1,0 +1,13 @@
+test_authorization_needs_fresh_short_explicit_owner_conditions (__main__.AcceptanceTests.test_authorization_needs_fresh_short_explicit_owner_conditions) ... ok
+test_different_cost_or_parameters_stop_before_http (__main__.AcceptanceTests.test_different_cost_or_parameters_stop_before_http) ... ok
+test_expired_missing_other_jobs_and_normal_requests_stop_before_http (__main__.AcceptanceTests.test_expired_missing_other_jobs_and_normal_requests_stop_before_http) ... ok
+test_http_json_timeout_errors_never_retry_or_refund (__main__.AcceptanceTests.test_http_json_timeout_errors_never_retry_or_refund) ... ok
+test_minute_hold_write_failure_and_uncertain_crash_deny_http (__main__.AcceptanceTests.test_minute_hold_write_failure_and_uncertain_crash_deny_http) ... ok
+test_parallel_processes_cannot_reuse_one_permit (__main__.AcceptanceTests.test_parallel_processes_cannot_reuse_one_permit) ... ok
+test_redirect_and_unexpected_credit_headers_stop (__main__.AcceptanceTests.test_redirect_and_unexpected_credit_headers_stop) ... ok
+test_success_exact_request_header_evidence_and_replay_refusal (__main__.AcceptanceTests.test_success_exact_request_header_evidence_and_replay_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.146s
+
+OK

@@ -1,0 +1,607 @@
+{
+  "staticImports": 821,
+  "missing": [],
+  "untrackedRuntimeFiles": [
+    "app/api/journal/files/[id]/route.ts",
+    "app/api/journal/ideas/route.ts",
+    "app/api/journal/route.ts",
+    "app/journal/archive/page.tsx",
+    "app/journal/page.tsx",
+    "app/prototype/notebook/AuthorContent.tsx",
+    "app/prototype/notebook/JournalImages.tsx",
+    "app/prototype/notebook/MemoryLeaveDialog.tsx",
+    "app/prototype/notebook/MonthlyJournal.module.css",
+    "app/prototype/notebook/MonthlyJournal.tsx",
+    "app/prototype/notebook/NotebookPrototype.module.css",
+    "app/prototype/notebook/NotebookPrototype.tsx",
+    "app/prototype/notebook/PatternPicker.tsx",
+    "app/prototype/notebook/journal-model.test.mjs",
+    "app/prototype/notebook/journal-model.ts",
+    "app/prototype/notebook/memory-guard.ts",
+    "app/prototype/notebook/page.tsx",
+    "app/prototype/notebook/preview.mjs",
+    "app/prototype/notebook/useMemoryGuard.ts",
+    "components/journal/AuthorContent.tsx",
+    "components/journal/InstrumentPicker.tsx",
+    "components/journal/JournalAccess.tsx",
+    "components/journal/JournalImages.tsx",
+    "components/journal/MemoryLeaveDialog.tsx",
+    "components/journal/MonthlyJournal.module.css",
+    "components/journal/MonthlyJournal.tsx",
+    "components/journal/OwnerJournal.tsx",
+    "components/journal/PatternPicker.tsx",
+    "components/journal/Screenshot.tsx",
+    "components/journal/ScreenshotViewer.tsx",
+    "components/journal/memory-guard.ts",
+    "components/journal/useJournalText.ts",
+    "components/journal/useMemoryGuard.ts",
+    "database/migrations/067_journal.sql",
+    "database/test/entrypoint.sh",
+    "database/test/init.sql",
+    "database/test/pg_hba.conf",
+    "ingestion/provider_config.py",
+    "ingestion/provider_quota.py",
+    "ingestion/twelve_data.py",
+    "lib/fx-tracker/daily-read-cache.ts",
+    "lib/fx-tracker/daily-read.server.ts",
+    "lib/fx-tracker/daily-snapshot.ts",
+    "lib/journal/client.ts",
+    "lib/journal/contracts.ts",
+    "lib/journal/http.server.ts",
+    "lib/journal/i18n.ts",
+    "lib/journal/instruments.ts",
+    "lib/journal/model.ts",
+    "lib/journal/public.ts",
+    "lib/journal/repository.server.ts",
+    "lib/positions/public.ts",
+    "lib/positions/return-to.ts",
+    "lib/research/pair-research-validity.ts",
+    "scripts/check-environment.mjs",
+    "scripts/daily-analysis-worker.mjs",
+    "scripts/daily-snapshot-worker.mjs",
+    "scripts/test-db.mjs",
+    "tests/_support/database-entrypoints.json",
+    "tests/_support/database-test.mjs",
+    "tests/_support/preview-database.mjs",
+    "tests/_support/preview-faults.mjs",
+    "tests/_support/test_database.py",
+    "tests/fx-tracker/daily-read-cache.test.mjs",
+    "tests/fx-tracker/daily-read.integration.mjs",
+    "tests/fx-tracker/daily-snapshot.test.mjs",
+    "tests/journal/functional-regressions.test.mjs",
+    "tests/journal/instruments.test.mjs",
+    "tests/journal/model.test.mjs",
+    "tests/journal/persistence-http.mjs",
+    "tests/journal/ui-contracts.test.mjs",
+    "tests/market/pair-research-validity.test.mjs",
+    "tests/providers/acceptance.integration.mjs",
+    "tests/providers/acceptance.test.py",
+    "tests/providers/autonomy.test.py",
+    "tests/providers/legacy-guards.test.py",
+    "tests/providers/legacy_html_reference.txt",
+    "tests/providers/legacy_provider_reference.py",
+    "tests/providers/provenance.json",
+    "tests/providers/provider.test.py",
+    "tests/providers/worker-fixture/no-network.cjs",
+    "tests/providers/worker-fixture/sitecustomize.py",
+    "tests/tooling/check-environment.test.mjs",
+    "tests/tooling/database-isolation.integration.mjs",
+    "tests/tooling/legacy-html.test.mjs",
+    "tests/tooling/server-loader.test.mjs",
+    "tests/tooling/test-database.test.mjs"
+  ],
+  "requiredUntrackedImports": [
+    {
+      "from": "app/api/journal/files/[id]/route.ts",
+      "to": "lib/journal/repository.server.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/api/journal/files/[id]/route.ts",
+      "to": "lib/journal/http.server.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/api/journal/ideas/route.ts",
+      "to": "lib/journal/repository.server.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/api/journal/ideas/route.ts",
+      "to": "lib/journal/http.server.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/api/journal/route.ts",
+      "to": "lib/journal/repository.server.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/api/journal/route.ts",
+      "to": "lib/journal/http.server.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/journal/archive/page.tsx",
+      "to": "lib/positions/return-to.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/journal/page.tsx",
+      "to": "components/journal/JournalAccess.tsx",
+      "untracked": true
+    },
+    {
+      "from": "app/journal/page.tsx",
+      "to": "components/journal/MonthlyJournal.tsx",
+      "untracked": true
+    },
+    {
+      "from": "app/journal/page.tsx",
+      "to": "components/journal/OwnerJournal.tsx",
+      "untracked": true
+    },
+    {
+      "from": "app/journal/page.tsx",
+      "to": "lib/journal/repository.server.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/journal/page.tsx",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/journal/page.tsx",
+      "to": "lib/journal/instruments.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/AuthorContent.tsx",
+      "to": "components/journal/AuthorContent.tsx",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/JournalImages.tsx",
+      "to": "app/prototype/notebook/journal-model.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/JournalImages.tsx",
+      "to": "app/prototype/notebook/MonthlyJournal.module.css",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/MemoryLeaveDialog.tsx",
+      "to": "components/journal/MemoryLeaveDialog.tsx",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/MonthlyJournal.tsx",
+      "to": "components/journal/MonthlyJournal.tsx",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/MonthlyJournal.tsx",
+      "to": "app/prototype/notebook/journal-model.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/NotebookPrototype.tsx",
+      "to": "app/prototype/notebook/MonthlyJournal.tsx",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/NotebookPrototype.tsx",
+      "to": "app/prototype/notebook/NotebookPrototype.module.css",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/PatternPicker.tsx",
+      "to": "components/journal/PatternPicker.tsx",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/journal-model.ts",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/journal-model.ts",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/journal-model.ts",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/memory-guard.ts",
+      "to": "components/journal/memory-guard.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/page.tsx",
+      "to": "app/prototype/notebook/NotebookPrototype.tsx",
+      "untracked": true
+    },
+    {
+      "from": "app/prototype/notebook/useMemoryGuard.ts",
+      "to": "components/journal/useMemoryGuard.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/AuthorContent.tsx",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/AuthorContent.tsx",
+      "to": "components/journal/useJournalText.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/AuthorContent.tsx",
+      "to": "components/journal/MonthlyJournal.module.css",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/InstrumentPicker.tsx",
+      "to": "lib/journal/instruments.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/InstrumentPicker.tsx",
+      "to": "components/journal/useJournalText.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/InstrumentPicker.tsx",
+      "to": "components/journal/MonthlyJournal.module.css",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/JournalAccess.tsx",
+      "to": "components/journal/MonthlyJournal.module.css",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/JournalAccess.tsx",
+      "to": "lib/positions/return-to.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/JournalImages.tsx",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/JournalImages.tsx",
+      "to": "components/journal/Screenshot.tsx",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/JournalImages.tsx",
+      "to": "components/journal/useJournalText.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/JournalImages.tsx",
+      "to": "components/journal/MonthlyJournal.module.css",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/JournalImages.tsx",
+      "to": "components/journal/ScreenshotViewer.tsx",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MemoryLeaveDialog.tsx",
+      "to": "components/journal/useJournalText.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MemoryLeaveDialog.tsx",
+      "to": "components/journal/MonthlyJournal.module.css",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "components/journal/useJournalText.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "components/journal/PatternPicker.tsx",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "components/journal/InstrumentPicker.tsx",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "lib/journal/instruments.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "components/journal/AuthorContent.tsx",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "components/journal/MemoryLeaveDialog.tsx",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "components/journal/useMemoryGuard.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "components/journal/JournalImages.tsx",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "lib/journal/client.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "lib/journal/contracts.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/MonthlyJournal.tsx",
+      "to": "components/journal/MonthlyJournal.module.css",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/OwnerJournal.tsx",
+      "to": "components/journal/useJournalText.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/OwnerJournal.tsx",
+      "to": "components/journal/MonthlyJournal.tsx",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/OwnerJournal.tsx",
+      "to": "lib/journal/contracts.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/PatternPicker.tsx",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/PatternPicker.tsx",
+      "to": "components/journal/useJournalText.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/PatternPicker.tsx",
+      "to": "components/journal/MonthlyJournal.module.css",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/Screenshot.tsx",
+      "to": "components/journal/useJournalText.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/Screenshot.tsx",
+      "to": "components/journal/MonthlyJournal.module.css",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/ScreenshotViewer.tsx",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/ScreenshotViewer.tsx",
+      "to": "components/journal/Screenshot.tsx",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/ScreenshotViewer.tsx",
+      "to": "components/journal/useJournalText.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/ScreenshotViewer.tsx",
+      "to": "components/journal/MonthlyJournal.module.css",
+      "untracked": true
+    },
+    {
+      "from": "components/journal/useMemoryGuard.ts",
+      "to": "components/journal/memory-guard.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/fx-tracker/daily-read.server.ts",
+      "to": "lib/research/pair-research-validity.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/fx-tracker/daily-read.server.ts",
+      "to": "lib/fx-tracker/daily-read-cache.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/journal/client.ts",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/journal/contracts.ts",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/journal/http.server.ts",
+      "to": "lib/journal/contracts.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/journal/http.server.ts",
+      "to": "lib/journal/repository.server.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/journal/public.ts",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/journal/repository.server.ts",
+      "to": "lib/journal/instruments.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/journal/repository.server.ts",
+      "to": "lib/journal/contracts.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/journal/repository.server.ts",
+      "to": "lib/journal/model.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/journal/repository.server.ts",
+      "to": "lib/journal/public.ts",
+      "untracked": true
+    },
+    {
+      "from": "scripts/test-db.mjs",
+      "to": "scripts/check-environment.mjs",
+      "untracked": true
+    },
+    {
+      "from": "app/api/fx-tracker/route.ts",
+      "to": "lib/fx-tracker/daily-read.server.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/daily/page.tsx",
+      "to": "lib/fx-tracker/daily-read.server.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/instruments/[instrument]/page.tsx",
+      "to": "lib/journal/instruments.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/owner/page.tsx",
+      "to": "lib/positions/return-to.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/positions/[slug]/page.tsx",
+      "to": "lib/positions/return-to.ts",
+      "untracked": true
+    },
+    {
+      "from": "app/positions/new/page.tsx",
+      "to": "lib/journal/instruments.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/FxTracker.tsx",
+      "to": "lib/journal/instruments.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/OwnerAccess.tsx",
+      "to": "components/journal/useMemoryGuard.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/OwnerAccess.tsx",
+      "to": "lib/positions/return-to.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/PositionActions.tsx",
+      "to": "components/journal/useMemoryGuard.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/PositionActions.tsx",
+      "to": "components/journal/MemoryLeaveDialog.tsx",
+      "untracked": true
+    },
+    {
+      "from": "components/PositionEditor.tsx",
+      "to": "components/journal/useMemoryGuard.ts",
+      "untracked": true
+    },
+    {
+      "from": "components/PositionEditor.tsx",
+      "to": "components/journal/MemoryLeaveDialog.tsx",
+      "untracked": true
+    },
+    {
+      "from": "lib/i18n.ts",
+      "to": "lib/journal/i18n.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/positions/repository.server.ts",
+      "to": "lib/positions/public.ts",
+      "untracked": true
+    },
+    {
+      "from": "lib/research/pair-research-store.server.ts",
+      "to": "lib/research/pair-research-validity.ts",
+      "untracked": true
+    },
+    {
+      "from": "scripts/check-db-init.mjs",
+      "to": "tests/_support/database-test.mjs",
+      "untracked": true
+    },
+    {
+      "from": "scripts/check-db-init.mjs",
+      "to": "scripts/check-environment.mjs",
+      "untracked": true
+    },
+    {
+      "from": "scripts/check.mjs",
+      "to": "scripts/check-environment.mjs",
+      "untracked": true
+    },
+    {
+      "from": "scripts/check.mjs",
+      "to": "tests/_support/database-test.mjs",
+      "untracked": true
+    }
+  ],
+  "dynamicRuntimeRequirements": [
+    "ingestion/provider_config.py",
+    "ingestion/provider_quota.py",
+    "ingestion/twelve_data.py",
+    "scripts/daily-analysis-worker.mjs",
+    "scripts/daily-snapshot-worker.mjs",
+    "scripts/test-db.mjs",
+    "scripts/check-environment.mjs",
+    "compose.test.yml",
+    "database/migrations/067_journal.sql"
+  ],
+  "limits": "Static literal imports plus reviewed dynamic worker/config entries; private local credentials/state/Python environment intentionally excluded; proof supplemented by build and HTTP execution."
+}

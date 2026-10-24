@@ -1,0 +1,24 @@
+{
+  "node": {
+    "passed": 532,
+    "failed": 0,
+    "skipped": 0,
+    "log": "node-contracts-final.log"
+  },
+  "typescript": "exit0 --noEmit --incremental false",
+  "eslint": "root exit0",
+  "diffCheck": "exit0",
+  "http": "http-result.json",
+  "browser": "browser-checks.json",
+  "build": "build-result.json",
+  "buildSourceMatchesCurrent": true,
+  "legacyPositionsIntegration": {
+    "result": "passed earlier in same task",
+    "schema": "positions_accept_46668e16bb5f498288d2a08782410ac2",
+    "separateCapturedLog": false
+  },
+  "workingMigrationApplied": false,
+  "workingDatabaseRequests": "none by task tests; OS-denied",
+  "externalAcquisition": false,
+  "brainChanges": false
+}

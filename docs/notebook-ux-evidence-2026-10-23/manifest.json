@@ -1,0 +1,201 @@
+{
+  "date": "2026-10-23",
+  "scope": "Authorized notebook prototype and associated documentation/evidence only",
+  "items": [
+    {
+      "path": "app/prototype/notebook/JournalImages.tsx",
+      "purpose": "Authorized isolated prototype UX/model/fixtures/styles correction; exact prior source retained",
+      "beforeSha256": "e2301e23397ae8ead3a1cd9852edcfc6a81289786cb7c4023f137e54dbf011d7",
+      "afterSha256": "5e1bab82f05f3c860d4b3a1ff16ccd50ebdee9af7faacbd6e02fbd077d31ac7c"
+    },
+    {
+      "path": "app/prototype/notebook/MonthlyJournal.module.css",
+      "purpose": "Authorized isolated prototype UX/model/fixtures/styles correction; exact prior source retained",
+      "beforeSha256": "9a9c6236f2d8654c80d0ef5c457d197acb7f0f7a91cf70a529a19f31c40c1056",
+      "afterSha256": "a6f886972832f60ff8290ec4bb80aff1ae258c90199c1052eccea328bbea6856"
+    },
+    {
+      "path": "app/prototype/notebook/MonthlyJournal.tsx",
+      "purpose": "Authorized isolated prototype UX/model/fixtures/styles correction; exact prior source retained",
+      "beforeSha256": "ceed15c55b12d8b7c322cc2ba053d447d566e0b09d79fe682489b88a05f2da95",
+      "afterSha256": "803b5c213dd7aa3f1a660f73cd9138b141056fe87eb1d0af6d82fd1773f9e0e7"
+    },
+    {
+      "path": "app/prototype/notebook/NotebookPrototype.module.css",
+      "purpose": "Authorized isolated prototype UX/model/fixtures/styles correction; exact prior source retained",
+      "beforeSha256": "cf05f8e1204d1fbbdfd47037d4aad3cae302e0a5be41c77780b888bee1881729",
+      "afterSha256": "d27c91a19693be372e58aaae7187efacb360a91e3d888fdb80b154575f6e5031"
+    },
+    {
+      "path": "app/prototype/notebook/NotebookPrototype.tsx",
+      "purpose": "Authorized isolated prototype UX/model/fixtures/styles correction; exact prior source retained",
+      "beforeSha256": "fbdebb321ed40bd773471ee669c9bb3ad5e44df1e8603db87d7767d60c0bec01",
+      "afterSha256": "f420db8b60dbcac876985db3a5f3b22a3e4808ea86acf527977fc92236676ea6"
+    },
+    {
+      "path": "app/prototype/notebook/journal-model.test.mjs",
+      "purpose": "Authorized isolated prototype UX/model/fixtures/styles correction; exact prior source retained",
+      "beforeSha256": "2e5c6e3ac7c674613e2e5e0eb1f0f3d4ca4518f6d1fac1a8fa279885db6110a4",
+      "afterSha256": "757fa6b907bf1c685ba8f3846868a62b9b1ed1533ef144b2ecb602f833d63359"
+    },
+    {
+      "path": "app/prototype/notebook/journal-model.ts",
+      "purpose": "Authorized isolated prototype UX/model/fixtures/styles correction; exact prior source retained",
+      "beforeSha256": "0dec83108b07b1e2ac0b3f0279227eed0ad8e0b9ae2152dd50f032ab0ee0359a",
+      "afterSha256": "43b1264649832e7e731ac97338230dae8a5abcb7646c01fc88f4c8ad8669b380"
+    },
+    {
+      "path": "docs/monthly-journal-prototype-2026-10-22.md",
+      "purpose": "Supersession notice; old evidence/history retained",
+      "beforeSha256": "6bb49af9f0dc6b7a4113eb7acfd438f42433745c95c710a39df0d58e29453c82",
+      "afterSha256": "e582a117cd4781d2a1a2f17d6c9b43478b3fd9bb4ba609c34d99d1d494f4bd12"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/before/JournalImages.tsx.txt",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "e2301e23397ae8ead3a1cd9852edcfc6a81289786cb7c4023f137e54dbf011d7"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/before/MonthlyJournal.module.css.txt",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "9a9c6236f2d8654c80d0ef5c457d197acb7f0f7a91cf70a529a19f31c40c1056"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/before/MonthlyJournal.tsx.txt",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "ceed15c55b12d8b7c322cc2ba053d447d566e0b09d79fe682489b88a05f2da95"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/before/NotebookPrototype.module.css.txt",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "cf05f8e1204d1fbbdfd47037d4aad3cae302e0a5be41c77780b888bee1881729"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/before/NotebookPrototype.tsx.txt",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "fbdebb321ed40bd773471ee669c9bb3ad5e44df1e8603db87d7767d60c0bec01"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/before/journal-model.test.mjs.txt",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "2e5c6e3ac7c674613e2e5e0eb1f0f3d4ca4518f6d1fac1a8fa279885db6110a4"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/before/journal-model.ts.txt",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "0dec83108b07b1e2ac0b3f0279227eed0ad8e0b9ae2152dd50f032ab0ee0359a"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/before/monthly-journal-prototype-2026-10-22.md.txt",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "6bb49af9f0dc6b7a4113eb7acfd438f42433745c95c710a39df0d58e29453c82"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/before/project-overview.md.txt",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "36c07ae2d39631ddc9f71824d1d8ffbc20d8c0f9394442a937be1aee44740c16"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/browser-checks.json",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "2309665fbcf21ba2957927b8c654206a0803e98add7abafaae6dbbd820656107"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/browser-session-before-dst-fix.json",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "e1891b07b90d24ad8561e8abea9e59a356bb045b91d118a632d69e389bbf9020"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/browser-session-final.json",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "c7ebc4c53330c1a6d5d3a7ad7baab47fcbdd9385829a947d86b2e02264747b58"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/checks.json",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "cf2cacbc6d2210f80ab368ed98eec37bbceaf8a0d5b1f3cb8b11948a5f8f0316"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/desktop-overview.jpg",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "67262b03e666e251cdac9c6f9da73b59d7089c2a531191920389e32ae507859f"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/mobile-daily.jpg",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "ad305131499f8ff17fa6dc49ece787d7b4e8511b160174a8ee7ba2b8af2d7072"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/mobile-editor.jpg",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "b3c09616cd2e0030ff655a5978d91947d1df98fdd2c29f6c2fffe15198b85a36"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/mobile-overview.jpg",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "ea7f6773e4fa652a4218e449f50d827a6458861953b50e81dc97fafe08f81b91"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/mobile-portrait-viewer.jpg",
+      "purpose": "Verification evidence / exact before-image for review and rollback",
+      "beforeSha256": null,
+      "afterSha256": "47bcfa18e5139a2e5ca9202d3c9e3c28c5c44620c9f4950463556f5d95de4025"
+    },
+    {
+      "path": "docs/notebook-ux-review-2026-10-23.md",
+      "purpose": "Findings, browser/fixture/native boundaries, translation proposal and rollback",
+      "beforeSha256": null,
+      "afterSha256": "2542d35f77481e762f2e191ba2645d2c0e0720851acb73f7416f8e6c503b9290"
+    },
+    {
+      "path": "docs/project-overview.md",
+      "purpose": "Current checkpoint and explicit verification/approval boundary",
+      "beforeSha256": "36c07ae2d39631ddc9f71824d1d8ffbc20d8c0f9394442a937be1aee44740c16",
+      "afterSha256": "b08b6e702247813f318cd7bb5e9d71b9c4bdf14efe2bbc0f24606d0aa99b94e9"
+    },
+    {
+      "path": "docs/notebook-ux-evidence-2026-10-23/manifest.json",
+      "purpose": "Every touched project file, source preservation and verification ledger"
+    }
+  ],
+  "preservation": {
+    "researchExistingFiles": 886,
+    "brainExistingFiles": 775,
+    "brainFilesChanged": 0,
+    "brainInventoryUnchanged": true,
+    "unexpectedResearchChanges": [],
+    "bothGitHeadAndIndexUnchanged": true,
+    "sqlIssued": false,
+    "productionCodeOutsideNotebookUnchanged": true,
+    "noGlobalWorkingDatabaseSnapshotClaim": true
+  },
+  "checks": {
+    "offlineContracts": 22,
+    "eslint": "pass",
+    "typescript": "pass",
+    "diffWhitespace": "pass",
+    "browser": "see browser-checks.json",
+    "nativePickerCancel": "manual acceptance pending",
+    "fullBuildOrCI": "not run"
+  },
+  "temporaryWorkspace": "/tmp/research-journal-ux-2026-10-23",
+  "preview": "Existing sandboxed source copy, listener7716/3130; working71811/3000 retained",
+  "manifestSelf": "This file records itself by purpose only; it does not contain a recursive self-hash"
+}

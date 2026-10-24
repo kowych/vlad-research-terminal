@@ -1,0 +1,165 @@
+{
+  "checkedAt": "2026-10-23T22:12:28.059Z",
+  "origin": "http://localhost:3000",
+  "ideaId": "8c6f9c24-26b1-4b36-8ef5-13a5d966e746",
+  "entryId": "114d90a4-1106-4f3d-ad78-965d1ff0dfbc",
+  "title": "PRIVATE SMOKE TEST — journal activation 2026-10-24",
+  "private": true,
+  "singleSmokeIdea": true,
+  "noDemoPublished": true,
+  "version": 3,
+  "sourceRevision": 2,
+  "saveFreshReloadEditReopen": true,
+  "images": [
+    {
+      "id": "1bdb03c9-2032-4493-aef8-2bff2f4d1d9d",
+      "sha256": "acae65030cc4fe73d17d4fb051b0ae8bf1f1280ae568be7130b0748383119673",
+      "bytes": 46749
+    },
+    {
+      "id": "8b146358-7c9a-4655-84bb-a60362c16f65",
+      "sha256": "8d7ae6ba77870497bc757dd2b1a9b265ec70b190f3e4d1f5c1222bb9aba61fe9",
+      "bytes": 46752
+    }
+  ],
+  "exactImageBytesRetained": true,
+  "guestAndForgedWriteDenied": true,
+  "sameOriginRequired": true,
+  "guestApiHtmlExportPrivateRecordAbsent": true,
+  "ownerHTMLContainsNoPrivateAggregate": true,
+  "privateFilesAndLegacyBypassDenied": true,
+  "publicProjectionOnActualAggregateStripsUSDAndAccount": true,
+  "workingGuestPayloadIsEmpty": "No public demonstration was created to exercise a nonempty projection; tested projection is unchanged and was applied in memory to this saved aggregate.",
+  "existingPositionsHistoryAndSessionsUnchanged": true,
+  "legacyAttachmentsBefore": 0,
+  "legacyReadDashboardPassed": true,
+  "dailyKnownAtEntry": true,
+  "manualRNotCalculated": true,
+  "ownerBrowserLogin": "Not used or changed; actual owner authentication API verified with temporary bound local maintenance sessions.",
+  "maintenanceSessions": {
+    "count": 3,
+    "firstRevoked": true,
+    "secondRevoked": true,
+    "thirdRevoked": true,
+    "maximumExpiryMinutes": 5,
+    "passwordOrExistingSessionsChanged": false,
+    "tokens": "memory-only, never emitted or saved"
+  },
+  "firstSmokeAssertion": "False positives: USD in currency pair labels; requested UUID reflected in a404 router URL. No private payload was present. No extra journal record was created; remaining checks read the existing smoke.",
+  "requests": [
+    {
+      "path": "/api/journal?instrument=eur-usd&month=2026-10",
+      "authenticated": true,
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/journal/files/1bdb03c9-2032-4493-aef8-2bff2f4d1d9d",
+      "authenticated": true,
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/journal/files/1bdb03c9-2032-4493-aef8-2bff2f4d1d9d",
+      "authenticated": false,
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/api/journal/files/1bdb03c9-2032-4493-aef8-2bff2f4d1d9d?download=1",
+      "authenticated": false,
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/api/position-files/1bdb03c9-2032-4493-aef8-2bff2f4d1d9d",
+      "authenticated": false,
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/api/journal/files/8b146358-7c9a-4655-84bb-a60362c16f65",
+      "authenticated": true,
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/journal/files/8b146358-7c9a-4655-84bb-a60362c16f65",
+      "authenticated": false,
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/api/journal/files/8b146358-7c9a-4655-84bb-a60362c16f65?download=1",
+      "authenticated": false,
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/api/position-files/8b146358-7c9a-4655-84bb-a60362c16f65",
+      "authenticated": false,
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/api/journal?instrument=eur-usd&month=2026-10",
+      "authenticated": false,
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/journal?instrument=eur-usd&month=2026-10",
+      "authenticated": false,
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/journal?instrument=eur-usd&month=2026-10&format=export",
+      "authenticated": false,
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/positions",
+      "authenticated": false,
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/positions/journal-8c6f9c24-26b1-4b36-8ef5-13a5d966e746",
+      "authenticated": false,
+      "method": "GET",
+      "status": 404
+    },
+    {
+      "path": "/journal?instrument=eur-usd&month=2026-10",
+      "authenticated": true,
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/journal/ideas",
+      "authenticated": false,
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/api/journal/ideas",
+      "authenticated": false,
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/api/journal/ideas",
+      "authenticated": true,
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/api/journal/ideas",
+      "authenticated": true,
+      "method": "POST",
+      "status": 403
+    }
+  ]
+}

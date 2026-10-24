@@ -1,0 +1,177 @@
+{
+  "auditDate": "2026-10-22",
+  "scope": "Local source/configuration/scheduler/process inspection and local PostgreSQL READ ONLY SELECTs; no external/provider requests or mutations.",
+  "roots": {
+    "Brain": "/Users/vladmuklanovich/Documents/Brain",
+    "Research": "/Users/vladmuklanovich/Desktop/vlad-research-terminal"
+  },
+  "codeFiles": [
+    {
+      "path": "/Users/vladmuklanovich/Documents/Brain/morning-digest/market_context.py",
+      "sha256": "784042b36f81cbaa5d6e385f2efc913ed527ba8fd8c136e1563b1c20dbbd6579"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Documents/Brain/morning-digest/morning_digest.py",
+      "sha256": "233cc28b51d9959cbfbba82bbb529154ddf3fba2c740beabc9884461f6ea7c5d"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Documents/Brain/morning-digest/td_throttle.py",
+      "sha256": "27959c425a7dadc479122bd0326693562790308e6bb4d17b3f13d47257bace7b"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Documents/Brain/morning-digest/levels_tracker.html",
+      "sha256": "c6768680b2e3410b0056336db3f23c22a4f1e54e7e01ba69477260bde28e98c5"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Documents/Brain/morning-digest/backtest_hist_fetch.py",
+      "sha256": "714f578a30757af57119d261ca89d3c6fdc7e68248b8316c89ce647e917cbfdc"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Documents/Brain/morning-digest/backtest_v11_fetch_td.py",
+      "sha256": "e9491969bda3c92e231bd9602ac4c3278e45eef941ffe3fc8a0eb6bc9a9803e4"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Documents/Brain/morning-digest/backtest_m5_fetch.py",
+      "sha256": "ae4fb52ea5377aab06a30c7cd4008d4bed9c01d583aae9710244709d87f5b9cf"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Documents/Brain/morning-digest/backtest_sma20.py",
+      "sha256": "637c95ecc53a1c61cdaf04da22c40e0f1ef7c999e4843b2a4caa3bd514245d1c"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Documents/Brain/morning-digest/block_scanner_live.py",
+      "sha256": "a4afeb9f63396ef14683ea650d275a3db037df4ae5df828775fe576da03e83db"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/fx_tracker_refresh.py",
+      "sha256": "6fd0149344da6ffc4c5895f996766c5816756b29a2f0dee1d3f23c7627e07931"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/price_location.py",
+      "sha256": "548cd96b19cf9a81d8bbbc5bb469852d6f26bc016a55f56b25948b888270bd3a"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/fx-tracker/import.server.ts",
+      "sha256": "77a86ec51d1d1c60dcf8ec56e8e9f4db2c20824139e4c7cd6f3431fa528c0e5a"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/fx-tracker/core.ts",
+      "sha256": "277c02772ae32766ed0c0a1459c0f4ecfb9a5d0310059afabfced2f7b1eea5ce"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/fx-tracker/analysis.ts",
+      "sha256": "c0cc9f467bd34fbd5c0d1fcad092b4e39242aa98f79ac84d946922da356a322e"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/market/context.server.ts",
+      "sha256": "8a76644e97acc615819b9072d687122de3b10e9c00b872e174fc1bc9b3b19ffb"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/lib/market/auto-refresh.server.ts",
+      "sha256": "bc287f5928beb0f6b2e5201a9f55d7b3de097f0efcbf55dae3fad488dc10b068"
+    },
+    {
+      "path": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/components/FxTracker.tsx",
+      "sha256": "594eea3b8164fd406e9eaffd17b5856ead651bfd69e61139c95dba185f75f8b2"
+    }
+  ],
+  "credentials": {
+    "valuesRecorded": false,
+    "sameBrainConfiguredKeyInHTMLAndSMA": true,
+    "otherClientsReadSameBrainConfig": true,
+    "accountAllowanceVerified": false
+  },
+  "schedulers": {
+    "userLaunchAgent": {
+      "file": "/Users/vladmuklanovich/Library/LaunchAgents/com.brain.morning-digest.plist",
+      "label": "com.brain.morning-digest",
+      "hour": 8,
+      "minute": 0,
+      "loaded": true,
+      "state": "not running",
+      "recordedRuns": 8,
+      "lastExit": 78,
+      "reasonNotDiagnosed": true
+    },
+    "userCron": {
+      "schedule": "30 8 * * 1-5",
+      "target": "/Users/vladmuklanovich/Documents/Brain/morning_digest.py",
+      "targetExists": false
+    },
+    "matchingAdditionalPlistsFound": false,
+    "localCodexAutomationsDirectoryExists": false,
+    "otherUsersAndRemoteHostsInspected": false
+  },
+  "processSnapshot": {
+    "snapshot": "2026-10-22T12:29:49.183978+00:00",
+    "matching_processes": []
+  },
+  "quotaState": {
+    "path": "/Users/vladmuklanovich/Documents/Brain/morning-digest/.td_credits.json",
+    "snapshotUTC": "2026-10-22T12:22:40.709142Z",
+    "reservations": 3,
+    "unexpiredAtSnapshot": 0,
+    "lastReservationUTC": "2026-10-22T11:57:51.328760Z",
+    "timestampsIdentifyConsumer": false,
+    "dailyAccountUsageKnown": false,
+    "implementedLimit": 8,
+    "windowSeconds": 60
+  },
+  "databaseSnapshot": {
+    "observedUTC": "2026-10-22T12:23:56.864Z",
+    "method": "BEGIN READ ONLY; SELECT metadata; ROLLBACK",
+    "lastJob": {
+      "status": "succeeded",
+      "createdAt": "2026-10-22T11:56:50.169Z",
+      "finishedAt": "2026-10-22T11:57:52.506Z",
+      "completed": 17,
+      "total": 17
+    },
+    "retainedTwelveDataInputs": [
+      {
+        "provider": "Twelve Data daily OHLC",
+        "transport": "manual-refresh",
+        "revisions": 275,
+        "lastRetained": "2026-10-22T11:57:51.527Z"
+      },
+      {
+        "provider": "Twelve Data · UTC H4",
+        "transport": "manual-refresh",
+        "revisions": 341,
+        "lastRetained": "2026-10-22T08:03:08.432Z"
+      },
+      {
+        "provider": "Twelve Data · UTC D1",
+        "transport": "manual-refresh",
+        "revisions": 105,
+        "lastRetained": "2026-10-22T06:55:38.457Z"
+      },
+      {
+        "provider": "Twelve Data H1 OHLC",
+        "transport": "manual-refresh",
+        "revisions": 2,
+        "lastRetained": "2026-10-15T11:32:30.368Z"
+      }
+    ],
+    "legacyFeeds": {
+      "context": {
+        "provider": "Legacy market context",
+        "transport": "vault-json",
+        "generatedAt": "2026-10-04T23:00:05.000Z"
+      },
+      "news": {
+        "provider": "Digest headlines",
+        "transport": "vault-json",
+        "generatedAt": "2026-10-04T23:00:05.000Z"
+      }
+    }
+  },
+  "limits": [
+    "No HTTP trace or provider account/dashboard inspected.",
+    "Browser tabs, copied HTML and clients on other machines not inspected.",
+    "Code presence, schedule configuration, retained activity and current requests are distinct.",
+    "Old rolling-window file is not a daily/account ledger.",
+    "No proof of complete legacy feature parity or standalone deployment."
+  ],
+  "recommendation": "A: sole active Research consumer; legacy provider guards/schedule disablement/credential revocation/state transfer require approval; no coordinator designed."
+}

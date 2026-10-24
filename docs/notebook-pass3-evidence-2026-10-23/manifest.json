@@ -1,0 +1,199 @@
+{
+  "date": "2026-10-23",
+  "scope": "Prototype and documentation only",
+  "items": [
+    {
+      "path": "app/prototype/notebook/AuthorContent.tsx",
+      "purpose": "Prototype-local reusable content, pattern or memory-loss guard module",
+      "beforeSha256": null,
+      "afterSha256": "fdad8a7becf4dc307b6586deab070f5aac904be224e4b9192a7d53c8b030bac6"
+    },
+    {
+      "path": "app/prototype/notebook/MemoryLeaveDialog.tsx",
+      "purpose": "Prototype-local reusable content, pattern or memory-loss guard module",
+      "beforeSha256": null,
+      "afterSha256": "b8169dc93c7959dffae66f5df24dd24aa0ca1ae3bd3224f09b7d4e23de004e73"
+    },
+    {
+      "path": "app/prototype/notebook/MonthlyJournal.module.css",
+      "purpose": "Authorized isolated prototype data/UI/regression contract change; exact before-image retained",
+      "beforeSha256": "a6f886972832f60ff8290ec4bb80aff1ae258c90199c1052eccea328bbea6856",
+      "afterSha256": "1b285bff60db157fc8c5637526e41f8116a9221905841a2a0cbe3b36056f0419"
+    },
+    {
+      "path": "app/prototype/notebook/MonthlyJournal.tsx",
+      "purpose": "Authorized isolated prototype data/UI/regression contract change; exact before-image retained",
+      "beforeSha256": "803b5c213dd7aa3f1a660f73cd9138b141056fe87eb1d0af6d82fd1773f9e0e7",
+      "afterSha256": "8a1314e33fb226e5bc3223907428845a8035d78a418d38839c0825ee5da708ef"
+    },
+    {
+      "path": "app/prototype/notebook/PatternPicker.tsx",
+      "purpose": "Prototype-local reusable content, pattern or memory-loss guard module",
+      "beforeSha256": null,
+      "afterSha256": "c257c7038896f121a710d0464dfc077cde5ef0213977eaf1c9d9b7b3d96b0372"
+    },
+    {
+      "path": "app/prototype/notebook/journal-model.test.mjs",
+      "purpose": "Authorized isolated prototype data/UI/regression contract change; exact before-image retained",
+      "beforeSha256": "757fa6b907bf1c685ba8f3846868a62b9b1ed1533ef144b2ecb602f833d63359",
+      "afterSha256": "20051b7758fa921593e640e315773904a3b2b2e0ff82256d61ab0678a36e9fdf"
+    },
+    {
+      "path": "app/prototype/notebook/journal-model.ts",
+      "purpose": "Authorized isolated prototype data/UI/regression contract change; exact before-image retained",
+      "beforeSha256": "43b1264649832e7e731ac97338230dae8a5abcb7646c01fc88f4c8ad8669b380",
+      "afterSha256": "992ab914daad1ab21f6af97b88f8597e6b88465b97b0ae7b258259cf11aea7ed"
+    },
+    {
+      "path": "app/prototype/notebook/memory-guard.ts",
+      "purpose": "Prototype-local reusable content, pattern or memory-loss guard module",
+      "beforeSha256": null,
+      "afterSha256": "720ab08a744915f3b4a816c13fe26a0aee3c9687aff729046105b2603a50ee49"
+    },
+    {
+      "path": "app/prototype/notebook/useMemoryGuard.ts",
+      "purpose": "Prototype-local reusable content, pattern or memory-loss guard module",
+      "beforeSha256": null,
+      "afterSha256": "10d6b4809f71c1299df2e27181089ddd9ba19263e801027aa58d2779965a701f"
+    },
+    {
+      "path": "docs/journal-persistence-plan-2026-10-23.md",
+      "purpose": "Short approval-only persistence plan, source evidence, relationships and owner questions",
+      "beforeSha256": null,
+      "afterSha256": "37b6a8e415b093e477c081feaa9c532081584f343381b17e4aaf27aaca1a47d0"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/before/MonthlyJournal.module.css.txt",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "a6f886972832f60ff8290ec4bb80aff1ae258c90199c1052eccea328bbea6856"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/before/MonthlyJournal.tsx.txt",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "803b5c213dd7aa3f1a660f73cd9138b141056fe87eb1d0af6d82fd1773f9e0e7"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/before/journal-model.test.mjs.txt",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "757fa6b907bf1c685ba8f3846868a62b9b1ed1533ef144b2ecb602f833d63359"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/before/journal-model.ts.txt",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "43b1264649832e7e731ac97338230dae8a5abcb7646c01fc88f4c8ad8669b380"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/before/project-overview.md.txt",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "b08b6e702247813f318cd7bb5e9d71b9c4bdf14efe2bbc0f24606d0aa99b94e9"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/browser-before-warning-fix.json",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "70292d3a7c6b68130dacdbd1a16a9ec4c7048f2e5107c3b848a9e02f49db637f"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/browser-checks.json",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "8d0831e64961cb1e687f90ffcecd6b7b71f5f3a51a1c54bcdfa8a23635fd1895"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/browser-session-final.json",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "de673e8b008b5ee58520b2f2c05b6cb1f03a1d8fb745fb02697fc0512629ddd7"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/browser-session-main.json",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "1d8b4b8eb18bf1eba29e1825042c835b70db74994b87a061aeef534d3c5a334f"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/checks.json",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "8d4d2d479e908850359fbb44f76ec3f359383060fce2c228c43e87652f20740f"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/editor-ru-original-en-preview.jpg",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "b14176dfaf9c2d7b1775bc3b6b7f0d8bca30ae80cfd40eadcce3ccbf3c887a6f"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/final-en-overview.jpg",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "9d5989196dba95895c35b49fbe186d90c8ec6df0d7ce9d6d0585458ec4064862"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/final-en-reading.jpg",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "714e6c0755f03eb99ede27ec3fc6a63d5d0766ee859e5865a8bd0674fce7f7c0"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/leave-warning.jpg",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "f8493e58d3a4096735b4179c17d17cc1f9df19c18da21a2ce69c2744c970855a"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/mobile-entry-risk.jpg",
+      "purpose": "Synthetic QA evidence / before-image / verification record",
+      "beforeSha256": null,
+      "afterSha256": "394fa75b824c69d39d2dd718412fde6d4d126149f9d9e78a6390b619733bf4bd"
+    },
+    {
+      "path": "docs/notebook-ru-en-accounts-2026-10-23.md",
+      "purpose": "Review, complete browser/fixture boundaries and rollback",
+      "beforeSha256": null,
+      "afterSha256": "80d39d22aa02749f6772a3ab0f387fcb3f9885633a60926fc284257d7af4ee03"
+    },
+    {
+      "path": "docs/project-overview.md",
+      "purpose": "Current checkpoint; distinguish implemented prototype from approval-only production plan",
+      "beforeSha256": "b08b6e702247813f318cd7bb5e9d71b9c4bdf14efe2bbc0f24606d0aa99b94e9",
+      "afterSha256": "f6c3a102dd11841c38a5b95d42a8c4749ba807ad017d5abfd761ff7e741067ce"
+    },
+    {
+      "path": "docs/notebook-pass3-evidence-2026-10-23/manifest.json",
+      "purpose": "File ledger, preservation and verification summary; no recursive self-hash"
+    }
+  ],
+  "preservation": {
+    "existingResearchFiles": 906,
+    "protectedResearchFilesUnchanged": 901,
+    "brainFilesUnchanged": 775,
+    "bothGitHeadAndIndexUnchanged": true,
+    "productionCodeOutsidePrototypeUnchanged": true,
+    "existingPrototypeCSSPrefixUnchanged": true,
+    "newExternalAcquisition": false,
+    "sqlIssued": false,
+    "noWholeDatabaseUnchangedClaim": true
+  },
+  "verification": {
+    "offlineContracts": 32,
+    "typescript": "pass",
+    "eslint": "pass",
+    "diffCheck": "pass",
+    "localHTTP": "prototype200; productionAPI/pages403",
+    "nativeReloadAndTabCloseVisualAcceptance": "manual boundary; see review",
+    "fullGateBuildCI": "not rerun"
+  },
+  "preview": {
+    "url": "http://127.0.0.1:3130/prototype/notebook?screen=trade&month=2026-10",
+    "existingListener": 7716,
+    "workingListenerUnchanged": 71811,
+    "newServicesOrSchedules": false
+  },
+  "temporaryAuditWorkspace": "/tmp/research-journal-pass3-2026-10-23"
+}

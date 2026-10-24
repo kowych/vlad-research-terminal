@@ -1,0 +1,79 @@
+▲ Next.js 16.3.4 (webpack)
+✓ Running next.config.ts took 24ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 9.8s
+  Running TypeScript ...
+  Finished TypeScript in 4.1s ...
+  Collecting page data using 9 workers ...
+  Generating static pages using 9 workers (0/33) ...
+  Generating static pages using 9 workers (8/33) 
+  Generating static pages using 9 workers (16/33) 
+  Generating static pages using 9 workers (24/33) 
+✓ Generating static pages using 9 workers (33/33) in 177ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /about
+├ ƒ /api/calendar
+├ ƒ /api/calendar/refresh
+├ ƒ /api/coverage
+├ ƒ /api/fx-tracker
+├ ƒ /api/fx-tracker/refresh
+├ ƒ /api/fx-tracker/research
+├ ƒ /api/instruments/[instrument]
+├ ƒ /api/instruments/[instrument]/evidence
+├ ƒ /api/journal
+├ ƒ /api/journal/files/[id]
+├ ƒ /api/journal/ideas
+├ ƒ /api/macro/[country]
+├ ƒ /api/macro/economies/[economy]
+├ ƒ /api/macro/economies/[economy]/history
+├ ƒ /api/macro/rankings
+├ ƒ /api/macro/sources
+├ ƒ /api/market/prices
+├ ƒ /api/news-coverage
+├ ƒ /api/news/cases/[slug]
+├ ƒ /api/news/countries/[country]
+├ ƒ /api/news/events/[id]
+├ ƒ /api/news/refresh
+├ ƒ /api/news/world
+├ ƒ /api/owner/login
+├ ƒ /api/owner/logout
+├ ƒ /api/position-files/[id]
+├ ƒ /api/positions
+├ ƒ /api/positions/[slug]
+├ ƒ /api/positions/[slug]/attachments
+├ ƒ /api/risk-signals
+├ ƒ /api/session
+├ ƒ /calendar
+├ ƒ /calendar/[occurrenceId]
+├ ƒ /daily
+├ ● /daily/[slug]
+├ ƒ /instruments/[instrument]
+├ ƒ /journal
+├ ƒ /macro
+├ ƒ /macro/[country]
+├ ƒ /macro/[country]/assessments/[id]
+├ ƒ /macro/cases/[slug]
+├ ƒ /macro/coverage
+├ ƒ /macro/economies/[economy]
+├ ƒ /macro/events/[id]
+├ ƒ /macro/news/[id]
+├ ƒ /macro/rankings
+├ ƒ /macro/world
+├ ƒ /owner
+├ ƒ /positions
+├ ƒ /positions/[slug]
+├ ƒ /positions/new
+├ ƒ /prototype/notebook
+├ ƒ /research
+└ ● /research/[slug]
+
+
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

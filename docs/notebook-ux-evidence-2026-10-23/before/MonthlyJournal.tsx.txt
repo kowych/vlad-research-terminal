@@ -1,0 +1,117 @@
+'use client';
+import {useEffect,useRef,useState,type FormEvent,type ReactNode} from 'react';
+import JournalImages,{ImageGallery} from './JournalImages';
+import {MONTHS,PATTERNS,addEntry,addFollowUp,captureDaily,continueIn,createIdea,execution,ideaLevel,instant,isCancelled,numberPrice,seedIdeas,targets,type Change,type DailyEvidence,type DailyMode,type DemoImage,type Entry,type FollowUp,type Idea,type Pattern} from './journal-model';
+import base from './NotebookPrototype.module.css';
+import s from './MonthlyJournal.module.css';
+function dateLabel(at:string){return new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'}).format(new Date(at))+' UTC';}
+function nowInput(month='2026-10'){return new Date().toISOString().startsWith(month)?new Date().toISOString().slice(0,16):month+'-02T10:00';}
+const price=(v:number)=>v.toFixed(5);
+const field=(data:FormData,name:string)=>String(data.get(name)??'');
+function DailyPanel({evidence}:{evidence:DailyEvidence}){return <div className={s.daily}>
+ <span className={s.miniLabel}>DAILY AT ENTRY · FIXTURE ONLY</span>
+ <strong>{evidence.state==='unavailable'?'Historical context unavailable':evidence.signal??'No signal in this saved snapshot'}</strong>
+ <p>{evidence.state==='unavailable'?evidence.reason:evidence.explanation??'Explanation unavailable in the saved snapshot.'}</p>
+ {evidence.asOf&&<small>Known at {dateLabel(evidence.asOf)} · frozen copy</small>}
+ <small>No live Daily or provider connection.</small>
+ </div>;}
+function FormFrame({title,subtitle,children,onSubmit,onClose,submit}:{title:string;subtitle:string;children:ReactNode;onSubmit:(data:FormData,images:DemoImage[])=>void;onClose:()=>void;submit:string}){
+ const [images,setImages]=useState<DemoImage[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ function save(event:FormEvent<HTMLFormElement>){event.preventDefault();if(busy)return;setError('');try{onSubmit(new FormData(event.currentTarget),images);onClose();}catch(e){setError(e instanceof Error?e.message:'Demo record could not be added.');}}
+ return <form className={`${base.entryForm} ${s.form}`} onSubmit={save}>
+  <header className={s.modalHeader}><div><p className={base.eyebrow}>THIS VIEW ONLY / DEMO</p><h2>{title}</h2><p>{subtitle}</p></div><button type="button" aria-label="Close editor" onClick={onClose}>×</button></header>
+  <div className={s.formBody}>{children}<details className={s.imageDisclosure} open><summary>Screenshots <span>optional · multiple images</span></summary><JournalImages images={images} onChange={setImages} onBusyChange={setBusy}/></details>{error&&<p role="alert" className={s.error}>{error}</p>}</div>
+  <footer className={s.formFooter}><p>Demo state only. Leaving or reloading clears it.</p><div><button type="button" className={s.textButton} onClick={onClose}>Cancel</button><button disabled={busy} type="submit" className={s.solidButton}>{busy?'Reading images…':submit}</button></div></footer>
+ </form>;
+}
+function IdeaForm({month,onSave,onClose}:{month:string;onSave:(idea:Idea)=>void;onClose:()=>void}){
+ return <FormFrame title="A new thought." subtitle="The reason first. Execution can come later." onClose={onClose} submit="Add idea to demo" onSubmit={(data,images)=>onSave(createIdea({originMonth:month,title:field(data,'title'),direction:field(data,'direction') as Idea['direction'],at:field(data,'at'),thought:field(data,'thought'),entryConditions:field(data,'conditions'),invalidation:field(data,'invalidation'),invalidationLevel:field(data,'level')?numberPrice(field(data,'level')):null,images},crypto.randomUUID()))}>
+  <label>Idea title<input name="title" required maxLength={160} autoFocus placeholder="What is worth watching?"/></label>
+  <div className={s.twoFields}><label>Direction<select name="direction"><option>LONG</option><option>SHORT</option></select></label><label>Idea noted at (UTC)<input type="datetime-local" name="at" required defaultValue={nowInput(month)}/></label></div>
+  <label>The thought & reasoning<textarea name="thought" required maxLength={10000} rows={3} placeholder="What do you see, and why does it matter?"/></label>
+  <label>Entry conditions<textarea name="conditions" required maxLength={10000} rows={2} placeholder="What must happen before an entry?"/></label>
+  <label>Cancellation conditions<textarea name="invalidation" required maxLength={10000} rows={2} placeholder="What would cancel the idea before entry?"/></label>
+  <label>Cancellation level <span className={s.helper}>Optional for an observation; required to match the first entry stop.</span><input name="level" inputMode="decimal" type="number" step="any" min="0.00000001" placeholder="e.g. 1.07500"/></label>
+ </FormFrame>;
+}
+function EntryForm({idea,month,mode,onSave,onClose}:{idea:Idea;month:string;mode:DailyMode;onSave:(idea:Idea)=>void;onClose:()=>void}){
+ const [at,setAt]=useState(nowInput(month)),first=idea.entries.length===0,level=ideaLevel(idea,instant(at||nowInput(month)));
+ return <FormFrame title={`Entry ${idea.entries.length+1}.`} subtitle={first?'First initial stop = the idea cancellation level.':'Repeat-entry stop is recorded manually. Its rule is not defined.'} onClose={onClose} submit="Record entry in demo" onSubmit={(data,images)=>onSave(addEntry(idea,{at:field(data,'at'),pattern:field(data,'pattern') as Pattern,price:numberPrice(field(data,'price')),initialStop:numberPrice(field(data,'stop')),initialTargets:targets(field(data,'targets')),images},mode,crypto.randomUUID()))}>
+  <p className={s.linkedIdea}>{idea.direction} · {idea.title}</p>
+  <div className={s.twoFields}><label>Pattern<select name="pattern">{PATTERNS.map(p=><option key={p} value={p}>{p==='BnR'?'BnR · break and retest':p==='TPF'?'TPF · three-point formation':p}</option>)}</select></label><label>Entry time (UTC)<input type="datetime-local" name="at" required defaultValue={at} onInput={e=>setAt(e.currentTarget.value)} onChange={e=>setAt(e.target.value)} onBlur={e=>setAt(e.currentTarget.value)}/></label></div>
+  <div className={s.twoFields}><label>Entry price<input name="price" type="number" step="any" min="0.00000001" required placeholder="e.g. 1.08000"/></label><label>Initial stop-loss<input name="stop" type="number" step="any" min="0.00000001" required readOnly={first} {...first?{value:level??''}:{defaultValue:''}} placeholder={first?'Set idea level first':'Manual stop · no inferred rule'}/></label></div>
+  {first&&level===null&&<p className={s.error}>Add a cancellation level using an idea follow-up before the first entry.</p>}
+  <label>Initial targets<input name="targets" required placeholder="1.08800, 1.09600"/><span className={s.helper}>Separate prices with commas; use a dot for decimals. Original targets remain in the record.</span></label>
+  <DailyPanel evidence={captureDaily(at||nowInput(month),mode)}/>
+ </FormFrame>;
+}
+function FollowUpForm({idea,month,onSave,onClose}:{idea:Idea;month:string;onSave:(idea:Idea)=>void;onClose:()=>void}){
+ const [kind,setKind]=useState<Change['kind']>('note'),[entryId,setEntryId]=useState(idea.entries.at(-1)?.id??'');
+ const ideaOnly=kind==='cancel'||kind==='idea-level';
+ return <FormFrame title="What changed?" subtitle="A dated addition. Original parameters stay in place." onClose={onClose} submit="Add follow-up to demo" onSubmit={(data,images)=>{
+  const change:Change=kind==='stop'?{kind,value:numberPrice(field(data,'value'))}:kind==='targets'?{kind,values:targets(field(data,'values'))}:kind==='close'?{kind,percent:Number(field(data,'percent')),price:numberPrice(field(data,'value')),reason:field(data,'reason') as 'manual'|'target'|'stop-loss'}:kind==='idea-level'?{kind,value:numberPrice(field(data,'value'))}:{kind};
+  onSave(addFollowUp(idea,{at:field(data,'at'),entryId:ideaOnly?null:entryId||null,note:field(data,'note'),change,images},crypto.randomUUID()));
+ }}>
+  <p className={s.linkedIdea}>{idea.title}</p><div className={s.twoFields}><label>Record type<select value={kind} onChange={e=>setKind(e.target.value as Change['kind'])}><option value="note">Note / reflection</option>{!isCancelled(idea)&&<><option value="idea-level">Record idea cancellation level</option>{!!idea.entries.length&&<><option value="stop">Move stop</option><option value="targets">Revise targets</option><option value="close">Record partial / full close</option></>}{!idea.entries.length&&<option value="cancel">Cancel before entry</option>}</>}</select></label><label>Follow-up time (UTC)<input name="at" type="datetime-local" required defaultValue={nowInput(month)}/></label></div>
+  <label>Attach to<select value={ideaOnly?'':entryId} disabled={ideaOnly} onChange={e=>setEntryId(e.target.value)}><option value="">Whole idea</option>{idea.entries.map((entry,i)=><option value={entry.id} key={entry.id}>Entry {i+1} · {entry.pattern}</option>)}</select></label>
+  {(kind==='stop'||kind==='idea-level'||kind==='close')&&<label>{kind==='close'?'Execution price':kind==='stop'?'New stop level':'New idea cancellation level'}<input name="value" required type="number" step="any" min="0.00000001"/></label>}
+  {kind==='targets'&&<label>Revised target prices<input name="values" required placeholder="1.09000, 1.10000"/></label>}
+  {kind==='close'&&<div className={s.twoFields}><label>Close % of original size<input name="percent" type="number" min="0.000001" max="100" step="any" required placeholder="e.g. 40"/></label><label>Execution reason<select name="reason"><option value="manual">Manual</option><option value="target">Target</option><option value="stop-loss">Stop-loss</option></select></label></div>}
+  {kind==='cancel'&&<p className={s.helper}>No entry, stop-loss or trade result will be created.</p>}
+  <label>Follow-up text<textarea required name="note" maxLength={10000} rows={3} placeholder="What happened? What changed, or what will you do differently?"/></label>
+ </FormFrame>;
+}
+function EntryRecord({entry,idea}:{entry:Entry;idea:Idea}){
+ const index=idea.entries.findIndex(e=>e.id===entry.id),current=execution(entry,idea.followUps);
+ return <div className={s.entryRecord} data-entry-id={entry.id}>
+  <header><span className={s.miniLabel}>ENTRY {index+1} / {entry.pattern}</span><span className={s.status}>{current.remaining===0?'Closed · 100% recorded':`${current.remaining}% remaining`}</span></header>
+  <h4>{idea.direction} at {price(entry.price)}</h4><p className={s.helper}>Original parameters · preserved</p>
+  <dl className={s.facts}><div><dt>Initial stop</dt><dd>{price(entry.initialStop)}</dd></div><div><dt>Initial targets</dt><dd>{entry.initialTargets.map(price).join(' / ')}</dd></div></dl>
+  {(current.stop!==entry.initialStop||current.targets.join()!==entry.initialTargets.join())&&<p className={s.currentLevels}>Current stop {price(current.stop)} · current targets {current.targets.map(price).join(' / ')} <small>from dated follow-ups below</small></p>}
+  {index>0&&<p className={s.helper}>Repeat-entry stop: manually recorded; policy not defined.</p>}
+  <details className={s.dailyDisclosure}><summary>Daily at entry <span>{entry.daily.state==='unavailable'?'Historical snapshot unavailable':entry.daily.signal??'No signal'}</span></summary><DailyPanel evidence={entry.daily}/></details>
+  <ImageGallery images={entry.images}/>
+ </div>;
+}
+function eventLabel(event:FollowUp){const change=event.change;switch(change.kind){case 'stop':return 'Stop moved to '+price(change.value);case 'targets':return 'Targets revised to '+change.values.map(price).join(' / ');case 'close':return `${change.percent}% closed at ${price(change.price)} · ${change.reason}`;case 'cancel':return 'Cancelled before entry · no trade result';case 'idea-level':return 'Idea cancellation level recorded: '+price(change.value);default:return 'Follow-up / reflection';}}
+export default function MonthlyJournal({initialMonth='2026-10'}:{initialMonth?:string}){
+ const [ideas,setIdeas]=useState<Idea[]>(seedIdeas),[month,setMonth]=useState(MONTHS.some(m=>m.id===initialMonth)?initialMonth:'2026-10'),[mode,setMode]=useState<DailyMode>('signal');
+ const [editor,setEditor]=useState<{kind:'idea'|'entry'|'followup';id?:string}|null>(null),[notice,setNotice]=useState('');
+ const modal=useRef<HTMLDialogElement>(null),lastOpener=useRef<HTMLElement|null>(null);
+ useEffect(()=>{if(editor){lastOpener.current=document.activeElement as HTMLElement;modal.current?.showModal();modal.current?.querySelector<HTMLElement>('input:not([readonly]),select,textarea')?.focus();}else{modal.current?.close();lastOpener.current?.focus();}},[editor]);
+ const viewed=ideas.filter(idea=>idea.months.includes(month)),selected=ideas.find(i=>i.id===editor?.id);
+ function chooseMonth(value:string,ideaId?:string){setMonth(value);setNotice('');window.history.replaceState(null,'',`/prototype/notebook?screen=trade&month=${value}${ideaId?'#idea-'+ideaId:''}`);setTimeout(()=>{if(ideaId)document.getElementById('idea-'+ideaId)?.scrollIntoView({behavior:'smooth',block:'start'});else document.getElementById('journal-top')?.scrollIntoView({behavior:'smooth'});},0);}
+ function replace(idea:Idea){setIdeas(current=>current.map(i=>i.id===idea.id?idea:i));setNotice('Added to this demo view. Nothing was published or sent to Positions.');}
+ function newIdea(idea:Idea){setIdeas(current=>[...current,idea]);setNotice('Idea added to this demo view. No production record was created.');setTimeout(()=>document.getElementById('idea-'+idea.id)?.scrollIntoView({behavior:'smooth'}),50);}
+ return <section className={s.journal} id="journal-top">
+  <div className={s.demoNotice}><span><b>INTERACTIVE DEMO</b> · Fictional records & Daily fixtures. Changes stay in this journal view; reload or leaving clears them.</span><button type="button" onClick={()=>{if(window.confirm('Reset all changes in this demonstration? No real records are affected.')){setIdeas(seedIdeas());setNotice('Demo reset. Real data was not accessed.');}}}>Reset demo ↺</button></div>
+  <nav className={s.monthNav} aria-label="Journal months">{MONTHS.map(m=><button type="button" key={m.id} aria-current={month===m.id?'page':undefined} onClick={()=>chooseMonth(m.id)}>{m.label}</button>)}<span>EURUSD / ALL TIMES UTC</span></nav>
+  <header className={s.monthHeading}><p className={base.eyebrow}>THE TRADING JOURNAL / MONTHLY NOTE</p><h1>EURUSD <span>·</span><br className={s.mobileBreak}/>{MONTHS.find(m=>m.id===month)?.label}</h1><p className={s.intro}>{month==='2026-10'?'Keep the thought. Record the attempt. Return to what changed.':'A new month. The same idea, with its original history intact.'}</p><div className={s.author}><span className={base.avatar}>m.</span><span>Vlad Muklanovich <small>Fictional layout copy · no real trades or published views</small></span></div></header>
+  <div className={s.journalLayout}>
+   <aside className={s.rail}><span className={s.miniLabel}>IN THIS MONTH</span><nav aria-label="Ideas in this month">{viewed.map(idea=><a key={idea.id} href={'#idea-'+idea.id}><span>{String(ideas.findIndex(item=>item.id===idea.id)+1).padStart(2,'0')}</span>{idea.title}</a>)}</nav><button className={s.solidButton} type="button" onClick={()=>setEditor({kind:'idea'})}>New idea <span aria-hidden="true">＋</span></button><p className={s.railNote}>A thought → an entry → a reflection.<br/>Several attempts can share one idea.</p><details className={s.fixtureControls}><summary>Daily fixture controls</summary><label>Current Daily fixture<select aria-label="Current Daily fixture" value={mode} onChange={e=>setMode(e.target.value as DailyMode)}><option value="signal">Signal + explanation</option><option value="no-signal">No signal</option><option value="missing-explanation">Signal, no explanation</option><option value="unavailable">Snapshot unavailable</option></select></label><p>Changes affect new entries only. Existing snapshots stay frozen. Before22 Oct09:00UTC, historical Daily is unavailable.</p></details></aside>
+   <div className={s.stories}>
+    {notice&&<p role="status" className={s.notice}>{notice}</p>}
+    <div className={s.storyHeading}><span className={s.miniLabel}>{viewed.length} {viewed.length===1?'IDEA':'IDEAS'} / {month==='2026-11'?'CONTINUATIONS KEEP THEIR IDENTITY':'THE MONTH AS IT UNFOLDS'}</span><button type="button" className={s.textButton} onClick={()=>setEditor({kind:'idea'})}>Add a thought ↗</button></div>
+    {viewed.map(idea=>{
+     const index=ideas.findIndex(item=>item.id===idea.id);
+     const timeline=[...idea.entries.map(e=>({at:e.at,id:e.id,entry:e})),...idea.followUps.map(f=>({at:f.at,id:f.id,event:f}))].sort((a,b)=>a.at.localeCompare(b.at));
+     return <article key={idea.id} id={'idea-'+idea.id} data-idea-id={idea.id} className={s.idea}>
+      {idea.originMonth!==month&&<div className={s.continuation}>CONTINUATION <span>Same idea & entries.</span><button type="button" onClick={()=>chooseMonth(idea.originMonth,idea.id)}>Original · {MONTHS.find(m=>m.id===idea.originMonth)?.label} ↗</button></div>}
+      <div className={s.ideaMeta}><span>IDEA {String(index+1).padStart(2,'0')} · {idea.direction}</span><span className={`${s.status} ${isCancelled(idea)?s.cancelled:''}`}>{isCancelled(idea)?'Cancelled before entry':idea.entries.length?'Following the idea':'Watching'}</span></div>
+      <h2>{idea.title}</h2><time className={s.timestamp} dateTime={idea.at}>{dateLabel(idea.at)} · original thought</time><p className={s.thought}>{idea.thought}</p>
+      <div className={s.conditions}><div><h3>Before an entry</h3><p>{idea.entryConditions}</p></div><div><h3>What cancels the idea</h3><p>{idea.invalidation}</p><span>Original level: {idea.invalidationLevel===null?'not recorded':price(idea.invalidationLevel)}</span>{ideaLevel(idea)!==idea.invalidationLevel&&<span>Current level: {ideaLevel(idea)===null?'not recorded':price(ideaLevel(idea)!)}</span>}</div></div>
+      <ImageGallery images={idea.images}/>
+      <div className={s.timeline}>{timeline.map(item=><div className={s.timelineItem} key={item.id}><time className={s.timestamp} dateTime={item.at}>{dateLabel(item.at)}</time>{'entry' in item?<EntryRecord entry={item.entry} idea={idea}/>:<div className={s.followup}><h4>{eventLabel(item.event)}</h4>{item.event.entryId&&<span className={s.miniLabel}>ENTRY {idea.entries.findIndex(e=>e.id===item.event.entryId)+1}</span>}<p>{item.event.note}</p><ImageGallery images={item.event.images}/></div>}</div>)}</div>
+      {isCancelled(idea)&&<p className={s.cancellationNote}>No entry was taken. This is not a stop-loss or a losing trade.</p>}
+      <div className={s.ideaActions}>{!isCancelled(idea)&&<button type="button" className={s.outlineButton} onClick={()=>setEditor({kind:'entry',id:idea.id})}>{idea.entries.length?'Record another entry':'Record first entry'} ↗</button>}<button type="button" className={s.textButton} onClick={()=>setEditor({kind:'followup',id:idea.id})}>Add follow-up ＋</button>{month==='2026-10'&&!isCancelled(idea)&&<button type="button" className={s.textButton} onClick={()=>{if(!idea.months.includes('2026-11'))replace(continueIn(idea,'2026-11'));chooseMonth('2026-11',idea.id);}}>{idea.months.includes('2026-11')?'See November continuation':'Continue in November'} →</button>}</div>
+     </article>;
+    })}
+   </div>
+  </div>
+  <dialog className={s.modal} ref={modal} onCancel={e=>{e.preventDefault();setEditor(null);}}>
+   {editor?.kind==='idea'&&<IdeaForm key={'idea-'+month} month={month} onSave={newIdea} onClose={()=>setEditor(null)}/>}
+   {editor?.kind==='entry'&&selected&&<EntryForm key={'entry-'+selected.id} idea={selected} month={month} mode={mode} onSave={replace} onClose={()=>setEditor(null)}/>}
+   {editor?.kind==='followup'&&selected&&<FollowUpForm key={'followup-'+selected.id} idea={selected} month={month} onSave={replace} onClose={()=>setEditor(null)}/>}
+  </dialog>
+ </section>;
+}

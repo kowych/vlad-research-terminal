@@ -1,0 +1,22 @@
+test_default_state_is_anchored_to_research_and_relative_override_is_refused (__main__.ConfigurationTests.test_default_state_is_anchored_to_research_and_relative_override_is_refused) ... ok
+test_private_server_file_and_environment_precedence (__main__.ConfigurationTests.test_private_server_file_and_environment_precedence) ... ok
+test_http_429_retry_bound_and_redaction (__main__.ProviderTests.test_http_429_retry_bound_and_redaction) ... ok
+test_json_429_is_bounded_and_charged_each_attempt (__main__.ProviderTests.test_json_429_is_bounded_and_charged_each_attempt) ... ok
+test_json_error_and_malformed_response_are_redacted (__main__.ProviderTests.test_json_error_and_malformed_response_are_redacted) ... ok
+test_missing_configuration_and_unknown_budget_prevent_http (__main__.ProviderTests.test_missing_configuration_and_unknown_budget_prevent_http) ... ok
+test_raw_utc_window_and_one_reservation_per_attempt (__main__.ProviderTests.test_raw_utc_window_and_one_reservation_per_attempt) ... ok
+test_td_single_multi_batch_partial_and_numeric_parity (__main__.ProviderTests.test_td_single_multi_batch_partial_and_numeric_parity) ... ok
+test_yahoo_daily_hourly_dst_and_nulls_match_reference (__main__.ProviderTests.test_yahoo_daily_hourly_dst_and_nulls_match_reference) ... ok
+test_yahoo_malformed_json_shape_is_a_redacted_provider_error (__main__.ProviderTests.test_yahoo_malformed_json_shape_is_a_redacted_provider_error) ... ok
+test_bad_reservation_clock_and_write_failure_cannot_clear_budget (__main__.QuotaTests.test_bad_reservation_clock_and_write_failure_cannot_clear_budget) ... ok
+test_concurrent_processes_share_durable_remaining_bound (__main__.QuotaTests.test_concurrent_processes_share_durable_remaining_bound) ... ok
+test_invalid_legacy_state_never_creates_empty_ledger (__main__.QuotaTests.test_invalid_legacy_state_never_creates_empty_ledger) ... ok
+test_invalid_or_missing_state_fails_closed (__main__.QuotaTests.test_invalid_or_missing_state_fails_closed) ... ok
+test_transfer_keeps_timestamps_unknown_account_and_cannot_repeat (__main__.QuotaTests.test_transfer_keeps_timestamps_unknown_account_and_cannot_repeat) ... ok
+test_transfer_quiet_window_and_rolling_capacity_survive_restart (__main__.QuotaTests.test_transfer_quiet_window_and_rolling_capacity_survive_restart) ... ok
+test_unknown_expired_and_exhausted_bounds_never_reset (__main__.QuotaTests.test_unknown_expired_and_exhausted_bounds_never_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.129s
+
+OK

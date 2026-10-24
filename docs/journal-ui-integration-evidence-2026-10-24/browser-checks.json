@@ -1,0 +1,288 @@
+[
+  {
+    "case": "daily-shared-shell",
+    "measure": {
+      "font": "fixture, \"fixture Fallback\", Arial, Helvetica, sans-serif",
+      "main": {
+        "bottom": 826.9765625,
+        "height": 755.5859375,
+        "left": 16,
+        "right": 1424,
+        "top": 71.390625,
+        "width": 1408,
+        "x": 16,
+        "y": 71.390625
+      },
+      "scroll": 1440,
+      "width": 1440
+    }
+  },
+  {
+    "case": "desktop1440-anchor",
+    "measure": {
+      "headerBottom": 71.390625,
+      "ideaTop": 3661.8984375,
+      "numberFont": "Menlo, Consolas, \"Liberation Mono\", monospace, monospace",
+      "railTop": 401.8046875,
+      "scroll": 1440,
+      "titleFont": "fixture, \"fixture Fallback\", Arial, sans-serif",
+      "width": 1440
+    },
+    "phase": "intermediate native smooth scroll; not an assertion"
+  },
+  {
+    "case": "desktop1440-top",
+    "measure": {
+      "cta": {
+        "bottom": 503.25,
+        "height": 44.0703125,
+        "left": 1256.2421875,
+        "right": 1397.6015625,
+        "top": 459.1796875,
+        "width": 141.359375,
+        "x": 1256.2421875,
+        "y": 459.1796875
+      },
+      "header": 71.390625,
+      "scroll": 1440,
+      "toggles": 1,
+      "width": 1440
+    }
+  },
+  {
+    "case": "desktop1024-top",
+    "measure": {
+      "header": 120.5859375,
+      "language": 1,
+      "offset": "120.5859375px",
+      "scroll": 1024,
+      "width": 1024
+    }
+  },
+  {
+    "case": "desktop1024-anchor-settled",
+    "measure": {
+      "headerBottom": 120.5859375,
+      "ideaTop": 3770.375,
+      "railTop": 624.890625,
+      "scroll": 1024,
+      "scrollMargin": "138.186px",
+      "width": 1024
+    },
+    "phase": "before hash-popstate fix; failure retained"
+  },
+  {
+    "case": "desktop1024-anchor-final",
+    "measure": {
+      "headerBottom": 120.5859375,
+      "ideaTop": 138.375,
+      "railTop": 138.1796875,
+      "scroll": 1024,
+      "scrollMargin": "138.186px",
+      "width": 1024
+    }
+  },
+  {
+    "case": "restart-direct-anchor-and-images",
+    "measure": {
+      "header": 120.5859375,
+      "idea": 138.375,
+      "images": [
+        {
+          "complete": true,
+          "height": 600,
+          "width": 1600
+        },
+        {
+          "complete": true,
+          "height": 1200,
+          "width": 500
+        }
+      ],
+      "locale": "ru",
+      "width": 1024
+    }
+  },
+  {
+    "case": "desktop1440-anchor-final",
+    "measure": {
+      "headerBottom": 71.390625,
+      "ideaTop": 88.8984375,
+      "railTop": 88.984375,
+      "scroll": 1440,
+      "width": 1440
+    }
+  },
+  {
+    "case": "mobile360-empty",
+    "measure": {
+      "cta": {
+        "bottom": 656.75,
+        "height": 44,
+        "left": 206.3203125,
+        "right": 333.6015625,
+        "top": 612.75,
+        "width": 127.28125,
+        "x": 206.3203125,
+        "y": 612.75
+      },
+      "empty": true,
+      "header": 111.4921875,
+      "languageControls": 1,
+      "scroll": 360,
+      "width": 360
+    }
+  },
+  {
+    "case": "pair-gbp-december",
+    "measure": {
+      "context": "GBP/USD · Декабрь 2026ВаршаваНовая идея ＋",
+      "owner": "/owner?next=%2Fjournal%3Finstrument%3Dgbp-usd%26month%3D2026-12"
+    }
+  },
+  {
+    "case": "mobile390-final",
+    "measure": {
+      "access": [
+        {
+          "bottom": 106.890625,
+          "height": 44,
+          "left": 26.3984375,
+          "right": 163.5390625,
+          "top": 62.890625,
+          "width": 137.140625,
+          "x": 26.3984375,
+          "y": 62.890625
+        },
+        {
+          "bottom": 106.890625,
+          "height": 44,
+          "left": 185.5390625,
+          "right": 323.15625,
+          "top": 62.890625,
+          "width": 137.6171875,
+          "x": 185.5390625,
+          "y": 62.890625
+        }
+      ],
+      "cta": {
+        "bottom": 471.75,
+        "height": 44,
+        "left": 236.3203125,
+        "right": 363.6015625,
+        "top": 427.75,
+        "width": 127.28125,
+        "x": 236.3203125,
+        "y": 427.75
+      },
+      "header": 111.4921875,
+      "ideas": [],
+      "scroll": 390,
+      "toggles": 1,
+      "width": 390
+    },
+    "phase": "intermediate after resize; settled capture follows"
+  },
+  {
+    "case": "mobile390-top-settled",
+    "measure": {
+      "access": [
+        {
+          "bottom": 225.890625,
+          "height": 44,
+          "left": 26.3984375,
+          "right": 163.5390625,
+          "top": 181.890625,
+          "width": 137.140625,
+          "x": 26.3984375,
+          "y": 181.890625
+        },
+        {
+          "bottom": 225.890625,
+          "height": 44,
+          "left": 185.5390625,
+          "right": 323.15625,
+          "top": 181.890625,
+          "width": 137.6171875,
+          "x": 185.5390625,
+          "y": 181.890625
+        }
+      ],
+      "cta": {
+        "bottom": 590.75,
+        "height": 44,
+        "left": 236.3203125,
+        "right": 363.6015625,
+        "top": 546.75,
+        "width": 127.28125,
+        "x": 236.3203125,
+        "y": 546.75
+      },
+      "header": 111.4921875,
+      "scroll": 390,
+      "width": 390
+    }
+  },
+  {
+    "case": "mobile360-top-final",
+    "measure": {
+      "cta": {
+        "bottom": 189.75,
+        "height": 44,
+        "left": 206.3203125,
+        "right": 333.6015625,
+        "top": 145.75,
+        "width": 127.28125,
+        "x": 206.3203125,
+        "y": 145.75
+      },
+      "languageControls": 1,
+      "scroll": 360,
+      "width": 360
+    }
+  },
+  {
+    "case": "mobile360-final-settled",
+    "measure": {
+      "cta": {
+        "bottom": 590.75,
+        "height": 44,
+        "left": 206.3203125,
+        "right": 333.6015625,
+        "top": 546.75,
+        "width": 127.28125,
+        "x": 206.3203125,
+        "y": 546.75
+      },
+      "languageControls": 1,
+      "scroll": 360,
+      "width": 360
+    }
+  },
+  {
+    "case": "development-demo-boundary",
+    "measure": {
+      "demo": true,
+      "globalNavbarVisible": true,
+      "languageControls": 1,
+      "savedJournalLinks": [
+        "Торговый журнал",
+        "Торговый журнал",
+        "Торговый журнал ↗",
+        "Открыть сохраняемый Торговый журнал ↗",
+        "Торговый журнал"
+      ],
+      "scroll": 360,
+      "width": 360
+    }
+  },
+  {
+    "case": "english-original-followup-under-ru",
+    "originalExplicit": true,
+    "missingRussianExplicit": true
+  },
+  {
+    "case": "clean-final-navigation-console",
+    "errors": []
+  }
+]

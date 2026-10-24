@@ -1,0 +1,699 @@
+{
+  "scope": "Owner-approved Trading Journal UI integration; existing model/data/functional repairs retained",
+  "preservation": {
+    "initialIndexedFiles": 1063,
+    "unchangedInitialIndexedFiles": 1036,
+    "changedInitialFiles": [
+      "app/globals.css",
+      "app/instruments/[instrument]/page.tsx",
+      "app/journal/page.tsx",
+      "app/page.tsx",
+      "app/positions/[slug]/page.tsx",
+      "app/positions/new/page.tsx",
+      "app/positions/page.tsx",
+      "app/prototype/notebook/NotebookPrototype.module.css",
+      "app/prototype/notebook/NotebookPrototype.tsx",
+      "app/prototype/notebook/journal-model.test.mjs",
+      "components/Footer.tsx",
+      "components/FxTracker.tsx",
+      "components/LanguageProvider.tsx",
+      "components/Navbar.tsx",
+      "components/OwnerAccess.tsx",
+      "components/journal/AuthorContent.tsx",
+      "components/journal/JournalAccess.tsx",
+      "components/journal/JournalImages.tsx",
+      "components/journal/MemoryLeaveDialog.tsx",
+      "components/journal/MonthlyJournal.module.css",
+      "components/journal/MonthlyJournal.tsx",
+      "components/journal/OwnerJournal.tsx",
+      "components/journal/PatternPicker.tsx",
+      "docs/project-overview.md",
+      "lib/i18n.ts",
+      "lib/journal/client.ts",
+      "tests/journal/functional-regressions.test.mjs"
+    ],
+    "missingInitialFiles": [],
+    "unexplainedSourceChanges": [],
+    "everyBeforeImageMatchesInitialHash": true,
+    "migration067AndBaselineUnchanged": true,
+    "tsconfigUnchanged": true,
+    "packageAndLockUnchanged": true,
+    "noNewMigration": true,
+    "workingDatabaseAccess": false,
+    "scope": "Indexed non-ignored project files; no claim of a full filesystem/working database snapshot."
+  },
+  "checks": {
+    "nodeContracts": 55,
+    "typescript": "pass",
+    "scopedLint": "pass",
+    "positionsIntegration": "pass, protected isolated instance",
+    "http": "pass, including after actual owned app restart",
+    "browser": "see marked before-fix vs final entries in browser-checks.json",
+    "productionBuild": "pass, isolated source, no DB, local fonts, OS-denied network/Brain",
+    "newDependencies": 0
+  },
+  "runtime": {
+    "sourceFiles": 278,
+    "sourceMismatches": [],
+    "testOnlyIdentityChecks": 77,
+    "allConnectionsTestOnly": true,
+    "schema": "market_http_0de1a2ab5a9345e6acee698a34658be4",
+    "workingDatabaseAccess": false,
+    "externalAcquisition": "OS-denied",
+    "capturedAfterAllBrowserAndHTTPChecks": true
+  },
+  "cleanup": {
+    "ownedPreview3137Stopped": true,
+    "ownedBrowserTabClosed": true,
+    "testSchemasImagesHistoryRetained": true,
+    "otherPreviewsAndWorkingServerNotStopped": true
+  },
+  "files": [
+    {
+      "path": "app/globals.css",
+      "purpose": "Responsive product navbar and one measured header/sticky offset; reduced-motion scrolling.",
+      "state": "changed",
+      "sha256": "395c4da66b5d1259131e54071b7b3d188b4ad6cd21a05ad29c6538f5306fa6da",
+      "beforeSha256": "ec780d68e4af1959db2db8d1ae3eb590c3f177272a23877b9dc688342133a63e"
+    },
+    {
+      "path": "app/instruments/[instrument]/page.tsx",
+      "purpose": "Contextual FX Journal link; non-FX legacy path retained.",
+      "state": "changed",
+      "sha256": "46c6235dfa122596c7807b6d32cc55a90d647e15f28e4ac9ff2d8d341324b231",
+      "beforeSha256": "ed9939ae63bc3f323ec0e4c1f9fc87edeeb8896a200b7182b476c7d05cbeb7e6"
+    },
+    {
+      "path": "app/journal/page.tsx",
+      "purpose": "Localise server error/invalid/legacy links without private SSR aggregate.",
+      "state": "changed",
+      "sha256": "eac45fbfc4a2243f2f5d26db2f32fa467724434a4ed4598434e4ddad306a17da",
+      "beforeSha256": "f2b7874292e461c1b0cb50ca32c6878b1ed92ebeb3a554e3cc71ad32092aa160"
+    },
+    {
+      "path": "app/page.tsx",
+      "purpose": "Home primary link opens Trading Journal.",
+      "state": "changed",
+      "sha256": "d484741ba3604c9aaf097e826058a7b4e9cf48301779139145c8fd33c6674aeb",
+      "beforeSha256": "ef6eaafb5bda4877c481c60ac6671ba9a0e3e32907096a0b46da3a2b93c422e6"
+    },
+    {
+      "path": "app/positions/[slug]/page.tsx",
+      "purpose": "Explicit Legacy Positions back link; owner projection, history and media unchanged.",
+      "state": "changed",
+      "sha256": "7a648b86ab15d83429c2c03f874a7ba812eec6acd3a74af8b8915e4e3eeb88d9",
+      "beforeSha256": "15147a274841b07fcceebfc4c39a5a65f218e4e7e25e8ad2b161f02a1d1419b3"
+    },
+    {
+      "path": "app/positions/new/page.tsx",
+      "purpose": "Retain old URL/form with an explicit legacy label and main Journal link.",
+      "state": "changed",
+      "sha256": "00bbcef1e8d8a19cfd51b8106e52708fa1b975e902236ecd77ad2ba2a3e2773b",
+      "beforeSha256": "fcbfba6b2f03af3dbd6989a90ed7eee224379de46589c038ea06ba1d1ee4e9b6"
+    },
+    {
+      "path": "app/positions/page.tsx",
+      "purpose": "Explicit legacy heading, Journal entry path and secondary legacy tools; records unchanged.",
+      "state": "changed",
+      "sha256": "dd1d26150662c6373501c4c0c0adc2f0e87c3a754ad4f7acec82bbd35da12005",
+      "beforeSha256": "ee8868c1a83fd24773f7480cd3406c359f3a4daafcd1320b4ba301101dfce042"
+    },
+    {
+      "path": "app/prototype/notebook/NotebookPrototype.module.css",
+      "purpose": "Expose the shared product language control on the demo journal only.",
+      "state": "changed",
+      "sha256": "433ce4359da04aac79fabcb5e154c2f6c5bb0e9d0db9eaa4a949133eab0dd92a",
+      "beforeSha256": "d27c91a19693be372e58aaae7187efacb360a91e3d888fdb80b154575f6e5031"
+    },
+    {
+      "path": "app/prototype/notebook/NotebookPrototype.tsx",
+      "purpose": "Clearly label development demo, share language preference and link saved Journal.",
+      "state": "changed",
+      "sha256": "8ee21ac3993927f30f656f28f729a180c933f3fe2a545124a981e66c26b7cf6e",
+      "beforeSha256": "f420db8b60dbcac876985db3a5f3b22a3e4808ea86acf527977fc92236676ea6"
+    },
+    {
+      "path": "app/prototype/notebook/journal-model.test.mjs",
+      "purpose": "Retain Escape binding regression while tolerating source formatting.",
+      "state": "changed",
+      "sha256": "6bf3c01b78dffd3f5ae2c38dab274428f3372f3ea74de4d429317021d63d4b8f",
+      "beforeSha256": "bc2e19d1d3f55d338307b61397df570078618d7c2e1db2bedeea65cf61df3457"
+    },
+    {
+      "path": "components/Footer.tsx",
+      "purpose": "Main footer navigation uses Trading Journal.",
+      "state": "changed",
+      "sha256": "7c86c4440ed7576ffbdd677b1b979c8c038ad989ba00b81b31aaedae19ad5f1c",
+      "beforeSha256": "8927b7e14a60885f12aec85c746a43341708ee9c95b86aa4a973a97aadb14f0c"
+    },
+    {
+      "path": "components/FxTracker.tsx",
+      "purpose": "FX entry links open canonical Journal; non-FX compatibility links remain legacy.",
+      "state": "changed",
+      "sha256": "f116b35ccffad124e71e477e266b1d13e3d11426c39f08585d9349b95794e059",
+      "beforeSha256": "594eea3b8164fd406e9eaffd17b5856ead651bfd69e61139c95dba185f75f8b2"
+    },
+    {
+      "path": "components/LanguageProvider.tsx",
+      "purpose": "Keep the existing shared preference; route its single control into the native editor layer.",
+      "state": "changed",
+      "sha256": "d5d2d126763bb5e4793bab4d6316e58d03705cb9649a819fb57b331dafdf85b0",
+      "beforeSha256": "709ed371d0902dae527b3845e53df202ed9f8d64863b9936b25e21abba82b929"
+    },
+    {
+      "path": "components/Navbar.tsx",
+      "purpose": "Main section, responsive menu, header measurement and one global language-control portal.",
+      "state": "changed",
+      "sha256": "ddd78aeb45f86a8216e90e634d29d59ac65aa99420ebc864e8bfadfbf25b3f82",
+      "beforeSha256": "89fb94e1d7ac629c2cfb07fa6e5cdd32cc341584e835c9ad117b951b0d897383"
+    },
+    {
+      "path": "components/OwnerAccess.tsx",
+      "purpose": "POST-only native form and hydration readiness prevent pre-handler credential GET; existing auth and dirty/logout guards retained.",
+      "state": "changed",
+      "sha256": "7c81cdd75bac60acb572b7c90dcd860eb49a5c5e2e7382afd6d45a4a0751f2e5",
+      "beforeSha256": "56a498d99902703c7d41f294c21439ee4698ac423e1297b7f18cc4935ad29c5d"
+    },
+    {
+      "path": "components/journal/AuthorContent.tsx",
+      "purpose": "Separate original/manual reading, missing/stale, explicit preview/history through the shared locale; no independent toggle.",
+      "state": "changed",
+      "sha256": "9cbf48666e3b41fc4bc69fd3fed8d3e79551699ca460132ba4e02fa277fc4749",
+      "beforeSha256": "b3bdfca726c5a9515e83ced80c2f2234768ce7db1dbba0938592a41ba1a142e3"
+    },
+    {
+      "path": "components/journal/JournalAccess.tsx",
+      "purpose": "Explicit legacy link with spacing and complete context-aware owner access.",
+      "state": "changed",
+      "sha256": "bfb932f2c343dda13ca22558f7b23c226f742a6491f748a0fd5dee5badc9d908",
+      "beforeSha256": "447e65115d07946e239080e6b675d7010eb6262f109eb620041d6fbd995f40af"
+    },
+    {
+      "path": "components/journal/JournalImages.tsx",
+      "purpose": "Per-file read/error/retry, keep successes and failed File drafts, protected image viewer and no permanent browser storage.",
+      "state": "changed",
+      "sha256": "913e11d157c29d84c6fa9e063c6e9aba2954a9277e546f3a2f4b2ae9af9455ac",
+      "beforeSha256": "8e35cbb3db405c04275ec9199ddd341e8d7725f360461419ba22c67bba16fba8"
+    },
+    {
+      "path": "components/journal/MemoryLeaveDialog.tsx",
+      "purpose": "Shared service locale; existing stay/leave/discard semantics.",
+      "state": "changed",
+      "sha256": "4e223f1acab7f55cfd350d4152b7e889feb2e976abb9992d4d6a1e9a53c817f2",
+      "beforeSha256": "7dfaf953d436344c9be1c588aab1ac400539fc271a38a6d16ffa85d857ecdc3b"
+    },
+    {
+      "path": "components/journal/MonthlyJournal.module.css",
+      "purpose": "Coherent existing-token grid/controls, measured rail/anchors, mobile access/create, forms and contained image viewer.",
+      "state": "changed",
+      "sha256": "d674e67a78af8d053bcd8f607bf8fa065ccfb068256add71abc9140a43b623be",
+      "beforeSha256": "1b285bff60db157fc8c5637526e41f8116a9221905841a2a0cbe3b36056f0419"
+    },
+    {
+      "path": "components/journal/MonthlyJournal.tsx",
+      "purpose": "Integrated PageHeader/context/primary CTA, shared service/reading language, retained image errors, native timeline and corrected hash navigation; existing persistence/draft/conflict guards preserved.",
+      "state": "changed",
+      "sha256": "9d3c2d51c87583745fab46cd789d73aed2134794b80f615fae13fc2bfec2aa89",
+      "beforeSha256": "9a940b21353382fcf0e0c88988dc414fb873321ec160034df0fc44a8a25f9975"
+    },
+    {
+      "path": "components/journal/OwnerJournal.tsx",
+      "purpose": "Shared header during loading plus localised loading/error/retry; no private SSR data.",
+      "state": "changed",
+      "sha256": "462884634ad5ca9a7336514fd8bb940f789c86b64cb7a89f2754c8c2247a042c",
+      "beforeSha256": "30907cf5b3f8071872a4e8912728b17a046c81d72f3489599d39956a674806ab"
+    },
+    {
+      "path": "components/journal/PatternPicker.tsx",
+      "purpose": "Searchable keyboard standard/custom combobox; typed values remain explicitly custom.",
+      "state": "changed",
+      "sha256": "c5c205aa9c4ff4eb7873bedf8aaef9bc4f033185eb54ea9df707ae77a499e768",
+      "beforeSha256": "027204fbe43d060a9bb14e6bf0cc826c02c6203949000fa76b0e54554d110b73"
+    },
+    {
+      "path": "components/journal/Screenshot.tsx",
+      "purpose": "Per-image display/loading/error/retry without changing the protected file policy.",
+      "state": "new",
+      "sha256": "e2c63103be25b3a484920a1d2d23cf2ae53116ca3f5b89f3bb7496bfbf793bd5"
+    },
+    {
+      "path": "components/journal/ScreenshotViewer.tsx",
+      "purpose": "Lazy existing MIT zoom library, navigation/reset/fullscreen control, focus and reduced motion.",
+      "state": "new",
+      "sha256": "62274cfa9e709ee035210d5af72495dd99a807f033dd3d3e72277226f3644cae"
+    },
+    {
+      "path": "components/journal/useJournalText.ts",
+      "purpose": "Service-copy adapter to the existing LanguageProvider; no separate locale state.",
+      "state": "new",
+      "sha256": "b5f217c4cde34c83b2d9115db4df9ddf1482489957eae2d7468c40d87ef5f5cb"
+    },
+    {
+      "path": "docs/journal-ui-integration-2026-10-24.md",
+      "purpose": "Canonical implementation, audit scenarios, references, verification limits and rollback.",
+      "state": "new",
+      "sha256": "af15752a2631386b2f43fe2997abb1ee0870d868cc3ab07b0146123fda0c3c03"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/app/globals.css.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "ec780d68e4af1959db2db8d1ae3eb590c3f177272a23877b9dc688342133a63e"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/app/instruments/[instrument]/page.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "ed9939ae63bc3f323ec0e4c1f9fc87edeeb8896a200b7182b476c7d05cbeb7e6"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/app/journal/page.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "f2b7874292e461c1b0cb50ca32c6878b1ed92ebeb3a554e3cc71ad32092aa160"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/app/page.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "ef6eaafb5bda4877c481c60ac6671ba9a0e3e32907096a0b46da3a2b93c422e6"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/app/positions/[slug]/page.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "15147a274841b07fcceebfc4c39a5a65f218e4e7e25e8ad2b161f02a1d1419b3"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/app/positions/new/page.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "fcbfba6b2f03af3dbd6989a90ed7eee224379de46589c038ea06ba1d1ee4e9b6"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/app/positions/page.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "ee8868c1a83fd24773f7480cd3406c359f3a4daafcd1320b4ba301101dfce042"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/app/prototype/notebook/NotebookPrototype.module.css.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "d27c91a19693be372e58aaae7187efacb360a91e3d888fdb80b154575f6e5031"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/app/prototype/notebook/NotebookPrototype.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "f420db8b60dbcac876985db3a5f3b22a3e4808ea86acf527977fc92236676ea6"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/app/prototype/notebook/journal-model.test.mjs.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "bc2e19d1d3f55d338307b61397df570078618d7c2e1db2bedeea65cf61df3457"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/Footer.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "8927b7e14a60885f12aec85c746a43341708ee9c95b86aa4a973a97aadb14f0c"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/FxTracker.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "594eea3b8164fd406e9eaffd17b5856ead651bfd69e61139c95dba185f75f8b2"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/LanguageProvider.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "709ed371d0902dae527b3845e53df202ed9f8d64863b9936b25e21abba82b929"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/Navbar.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "89fb94e1d7ac629c2cfb07fa6e5cdd32cc341584e835c9ad117b951b0d897383"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/OwnerAccess.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "56a498d99902703c7d41f294c21439ee4698ac423e1297b7f18cc4935ad29c5d"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/journal/AuthorContent.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "b3bdfca726c5a9515e83ced80c2f2234768ce7db1dbba0938592a41ba1a142e3"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/journal/JournalAccess.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "447e65115d07946e239080e6b675d7010eb6262f109eb620041d6fbd995f40af"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/journal/JournalImages.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "8e35cbb3db405c04275ec9199ddd341e8d7725f360461419ba22c67bba16fba8"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/journal/MemoryLeaveDialog.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "7dfaf953d436344c9be1c588aab1ac400539fc271a38a6d16ffa85d857ecdc3b"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/journal/MonthlyJournal.module.css.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "1b285bff60db157fc8c5637526e41f8116a9221905841a2a0cbe3b36056f0419"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/journal/MonthlyJournal.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "9a940b21353382fcf0e0c88988dc414fb873321ec160034df0fc44a8a25f9975"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/journal/OwnerJournal.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "30907cf5b3f8071872a4e8912728b17a046c81d72f3489599d39956a674806ab"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/components/journal/PatternPicker.tsx.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "027204fbe43d060a9bb14e6bf0cc826c02c6203949000fa76b0e54554d110b73"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/docs/project-overview.md.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "c2bd415fe14e3d1071fd72ca3c493d4c3f496a509f514c2f51158233171730b8"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/lib/i18n.ts.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "c0f8d4516c186cf47f88e48db1a01c005e60b3b83ef81b24c078ce9a2bfc3995"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/lib/journal/client.ts.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "b9ee482a0bdb42b283b7df4aa85c4e7bcea7721ace24e792c09b1b8511082abc"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/before-text/tests/journal/functional-regressions.test.mjs.txt",
+      "purpose": "Exact before-image verified against the initial SHA256; .txt preserves archives outside active TypeScript globs.",
+      "state": "new",
+      "sha256": "617e78063f91215998824c69726a0c4addc4c861a5424fe5c9520130292f1988"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/browser-checks.json",
+      "purpose": "Bounded isolated verification/preservation artifact: browser-checks.json",
+      "state": "new",
+      "sha256": "5d2367b4c46cf4f9b323d6ae9c867887cf7fbdf000995195ff2df4cbf99f402b"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/browser-persistence.json",
+      "purpose": "Bounded isolated verification/preservation artifact: browser-persistence.json",
+      "state": "new",
+      "sha256": "8ec68ebe328c6f7bb221e1b8a02456eecc91b8907159e9032a78cfb71ed14636"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/build-result.json",
+      "purpose": "Bounded isolated verification/preservation artifact: build-result.json",
+      "state": "new",
+      "sha256": "98a878c56cf684206c727cd34e2c09f843ce94ff349ffb302df0d40bcf0881f8"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/build.log",
+      "purpose": "Bounded isolated verification/preservation artifact: build.log",
+      "state": "new",
+      "sha256": "ae19b32ae042eb4220d5d4f40d42f1f2c3c7dd71f547712518b4ff471e9ab3f8"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/build.mjs",
+      "purpose": "Bounded isolated verification/preservation artifact: build.mjs",
+      "state": "new",
+      "sha256": "ab874f7d260da53647b040a5d318279acbcabebee6a42b3cb8d0151e9358ee7d"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/bundle-impact.json",
+      "purpose": "Bounded isolated verification/preservation artifact: bundle-impact.json",
+      "state": "new",
+      "sha256": "ee03c957dabe03bf991cb569ab678775d1664535e215f43e7b04805e1469e947"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/contracts-final.log",
+      "purpose": "Bounded isolated verification/preservation artifact: contracts-final.log",
+      "state": "new",
+      "sha256": "54919864fa6d1693ed796c318e2d8f69a8183919676da6b8b0c619f683affc6e"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/desktop-followup-expanded.png",
+      "purpose": "Bounded isolated verification/preservation artifact: desktop-followup-expanded.png",
+      "state": "new",
+      "sha256": "c713b2ce787cff6b75cae23deafdbb79a216bec4d3940f631bb68d231928e935"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/desktop1024-anchor-final.png",
+      "purpose": "Bounded isolated verification/preservation artifact: desktop1024-anchor-final.png",
+      "state": "new",
+      "sha256": "958de6bcb79cf5f8fde94e47f2c850a1f1b6b2922f1cb9f5a21f8b22ad54f594"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/desktop1024-anchor.png",
+      "purpose": "Bounded isolated verification/preservation artifact: desktop1024-anchor.png",
+      "state": "new",
+      "sha256": "79fe3ad56d5b0db5be5ba08d359903070991d700968f30a3b526f9f0740c87f0"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/desktop1024-top.png",
+      "purpose": "Bounded isolated verification/preservation artifact: desktop1024-top.png",
+      "state": "new",
+      "sha256": "a46177cfd342930498d3361ca6e75e1caca45770e3e3782d8d10e033b821e359"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/desktop1440-reading-final.png",
+      "purpose": "Bounded isolated verification/preservation artifact: desktop1440-reading-final.png",
+      "state": "new",
+      "sha256": "962d2c31a733012b4c2b6509df3cb1df4d5d47d464f34a15af1af8ba85e67035"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/desktop1440-reading.png",
+      "purpose": "Bounded isolated verification/preservation artifact: desktop1440-reading.png",
+      "state": "new",
+      "sha256": "46056eca64f6837a9c7c763caefe5b1324218e58c22357b71492c776b89c7084"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/desktop1440-top.png",
+      "purpose": "Bounded isolated verification/preservation artifact: desktop1440-top.png",
+      "state": "new",
+      "sha256": "f773303f27a959757fd728b8f4c8cd5d3efd0f5fddb5ba007908c5880fd02b84"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/final-http-readchecks.json",
+      "purpose": "Bounded isolated verification/preservation artifact: final-http-readchecks.json",
+      "state": "new",
+      "sha256": "b8eb5138038f508e1ff52c809374345fa69d95cea66a0a2f1952dc0e5c37af0d"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/final-http-readchecks.log",
+      "purpose": "Bounded isolated verification/preservation artifact: final-http-readchecks.log",
+      "state": "new",
+      "sha256": "dc1ca94a7ecf716e25b8f548bd59ae9a9fa7ea435e3cbc634f5745cef85dffa8"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/final-http-readchecks.mjs",
+      "purpose": "Bounded isolated verification/preservation artifact: final-http-readchecks.mjs",
+      "state": "new",
+      "sha256": "e5e7b51d26111c4a496d1c7e250c7bc7d2f3b5326c05ab77dcd0d20162a7d7e5"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/git-before.txt",
+      "purpose": "Bounded isolated verification/preservation artifact: git-before.txt",
+      "state": "new",
+      "sha256": "cf25eacf8ff992c8cd3f57b17132bbd0c747bf227c8f368506c6cfcd9d3a815b"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/http-result.json",
+      "purpose": "Bounded isolated verification/preservation artifact: http-result.json",
+      "state": "new",
+      "sha256": "2353fca9186f2f63e9228b29cec62276cf7837928e27ebfc38f17d522c83d0e0"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/http.log",
+      "purpose": "Bounded isolated verification/preservation artifact: http.log",
+      "state": "new",
+      "sha256": "52725f87dd09bd39f019104712b6a970f4188d0824355571b6cdabd5465f8642"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/image-error-retry.png",
+      "purpose": "Bounded isolated verification/preservation artifact: image-error-retry.png",
+      "state": "new",
+      "sha256": "286ffd7263af83e5abbc80e529975b4e1b2b763ce1dd9ea4bcdc3b37cdcbd6df"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/lint-final.log",
+      "purpose": "Bounded isolated verification/preservation artifact: lint-final.log",
+      "state": "new",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/mobile360-empty.png",
+      "purpose": "Bounded isolated verification/preservation artifact: mobile360-empty.png",
+      "state": "new",
+      "sha256": "78b86a805cbf940151ae8d0d7ba7202bcbb29ed6401318ab2f43bd9cebc6ce8f"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/mobile360-stale.png",
+      "purpose": "Bounded isolated verification/preservation artifact: mobile360-stale.png",
+      "state": "new",
+      "sha256": "2cd603d8b6fc362a1dcf85bf609801a120163922ecf32aca5b0fa64349d9a5ba"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/mobile360-top-final.png",
+      "purpose": "Bounded isolated verification/preservation artifact: mobile360-top-final.png",
+      "state": "new",
+      "sha256": "9d65b04226b25b4fe4d3ed37f5abae32f864e71e6ffc52c8ece2218f0f395242"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/mobile360-viewer.png",
+      "purpose": "Bounded isolated verification/preservation artifact: mobile360-viewer.png",
+      "state": "new",
+      "sha256": "cb24277e52c4b64b157bfa2a8ed017f788fc670dabab8923dbea0780df764ff3"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/mobile390-entry.png",
+      "purpose": "Bounded isolated verification/preservation artifact: mobile390-entry.png",
+      "state": "new",
+      "sha256": "fa52cd7dd74ba7ebcb7da910605de96294a0a245790c6fc5aeb7c937ecf15bce"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/mobile390-top-final.png",
+      "purpose": "Bounded isolated verification/preservation artifact: mobile390-top-final.png",
+      "state": "new",
+      "sha256": "0acb46c0433ac6ae55cb246a373b0a44013e28f564a182762588b5c38d18392b"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/offline.sb",
+      "purpose": "Bounded isolated verification/preservation artifact: offline.sb",
+      "state": "new",
+      "sha256": "6606cfc80a3476bebb194b6ddd0db9caf4df210c81d55716eb3a0e29f038c158"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/positions.log",
+      "purpose": "Bounded isolated verification/preservation artifact: positions.log",
+      "state": "new",
+      "sha256": "665851f75d5ea286842144f3c9f24012144f80bec50a93f12ff0436bc766e040"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/restart-preview.mjs",
+      "purpose": "Bounded isolated verification/preservation artifact: restart-preview.mjs",
+      "state": "new",
+      "sha256": "a82bffe661933c83e680c44474dd09411faef23b1edcec19eea43facfd38f842"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/restart-runtime.json",
+      "purpose": "Bounded isolated verification/preservation artifact: restart-runtime.json",
+      "state": "new",
+      "sha256": "338fb1a3a6cdd7e962999bd406e1ce568ba949843638c36ecd143f6b819b816e"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/restart.log",
+      "purpose": "Bounded isolated verification/preservation artifact: restart.log",
+      "state": "new",
+      "sha256": "18e43c9b94c39b551836fbf9c28533b57594aae10f9b10e3cfc7628f7f6016a9"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/runtime-final-check.json",
+      "purpose": "Bounded isolated verification/preservation artifact: runtime-final-check.json",
+      "state": "new",
+      "sha256": "78d87644e4b2c2d147627e960502f16621171ee960a237cd51a761bc1163ad0c"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/server-database.jsonl",
+      "purpose": "Bounded isolated verification/preservation artifact: server-database.jsonl",
+      "state": "new",
+      "sha256": "a94335b682344dd52e41924843067c8f7598683de25f42c74cf0211b2aacfb99"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/source-before.json",
+      "purpose": "Bounded isolated verification/preservation artifact: source-before.json",
+      "state": "new",
+      "sha256": "12b3cdc97f94cc31296af138affcb2b4c19980b0ab08eeb3518313625f2fc1ed"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/test-state.mjs",
+      "purpose": "Bounded isolated verification/preservation artifact: test-state.mjs",
+      "state": "new",
+      "sha256": "26b92767b97413280df58f2786ca7759e40ca5f8bcd51af41793ca51fb1142ec"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/types-final.log",
+      "purpose": "Bounded isolated verification/preservation artifact: types-final.log",
+      "state": "new",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/project-overview.md",
+      "purpose": "Current verified checkpoint; all preceding checkpoints retained.",
+      "state": "changed",
+      "sha256": "bcbab3b14af6ecf6a793d48420b846b40428e62a89dc1da6f8d64a59df25fb44",
+      "beforeSha256": "c2bd415fe14e3d1071fd72ca3c493d4c3f496a509f514c2f51158233171730b8"
+    },
+    {
+      "path": "lib/i18n.ts",
+      "purpose": "Shared translator recognises Journal service dictionary and dynamic service formats.",
+      "state": "changed",
+      "sha256": "12d22f38f9f14f767f13d73d553553501894447e74a97783d79240320728455b",
+      "beforeSha256": "c0f8d4516c186cf47f88e48db1a01c005e60b3b83ef81b24c078ce9a2bfc3995"
+    },
+    {
+      "path": "lib/journal/client.ts",
+      "purpose": "Pure distinction between native hash popstate and real pair/month traversal.",
+      "state": "changed",
+      "sha256": "9d65cbb6e722bffdd5077aba812c679496e1a6d6726bcfcb7256fe4800d35ecf",
+      "beforeSha256": "b9ee482a0bdb42b283b7df4aa85c4e7bcea7721ace24e792c09b1b8511082abc"
+    },
+    {
+      "path": "lib/journal/i18n.ts",
+      "purpose": "RU service labels/errors/date/event formats; authored content is never auto-translated.",
+      "state": "new",
+      "sha256": "404baaacd18e32f171254fb3df896fee18b65bd5c7fe659328d26a0cc25d5e7d"
+    },
+    {
+      "path": "tests/journal/functional-regressions.test.mjs",
+      "purpose": "Prevent same-month anchors from reloading/clearing the reading position.",
+      "state": "changed",
+      "sha256": "4193ab51d76053dac6a148a0a4f7e84056e744846fa42aed22ca18be2f521af7",
+      "beforeSha256": "617e78063f91215998824c69726a0c4addc4c861a5424fe5c9520130292f1988"
+    },
+    {
+      "path": "tests/journal/ui-contracts.test.mjs",
+      "purpose": "Canonical option values, service/author translation boundaries and POST-only owner fallback.",
+      "state": "new",
+      "sha256": "072c15ccea7fd32c49ce30a9cb5f0d1056234bad821c67b1ad0a4f436fb4dbe6"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/manifest.json",
+      "purpose": "Complete touched-file and evidence ledger; self-reference has no recursive hash.",
+      "state": "new"
+    },
+    {
+      "path": "docs/journal-ui-integration-evidence-2026-10-24/cleanup.json",
+      "purpose": "Owned preview/tab cleanup without deleting test data or changing other processes.",
+      "state": "new",
+      "sha256": "c06c8a1b8686fdd0df9185cb3ea62d6699e06d59a5179107183f2814e4822f31"
+    }
+  ]
+}

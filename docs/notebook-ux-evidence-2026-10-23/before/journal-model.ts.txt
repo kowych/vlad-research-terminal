@@ -1,0 +1,90 @@
+// Demonstration model only. No API, persistence, provider or production imports.
+export type DemoImage = {id:string;name:string;url:string};
+export type DailyMode = 'signal'|'no-signal'|'missing-explanation'|'unavailable';
+export type DailyEvidence = {fixture:true;state:'available'|'unavailable';signal:string|null;explanation:string|null;asOf:string|null;sourceId:string|null;reason:string|null};
+export const PATTERNS=['Flag','BnR','TPF'] as const;
+export type Pattern=typeof PATTERNS[number];
+export type Entry={id:string;ideaId:string;at:string;recordedAt:string;pattern:Pattern;price:number;initialStop:number;initialTargets:number[];daily:DailyEvidence;images:DemoImage[]};
+export type Change={kind:'note'}|{kind:'stop';value:number}|{kind:'targets';values:number[]}|{kind:'close';percent:number;price:number;reason:'manual'|'target'|'stop-loss'}|{kind:'cancel'}|{kind:'idea-level';value:number};
+export type FollowUp={id:string;ideaId:string;entryId:string|null;at:string;note:string;images:DemoImage[];change:Change};
+export type Idea={id:string;originMonth:string;months:string[];title:string;direction:'LONG'|'SHORT';at:string;thought:string;entryConditions:string;invalidation:string;invalidationLevel:number|null;images:DemoImage[];entries:Entry[];followUps:FollowUp[]};
+export const MONTHS=[{id:'2026-10',label:'October 2026'},{id:'2026-11',label:'November 2026'}];
+export function numberPrice(value:unknown):number{const n=Number(value);if(value===''||!Number.isFinite(n)||n<=0)throw Error('Enter a positive price.');return n;}
+export function targets(value:string):number[]{const values=value.split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean).map(numberPrice);if(!values.length||values.length>10||new Set(values).size!==values.length)throw Error('Enter 1–10 distinct target prices, separated by commas. Use a dot for decimals.');return values;}
+export function instant(value:string):string{const input=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)?value+':00Z':value;const date=new Date(input);if(!input||!Number.isFinite(date.getTime()))throw Error('Enter a valid date and time.');return date.toISOString();}
+export function captureDaily(at:string,mode:DailyMode):DailyEvidence{
+ const asOf='2026-10-22T09:00:00.000Z';
+ if(mode==='unavailable'||instant(at)<asOf)return {fixture:true,state:'unavailable',signal:null,explanation:null,asOf:null,sourceId:null,reason:mode==='unavailable'?'No saved Daily snapshot in this fixture.':'No historical snapshot for this entry time. The current Daily fixture is newer and was not backfilled.'};
+ return {fixture:true,state:'available',signal:mode==='no-signal'?null:'Long scenario',explanation:mode==='missing-explanation'?null:mode==='no-signal'?'Demo snapshot: no actionable entry signal was recorded.':'Demo explanation: the saved scenario waited for a pullback and confirmation. This is fictional evidence, not a market assessment.',asOf,sourceId:'demo-daily-22-oct-'+mode,reason:null};
+}
+function text(value:string,name:string){if(!value?.trim()||value.length>10000)throw Error(name+' is required (maximum 10,000 characters).');return value.trim();}
+export function isCancelled(idea:Idea){return idea.followUps.some(e=>e.change.kind==='cancel');}
+export function ideaLevel(idea:Idea,at='9999-12-31T00:00:00.000Z'){
+ const changes=idea.followUps.filter(e=>e.at<=at&&e.change.kind==='idea-level').sort((a,b)=>a.at.localeCompare(b.at));
+ const last=changes.at(-1);return last?.change.kind==='idea-level'?last.change.value:idea.invalidationLevel;
+}
+export function createIdea(input:Omit<Idea,'id'|'months'|'entries'|'followUps'>,id:string):Idea{
+ if(!MONTHS.some(m=>m.id===input.originMonth)||!['LONG','SHORT'].includes(input.direction))throw Error('Choose a valid month and direction.');
+ const at=instant(input.at);if(at.slice(0,7)!==input.originMonth)throw Error('The original idea date must belong to its first monthly post.');
+ return {...input,id,at,title:text(input.title,'Title'),thought:text(input.thought,'Thought'),entryConditions:text(input.entryConditions,'Entry conditions'),invalidation:text(input.invalidation,'Cancellation conditions'),invalidationLevel:input.invalidationLevel===null?null:numberPrice(input.invalidationLevel),months:[input.originMonth],entries:[],followUps:[],images:structuredClone(input.images)};
+}
+export function execution(entry:Entry,followUps:FollowUp[]){
+ let stop=entry.initialStop,goals=[...entry.initialTargets],closed=0;
+ for(const event of [...followUps].filter(e=>e.entryId===entry.id).sort((a,b)=>a.at.localeCompare(b.at))){
+  if(event.change.kind==='stop')stop=event.change.value;
+  if(event.change.kind==='targets')goals=[...event.change.values];
+  if(event.change.kind==='close')closed+=event.change.percent;
+ }
+ return {stop,targets:goals,closed:Math.round(closed*1e6)/1e6,remaining:Math.round((100-closed)*1e6)/1e6};
+}
+export function addEntry(idea:Idea,input:Omit<Entry,'id'|'ideaId'|'daily'|'recordedAt'>,mode:DailyMode,id:string):Idea{
+ if(isCancelled(idea))throw Error('This idea was cancelled before entry. No trade was created.');
+ const at=instant(input.at);if(at<idea.at)throw Error('An entry cannot predate its idea.');
+ if(idea.entries.some(e=>e.at>at))throw Error('Record attempts in chronological order; do not insert an earlier attempt ahead of the original.');
+ if(!PATTERNS.includes(input.pattern))throw Error('Choose Flag, BnR or TPF.');
+ const price=numberPrice(input.price),stop=numberPrice(input.initialStop);
+ if(!input.initialTargets.length||input.initialTargets.length>10)throw Error('Record at least one target.');
+ input.initialTargets.forEach(numberPrice);
+ if(!idea.entries.length){const level=ideaLevel(idea,at);if(level===null)throw Error('Record the idea cancellation level in a follow-up before the first entry.');if(Math.abs(stop-level)>1e-9)throw Error('The first initial stop must equal the idea cancellation level.');}
+ const entry:Entry={...structuredClone(input),id,ideaId:idea.id,at,price,initialStop:stop,daily:captureDaily(at,mode),recordedAt:new Date().toISOString()};
+ return {...idea,entries:[...idea.entries,entry]};
+}
+export function addFollowUp(idea:Idea,input:Omit<FollowUp,'id'|'ideaId'>,id:string):Idea{
+ const at=instant(input.at);if(at<idea.at)throw Error('A follow-up cannot predate its idea.');
+ const entry=input.entryId?idea.entries.find(e=>e.id===input.entryId):undefined;
+ if(input.entryId&&!entry)throw Error('Choose an entry belonging to this idea.');
+ if(entry&&at<entry.at)throw Error('A follow-up cannot predate its entry.');
+ const change=input.change;
+ if(['stop','targets','close'].includes(change.kind)&&!entry)throw Error('Choose the entry affected by this execution change.');
+ if(change.kind==='cancel'&&(idea.entries.length||isCancelled(idea)))throw Error('Cancellation before entry applies only to an idea without entries. It is not a stop-loss.');
+ if(isCancelled(idea)&&change.kind!=='note')throw Error('This idea is already cancelled; only a reflection can be added.');
+ if(change.kind==='idea-level')numberPrice(change.value);
+ if(change.kind==='stop')numberPrice(change.value);
+ if(change.kind==='targets'){if(!change.values.length||change.values.length>10)throw Error('Record target prices.');change.values.forEach(numberPrice);}
+ if(entry&&['stop','targets','close'].includes(change.kind)&&execution(entry,idea.followUps.filter(e=>e.at<=at)).remaining<=0)throw Error('This entry was already fully closed at this time.');
+ if(change.kind==='close'){
+  numberPrice(change.price);if(!Number.isFinite(change.percent)||change.percent<=0||change.percent>execution(entry!,idea.followUps).remaining)throw Error('Closing percentage exceeds the remaining original size.');
+ }
+ const event:FollowUp={...structuredClone(input),id,ideaId:idea.id,at,note:text(input.note,'Follow-up text')};
+ return {...idea,followUps:[...idea.followUps,event].sort((a,b)=>a.at.localeCompare(b.at))};
+}
+export function continueIn(idea:Idea,month:string):Idea{
+ if(!MONTHS.some(m=>m.id===month)||month<idea.originMonth)throw Error('Choose a later supported month.');
+ return idea.months.includes(month)?idea:{...idea,months:[...idea.months,month]};
+}
+export function demoChart(name='Chart study'):DemoImage{
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430"><rect width="900" height="430" fill="#263b31"/><g stroke="#74836b" opacity=".3"><path d="M30 90H870M30 160H870M30 230H870M30 300H870"/></g><rect x="30" y="235" width="840" height="30" fill="#a9ba89" opacity=".13"/><path d="M30 258H870" stroke="#c6d1a5" stroke-dasharray="5 7"/><g fill="#b9cdb7" stroke="#b9cdb7">${[310,300,315,275,255,265,235,225,245,217,185,200,171,156,180,145,130,147,105,85].map((v,i)=>`<path d="M${45+i*41} ${v-15}V${v+30}"/><rect x="${39+i*41}" y="${v}" width="12" height="16"/>`).join('')}</g><text x="30" y="38" fill="#d8e2ce" font-family="monospace" font-size="13">SCHEMATIC / DEMO CHART · NO MARKET DATA</text><text x="30" y="397" fill="#d8e2ce" font-family="monospace" font-size="12">Illustration only · not a broker statement or real trade</text></svg>`;
+ return {id:'demo-chart-'+name.replace(/\W/g,''),name:name+'.svg',url:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
+}
+export function seedIdeas():Idea[]{
+ let first=createIdea({originMonth:'2026-10',title:'A pullback, then a second attempt',direction:'LONG',at:'2026-10-21T08:00:00Z',thought:'A fictional journal study: wait for a controlled return rather than chase the first move. Keep the original thought visible if the first entry fails.',entryConditions:'A return to the area, followed by a Flag, BnR or TPF. Record the actual pattern at entry.',invalidation:'The idea ends if the marked cancellation level is lost.',invalidationLevel:1.075,images:[demoChart('Original context'),demoChart('Area of interest')]},'demo-pullback');
+ first=addEntry(first,{at:'2026-10-22T09:30:00Z',pattern:'Flag',price:1.080,initialStop:1.075,initialTargets:[1.088,1.096],images:[demoChart('First entry')]},'signal','demo-entry-1');
+ first=addFollowUp(first,{at:'2026-10-22T10:00:00Z',entryId:'demo-entry-1',note:'The first attempt stopped. This closes the entry, not the identity or history of the idea.',images:[],change:{kind:'close',percent:100,price:1.075,reason:'stop-loss'}},'demo-exit-1');
+ first=addEntry(first,{at:'2026-10-22T10:30:00Z',pattern:'BnR',price:1.081,initialStop:1.077,initialTargets:[1.09,1.096],images:[]},'missing-explanation','demo-entry-2');
+ first=addFollowUp(first,{at:'2026-10-22T11:00:00Z',entryId:'demo-entry-2',note:'A partial execution is recorded separately. The initial targets and stop remain unchanged.',images:[demoChart('Partial close')],change:{kind:'close',percent:40,price:1.09,reason:'target'}},'demo-partial');
+ first=addFollowUp(first,{at:'2026-10-22T11:10:00Z',entryId:'demo-entry-2',note:'A manual stop adjustment, preserved as a dated event. No rule for repeat-entry stops is inferred.',images:[],change:{kind:'stop',value:1.081}},'demo-stop');
+ first=continueIn(first,'2026-11');
+ let cancelled=createIdea({originMonth:'2026-10',title:'The setup that never became a trade',direction:'SHORT',at:'2026-10-19T09:00:00Z',thought:'This sample never met its entry conditions. An observation is not an execution.',entryConditions:'A clean retest with confirmation. Do not record an entry if the conditions are absent.',invalidation:'Cancel if the context changes before confirmation.',invalidationLevel:null,images:[]},'demo-cancelled');
+ cancelled=addFollowUp(cancelled,{at:'2026-10-20T08:00:00Z',entryId:null,note:'The conditions changed before entry. No trade, stop-loss or loss is recorded.',images:[],change:{kind:'cancel'}},'demo-cancel-event');
+ return [first,cancelled];
+}

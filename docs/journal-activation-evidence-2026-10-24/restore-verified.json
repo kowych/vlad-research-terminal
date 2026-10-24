@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-10-23T22:04:21.995Z",
+  "backup": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/backups/2026-10-23T22-02-40.476Z-45b36c1c.dump",
+  "backupSha256": "08fb26d7c881f3f07c2f6d5cd4310e301bc18a4e9bcfcb77e3ab60fea948556a",
+  "backupBytes": 250386047,
+  "backupMode": "600",
+  "restoreDatabase": "research_journal_restore_1792793030099_e8923b4a",
+  "restoreContainer": "research-tests-postgres",
+  "separateSystemIdentifier": "7699493081760895015",
+  "workingSystemIdentifier": "7685436378219470882",
+  "identicalPublicTables": 88,
+  "tableDigestsIdentical": true,
+  "validatedConstraints": true,
+  "testRunnerCannotConnect": true
+}

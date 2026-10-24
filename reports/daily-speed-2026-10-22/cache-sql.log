@@ -1,0 +1,1 @@
+PASS Daily cache SQL/thread: coalesced cold read, identical warm snapshot, macro/withdrawal invalidation, no source/model acquisition. Retained daily_read_accept_2419ea792966496aba88e5ef9001b1cf

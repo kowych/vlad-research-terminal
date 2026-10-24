@@ -1,0 +1,10 @@
+Failure evidence retained at /var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-journal-http-qDMH3s
+file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/journal/persistence-http.mjs:32
+async function start(env){const log=await open(path.join(work,'server.log'),'a',0o600);server=spawn(process.execPath,[path.join(root,'node_modules/next/dist/bin/next'),'dev','--webpack','--hostname','127.0.0.1','--port',String(port)],{cwd:app,env,detached:true,stdio:['ignore',log.fd,log.fd]});await log.close();for(let i=0;i<150;i++){assert.equal(server.exitCode,null,'Owned preview exited: '+work);try{const r=await request('/api/journal?instrument=eur-usd&month=2026-10',{auth:false});if(r.status===200)return;}catch{}await wait(400);}throw Error('Owned preview startup timed out: '+work);}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^
+
+Error: Owned preview startup timed out: /var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-journal-http-qDMH3s
+    at start (file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/journal/persistence-http.mjs:32:545)
+    at async file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/journal/persistence-http.mjs:58:2
+
+Node.js v24.18.0

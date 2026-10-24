@@ -1,0 +1,23 @@
+import {headers} from 'next/headers';
+import {notFound} from 'next/navigation';
+import {readDailyDiagnostic,dailyDiagnosticAllowed} from '@/lib/fx-tracker/daily-diagnostic.server';
+import DailyDiagnosticTiming from '@/components/DailyDiagnosticTiming';
+import {Suspense} from 'react';
+import SessionPlan from '@/components/SessionPlan';
+import {isOwner} from '@/lib/positions/owner.server';
+import {readSessionPlan} from '@/lib/positions/session.server';
+import {readDailySnapshot} from '@/lib/fx-tracker/daily-read.server';
+import I18nText from '@/components/I18nText';
+import FxTracker from '@/components/FxTracker';
+export const metadata={title:'Daily · FX Tracker'};
+export const dynamic='force-dynamic';
+async function OwnerPlan(){const plan=await isOwner()?await readSessionPlan().catch(()=>null):null;return plan?<SessionPlan key={plan.day} initial={plan}/>:null;}
+async function Markets({readOnly=false}:{readOnly?:boolean}){
+ if(readOnly){const result=await readDailyDiagnostic().catch(()=>null);if(!result)return <p role="alert" data-daily-error="true"><I18nText>Read-only Daily diagnostic unavailable</I18nText></p>;return <div data-daily-server-metrics={JSON.stringify(result.metrics)}><FxTracker initialSnapshot={result?.snapshot??null} refreshEnabled={false} readOnly/><DailyDiagnosticTiming/></div>;}
+ const snapshot=await readDailySnapshot().then(r=>r.snapshot).catch(()=>null);
+ return <FxTracker initialSnapshot={snapshot} refreshEnabled={process.env.FX_TRACKER_REFRESH_ENABLED==='1'&&(process.env.NODE_ENV==='development'||process.env.FX_TRACKER_LOCAL_MODE==='1')}/>;
+}
+export default async function DailyPage({searchParams}:{searchParams:Promise<{diagnostic?:string}>}){
+ const p=await searchParams,readOnly=p.diagnostic==='read-only';if(p.diagnostic&&!readOnly)notFound();if(readOnly){const h=await headers();if(!dailyDiagnosticAllowed(h.get('host'),h.get('origin')))notFound();}
+ return <section className="page-shell"><header className="fx-page-heading"><h1><I18nText>{'FX Tracker'}</I18nText></h1></header>{readOnly?<p><I18nText>Read-only diagnostic · no polling or acquisition.</I18nText></p>:<Suspense fallback={null}><OwnerPlan/></Suspense>}<Suspense fallback={<p role="status"><I18nText>{'Loading…'}</I18nText></p>}><Markets readOnly={readOnly}/></Suspense></section>;
+}

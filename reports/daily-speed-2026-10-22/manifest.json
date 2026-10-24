@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-22",
+  "artifacts": {
+    "daily.png": "1c1b707c43513cbdfc42e42ae15470bdc3a629a612216c6a68af4920d570d155",
+    "production.json": "7b199676456c0f305abbb93b8550411a478bbbbfd9cea7696bd75dcd6a6a5f05",
+    "development.json": "c42b19383436b08d46d420bd4b7d6a7ad80d393af17cfe58c58779ffbbfb5136",
+    "profile-before.json": "e6d985e271f78dd0758b6126807237515d3d738b848935623447812cdeed139f",
+    "cache-sql.log": "eb19ff4de6593952befcc09562bd9622379dda5a38b311ab6935d83a597bd520",
+    "positions-sql.log": "b8378bfb22441045368723651e6beebc300de3dc9cb9be6f4f4995c5bebc9764",
+    "tests.log": "f63655fd75843fff8aeb81999573e459478992a846b7c75c8f5e54a542021508",
+    "verify.py": "2830d5cc9de2b1c5adbd688370a58ab7fe531264b2a9280663a8b8f5b8898efb",
+    "research-sql.log": "37f186840dc331a68fd0497834bcd2d499ae19962affaa825f61e8dc771f772b",
+    "status.json": "ba9d3a4d551e396d6aadd8cb95b31004dc287c34c9328b624e92b7326f0fcc95",
+    "build.log": "b6611a1ebf7ede70e2a1a546e8944e71d7e404e3a32262e6831d26b7ae3f76f0"
+  },
+  "sources": {
+    "app/daily/page.tsx": "8636b94fe8ceb7a5f79fd0d281919b799f1544a22dd351c4224be69d7c69f603",
+    "app/api/fx-tracker/route.ts": "a91ae0685753cdf371d2e96aeb46f3c05c813e96b6b78e41e0abe9983f015e67",
+    "lib/fx-tracker/daily-read-cache.ts": "c9f7c88a72914989694ede0b7596592afda54d68f48d2cfe3f672ff15b6532d1",
+    "lib/fx-tracker/daily-read.server.ts": "64849cb6d4ef47ca4d617df1e36863502c361b945036620afbc10a6333efa694",
+    "scripts/daily-snapshot-worker.mjs": "ebdaf79c06211756859786cdd869946b78556c8e93d595b3c2256dfb4f8b6c9d",
+    "lib/research/pair-research-store.server.ts": "d3c470cfe18016ad4c9f48257457ff6fa391412b11c4b4c90d7c2b61dbe75064",
+    "lib/research/pair-research-view.ts": "ccf5918e5de7c2f97ddf977961e1f99683b49bafb7c982e378439b6910154e3c",
+    "components/PairResearch.tsx": "2b2eca99e853426ffa54c9255e8f88f97df69be6b3686d1ed662c65f8c3f6511",
+    "components/FxTracker.tsx": "594eea3b8164fd406e9eaffd17b5856ead651bfd69e61139c95dba185f75f8b2",
+    "lib/i18n-ru.ts": "797c728423b37d4945fabf0ecb0630fd5196d685762ccc3dc8fd9180dc3e583b",
+    "scripts/check.mjs": "4112d1dd8cc3884892465b5b604a87f08980499071156b4ad5fdb074f73596af",
+    "tests/fx-tracker/daily-read-cache.test.mjs": "8f45844f7c4586ba7d3ff7dab2311b694fc44627ad2b36df49aa2e4fabb15b98",
+    "tests/fx-tracker/daily-read.integration.mjs": "8065fb9e6f5bf64f238359af7e5980862860f1c2c122ccc213034249f0c51da2",
+    "tests/market/pair-research-validity.test.mjs": "b668f40e771535819cb3abcbfa0840313f6d270fbcfb2517c3f61b5da79d458d",
+    "tests/market/pair-research-view.test.mjs": "fe45406dca118586293e120d13d0b047ae2390031956ce0a6816cceb53716172"
+  }
+}

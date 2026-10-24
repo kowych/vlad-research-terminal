@@ -1,0 +1,27 @@
+[
+  {
+    "route": "/prototype/notebook?screen=trade",
+    "method": "GET",
+    "status": 200
+  },
+  {
+    "route": "/api/positions",
+    "method": "POST",
+    "status": 403
+  },
+  {
+    "route": "/api/fx-tracker/refresh",
+    "method": "POST",
+    "status": 403
+  },
+  {
+    "route": "/api/fx-tracker",
+    "method": "GET",
+    "status": 403
+  },
+  {
+    "route": "/positions",
+    "method": "GET",
+    "status": 403
+  }
+]

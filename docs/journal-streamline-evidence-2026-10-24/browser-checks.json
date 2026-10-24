@@ -1,0 +1,31 @@
+{
+  "environment": "owned preview3139 / protected test PostgreSQL55432 / synthetic records only",
+  "viewports": [
+    "1440x960",
+    "390x844",
+    "360x780"
+  ],
+  "passed": [
+    "New idea keyboard canonical BTC selection; changed from EUR/USD after author input",
+    "1242-character mixed RU/EN + image retained after instrument and locale selection",
+    "HTTP500 preserves draft; Cancel/reopen retains text/image/instrument",
+    "4000ms delayed save: disabled fieldset/inert, disabled Close; success opens BTC context",
+    "save/reload/edit/reopen preserves source ru and image; existing instrument not editable",
+    "two accounts, private USD, standard/custom patterns, manual 40% close and 0.4R",
+    "ongoing idea visible in November without copying; Back/Forward instrument/month",
+    "Add USD/JPY persists across reload with no dot until a first idea",
+    "internal leave cancel preserves FX draft; FX idea saved",
+    "guest sees no private BTC/XAU/owner empty choices, USD, fixture text or archive link",
+    "owner returnTo after login/logout preserves USD/JPY November; invalid-password RU observed; no password URL",
+    "real app restart: image1600x600 loaded under same fileID; Escape restores focus",
+    "Russian gold search selects XAU/USD with keyboard on mobile",
+    "archive only: old file/history reader; no legacy editor/create UI; Journal return preserves BTC November",
+    "one language control; no overflow1440/390/360; final Daily shows unavailable/missing with refresh disabled"
+  ],
+  "limits": [
+    "native unload controls and physical gestures not fully automated",
+    "no Safari/Firefox",
+    "no independent millisecond client hydration measurement",
+    "restart fixture regenerated test hash and required relogin; production auth unchanged"
+  ]
+}

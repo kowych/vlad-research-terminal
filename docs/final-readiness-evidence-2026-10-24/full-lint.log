@@ -1,0 +1,6 @@
+
+/Users/vladmuklanovich/Desktop/vlad-research-terminal/docs/journal-ui-integration-evidence-2026-10-24/restart-preview.mjs
+  2:15  warning  'execFileSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (0 errors, 1 warning)
+

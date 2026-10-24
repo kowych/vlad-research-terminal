@@ -1,0 +1,10 @@
+test_bounded_worker_calls_only_one_provider_and_saves_only_eur_usd (__main__.AutonomyTests.test_bounded_worker_calls_only_one_provider_and_saves_only_eur_usd) ... ok
+test_bounded_worker_transport_failure_saves_nothing_and_does_not_retry (__main__.AutonomyTests.test_bounded_worker_transport_failure_saves_nothing_and_does_not_retry) ... ok
+test_failure_retains_last_good_inputs_and_records_failure (__main__.AutonomyTests.test_failure_retains_last_good_inputs_and_records_failure) ... ok
+test_prices_h1_poi_and_daily_run_without_brain (__main__.AutonomyTests.test_prices_h1_poi_and_daily_run_without_brain) ... ok
+test_unknown_account_budget_sends_no_td_request (__main__.AutonomyTests.test_unknown_account_budget_sends_no_td_request) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.698s
+
+OK

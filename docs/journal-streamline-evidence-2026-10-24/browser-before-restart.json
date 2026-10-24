@@ -1,0 +1,182 @@
+[
+  {
+    "id": "13557a4d-789c-4a7a-9d63-f21016a55e3a",
+    "content": {
+      "idea": {
+        "at": "2026-10-24T15:39:00.000Z",
+        "id": "13557a4d-789c-4a7a-9d63-f21016a55e3a",
+        "title": "Fixture · BTC journal UX revised",
+        "images": [
+          {
+            "id": "d4fc8327-4d18-45d1-9540-5e99d957ae08",
+            "url": "/api/journal/files/d4fc8327-4d18-45d1-9540-5e99d957ae08",
+            "name": "fixture-wide.png"
+          }
+        ],
+        "months": [
+          "2026-10"
+        ],
+        "entries": [
+          {
+            "at": "2026-10-24T15:41:00.000Z",
+            "id": "f3613adf-1c3e-4615-92b3-ca9b4b67e906",
+            "risk": {
+              "unit": "USD",
+              "value": 55
+            },
+            "daily": {
+              "asOf": null,
+              "state": "unavailable",
+              "reason": "No retained Daily snapshot was known at this entry time. Current context was not substituted.",
+              "signal": null,
+              "sourceId": null,
+              "capturedAt": "2026-10-24T15:41:24.496Z",
+              "explanation": null,
+              "publishedAt": null
+            },
+            "price": 60000,
+            "ideaId": "13557a4d-789c-4a7a-9d63-f21016a55e3a",
+            "images": [],
+            "pattern": {
+              "code": "Flag",
+              "kind": "standard"
+            },
+            "revision": 1,
+            "accountId": "prop",
+            "recordedAt": "2026-10-24T15:41:24.496Z",
+            "initialStop": 59000,
+            "initialTargets": [
+              62000,
+              63000
+            ],
+            "sourceLanguage": "ru"
+          },
+          {
+            "at": "2026-10-24T15:41:00.000Z",
+            "id": "ac1afa05-6f28-4e20-8f03-0d49d68aaa5e",
+            "risk": {
+              "unit": "USD",
+              "value": 35
+            },
+            "daily": {
+              "asOf": null,
+              "state": "unavailable",
+              "reason": "No retained Daily snapshot was known at this entry time. Current context was not substituted.",
+              "signal": null,
+              "sourceId": null,
+              "capturedAt": "2026-10-24T15:41:25.096Z",
+              "explanation": null,
+              "publishedAt": null
+            },
+            "price": 60100,
+            "ideaId": "13557a4d-789c-4a7a-9d63-f21016a55e3a",
+            "images": [],
+            "pattern": {
+              "kind": "custom",
+              "name": "BTC retest / Свой"
+            },
+            "revision": 1,
+            "accountId": "personal",
+            "recordedAt": "2026-10-24T15:41:25.096Z",
+            "initialStop": 59000,
+            "initialTargets": [
+              62500
+            ],
+            "sourceLanguage": "ru"
+          }
+        ],
+        "history": [
+          {
+            "at": "2026-10-24T15:39:00.000Z",
+            "title": "Fixture · BTC journal UX",
+            "images": [
+              {
+                "id": "d4fc8327-4d18-45d1-9540-5e99d957ae08",
+                "url": "/api/journal/files/d4fc8327-4d18-45d1-9540-5e99d957ae08",
+                "name": "fixture-wide.png"
+              }
+            ],
+            "thought": "Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. ",
+            "revision": 1,
+            "direction": "LONG",
+            "invalidation": "Отмена при закреплении ниже 59000.",
+            "sourceLanguage": "ru",
+            "entryConditions": "Удержание 60000; retest, then confirmation.",
+            "invalidationLevel": 59000
+          }
+        ],
+        "thought": "Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. Длинная мысль / retest 60000.25 / Flag. English terms stay original. ",
+        "isPublic": false,
+        "revision": 2,
+        "direction": "LONG",
+        "followUps": [
+          {
+            "at": "2026-10-24T15:41:00.000Z",
+            "id": "95d14fe3-dc6e-4e3b-ab37-78bc77064c08",
+            "note": "Fixture: 40% первоначального входа; R записан вручную.",
+            "change": {
+              "kind": "close",
+              "price": 61000,
+              "reason": "manual",
+              "percent": 40,
+              "resultR": 0.4
+            },
+            "ideaId": "13557a4d-789c-4a7a-9d63-f21016a55e3a",
+            "images": [],
+            "entryId": "ac1afa05-6f28-4e20-8f03-0d49d68aaa5e",
+            "revision": 1,
+            "sourceLanguage": "ru"
+          }
+        ],
+        "originMonth": "2026-10",
+        "invalidation": "Отмена при закреплении ниже 59000.",
+        "sourceLanguage": "ru",
+        "entryConditions": "Удержание 60000; retest, then confirmation.",
+        "invalidationLevel": 59000
+      },
+      "kind": "journal-idea-v1"
+    },
+    "version": 5,
+    "attachments": [
+      {
+        "id": "d4fc8327-4d18-45d1-9540-5e99d957ae08",
+        "sha256": "3195d9047d5d52b813b0a2e7d02cb9f9bb03bdde4a980c46c385e33a9f2d3689",
+        "bytes": 22556
+      }
+    ],
+    "months": [
+      "2026-10"
+    ]
+  },
+  {
+    "id": "2f83ef82-737d-4cd5-be15-a3b4bc46c279",
+    "content": {
+      "idea": {
+        "at": "2026-11-02T09:00:00.000Z",
+        "id": "2f83ef82-737d-4cd5-be15-a3b4bc46c279",
+        "title": "Fixture · FX journal",
+        "images": [],
+        "months": [
+          "2026-11"
+        ],
+        "entries": [],
+        "thought": "Fixture FX. Мысль с numbers 151.25 / BnR.",
+        "isPublic": false,
+        "revision": 1,
+        "direction": "LONG",
+        "followUps": [],
+        "originMonth": "2026-11",
+        "invalidation": "Отмена ниже 150.",
+        "sourceLanguage": "ru",
+        "entryConditions": "Жду retest 151.25.",
+        "invalidationLevel": null
+      },
+      "kind": "journal-idea-v1"
+    },
+    "version": 1,
+    "attachments": null,
+    "months": [
+      "2026-11"
+    ]
+  }
+]

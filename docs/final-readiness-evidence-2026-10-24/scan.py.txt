@@ -1,0 +1,55 @@
+import pathlib,json,re,subprocess,hashlib,collections
+r=pathlib.Path('/Users/vladmuklanovich/Desktop/vlad-research-terminal');out=pathlib.Path('/tmp/research-final-readiness-2026-10-24');known=[]
+for p in [r/'.env.local',r/'var/providers/twelvedata/config.json',r/'var/providers/twelve-data/config.json']:
+ if not p.is_file():continue
+ text=p.read_text(errors='replace')
+ if p.suffix=='.json':
+  try:
+   def walk(v):
+    if isinstance(v,dict):
+     for k,x in v.items():
+      if re.search(r'api.?key|password|secret|database.?url',k,re.I) and isinstance(x,str) and len(x)>12:known.append(x)
+      elif isinstance(x,(dict,list)):walk(x)
+    elif isinstance(v,list):
+     for x in v:walk(x)
+   walk(json.loads(text))
+  except ValueError:pass
+ else:
+  for line in text.splitlines():
+   if '=' not in line or line.lstrip().startswith('#'):continue
+   k,v=line.split('=',1);v=v.strip().strip('\"\'')
+   if re.search(r'api.?key|password|secret|database.?url',k,re.I) and len(v)>12 and not re.search('example|placeholder|changeme',v,re.I):known.append(v)
+keyfile=r/'var/providers/twelvedata/api-key'
+if keyfile.is_file():
+ value=keyfile.read_text().strip()
+ if len(value)>12:known.append(value)
+known=list(set(known));tracked=set(subprocess.check_output(['git','ls-files','-z'],cwd=r).decode().split('\0'));paths=set(subprocess.check_output(['git','ls-files','-c','-o','--exclude-standard','-z'],cwd=r).decode().split('\0'));hits=[];candidates=[];large=[];total=0
+patterns=[('token-prefix',re.compile(rb'\b(?:sk-(?:proj-)?[A-Za-z0-9_-]{25,}|ghp_[A-Za-z0-9]{25,}|AKIA[0-9A-Z]{16})\b')),('private-key',re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----')),('literal-credential',re.compile(rb'(?:api[_-]?key|password|secret|access[_-]?token)\s*[:=]\s*[\"\x27]([^\"\x27\r\n]{12,})[\"\x27]',re.I))]
+for name in sorted(paths):
+ p=r/name
+ if not name or not p.is_file():continue
+ data=p.read_bytes();total+=len(data)
+ for secret in known:
+  if secret.encode() in data:hits.append({'path':name,'kind':'exact-known-local-secret','tracked':name in tracked})
+ if b'\0' in data[:1024]:continue
+ for rule,pattern in patterns:
+  for m in pattern.finditer(data):candidates.append({'path':name,'line':data[:m.start()].count(b'\n')+1,'rule':rule,'tracked':name in tracked})
+ if len(data)>10_000_000:large.append({'path':name,'bytes':len(data)})
+# Read HEAD blobs through stdin batch; no secret is ever used in process arguments.
+head=subprocess.check_output(['git','ls-tree','-rz','HEAD'],cwd=r).split(b'\0');objects=[]
+for item in head:
+ if not item:continue
+ meta,name=item.split(b'\t',1);mode,kind,oid=meta.split();
+ if kind==b'blob':objects.append((oid,name.decode()))
+proc=subprocess.Popen(['git','cat-file','--batch'],cwd=r,stdin=subprocess.PIPE,stdout=subprocess.PIPE);head_hits=[]
+for oid,name in objects:
+ proc.stdin.write(oid+b'\n');proc.stdin.flush();header=proc.stdout.readline().split();size=int(header[2]);data=proc.stdout.read(size);proc.stdout.read(1)
+ if any(s.encode() in data for s in known):head_hits.append({'path':name,'kind':'exact-known-local-secret-in-HEAD'})
+proc.stdin.close();proc.wait()
+bundle_hits=[];bundle_count=0
+for f in (r/'.next/static').rglob('*'):
+ if f.is_file():
+  bundle_count+=1
+  if any(v.encode() in f.read_bytes() for v in known):bundle_hits.append(str(f.relative_to(r)))
+result={'browserBundleFilesScanned':bundle_count,'browserBundleExactMatches':bundle_hits,'files':len(paths)-1,'bytesScanned':total,'knownLocalSecretValuesCompared':len(known),'exactMatches':hits,'heuristicCandidates':candidates,'headExactMatches':head_hits,'filesOver10MB':large,'limits':'Known local configured secrets + common token/private-key/literal patterns; no universal guarantee for unknown secrets or image OCR; ignored private files retained and not publication candidates.'}
+(out/'secrets-scan.json').write_text(json.dumps(result,indent=2));print(json.dumps({'files':result['files'],'exactMatches':hits,'HEADMatches':head_hits,'heuristicCandidateCount':len(candidates),'candidates':candidates[:30],'large':large,'browserBundleMatches':bundle_hits,'browserBundleFiles':bundle_count},indent=2))

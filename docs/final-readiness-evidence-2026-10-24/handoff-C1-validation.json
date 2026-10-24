@@ -1,0 +1,19 @@
+{
+  "tree": "1a6dbf37c79c1361e8959b2321153585d1ddc39d",
+  "source": "actual Git index export; no worktree reset/stash/clean",
+  "dir": "/tmp/research-handoff-2026-10-25/C1-build",
+  "results": [
+    {
+      "kind": "contracts",
+      "code": 0
+    },
+    {
+      "kind": "build",
+      "code": 0
+    }
+  ],
+  "offline": true,
+  "noOperationalCredentials": true,
+  "finalTree": "286f83beab171fa4485fa6b7febfd5ca14bff37e",
+  "postValidationChange": "one trailing ASCII space only; source syntax rechecked; no hook changes"
+}

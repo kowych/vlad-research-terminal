@@ -1,0 +1,406 @@
+TAP version 13
+# Subtest: two-hour H4 quote retains an identical reviewed D1 thesis and removes old H4 prose
+ok 1 - two-hour H4 quote retains an identical reviewed D1 thesis and removes old H4 prose
+  ---
+  duration_ms: 7.810875
+  type: 'test'
+  ...
+# Subtest: a new H4 candle, setup leg and calendar risk cannot by themselves erase HTF direction
+ok 2 - a new H4 candle, setup leg and calendar risk cannot by themselves erase HTF direction
+  ---
+  duration_ms: 0.617917
+  type: 'test'
+  ...
+# Subtest: source cadence has a hard deadline and never accepts a stale or future quote
+ok 3 - source cadence has a hard deadline and never accepts a stale or future quote
+  ---
+  duration_ms: 1.154125
+  type: 'test'
+  ...
+# Subtest: closed D1 changes, MA crossing, rates, macro releases, missing evidence and policy still invalidate
+ok 4 - closed D1 changes, MA crossing, rates, macro releases, missing evidence and policy still invalidate
+  ---
+  duration_ms: 3.034083
+  type: 'test'
+  ...
+# Subtest: same-contract requirement cannot promote old methodology, fabricated claims or unknown conclusions
+ok 5 - same-contract requirement cannot promote old methodology, fabricated claims or unknown conclusions
+  ---
+  duration_ms: 0.800125
+  type: 'test'
+  ...
+# Subtest: real reader renews without changing publication time or granting an old entry state
+ok 6 - real reader renews without changing publication time or granting an old entry state
+  ---
+  duration_ms: 5.095209
+  type: 'test'
+  ...
+# Subtest: common sense: neutral rates and absent entry do not flip a reviewed price Long
+ok 7 - common sense: neutral rates and absent entry do not flip a reviewed price Long
+  ---
+  duration_ms: 0.92675
+  type: 'test'
+  ...
+# Subtest: common sense: opposing rates stay visible without reversing price direction
+ok 8 - common sense: opposing rates stay visible without reversing price direction
+  ---
+  duration_ms: 0.193291
+  type: 'test'
+  ...
+# Subtest: common sense: stale, neutral and missing research are not fabricated signals
+ok 9 - common sense: stale, neutral and missing research are not fabricated signals
+  ---
+  duration_ms: 0.071667
+  type: 'test'
+  ...
+# Subtest: typed conclusions retain the decisive counter in the compact reason
+ok 10 - typed conclusions retain the decisive counter in the compact reason
+  ---
+  duration_ms: 0.074084
+  type: 'test'
+  ...
+# Subtest: combine duplicate MA facts without dropping the counter
+ok 11 - combine duplicate MA facts without dropping the counter
+  ---
+  duration_ms: 0.063625
+  type: 'test'
+  ...
+# Subtest: a cached browser snapshot cannot extend a reviewed source deadline
+ok 12 - a cached browser snapshot cannot extend a reviewed source deadline
+  ---
+  duration_ms: 0.0755
+  type: 'test'
+  ...
+# Subtest: missing explicit test URL never falls back to the working database
+ok 13 - missing explicit test URL never falls back to the working database
+  ---
+  duration_ms: 6.7895
+  type: 'test'
+  ...
+# Subtest: full mode selects only the explicit fixture database for every child
+ok 14 - full mode selects only the explicit fixture database for every child
+  ---
+  duration_ms: 0.237833
+  type: 'test'
+  ...
+# Subtest: fast mode removes all inherited database targets without mutating the caller
+ok 15 - fast mode removes all inherited database targets without mutating the caller
+  ---
+  duration_ms: 0.331042
+  type: 'test'
+  ...
+# Subtest: rejects unsafe test target: postgresql://owner:***@localhost:5432/muklanovich_research
+ok 16 - rejects unsafe test target: postgresql://owner:***@localhost:5432/muklanovich_research
+  ---
+  duration_ms: 0.109
+  type: 'test'
+  ...
+# Subtest: rejects unsafe test target: postgresql://user:***@remote.example/research_test
+ok 17 - rejects unsafe test target: postgresql://user:***@remote.example/research_test
+  ---
+  duration_ms: 0.187958
+  type: 'test'
+  ...
+# Subtest: rejects unsafe test target: postgresql://user:***@localhost/postgres
+ok 18 - rejects unsafe test target: postgresql://user:***@localhost/postgres
+  ---
+  duration_ms: 0.068625
+  type: 'test'
+  ...
+# Subtest: rejects unsafe test target: postgresql://user:***@localhost/research_test_backup-prod
+ok 19 - rejects unsafe test target: postgresql://user:***@localhost/research_test_backup-prod
+  ---
+  duration_ms: 0.06075
+  type: 'test'
+  ...
+# Subtest: rejects unsafe test target: postgresql://user:***@localhost/research_test?host=remote.example
+ok 20 - rejects unsafe test target: postgresql://user:***@localhost/research_test?host=remote.example
+  ---
+  duration_ms: 0.371166
+  type: 'test'
+  ...
+# Subtest: rejects unsafe test target: postgresql://user:***@localhost/research_test?database=muklanovich_research
+ok 21 - rejects unsafe test target: postgresql://user:***@localhost/research_test?database=muklanovich_research
+  ---
+  duration_ms: 0.79475
+  type: 'test'
+  ...
+# Subtest: rejects unsafe test target: postgresql://user:***@localhost/research_test?options=-c%20search_path%3Dpublic
+ok 22 - rejects unsafe test target: postgresql://user:***@localhost/research_test?options=-c%20search_path%3Dpublic
+  ---
+  duration_ms: 0.727208
+  type: 'test'
+  ...
+# Subtest: rejects unsafe test target: https://localhost/research_test
+ok 23 - rejects unsafe test target: https://localhost/research_test
+  ---
+  duration_ms: 1.724583
+  type: 'test'
+  ...
+# Subtest: rejects unsafe test target: not-a-url
+ok 24 - rejects unsafe test target: not-a-url
+  ---
+  duration_ms: 0.076458
+  type: 'test'
+  ...
+# Subtest: accepts the isolated role/port/marker and IPv6 loopback
+ok 25 - accepts the isolated role/port/marker and IPv6 loopback
+  ---
+  duration_ms: 0.203875
+  type: 'test'
+  ...
+# Subtest: real runner rejects before Python, database connection, type generation or tests
+ok 26 - real runner rejects before Python, database connection, type generation or tests
+  ---
+  duration_ms: 139.592084
+  type: 'test'
+  ...
+# Subtest: real bootstrap rejects unsafe targets before database initialization or Python
+ok 27 - real bootstrap rejects unsafe targets before database initialization or Python
+  ---
+  duration_ms: 232.692625
+  type: 'test'
+  ...
+# Subtest: legacy direct HTML request fails before fetch
+ok 28 - legacy direct HTML request fails before fetch
+  ---
+  duration_ms: 0.959709
+  type: 'test'
+  ...
+# Subtest: legacy refresh retains TD cache while checking non-TD sources without re-dating it
+ok 29 - legacy refresh retains TD cache while checking non-TD sources without re-dating it
+  ---
+  duration_ms: 16.727583
+  type: 'test'
+  ...
+# Subtest: fixture loader rewrites imports/exports, never SQL or authored from text
+ok 30 - fixture loader rewrites imports/exports, never SQL or authored from text
+  ---
+  duration_ms: 3.334584
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/calendar/repository.integration.mjs
+ok 31 - direct DB entrypoint refuses operational fallback: tests/calendar/repository.integration.mjs
+  ---
+  duration_ms: 199.534167
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/calendar/test_cpi_period.py
+ok 32 - direct DB entrypoint refuses operational fallback: tests/calendar/test_cpi_period.py
+  ---
+  duration_ms: 210.084917
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/calendar/test_ff_import.py
+ok 33 - direct DB entrypoint refuses operational fallback: tests/calendar/test_ff_import.py
+  ---
+  duration_ms: 92.450667
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/calendar/test_ff_refresh.py
+ok 34 - direct DB entrypoint refuses operational fallback: tests/calendar/test_ff_refresh.py
+  ---
+  duration_ms: 94.414667
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/calendar/test_ff_results.py
+ok 35 - direct DB entrypoint refuses operational fallback: tests/calendar/test_ff_results.py
+  ---
+  duration_ms: 96.701542
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/calendar/weekly-refresh.integration.mjs
+ok 36 - direct DB entrypoint refuses operational fallback: tests/calendar/weekly-refresh.integration.mjs
+  ---
+  duration_ms: 136.662292
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/fx-tracker/daily-read.integration.mjs
+ok 37 - direct DB entrypoint refuses operational fallback: tests/fx-tracker/daily-read.integration.mjs
+  ---
+  duration_ms: 137.389958
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/fx-tracker/lifecycle.integration.mjs
+ok 38 - direct DB entrypoint refuses operational fallback: tests/fx-tracker/lifecycle.integration.mjs
+  ---
+  duration_ms: 35.82375
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/abs-statistics.test.py
+ok 39 - direct DB entrypoint refuses operational fallback: tests/market/abs-statistics.test.py
+  ---
+  duration_ms: 93.773375
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/currency-ranking.integration.mjs
+ok 40 - direct DB entrypoint refuses operational fallback: tests/market/currency-ranking.integration.mjs
+  ---
+  duration_ms: 138.065125
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/economies.integration.mjs
+ok 41 - direct DB entrypoint refuses operational fallback: tests/market/economies.integration.mjs
+  ---
+  duration_ms: 136.736458
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/economy-history.integration.mjs
+ok 42 - direct DB entrypoint refuses operational fallback: tests/market/economy-history.integration.mjs
+  ---
+  duration_ms: 141.044833
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/fundamental-audit.integration.mjs
+ok 43 - direct DB entrypoint refuses operational fallback: tests/market/fundamental-audit.integration.mjs
+  ---
+  duration_ms: 35.7145
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/japan-cpi.test.py
+ok 44 - direct DB entrypoint refuses operational fallback: tests/market/japan-cpi.test.py
+  ---
+  duration_ms: 98.737
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/japan-external.test.py
+ok 45 - direct DB entrypoint refuses operational fallback: tests/market/japan-external.test.py
+  ---
+  duration_ms: 104.502541
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/macro-native.integration.mjs
+ok 46 - direct DB entrypoint refuses operational fallback: tests/market/macro-native.integration.mjs
+  ---
+  duration_ms: 174.087792
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/macro-reader.integration.mjs
+ok 47 - direct DB entrypoint refuses operational fallback: tests/market/macro-reader.integration.mjs
+  ---
+  duration_ms: 170.1085
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/macro-refresh.test.py
+ok 48 - direct DB entrypoint refuses operational fallback: tests/market/macro-refresh.test.py
+  ---
+  duration_ms: 116.686583
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/macro-regime.integration.mjs
+ok 49 - direct DB entrypoint refuses operational fallback: tests/market/macro-regime.integration.mjs
+  ---
+  duration_ms: 205.129125
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/macro-release.test.py
+ok 50 - direct DB entrypoint refuses operational fallback: tests/market/macro-release.test.py
+  ---
+  duration_ms: 110.031291
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/monetary-support.integration.mjs
+ok 51 - direct DB entrypoint refuses operational fallback: tests/market/monetary-support.integration.mjs
+  ---
+  duration_ms: 166.247167
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/news-context.integration.mjs
+ok 52 - direct DB entrypoint refuses operational fallback: tests/market/news-context.integration.mjs
+  ---
+  duration_ms: 151.200041
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/news-quality.test.py
+ok 53 - direct DB entrypoint refuses operational fallback: tests/market/news-quality.test.py
+  ---
+  duration_ms: 110.746333
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/news-refresh.integration.mjs
+ok 54 - direct DB entrypoint refuses operational fallback: tests/market/news-refresh.integration.mjs
+  ---
+  duration_ms: 161.861125
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/news-timelines.integration.mjs
+ok 55 - direct DB entrypoint refuses operational fallback: tests/market/news-timelines.integration.mjs
+  ---
+  duration_ms: 159.413667
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/official-statistics.test.py
+ok 56 - direct DB entrypoint refuses operational fallback: tests/market/official-statistics.test.py
+  ---
+  duration_ms: 115.290292
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/pair-research.integration.mjs
+ok 57 - direct DB entrypoint refuses operational fallback: tests/market/pair-research.integration.mjs
+  ---
+  duration_ms: 156.790375
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/price-location.integration.mjs
+ok 58 - direct DB entrypoint refuses operational fallback: tests/market/price-location.integration.mjs
+  ---
+  duration_ms: 151.017167
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/prices-http.mjs
+ok 59 - direct DB entrypoint refuses operational fallback: tests/market/prices-http.mjs
+  ---
+  duration_ms: 150.153084
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/rate-expectations.integration.mjs
+ok 60 - direct DB entrypoint refuses operational fallback: tests/market/rate-expectations.integration.mjs
+  ---
+  duration_ms: 143.099208
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/rss-news.test.py
+ok 61 - direct DB entrypoint refuses operational fallback: tests/market/rss-news.test.py
+  ---
+  duration_ms: 93.250083
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/stats-nz.test.py
+ok 62 - direct DB entrypoint refuses operational fallback: tests/market/stats-nz.test.py
+  ---
+  duration_ms: 93.1445
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/market/world-news.integration.mjs
+ok 63 - direct DB entrypoint refuses operational fallback: tests/market/world-news.integration.mjs
+  ---
+  duration_ms: 135.086291
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/positions/integration.mjs
+ok 64 - direct DB entrypoint refuses operational fallback: tests/positions/integration.mjs
+  ---
+  duration_ms: 135.741625
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/calendar/cpi-release.integration.mjs
+ok 65 - direct DB entrypoint refuses operational fallback: tests/calendar/cpi-release.integration.mjs
+  ---
+  duration_ms: 135.699042
+  type: 'test'
+  ...
+# Subtest: direct DB entrypoint refuses operational fallback: tests/journal/persistence-http.mjs
+ok 66 - direct DB entrypoint refuses operational fallback: tests/journal/persistence-http.mjs
+  ---
+  duration_ms: 35.8865
+  type: 'test'
+  ...
+1..66
+# tests 66
+# suites 0
+# pass 66
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4694.75775

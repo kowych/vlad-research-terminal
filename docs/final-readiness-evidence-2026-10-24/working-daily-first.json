@@ -1,0 +1,26 @@
+{
+  "browser": {
+    "domInteractive": 9920.399999976158,
+    "elementTimingSupported": true,
+    "firstMarketTextMs": 9972,
+    "hydrationObservedMs": 9977.299999952316,
+    "responseEnd": 9908.5,
+    "responseStart": 2166.7999999523163
+  },
+  "markets": 24,
+  "readOnly": "true",
+  "server": {
+    "cache": "bypass-miss",
+    "computeMs": 4357.540124982595,
+    "contextMs": 3712.7569999992847,
+    "queryCount": 85,
+    "queryMs": 982.2341309785844,
+    "readOnly": true,
+    "researchMs": 622.543084025383,
+    "retainedContext": false,
+    "sourceMs": 1564.4465410113337,
+    "totalMs": 7749.786083012819,
+    "workerBootstrapMs": 463.0560410022736,
+    "workerModuleMs": 1359.893875002861
+  }
+}

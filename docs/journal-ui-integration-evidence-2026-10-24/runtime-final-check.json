@@ -1,0 +1,10 @@
+{
+  "sourceFiles": 278,
+  "sourceMismatches": [],
+  "testOnlyIdentityChecks": 77,
+  "allConnectionsTestOnly": true,
+  "schema": "market_http_0de1a2ab5a9345e6acee698a34658be4",
+  "workingDatabaseAccess": false,
+  "externalAcquisition": "OS-denied",
+  "capturedAfterAllBrowserAndHTTPChecks": true
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "path": "/journal?instrument=eur-usd&month=2026-10",
+    "status": 200,
+    "matches": [],
+    "contextOfRequestedId": null
+  },
+  {
+    "path": "/api/journal?instrument=eur-usd&month=2026-10&format=export",
+    "status": 200,
+    "matches": [],
+    "contextOfRequestedId": null
+  },
+  {
+    "path": "/positions",
+    "status": 200,
+    "matches": [],
+    "contextOfRequestedId": null
+  },
+  {
+    "path": "/positions/journal-<requested-id>",
+    "status": 404,
+    "matches": [
+      "requestedIdeaId"
+    ],
+    "contextOfRequestedId": "\",1]\\n4c:[]\\n0:{\\\"P\\\":\\\"$1\\\",\\\"c\\\":[\\\"\\\",\\\"positions\\\",\\\"journal-<requested-id>\\\"],\\\"q\\\":\\\"\\\""
+  }
+]

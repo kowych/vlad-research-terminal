@@ -1,0 +1,19 @@
+{
+  "scope": "offline HTTP fixtures; not live-provider acceptance",
+  "origin": "http://127.0.0.1:3117",
+  "serverPid": 6012,
+  "target": {
+    "host": "127.0.0.1",
+    "port": 55432,
+    "database": "research_test",
+    "role": "research_test_runner",
+    "schema": "market_http_9718614125e548ae9c46139301665dcf"
+  },
+  "checks": [
+    "owned HTTP server verifies protected instance, constrained role and exact fixture search path",
+    "17 fixture markets plus synthetic DXY: exact Daily/archive price, timestamp and revision parity; four concurrent compact no-store responses",
+    "Positions HTML and GB Macro consume fixture archive without new context versions",
+    "no refresh jobs; collectors and credentials disabled, external network independently denied"
+  ],
+  "retained": "/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-http-isolated-iMEgF5"
+}

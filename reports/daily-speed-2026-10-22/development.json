@@ -1,0 +1,21 @@
+{
+  "page": {
+    "status": 200,
+    "firstByteMs": 145,
+    "totalMs": 5870,
+    "bytes": 139462
+  },
+  "api": {
+    "status": 200,
+    "firstByteMs": 27,
+    "totalMs": 28,
+    "bytes": 83729,
+    "cache": "hit"
+  },
+  "repeatPage": {
+    "status": 200,
+    "firstByteMs": 22,
+    "totalMs": 51,
+    "bytes": 139420
+  }
+}

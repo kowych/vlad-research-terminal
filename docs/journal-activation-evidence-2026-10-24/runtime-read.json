@@ -1,0 +1,29 @@
+{
+  "time": "2026-10-23T22:02:09.817Z",
+  "positionsStatus": 200,
+  "positionsHtmlSha256": "f72b4349b2d2b2bb55cff7662e93bbcef3d946c84abeb9755f8deb9a3a91fcb1",
+  "legacySlugs": [
+    "gold-17-sep-2026"
+  ],
+  "runtimeConnections": [
+    {
+      "pid": 193425,
+      "application_name": "",
+      "client": "192.168.65.1/32",
+      "client_port": 27455,
+      "state": "idle",
+      "database": "muklanovich_research",
+      "role": "research"
+    },
+    {
+      "pid": 193426,
+      "application_name": "",
+      "client": "192.168.65.1/32",
+      "client_port": 54500,
+      "state": "idle",
+      "database": "muklanovich_research",
+      "role": "research"
+    }
+  ],
+  "journalLinkPresent": true
+}

@@ -1,0 +1,13 @@
+{
+  "purpose": "Foreground demo review only",
+  "url": "http://127.0.0.1:3130/prototype/notebook?screen=trade&month=2026-10",
+  "wrapperPid": 7699,
+  "serverPid": 7715,
+  "work": "/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-journal-review-hQWFk8",
+  "source": "/Users/vladmuklanovich/Desktop/vlad-research-terminal/",
+  "databases": "none; empty DATABASE_URL; all DB ports denied",
+  "externalNetwork": "denied",
+  "secrets": "no application env/private state copied or inherited",
+  "storage": "React memory only; reload/navigation resets",
+  "createdAt": "2026-10-22T15:31:12.315Z"
+}

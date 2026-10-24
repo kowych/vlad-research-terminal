@@ -1,0 +1,36 @@
+{
+  "schema": "market_http_0de1a2ab5a9345e6acee698a34658be4",
+  "ideaId": "6b813c22-a3ed-40a3-a5c1-f95f8e0684f6",
+  "version": 9,
+  "isPublic": false,
+  "sourceRevision": 3,
+  "translationSourceRevision": 2,
+  "accounts": [
+    "prop",
+    "personal"
+  ],
+  "patternKinds": [
+    "custom",
+    "standard"
+  ],
+  "close": {
+    "kind": "close",
+    "price": 1.091,
+    "reason": "manual",
+    "percent": 40,
+    "resultR": 0.6
+  },
+  "images": [
+    {
+      "id": "d6cbb774-320e-473c-a17c-55dd2a5915e5",
+      "sha256": "3195d9047d5d52b813b0a2e7d02cb9f9bb03bdde4a980c46c385e33a9f2d3689",
+      "mime": "image/png"
+    },
+    {
+      "id": "e3ce5140-12e6-4972-ad77-3952f4e97052",
+      "sha256": "c3fe3eeb4115cc0975052c052a74a87491f9125177db117fbf682e09a20dae5a",
+      "mime": "image/png"
+    }
+  ],
+  "guestPrivateIdeaAndFilesDenied": true
+}

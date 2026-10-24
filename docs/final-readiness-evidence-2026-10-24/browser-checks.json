@@ -1,0 +1,79 @@
+{
+  "scope": "Independent final IAB browser pass; all writes private synthetic data on dedicated test preview3141, PostgreSQL55432 only",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 960,
+      "scrollWidth": 1440,
+      "languageControls": 1
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "languageControls": 1
+    }
+  ],
+  "checks": [
+    {
+      "scenario": "FX creation/save/reload/edit/reopen",
+      "instrument": "usd-chf",
+      "ideaId": "492a51ac-8e08-463f-b62e-df00fb602186",
+      "private": true,
+      "passed": true,
+      "detail": "Searchable new-idea selection preserved text and selected fixture image; save opened correct instrument; edit restored originals/image; existing instrument immutable."
+    },
+    {
+      "scenario": "Save500",
+      "passed": true,
+      "detail": "Injected first save HTTP500 kept title/text/image draft; following explicit Save succeeded."
+    },
+    {
+      "scenario": "Image500 and retry",
+      "passed": true,
+      "detail": "One injected image GET500 showed explicit unavailable/Retry; Retry loaded the same stored image."
+    },
+    {
+      "scenario": "Manual translation lifecycle",
+      "passed": true,
+      "detail": "Missing English explicitly marked; prepared manual EN fields saved and reloaded; later RU-original edit made EN stale; locale switch during edit kept RU original and image."
+    },
+    {
+      "scenario": "non-FX creation/save/reload/edit",
+      "instrument": "eth-usd",
+      "ideaId": "d247e037-359a-447d-af4c-ab5d9f528cfd",
+      "private": true,
+      "passed": true,
+      "detail": "English original; personal entry; explicitly custom Flag;40% of initial entry partial close; manual0.4R; follow-up persisted."
+    },
+    {
+      "scenario": "Month navigation/continuation",
+      "passed": true,
+      "detail": "Same ETH idea once in November; October/November Back/Forward and archive Back restored exact URL context."
+    },
+    {
+      "scenario": "Owner access and archive",
+      "passed": true,
+      "detail": "Synthetic owner login; complete local returnTo including instrument/month; retained archive detail has attachment and no legacy create/edit fields; logout returns same ETH/November guest context."
+    },
+    {
+      "scenario": "Guest privacy",
+      "passed": true,
+      "detail": "Private browser-created ideas and USD/account content absent; private-only USDCHF not in strip; selected ETH no private-record indicator. Anonymous direct APIs and files independently checked in guest-check.json."
+    }
+  ],
+  "screenshots": [
+    "journal-desktop.png",
+    "journal-mobile.png",
+    "journal-image-error.png",
+    "owner-mobile.png",
+    "journal-guest.png"
+  ],
+  "appRestart": "Independent HTTP harness restarted its actual application and compared records/revisions/image bytes; browser-owned image is additionally reload/edit/reopen verified, not independently restarted again.",
+  "limits": [
+    "Chrome/IAB only; desktop and viewport emulation, no physical device or Safari/Firefox.",
+    "Native browser unload/picker/OS fullscreen confirmations not newly automated; prior explicit limits remain.",
+    "No AI translations, broker/provider integration, exact automatic R or statistics claimed."
+  ],
+  "cleanup": "Owned test tab closed; viewport override reset; original user tab untouched."
+}

@@ -1,0 +1,195 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import styles from "./NotebookPrototype.module.css";
+
+type Screen = "feed" | "read" | "trade";
+type Category = "All notes" | "Trading" | "Process";
+
+// Fictional design copy, deliberately separate from lib/content.ts and Positions.
+const samples = [
+  {
+    id: "before-the-entry", category: "Trading", title: "Before the entry.",
+    summary: "The chart is only part of the story. Leave a record of the idea while the outcome is still unknown.",
+    intro: "A trade begins before the order. It begins with something worth writing down.",
+    sections: [
+      ["Keep the original thought", "What caught my attention? What would have to happen next? A short note can hold the reasoning that a chart alone cannot show."],
+      ["Give uncertainty a place", "The useful part is not a confident prediction. It is an honest record of what is known, what is assumed, and what would change the idea."],
+      ["Return after the trade", "The original note and the later reflection belong together. Reading them side by side makes it easier to see what changed in the market, and what changed in the decision."],
+    ],
+  },
+  {
+    id: "keep-the-thesis", category: "Process", title: "Let the thesis stay visible.",
+    summary: "A short reason, a chart, and a clear point of doubt. Enough context to understand a decision later.",
+    intro: "A useful record is one you can return to without reconstructing the whole day.",
+    sections: [
+      ["Start with the reason", "Write the thought in ordinary words. The purpose of the note is to preserve the decision, not to make it sound more certain."],
+      ["Put the chart beside it", "A chart shows what was visible. The note explains what mattered. Together they give a future review something concrete to work with."],
+      ["Keep it easy to revisit", "A record does not need every available field. It needs enough context to explain the idea when the details are no longer fresh."],
+    ],
+  },
+  {
+    id: "after-the-trade", category: "Process", title: "The part after the trade.",
+    summary: "Leave room for the review. What happened, what held up, and what to carry into the next decision.",
+    intro: "The outcome closes the trade. The reflection keeps the record useful.",
+    sections: [
+      ["Compare the idea with the event", "Return to the original reason before rewriting it in light of the result. What happened, and what had been expected?"],
+      ["Record the missing pieces", "An unknown result is still unknown. A reflection can be useful without a complete set of performance numbers."],
+      ["Leave one concrete next action", "Keep the review short enough to use. A specific observation is easier to return to than a general verdict about the whole day."],
+    ],
+  },
+] as const;
+
+const href = (screen: Screen, post = "before-the-entry") =>
+  `/prototype/notebook?${new URLSearchParams({ screen, ...(screen === "feed" ? {} : { post }) })}`;
+
+function Arrow() {
+  return <span aria-hidden="true">↗</span>;
+}
+
+function ChartStudy({ compact = false }: { compact?: boolean }) {
+  const closes = [125, 118, 136, 128, 107, 111, 94, 103, 84, 91, 104, 97, 114, 120, 109, 102, 87, 91, 73, 62, 70, 53, 60, 76, 67, 49, 57, 42, 50, 37];
+  return (
+    <figure className={`${styles.chart} ${compact ? styles.compactChart : ""}`}>
+      <div className={styles.chartHeading}><span>CHART STUDY</span><span>SCHEMATIC / NO MARKET DATA</span></div>
+      <svg viewBox="0 0 700 210" role="img" aria-label="Illustrative candlestick drawing. No real prices, instrument or market data.">
+        {[40, 85, 130, 175].map(y => <line key={y} x1="15" x2="685" y1={y} y2={y} stroke="currentColor" opacity=".12" />)}
+        <rect x="18" y="140" width="660" height="22" fill="#d5b887" opacity=".09" />
+        <line x1="18" x2="678" y1="140" y2="140" stroke="#d5b887" strokeDasharray="4 7" opacity=".45" />
+        {closes.map((close, i) => {
+          const open = i ? closes[i - 1] : 133;
+          const up = close < open;
+          return <g key={i} stroke={up ? "#bed0c1" : "#798b80"} fill={up ? "#bed0c1" : "#263d32"}>
+            <line x1={25 + i * 22} x2={25 + i * 22} y1={Math.min(open, close) - 9} y2={Math.max(open, close) + 10} />
+            <rect x={20 + i * 22} y={Math.min(open, close)} width="10" height={Math.max(3, Math.abs(open - close))} />
+          </g>;
+        })}
+        <text x="20" y="199" fill="currentColor" opacity=".6" fontSize="10" letterSpacing="2">CONTEXT</text>
+        <text x="590" y="199" fill="currentColor" opacity=".6" fontSize="10" letterSpacing="2">OBSERVATION</text>
+      </svg>
+      {!compact && <figcaption>Illustration for layout review. Replace with your own chart.</figcaption>}
+    </figure>
+  );
+}
+
+export default function NotebookPrototype({ screen, postId }: { screen: Screen; postId: string }) {
+  const post = samples.find(item => item.id === postId) ?? samples[0];
+  const [category, setCategory] = useState<Category>("All notes");
+  const [search, setSearch] = useState("");
+  const [entry, setEntry] = useState({ instrument: "", direction: "", status: "waiting", reason: "", invalidation: "", risk: "", price: "", reflection: "", result: "", idea: post.id as string });
+  const [preview, setPreview] = useState(false);
+  const [image, setImage] = useState<{ url: string; name: string } | null>(null);
+  const [imageError, setImageError] = useState("");
+  const imageUrl = useRef<string | null>(null);
+  useEffect(() => () => { if (imageUrl.current) URL.revokeObjectURL(imageUrl.current); }, []);
+
+  function chooseImage(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024) {
+      setImageError("Choose a PNG, JPG or WebP image up to 8 MB.");
+      event.target.value = "";
+      return;
+    }
+    if (imageUrl.current) URL.revokeObjectURL(imageUrl.current);
+    imageUrl.current = URL.createObjectURL(file);
+    setImage({ url: imageUrl.current, name: file.name });
+    setImageError("");
+  }
+
+  const filtered = samples.filter(item => (category === "All notes" || item.category === category)
+    && `${item.title} ${item.summary}`.toLowerCase().includes(search.trim().toLowerCase()));
+  const related = samples.find(item => item.id === entry.idea);
+  const imagePreview = image && <figure className={styles.imagePreview}><Image src={image.url} alt={`Local chart preview: ${image.name}`} unoptimized width={1200} height={700} /><figcaption>{image.name} · local preview only</figcaption></figure>;
+
+  return <div data-notebook-prototype className={styles.prototype} lang="en">
+    <div className={styles.reviewBar}>
+      <span className={styles.reviewLabel}>DESIGN STUDY <b>01</b></span>
+      <nav aria-label="Prototype screens" data-notebook-nav>
+        {([["feed", "01", "Feed"], ["read", "02", "Reading"], ["trade", "03", "Trade entry"]] as const).map(([key, number, label]) =>
+          <Link key={key} prefetch={false} href={href(key, post.id)} onClick={() => { if (key === "trade" && screen === "read") setEntry(current => ({ ...current, idea: post.id })); }} aria-current={screen === key ? "page" : undefined}><span>{number}</span> {label}</Link>)}
+      </nav>
+      <Link prefetch={false} href="/" className={styles.exit}>Exit preview ↗</Link>
+    </div>
+
+    <div className={styles.site}>
+      <header className={styles.header}>
+        <Link prefetch={false} href={href("feed")} className={styles.brand}><span className={styles.monogram}>m.</span><span>Muklanovich<span className={styles.brandSub}>RESEARCH & NOTES</span></span></Link>
+        <nav aria-label="Notebook navigation" data-notebook-nav className={styles.navigation}>
+          <Link prefetch={false} href={href("feed")} aria-current={screen !== "trade" ? "page" : undefined}>Posts</Link>
+          <Link prefetch={false} href={href("trade", post.id)} onClick={() => setEntry(current => ({ ...current, idea: post.id }))} aria-current={screen === "trade" ? "page" : undefined}>Record a trade <span aria-hidden="true">↗</span></Link>
+          <details className={styles.tools}><summary>Tools <span aria-hidden="true">+</span></summary><div>
+            {[ ["/daily", "Daily"], ["/macro", "Macro"], ["/positions", "Positions"], ["/research", "Research"], ["/about", "About"] ].map(([url, label]) => <Link prefetch={false} key={url} href={url}>{label} ↗</Link>)}
+          </div></details>
+        </nav>
+      </header>
+
+      {screen === "feed" && <>
+        <section className={styles.hero}>
+          <div><p className={styles.eyebrow}>VLAD MUKLANOVICH / A MARKET NOTEBOOK</p><h1>A record of thinking<br />in <em>markets.</em></h1><p className={styles.heroCopy}>Ideas before the entry. Decisions in the moment.<br className={styles.desktopBreak} /> Reflections worth coming back to.</p></div>
+          <div className={styles.heroAside}><span className={styles.asideIndex}>THE THREAD</span><ol><li><span>01</span> A thought</li><li><span>02</span> A trade</li><li><span>03</span> A reflection</li></ol><p>Keep the reasoning.<br />See what changed.</p></div>
+        </section>
+
+        <section className={styles.feed} aria-labelledby="notes-heading">
+          <div className={styles.sectionHeading}><h2 id="notes-heading">The notebook <span>/</span></h2><span>LAYOUT SAMPLES · NOT PUBLISHED POSTS</span></div>
+          <div className={styles.feedControls}><div role="group" aria-label="Filter notes">{(["All notes", "Trading", "Process"] as const).map(value => <button type="button" key={value} aria-pressed={category === value} onClick={() => setCategory(value)}>{value}</button>)}</div><label className={styles.search}><span aria-hidden="true">⌕</span><span className={styles.srOnly}>Search sample notes</span><input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Find a note…" /></label></div>
+          {filtered.map((item, index) => <article className={`${styles.postRow} ${index === 0 ? styles.featured : ""}`} key={item.id}>
+            <div className={styles.postMeta}><span>{item.category}</span><span>Sample {String(samples.indexOf(item) + 1).padStart(2, "0")}</span></div>
+            <div className={styles.postBody}><h3><Link prefetch={false} href={href("read", item.id)}>{item.title} <Arrow /></Link></h3><p>{item.summary}</p><Link prefetch={false} className={styles.readLink} href={href("read", item.id)}>Read the note <span aria-hidden="true">→</span></Link></div>
+            {index === 0 ? <Link prefetch={false} href={href("read", item.id)} className={styles.chartLink} aria-label={`Read ${item.title}`}><ChartStudy compact /></Link> : <span className={styles.rowNumber}>0{samples.indexOf(item) + 1}</span>}
+          </article>)}
+          {!filtered.length && <div className={styles.empty}><h3>No notes found.</h3><p>Try another word or category.</p><button type="button" onClick={() => { setSearch(""); setCategory("All notes"); }}>Clear filters ↗</button></div>}
+        </section>
+      </>}
+
+      {screen === "read" && <article className={styles.reading}>
+        <Link prefetch={false} href={href("feed")} className={styles.back}>← All notes</Link>
+        <header className={styles.articleHeader}><p className={styles.eyebrow}>{post.category} <span> / </span> SAMPLE COPY · NOT A PUBLISHED POST</p><h1>{post.title}</h1><p className={styles.articleIntro}>{post.intro}</p><div className={styles.byline}><span className={styles.avatar}>m.</span><span>Vlad Muklanovich<small>Author placement · example text below</small></span></div></header>
+        <div className={styles.articleLayout}><aside className={styles.articleRail}><span className={styles.eyebrow}>IN THIS NOTE</span><nav aria-label="Article sections" data-notebook-nav>{post.sections.map(([title], i) => <a key={title} href={`#note-section-${i}`}>{title}</a>)}</nav><span className={styles.railFoot}>THOUGHT → TRADE → REFLECTION</span></aside><div className={styles.prose}>
+          {post.sections.map(([title, body], i) => <section key={title} id={`note-section-${i}`}><h2>{title}</h2><p>{body}</p>{i === 0 && <ChartStudy />}{i === 1 && <blockquote>Write down the reason before the outcome rewrites it.<cite>Illustrative copy</cite></blockquote>}</section>)}
+          <div className={styles.connection}><div><span className={styles.eyebrow}>TAKE THE NEXT STEP</span><h3>From a thought to a trade.</h3><p>Carry this note into a trade entry.</p></div><Link prefetch={false} href={href("trade", post.id)} onClick={() => setEntry(current => ({ ...current, idea: post.id }))}>Record a trade <Arrow /></Link></div>
+          <p className={styles.sampleNote}>All text on this screen is fictional layout copy, not an attributed view or trading advice.</p>
+        </div></div>
+      </article>}
+
+      {screen === "trade" && <section className={styles.trade}>
+        <Link prefetch={false} href={href("read", related?.id ?? post.id)} className={styles.back}>← Back to the thought</Link>
+        <div className={styles.tradeHeading}><div><p className={styles.eyebrow}>THE JOURNAL / NEW ENTRY</p><h1>{preview ? "The trade, in context." : "Record the decision."}</h1><p>{preview ? "A reading preview of your entry." : "A chart. A reason. Room to reflect."}</p></div><span className={styles.previewBadge}>PROTOTYPE · NOTHING IS SAVED</span></div>
+        <div className={styles.tradeLayout}>
+          <div>
+            {preview ? <div className={styles.entryPreview}>
+              <div className={styles.previewTitle}><h2>{entry.instrument}</h2><span>{entry.direction} / {entry.status}</span></div>
+              {imagePreview || <ChartStudy />}
+              <section><h3>The reason</h3><p>{entry.reason}</p></section>
+              {entry.invalidation && <section><h3>What changes the idea</h3><p>{entry.invalidation}</p></section>}
+              {(entry.price || entry.risk) && <dl className={styles.previewFacts}>{entry.price && <div><dt>Entry price</dt><dd>{entry.price}</dd></div>}{entry.risk && <div><dt>Risk</dt><dd>{entry.risk}</dd></div>}</dl>}
+              {entry.status === "completed" && (entry.reflection || entry.result) && <section><h3>The reflection</h3>{entry.reflection && <p>{entry.reflection}</p>}{entry.result && <p>Self-reported result: {entry.result} R</p>}</section>}
+              <div className={styles.formActions}><button type="button" className={styles.primary} onClick={() => setPreview(false)}>← Back to editing</button><span>Preview only. No position was created.</span></div>
+            </div> : <form className={styles.entryForm} onSubmit={event => { event.preventDefault(); setPreview(true); }}>
+              <div className={styles.formSection}><div className={styles.formSectionTitle}><span>01</span><h2>The trade</h2></div><div className={styles.fields}>
+                <label>Instrument<input required maxLength={80} value={entry.instrument} onChange={e => setEntry({ ...entry, instrument: e.target.value })} placeholder="e.g. EUR/USD" autoComplete="off" /></label>
+                <label>Direction<select required value={entry.direction} onChange={e => setEntry({ ...entry, direction: e.target.value })}><option value="">Choose direction</option><option value="LONG">Long</option><option value="SHORT">Short</option><option value="NEUTRAL">Undecided</option></select></label>
+                <label>Status<select value={entry.status} onChange={e => setEntry({ ...entry, status: e.target.value })}><option value="waiting">Waiting</option><option value="active">Active</option><option value="completed">Completed</option></select></label>
+              </div></div>
+
+              <div className={styles.formSection}><div className={styles.formSectionTitle}><span>02</span><h2>The chart</h2><small>Optional</small></div>{imagePreview}<label className={styles.upload}><span className={styles.uploadIcon} aria-hidden="true">＋</span><strong>{image ? "Choose another chart" : "Add your chart"}</strong><span>PNG, JPG, WebP · up to 8 MB · stays in this preview</span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={chooseImage} /></label>{imageError && <p role="alert" className={styles.error}>{imageError}</p>}</div>
+
+              <div className={styles.formSection}><div className={styles.formSectionTitle}><span>03</span><h2>The reason</h2></div><label className={styles.fullField}><span className={styles.srOnly}>Reason for the trade</span><textarea required rows={4} maxLength={10000} value={entry.reason} onChange={e => setEntry({ ...entry, reason: e.target.value })} placeholder="What do you see, and why does it matter?" /></label>
+                <details className={styles.optionalFields}><summary>Risk, entry & invalidation <span>Optional +</span></summary><div className={styles.twoFields}><label>Entry price<input inputMode="decimal" maxLength={40} value={entry.price} onChange={e => setEntry({ ...entry, price: e.target.value })} placeholder="Not recorded" /></label><label>Risk<input maxLength={100} value={entry.risk} onChange={e => setEntry({ ...entry, risk: e.target.value })} placeholder="e.g. 0.5%" /></label></div><label className={styles.fullField}>What would change the idea?<textarea rows={2} maxLength={10000} value={entry.invalidation} onChange={e => setEntry({ ...entry, invalidation: e.target.value })} placeholder="A level, an event, or something you need to see." /></label></details>
+              </div>
+
+              {entry.status === "completed" && <div className={styles.formSection}><div className={styles.formSectionTitle}><span>04</span><h2>The reflection</h2><small>Optional</small></div><label className={styles.fullField}>What happened? What would you do differently?<textarea rows={3} maxLength={10000} value={entry.reflection} onChange={e => setEntry({ ...entry, reflection: e.target.value })} /></label><label className={styles.resultField}>Result in R<input type="number" step="any" min="-10000" max="10000" value={entry.result} onChange={e => setEntry({ ...entry, result: e.target.value })} placeholder="Unknown" /><small>Self-reported · leave blank if unknown</small></label></div>}
+              <div className={styles.formActions}><button className={styles.primary} type="submit">Preview entry <Arrow /></button><span>Entries and charts are not saved.</span></div>
+            </form>}
+          </div>
+
+          <aside className={styles.tradeAside}><div className={styles.ideaCard}><span className={styles.eyebrow}>THE ORIGINAL THOUGHT</span><label><span className={styles.srOnly}>Link a sample thought</span><select value={entry.idea} onChange={e => setEntry({ ...entry, idea: e.target.value })}><option value="">No linked thought</option>{samples.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>{related && <><p>{related.summary}</p><Link prefetch={false} href={href("read", related.id)}>Read the sample note ↗</Link></>}<span className={styles.sampleTag}>SAMPLE LINK</span></div><div className={styles.journalThread}><span className={styles.eyebrow}>ONE CONTINUOUS RECORD</span><ol><li><i aria-hidden="true" />The thought<small>Why it caught your attention</small></li><li className={styles.currentStep}><i aria-hidden="true" />The trade<small>The decision and its context</small></li><li><i aria-hidden="true" />The reflection<small>What changed, and what comes next</small></li></ol></div><p className={styles.asideNote}>This preview uses no saved Positions.<br />Reloading clears your entry.</p></aside>
+        </div>
+      </section>}
+
+      <footer className={styles.footer} data-notebook-footer><span>MUKLANOVICH RESEARCH <span aria-hidden="true">↗</span></span><p>Design prototype · sample content · no publication or database writes</p><Link prefetch={false} href="/positions">Open existing Positions ↗</Link></footer>
+    </div>
+  </div>;
+}

@@ -1,0 +1,23 @@
+import { notFound } from "next/navigation";
+import NotebookPrototype from "./NotebookPrototype";
+
+export const metadata = {
+  title: "Notebook prototype",
+  robots: { index: false, follow: false },
+};
+
+export default async function NotebookPrototypePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ screen?: string; post?: string }>;
+}) {
+  // A design review surface only; it must not become a published product route.
+  if (process.env.NODE_ENV !== "development") notFound();
+  const { screen, post } = await searchParams;
+  return (
+    <NotebookPrototype
+      screen={screen === "read" || screen === "trade" ? screen : "feed"}
+      postId={post ?? "before-the-entry"}
+    />
+  );
+}

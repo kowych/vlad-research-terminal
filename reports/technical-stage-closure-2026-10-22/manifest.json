@@ -1,0 +1,156 @@
+{
+  "recordedAtUTC": "2026-10-22T15:09:07.323137+00:00",
+  "scope": "Local offline technical closure and read-only notebook assessment",
+  "liveTwelveDataRequests": 0,
+  "actualPermitIssued": false,
+  "actualAccountBudget": null,
+  "keyRegenerationRequired": false,
+  "knownLimitation": "Retained credential copies/open pages remain outside local controls; factual account exclusivity not established.",
+  "changedFiles": [
+    {
+      "path": "AGENTS.md",
+      "beforeSha256": "54b1ed77c28a0a859013d7298f2c4f90328457405bcda3bfc2a18d411971d6c0",
+      "afterSha256": "4ea766e8ad4377e6a4e9b82c98cbfa5086ad5755e1baaea57e27a61b9e97850a",
+      "reason": "Current owner decision, verified closure/preservation limits or existing notebook assessment; no UI implementation"
+    },
+    {
+      "path": "README.md",
+      "beforeSha256": "c68dd548d9adcee0d2e2c221284be4d0f28e36724ee79579e41df3883ff77dd1",
+      "afterSha256": "d5d2ec9150bcd3ceae6b6b44ad0fcc9a432ef9cf0946845609048bed215e4f8e",
+      "reason": "Current owner decision, verified closure/preservation limits or existing notebook assessment; no UI implementation"
+    },
+    {
+      "path": "docs/bounded-worker-test-db.md",
+      "beforeSha256": "23c83cbb2e6b3bd9db667738d7d024e281f7dfdf33ec93cfd93d96ad9165c5e2",
+      "afterSha256": "5f76d9bbb0f64cf835f8fa6aef05a66fe2b9844b5cc6844d1c35a2c18d24d57d",
+      "reason": "Current owner decision, verified closure/preservation limits or existing notebook assessment; no UI implementation"
+    },
+    {
+      "path": "docs/notebook-prototype-assessment-2026-10-22.md",
+      "beforeSha256": null,
+      "afterSha256": "49db4f85a176313f20cf95d5bd9382ab95554e4d845feae23433e4e8bf818b8a",
+      "reason": "Current owner decision, verified closure/preservation limits or existing notebook assessment; no UI implementation"
+    },
+    {
+      "path": "docs/operations.md",
+      "beforeSha256": "00bfda97db71823194db28b6bc0759bffc52fd3477c41c44890eba5cec1751d4",
+      "afterSha256": "574a1dfa4fcafb623c6a2682581f7589ba942d5f9094d2740837e880f7b78558",
+      "reason": "Current owner decision, verified closure/preservation limits or existing notebook assessment; no UI implementation"
+    },
+    {
+      "path": "docs/project-overview.md",
+      "beforeSha256": "6585bd76803ad657e45f173984811939060a1f1a41b571dde57c9c6182251d30",
+      "afterSha256": "7fdfbda13f0f6733a73be2d8444708ca239b909a02b3f53e6ced866c7a9610db",
+      "reason": "Current owner decision, verified closure/preservation limits or existing notebook assessment; no UI implementation"
+    },
+    {
+      "path": "docs/technical-stage-closure-2026-10-22.md",
+      "beforeSha256": null,
+      "afterSha256": "7c6cc4db31bcd3f223d0422afc8ef6c71e91575a8c676f0a7861b3041e25faa7",
+      "reason": "Current owner decision, verified closure/preservation limits or existing notebook assessment; no UI implementation"
+    },
+    {
+      "path": "docs/twelvedata-live-acceptance-plan.md",
+      "beforeSha256": "fe10443b3c178817852ab3b768d914b47bc67f1a2f60da9a45f63ef7b553c327",
+      "afterSha256": "9ca244d52b9325420e1199506e171c4aa493a9c2b36bfe05fac2290644bece38",
+      "reason": "Current owner decision, verified closure/preservation limits or existing notebook assessment; no UI implementation"
+    },
+    {
+      "path": "docs/twelvedata-runtime.md",
+      "beforeSha256": "3450431577acdde505af0c9db18d057f4705d4c496cbd06bbfb66603cf5e1cf9",
+      "afterSha256": "8154b58742ca422164c4e0cc2bd6cc1585762364c85136a5b0b5492b5a3fe50c",
+      "reason": "Current owner decision, verified closure/preservation limits or existing notebook assessment; no UI implementation"
+    },
+    {
+      "path": "ingestion/provider_quota.py",
+      "beforeSha256": "689fdc77ece3a0cb5ea72f043361f75a1ccb7309ff2e73ae74191cdf5ada31a4",
+      "afterSha256": "5f7a08f9a9cf55ba7636e59cb833069b2f580fc8f6a45b4be7918c137839ebf7",
+      "reason": "Owner retained-key decision; preserve live authorization and all accounting protections"
+    },
+    {
+      "path": "tests/_support/preview-database.mjs",
+      "beforeSha256": null,
+      "afterSha256": "f414df339591f5e27e9d791d0538e1a7e76dde362704a3aceaccb54fe31a9468",
+      "reason": "Owned isolated HTTP preview; verify actual DB identity and deny external/operational acquisition"
+    },
+    {
+      "path": "tests/market/prices-http.mjs",
+      "beforeSha256": "0aaa56aa66958d6d311edd02d181c731bcc82ee3969af8ee1061e117ccd9665d",
+      "afterSha256": "216efa9ac6e6a78429bd7e19c162ef6e5b316720c0be0dd104e5a93508e0451d",
+      "reason": "Owned isolated HTTP preview; verify actual DB identity and deny external/operational acquisition"
+    },
+    {
+      "path": "tests/providers/acceptance.integration.mjs",
+      "beforeSha256": "d3ea83f85a8c26194f6f70f3d6e3b468b154b0971e47892cf2bfb8d8d781cc94",
+      "afterSha256": "fd1b53424096d576e7672783691097a139059b846a1263aab993f735b03fb1f6",
+      "reason": "Owner retained-key decision; preserve live authorization and all accounting protections"
+    },
+    {
+      "path": "tests/providers/acceptance.test.py",
+      "beforeSha256": "51fb96a38882fda1ddd9e9b08935bdc37e9e3d6e1e19a5abb69f5aaf4a0f24ce",
+      "afterSha256": "43ecb6281ae74b5a50611599869d8120ca6555e6307a87c0dea336e688dda7e6",
+      "reason": "Owner retained-key decision; preserve live authorization and all accounting protections"
+    },
+    {
+      "path": "tests/providers/autonomy.test.py",
+      "beforeSha256": "74a9f3cefd499ff7f9a861dbd658f0ac721cb7a4ed9709f09d0a1e7c9f0b7564",
+      "afterSha256": "f19404fe2c8719b0588b4bcb7b7cc838d2ac9f8c7672fa817280cbb2fc5d0b7f",
+      "reason": "Owner retained-key decision; preserve live authorization and all accounting protections"
+    }
+  ],
+  "preserved": {
+    "brainFiles": 770,
+    "brainUnchanged": true,
+    "privateConfigFilesUnchanged": 8,
+    "actualQuotaReservations": 3,
+    "actualQuotaByteIdentical": true,
+    "uiPrototypeApplicationDataSourcesUnchanged": true,
+    "gitHeadsAndIndexesUnchanged": true,
+    "operationalInstanceRestarted": false,
+    "operationalInstanceVolumeChanged": false,
+    "allWorkingPublicTablesUnchangedAcrossEntireAudit": false,
+    "all88WorkingTablesUnchangedInVerifiedStrictWindow": true,
+    "positionsHistoryAndCapturesUnchanged": true,
+    "workingSequencesUnchanged": true
+  },
+  "verified": {
+    "providerTests": 30,
+    "entrypointGuardTests": 50,
+    "realBoundedWorkerTestDatabase": "passed with fixture transport",
+    "ownedHttpFixture": "passed with exact OS allowlist, refs from fixture schema only",
+    "arbitraryPreview": "refused before HTTP",
+    "osDenyProbe": {
+      "working-database": true,
+      "working-preview": true,
+      "external-network": true,
+      "Brain": true,
+      "actual-provider-state": true
+    },
+    "scopedLint": "passed",
+    "fullGateBuildCI": "not rerun",
+    "secretScan": {
+      "evidence": 14,
+      "browserStatic": 24,
+      "compiledText": 35
+    },
+    "actualPrivateSecretModes": "0600"
+  },
+  "verificationCaveat": "Initial wildcard loopback OS profile failed port-denial probe; exact port allowlist replaced it and HTTP fixture reran. Zero-test unittest discovery was replaced by direct file runs; only actual30 passing tests counted.",
+  "evidenceFiles": [
+    "provider.log",
+    "database-preservation.json",
+    "autonomy.log",
+    "server-database.jsonl",
+    "acceptance.log",
+    "http.json",
+    "strict-deny-probe.json",
+    "offline.sb",
+    "worker-db.log",
+    "http-final.log",
+    "arbitrary-preview-denied.log",
+    "server.log",
+    "guards.log"
+  ],
+  "rollback": "Only reverse exact stage hunks after checking hashes; retain original dirty work, owner retained-key decision, consumed quota state, fixture schemas and all evidence. No operational rollback/DB write, legacy acquisition enablement or service restart.",
+  "notebook": "docs/notebook-prototype-assessment-2026-10-22.md; proposal only, UI remains frozen"
+}

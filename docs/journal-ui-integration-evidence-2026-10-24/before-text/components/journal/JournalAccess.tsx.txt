@@ -1,0 +1,9 @@
+"use client";
+import Link from 'next/link';
+import {useSearchParams} from 'next/navigation';
+import OwnerAccess from '@/components/OwnerAccess';
+import {ownerReturnTo} from '@/lib/positions/return-to';
+export default function JournalAccess({owner,instrumentId,month}:{owner:boolean;instrumentId:string;month:string}){
+ const params=useSearchParams(),returnTo=ownerReturnTo('/journal?instrument='+encodeURIComponent(params.get('instrument')??instrumentId)+'&month='+encodeURIComponent(params.get('month')??month));
+ return <div><Link href="/positions">Positions</Link>{owner?<Link href={'/owner?next='+encodeURIComponent(returnTo)}>Owner access</Link>:<OwnerAccess returnTo={returnTo}/>}</div>;
+}

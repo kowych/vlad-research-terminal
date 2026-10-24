@@ -1,0 +1,24 @@
+{
+  "postOnlyOwnerSSR": true,
+  "ownerControlsDisabledUntilHydration": true,
+  "workingDatabaseAccess": false,
+  "scope": "restarted preview3137 / retained isolated schema",
+  "sameCanonicalIdeaInTwoMonths": true,
+  "twoEntries": true,
+  "manualR": true,
+  "sourceRevision": 3,
+  "translationSourceRevision": 2,
+  "privateIdeaHidden": true,
+  "privateFilesGuest404": true,
+  "anonymousWrite403": true,
+  "imagesAfterApplicationRestart": [
+    {
+      "id": "d6cbb774-320e-473c-a17c-55dd2a5915e5",
+      "sha256": "3195d9047d5d52b813b0a2e7d02cb9f9bb03bdde4a980c46c385e33a9f2d3689"
+    },
+    {
+      "id": "e3ce5140-12e6-4972-ad77-3952f4e97052",
+      "sha256": "c3fe3eeb4115cc0975052c052a74a87491f9125177db117fbf682e09a20dae5a"
+    }
+  ]
+}

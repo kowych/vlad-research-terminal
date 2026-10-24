@@ -1,0 +1,13 @@
+import {cp,mkdtemp,symlink,writeFile,open} from 'node:fs/promises';
+import {spawn} from 'node:child_process';
+import path from 'node:path';
+const root='/Users/vladmuklanovich/Desktop/vlad-research-terminal',build=await mkdtemp('/tmp/research-journal-build-');
+for(const entry of ['instrumentation.ts','scripts','app','components','lib','data','content','public','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])await cp(path.join(root,entry),path.join(build,entry),{recursive:true});
+await symlink(path.join(root,'node_modules'),path.join(build,'node_modules'));
+const font=path.join(build,'font-fixture.cjs');await writeFile(font,"module.exports=new Proxy({}, {get:()=>\"@font-face { font-family: 'fixture'; src: local('Arial'); }\"});");
+const env={};for(const n of ['PATH','HOME','TMPDIR','USER','LANG','SHELL'])if(process.env[n])env[n]=process.env[n];
+Object.assign(env,{NODE_ENV:'production',NEXT_TELEMETRY_DISABLED:'1',NEXT_FONT_GOOGLE_MOCKED_RESPONSES:font,DATABASE_URL:'',OWNER_PASSWORD_HASH:'',POSITIONS_WRITES_ENABLED:'0',AUTO_DATA_REFRESH_ENABLED:'0',FX_TRACKER_REFRESH_ENABLED:'0',TWELVEDATA_API_KEY:'',OPENAI_API_KEY:'',FRED_API_KEY:''});
+const profile=path.join(build,'offline.sb');await writeFile(profile,'(version 1)\n(allow default)\n(deny network-outbound)\n(deny file-read* file-write* (subpath "/Users/vladmuklanovich/Documents/Brain"))\n(deny file-read* (subpath "'+root+'/var"))\n');
+const log=await open('/tmp/research-journal-ui-2026-10-24/build.log','w',0o600);
+const child=spawn('/usr/bin/sandbox-exec',['-f',profile,process.execPath,path.join(root,'node_modules/next/dist/bin/next'),'build','--webpack'],{cwd:build,env,stdio:['ignore',log.fd,log.fd]});await log.close();const code=await new Promise(resolve=>child.once('exit',resolve));
+await writeFile('/tmp/research-journal-ui-2026-10-24/build-result.json',JSON.stringify({build,code,externalNetwork:'OS-denied',database:'none',fonts:'local fixture'}));console.log(JSON.stringify({build,code}));process.exitCode=code??1;

@@ -4070,3 +4070,146 @@ Latest-release flags now use exact shared proof validation, including native val
 | `reports/fx-bias-htf-2026-10-21/manifest.json` | SHA-256 completion hashes and test/cost summary |
 
 Vault: `/Users/vladmuklanovich/Documents/Brain/log.md`, append task record. Earlier reports preserved. No file deletion/move/rename.
+
+
+## Lean Daily and separate analysis — 2026-10-22
+
+Implemented the approved reduction without removing source validation, shared budget or stored evidence. Daily uses two explicit actions and a lean projection. Archived conclusions are unavailable as current directions. Complete only a sole missing-counter failure using retained factual codes before the independent verifier; preserve raw output. AUD/USD now has an accepted current Long with falling MA20/negative H4 counter.10/14 current at07:17UTC; AUD/JPY, NZD/USD, USD/CHF and USD/JPY withheld. No repeated sampling to force acceptance.
+
+422 Node/215 Python, SQL, production build and24 isolated process cases pass. The first full gate ran21 original lifecycle cases; the additional scope/projection/analysis cases passed in the separate final24-case run. One premature parallel lifecycle invocation stopped on its occupied fixture port before creating a test schema; it was rerun after the gate released the port. No production failure. Last CSS wrapping adjustment verified in browser after the full build. Lean payload83,649 bytes versus about1.9MB; server-side context still costs about6s in dev. New paid calls$0.094933, day$0.163228/$0.25. No cap change or trade/score/source-history rewrite. No commit/push or remote deployment.
+
+| File | Purpose |
+|---|---|
+| `lib/fx-tracker/daily-snapshot.ts` | Dedicated Daily projection; preserve displayed screening/expiry and omit archived payloads. |
+| `app/api/fx-tracker/route.ts` | Optional lean view; preserve default full API. |
+| `app/daily/page.tsx` | Send lean initial state to the client. |
+| `app/api/fx-tracker/refresh/route.ts` | Authorize and validate separate daily/analysis scopes. |
+| `lib/fx-tracker/repository.server.ts` | Queue existing persisted singleton job with the appropriate worker. |
+| `scripts/daily-analysis-worker.mjs` | Explicit retained-input analysis job; existing budget/gates; no acquisition. |
+| `scripts/daily-worker.mjs` | Support the prices+screening Daily scope. |
+| `ingestion/fx_tracker_refresh.py` | Daily scope skips country/policy collection and preserves source failures/history. |
+| `components/FxTracker.tsx` | Separate actions; status-only active polling; remove general banners/counter and duplicate calendar. |
+| `components/FxTracker.module.css` | Keep strength/actions readable on narrow screens; secondary analysis action. |
+| `components/PairResearch.tsx` | Show timestamp only for an eligible current conclusion. |
+| `lib/research/pair-research-view.ts` | Do not present an archived direction as current; combine duplicate MA statements. |
+| `lib/research/pair-research.ts` | Complete only an otherwise valid missing factual counter before independent review. |
+| `lib/i18n-ru.ts` | Translate separate analysis action/status. |
+| `tests/fx-tracker/daily-snapshot.test.mjs` | Visible-state parity, original evidence preservation, screening expiry and omitted payloads. |
+| `tests/fx-tracker/worker.test.py` | Daily prices+screening cannot collect country/policy data. |
+| `tests/fx-tracker/lifecycle.integration.mjs` | Add three real HTTP/process checks for lean refresh/projection/separate analysis. |
+| `tests/market/pair-research.test.mjs` | Bounded counter completion, raw response preservation and independent rejection. |
+| `tests/market/pair-research-view.test.mjs` | Unavailable archived directions; compact statements preserve counter. |
+| `README.md` | Document separate explicit actions and dated archive semantics. |
+| `docs/project-overview.md` | Current checkpoint and measured limits. |
+| `docs/operations.md` | Scope, scheduling, polling and budget operations. |
+| `docs/pair-research-methodology.md` | Fact-only counter completion and current-only Daily rendering. |
+| `docs/fx-tracker-migration.md` | Per-file completion ledger. |
+| `reports/daily-simplify-2026-10-22/full-check.log` | Retained completion evidence; fixture tests and real Daily UI/status are identified separately. |
+| `reports/daily-simplify-2026-10-22/lifecycle.log` | Retained completion evidence; fixture tests and real Daily UI/status are identified separately. |
+| `reports/daily-simplify-2026-10-22/summary.json` | Retained completion evidence; fixture tests and real Daily UI/status are identified separately. |
+| `reports/daily-simplify-2026-10-22/daily-aud.png` | Retained completion evidence; fixture tests and real Daily UI/status are identified separately. |
+| `reports/daily-simplify-2026-10-22/verify.py` | Retained completion evidence; fixture tests and real Daily UI/status are identified separately. |
+| `reports/daily-simplify-2026-10-22/manifest.json` | Retained completion evidence; fixture tests and real Daily UI/status are identified separately. |
+
+Vault: `/Users/vladmuklanovich/Documents/Brain/log.md`, append task record. No file deletion, move or rename. Existing calendar/news background schedule remains; this task adds no macro or paid scheduler. Broader latest-release coverage/session alignment and predictive validation remain open.
+
+
+## HTF validity and H4 cadence — 2026-10-22
+
+Reproduced the reported AUD/USD, AUD/NZD and EUR/USD outage. The one-hour new-model-input quote gate and changed closed-H4/setup/calendar execution state were expiring an unchanged twenty-session thesis between H4 acquisitions. Added separate bounded `htf-retention-v1` reader renewal under the exact active original model contract. It does not change direction, source times or stored output; unsupported/old H4 prose is omitted. D1/MA side/macro/rates/policy/news changes, missing evidence, quarantine and native quote deadline still withhold. Current entry state remains separate. Model prompts, input/publication gates, cap and source cadence unchanged.
+
+52 targeted research tests, research/Positions SQL (including archive immutability and actual H4 renewal), TypeScript, scoped ESLint, diff checks and isolated production build pass. Browser visibly restores AUD/USD Long, AUD/NZD Short and EUR/USD Short.10/14 current;4 previously withheld/obsolete-contract rows stay unavailable. No model API call, explicit quote acquisition, schema migration or trade rewrite; day actual remains$0.163228. Existing context resolution can retain ordinary context versions; this is not a claim that every application GET makes zero DB writes. No commit/push or remote deployment.
+
+| File | Purpose |
+|---|---|
+| `lib/research/pair-research-validity.ts` | Versioned pure HTF retention; hard native quote cadence, unchanged D1/fundamentals and typed-proof checks; remove H4 clauses without changing the reviewed direction. |
+| `lib/research/pair-research-store.server.ts` | Same-active-contract reader renewal; original run/cutoff/publication retained; current entry and validation policy/context/time. |
+| `tests/market/pair-research-validity.test.mjs` | Reproduce two-hour expiry/H4 rollover; reject source deadlines, future/quarantined inputs, D1/MA/macro/policy changes and obsolete contracts; retain archive/entry semantics. |
+| `tests/market/pair-research.integration.mjs` | Real SQL renewal with changed H4/two-hour quote; unchanged archived packet/output, expired source/crossing still withheld. |
+| `README.md` | Clarify retained HTF validity versus new model inputs. |
+| `docs/project-overview.md` | Current root cause, delivered behavior, measured acceptance and limits. |
+| `docs/operations.md` | Bounded cadence, separate execution gates, current entry and renewal provenance. |
+| `docs/pair-research-methodology.md` | Separate retained-thesis validity from immutable model analysis/publication method. |
+| `docs/fx-tracker-migration.md` | This file ledger and evidence. |
+| `reports/htf-validity-2026-10-22/aud-restored.png` | Retained root-cause/acceptance evidence; screenshot is the actual live app. |
+| `reports/htf-validity-2026-10-22/build.log` | Retained root-cause/acceptance evidence; screenshot is the actual live app. |
+| `reports/htf-validity-2026-10-22/manifest.json` | Retained root-cause/acceptance evidence; screenshot is the actual live app. |
+| `reports/htf-validity-2026-10-22/positions-sql.log` | Retained root-cause/acceptance evidence; screenshot is the actual live app. |
+| `reports/htf-validity-2026-10-22/research-sql.log` | Retained root-cause/acceptance evidence; screenshot is the actual live app. |
+| `reports/htf-validity-2026-10-22/status.json` | Retained root-cause/acceptance evidence; screenshot is the actual live app. |
+| `reports/htf-validity-2026-10-22/tests.log` | Retained root-cause/acceptance evidence; screenshot is the actual live app. |
+| `reports/htf-validity-2026-10-22/verify.py` | Retained root-cause/acceptance evidence; screenshot is the actual live app. |
+
+Vault: `/Users/vladmuklanovich/Documents/Brain/log.md`, append task record. No file deletion/move/rename. Wider source/session/edge limitations remain.
+
+
+## Daily latency and public read cache — 2026-10-22
+
+Profile: no acquisition job active; Daily5.107s first byte/API4.626s. Context computation3.979s; queries0.348s;91,948 interval bars rebuilt on every read. Added public per-process bounded cache and coalesced/serialized worker-thread calculation without changing source/model algorithms. Stream the shell independently; keep owner session plan per request. Source generation and DB health checked even for hits; exact review/proof/risk deadlines cap TTL. Browser clock also rejects expired directions. No artificial observation time, stale success on source failure or obsolete-method promotion.45s warming only within2min of demand; no acquisition/paid scheduler.
+
+Development repeat page0.051s/API0.028s. Final isolated production cold first byte75ms, full cold data6407ms; warm page30ms/API35ms; status during calculation34ms. Cold reconstruction remains6–7s.60 targeted tests, cache/thread+research+Positions SQL, TypeScript/scoped lint/diff and real production worker/streaming/shared-cache HTTP acceptance pass.10 reviewed pairs remain current. No model/provider call by this change; day actual$0.163228 with8 budget events unchanged. No schema migration, trade rewrite, commit/push or remote deployment. Normal context retention remains.
+
+| File | Purpose |
+|---|---|
+| `app/daily/page.tsx` | Stream shell, Markets and private owner plan independently; use shared public view. |
+| `app/api/fx-tracker/route.ts` | Use the cache only for the Daily projection; preserve default full API and no-store. |
+| `lib/fx-tracker/daily-read-cache.ts` | Single-flight public snapshot; serialized generations, TTL/deadline, explicit failure/retry. |
+| `lib/fx-tracker/daily-read.server.ts` | Source/health-aware cache, bounded deadlines, one worker thread and demand-only prewarming. |
+| `scripts/daily-snapshot-worker.mjs` | Existing retained-data calculation in an isolated thread; no model/provider invocation. |
+| `lib/research/pair-research-store.server.ts` | Expose exact validUntil metadata without altering reviews, source times or model contract. |
+| `lib/research/pair-research-view.ts` | Expire live browser directions independently of cached snapshot/polling; preserve historical view. |
+| `components/PairResearch.tsx` | Use current view eligibility and timestamp rendering. |
+| `components/FxTracker.tsx` | Pass the existing browser clock to the reviewed bias. |
+| `lib/i18n-ru.ts` | Translate transient Loading label. |
+| `scripts/check.mjs` | Include worker scripts in isolated builds and execute cache SQL/thread acceptance. |
+| `tests/fx-tracker/daily-read-cache.test.mjs` | Coalescing, serialized source changes, source/proof/TTL expiry, failure/retry and valid background replacement. |
+| `tests/fx-tracker/daily-read.integration.mjs` | Actual SQL generation, thread transport, cache hit, macro/withdrawal invalidation and DB-outage rejection. |
+| `tests/market/pair-research-validity.test.mjs` | Exact returned HTF deadline. |
+| `tests/market/pair-research-view.test.mjs` | A live cached view cannot extend validUntil; historical as-of view is retained. |
+| `README.md` | Describe the public read cache and private per-request data boundary. |
+| `docs/project-overview.md` | Current measured latency, delivered behavior, checks and cold-path limits. |
+| `docs/operations.md` | Cache/source/deadline rules, idle behavior and runtime packaging requirements. |
+| `docs/pair-research-methodology.md` | Presentation deadline metadata; model method unchanged. |
+| `docs/fx-tracker-migration.md` | Per-file completion ledger. |
+| `reports/daily-speed-2026-10-22/build.log` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/cache-sql.log` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/daily.png` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/development.json` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/manifest.json` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/positions-sql.log` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/production.json` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/profile-before.json` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/research-sql.log` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/status.json` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/tests.log` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+| `reports/daily-speed-2026-10-22/verify.py` | Retained profile/latency/acceptance evidence; development and production measurements are separate. |
+
+Vault: `/Users/vladmuklanovich/Documents/Brain/log.md`, append task record. No file deletion/move/rename. Cold path and full-root runtime packaging limits are documented in operations.
+
+## NZD/USD withheld review — 2026-10-22
+
+Diagnosis and one retained-candidate review, not a completed runtime fix. Initial reason contradicted blocking issue; independent repeat identified insufficient direct D1 structure evidence. Host checks pass but do not replace model interpretation. Preserve unavailable state,10 current other pairs, archives, cap and method contract. Cost$0.005649/day$0.168877. No further retry.
+
+| File | Purpose |
+|---|---|
+| `reports/nzd-review-2026-10-22.json` | Exact decision IDs, reasons, preflight, costs and API acceptance bounds. |
+| `docs/project-overview.md` | Current unresolved NZD review checkpoint. |
+| `docs/fx-tracker-migration.md` | This per-file ledger. |
+
+Vault: `/Users/vladmuklanovich/Documents/Brain/log.md` task record. No runtime/test changes, commit/push or deployment.
+
+## Product direction and agent handoff — 2026-10-22
+
+Read-only code/reference research; documentation only. Owner wants his own posts and trade records, with beauty, speed and convenience replacing predictive-tool expansion as the immediate focus. Proposed thought→trade→reflection flow and staged UX prototype; no destructive removal or broad redesign approved. Verified Research uses empty static post arrays, while Positions has persisted records/attachments/revisions. External study scope/attribution and existing test/cost limitations are explicit in the handoff. No new model call or runtime test run.
+
+| File | Purpose |
+|---|---|
+| `docs/handoff-2026-10-22.md` | Copyable next-agent context: priority, delivered work, unresolved defects, file map, reference findings and proposed sequence. |
+| `docs/project-overview.md` | Put owner's new product priority before the older feature backlog. |
+| `docs/fx-tracker-migration.md` | This per-file task ledger. |
+
+Vault: `/Users/vladmuklanovich/Documents/Brain/log.md` appended task record. No deletion/move/rename, runtime/UI change, plugin install, paid call, commit/push or deployment.
+
+## Handoff token efficiency — 2026-10-22
+
+Updated `docs/handoff-2026-10-22.md` with owner-approved rules for targeted reads, bounded outputs, justified verification, canonical documentation and concise reporting. This ledger and vault `log.md` record the edit. Documentation only; section content and diff whitespace checked.

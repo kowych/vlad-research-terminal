@@ -1,0 +1,17 @@
+{
+  "tree": "2b4dc3f22091136552fdf95c5503521f3ce79cb3",
+  "source": "actual Git index export; no worktree reset/stash/clean",
+  "dir": "/tmp/research-handoff-2026-10-25/C2-build",
+  "results": [
+    {
+      "kind": "contracts",
+      "code": 0
+    },
+    {
+      "kind": "build",
+      "code": 0
+    }
+  ],
+  "offline": true,
+  "noOperationalCredentials": true
+}

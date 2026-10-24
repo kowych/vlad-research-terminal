@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:55432"))
+(allow network-outbound (remote ip "localhost:3141"))
+(deny file-read* file-write* (subpath "/Users/vladmuklanovich/Documents/Brain"))
+(deny file-read* file-write* (subpath "/Users/vladmuklanovich/Desktop/vlad-research-terminal/var/providers"))

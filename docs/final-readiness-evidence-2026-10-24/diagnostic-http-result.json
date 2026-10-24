@@ -1,0 +1,21 @@
+{
+  "readOnly": true,
+  "allTableDigestsUnchanged": true,
+  "tables": 92,
+  "metrics": {
+    "readOnly": true,
+    "retainedContext": false,
+    "contextMs": 31.935249999864027,
+    "researchMs": 18.513916000025347,
+    "queryMs": 36.319005000405014,
+    "queryCount": 49,
+    "computeMs": 66.65916700009257,
+    "cache": "bypass-miss",
+    "sourceMs": 26.60633399989456,
+    "workerBootstrapMs": 181.95075000007637,
+    "workerModuleMs": 570.8808750000317,
+    "totalMs": 846.8170419998933
+  },
+  "snapshotObservedAt": "2026-10-24T16:36:54.429Z",
+  "negativeHost": 404
+}

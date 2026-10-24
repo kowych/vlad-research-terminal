@@ -1,0 +1,20 @@
+Failure evidence retained at /var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-journal-http-sSsc3y
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(legacyOwner.includes('LEGACY_FINANCE_CANARY'))
+
+    at file:///Users/vladmuklanovich/Desktop/vlad-research-terminal/tests/journal/persistence-http.mjs:135:85
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.18.0

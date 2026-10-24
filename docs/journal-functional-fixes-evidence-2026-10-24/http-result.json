@@ -1,0 +1,24 @@
+{
+  "runnerPid": 47257,
+  "serverPid": 47278,
+  "scope": "journal production code, isolated PostgreSQL + HTTP only",
+  "origin": "http://127.0.0.1:3136",
+  "work": "/var/folders/cj/1p286cr1345806dsxcgdgcx40000gn/T/research-journal-http-HsKfJo",
+  "schema": "market_http_fa38c1d075644c3a9ddb029aeb86db37",
+  "checks": [
+    "migration067 additive; protected test identity; monthly creation is unique; owner-only + same-origin writes",
+    "create/reload exact text + two images; two private USD accounts; explicit custom Flag; partial/full close and stop leave initial entry + R base intact",
+    "edit/reopen immutable original history; manual EN revisions and stale source refusal; continuation references one idea across months",
+    "atomic image failure rolls back; wrong units/conflicts rejected; Daily known-time/missing + immutable; GBP/other month and no-trade cancellation; cross-idea attachment refused",
+    "legacy financial field canaries hidden in guest HTML/RSC/revisions; owner originals and old attachment remain accessible",
+    "guest API/HTML/export projection strips account+USD; private ideas/files404; legacy file path cannot bypass journal policy; existing legacy Positions unchanged",
+    "nested financial canaries stripped; immutable journal revisions; parallel replay has one effect; stale concurrent command409",
+    "application restart retains all records, revisions and exact image bytes; all server SQL targets only verified test instance/schema"
+  ],
+  "ideaId": "8a7b9fb7-31da-469e-a7a9-6b7d0b839d28",
+  "version": 16,
+  "legacyUnchanged": true,
+  "migration": "067_journal.sql",
+  "workingDatabaseAccess": false,
+  "acquisition": false
+}

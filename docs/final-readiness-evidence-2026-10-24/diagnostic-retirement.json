@@ -1,0 +1,54 @@
+[
+  {
+    "path": "components/FxTracker.tsx",
+    "action": "reverted only approved diagnostic delta; exact earlier WIP hash restored"
+  },
+  {
+    "path": "scripts/daily-snapshot-worker.mjs",
+    "action": "reverted only approved diagnostic delta; exact earlier WIP hash restored"
+  },
+  {
+    "path": "lib/journal/i18n.ts",
+    "action": "reverted only approved diagnostic delta; exact earlier WIP hash restored"
+  },
+  {
+    "path": "lib/fx-tracker/daily-read-cache.ts",
+    "action": "reverted only approved diagnostic delta; exact earlier WIP hash restored"
+  },
+  {
+    "path": "lib/fx-tracker/daily-snapshot.ts",
+    "action": "reverted only approved diagnostic delta; exact earlier WIP hash restored"
+  },
+  {
+    "path": "lib/fx-tracker/daily-read.server.ts",
+    "action": "reverted only approved diagnostic delta; exact earlier WIP hash restored"
+  },
+  {
+    "path": "app/daily/page.tsx",
+    "action": "reverted only approved diagnostic delta; exact earlier WIP hash restored"
+  },
+  {
+    "path": "app/api/fx-tracker/route.ts",
+    "action": "reverted only approved diagnostic delta; exact earlier WIP hash restored"
+  },
+  {
+    "path": "lib/fx-tracker/daily-diagnostic.server.ts",
+    "action": "removed human-approved temporary task-created file; exact source retained in evidence"
+  },
+  {
+    "path": "lib/fx-tracker/daily-diagnostic-compute.server.ts",
+    "action": "removed human-approved temporary task-created file; exact source retained in evidence"
+  },
+  {
+    "path": "components/DailyDiagnosticTiming.tsx",
+    "action": "removed human-approved temporary task-created file; exact source retained in evidence"
+  },
+  {
+    "path": "tests/fx-tracker/daily-diagnostic.test.mjs",
+    "action": "removed human-approved temporary task-created file; exact source retained in evidence"
+  },
+  {
+    "path": "tests/fx-tracker/daily-diagnostic.integration.mjs",
+    "action": "removed human-approved temporary task-created file; exact source retained in evidence"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "entries": [
+      {
+        "id": "demo-entry-1",
+        "text": "ENTRY 1 / Flag\nFully closed\nLONG at 1.08000\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.5%\nInitial stop\n1.07500\nInitial targets\n1.08800 / 1.09600\nDaily at entry\nLong\nScreenshot 1\n↗"
+      },
+      {
+        "id": "demo-entry-2",
+        "text": "ENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nPersonal demo · personal\nPlanned risk\n50 USD\nInitial stop\n1.07700\nInitial targets\n1.09000 / 1.09600\n\nCurrent stop 1.08100 · current targets 1.09000 / 1.09600\nfrom dated follow-ups below\n\nDaily at entry\nLong"
+      },
+      {
+        "id": "demo-custom-entry",
+        "text": "ENTRY 3 / Custom pattern\nNo close recorded\nLONG at 1.08200\n\nВозврат к зоне после sweep 1.08000\n\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.25%\nInitial stop\n1.07800\nInitial targets\n1.09200\nDaily at entry\nLong"
+      }
+    ],
+    "id": "demo-pullback",
+    "text": "IDEA 01 · LONG\nFollowing the idea\nВозврат к зоне и повторный вход\nOriginal RU · source revision 1\n21 Oct, 10:00 GMT+2 · Warsaw · original thought\n\nДемонстрационная запись: жду возврат к отмеченной области. Не хочу догонять первое движение.\nЕсли первый вход закроется по стопу, вернусь к исходной мысли и проверю, сохранились ли условия.\n\nBefore an entry\n\nВозврат к зоне и подтверждение Flag, BnR или TPF. Самого касания недостаточно.\n\nWhat cancels the idea\n\nОтмена идеи при потере отмеченного уровня. Стоп отдельного входа записываю независимо.\n\nOriginal level: 1.07500\nScreenshot 1\n↗\nScreenshot 2\n↗\n22 Oct, 11:30 GMT+2 · Warsaw\nENTRY 1 / Flag\nFully closed\nLONG at 1.08000\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.5%\nInitial stop\n1.07500\nInitial targets\n1.08800 / 1.09600\nDaily at entry\nLong\nScreenshot 1\n↗\n22 Oct, 12:00 GMT+2 · Warsaw\n100% closed at 1.07500 · stop-loss\nENTRY 1\n\nПервый вход закрылся по стопу. Это закрывает вход, но сохраняет идею и её историю.\n\nEdit follow-up text\n22 Oct, 12:30 GMT+2 · Warsaw\nENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nPersonal demo · personal\nPlanned risk\n50 USD\nInitial stop\n1.07700\nInitial targets\n1.09000 / 1.09600\n\nCurrent stop 1.08100 · current targets 1.09000 / 1.09600\nfrom dated follow-ups below\n\nDaily at entry\nLong\n22 Oct, 13:00 GMT+2 · Warsaw\n40% closed at 1.09000 · target\nENTRY 2\n\nЧастичное закрытие записано отдельно. Первоначальные цели и стоп сохраняются.\n\nScreenshot 1\n↗\nEdit follow-up text\n22 Oct, 13:10 GMT+2 · Warsaw\nStop moved to 1.08100\nENTRY 2\n\nРучной перенос стопа записан отдельным событием. Правило для повторного входа не предполагается.\n\nEdit follow-up text\n22 Oct, 14:00 GMT+2 · Warsaw\nENTRY 3 / Custom pattern\nNo close recorded\nLONG at 1.08200\n\nВозврат к зоне после sweep 1.08000\n\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.25%\nInitial stop\n1.07800\nInitial targets\n1.09200\nDaily at entry\nLong\n22 Oct, 14:30 GMT+2 · Warsaw\nFollow-up / reflection\nENTRY 2\n\nДемонстрационный разбор: закрыл 40% первоначального объёма Entry 2 на 1.09000. Уверенность не повысилась; это не доказательство преимущества.\n\nEdit follow-up text\nEdit idea\nRecord another entry ↗\nAdd follow-up ＋\nSee November continuation →",
+    "times": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "entries": [],
+    "id": "demo-cancelled",
+    "text": "IDEA 02 · SHORT\nCancelled before entry\nСетап, который не стал сделкой\nDemo translation · source revision 1\n19 Oct, 11:00 GMT+2 · Warsaw · original thought\n\nЭтот пример не выполнил условия входа. Наблюдение — не исполнение.\nDemo translation · source revision 1\n\nBefore an entry\n\nЧистый ретест с подтверждением. При отсутствии условий не записывать вход.\nDemo translation · source revision 1\n\nWhat cancels the idea\n\nОтменить при смене контекста до подтверждения.\nDemo translation · source revision 1\n\nOriginal level: not recorded\n20 Oct, 10:00 GMT+2 · Warsaw\nCancelled before entry · no trade result\n\nRussian translation unavailable.\nShow EN original\n\nEdit follow-up text\n\nNo entry was taken. This is not a stop-loss or a losing trade.\n\nEdit idea\nAdd follow-up ＋",
+    "times": [
+      null,
+      null
+    ]
+  },
+  {
+    "entries": [
+      {
+        "id": "1d711216-aeb7-4e18-9edb-475bb7344376",
+        "text": "ENTRY 1 / Flag\nNo close recorded\nLONG at 1.08000\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.5%\nInitial stop\n1.07400\nInitial targets\n1.09000\nDaily at entry\nLong\nEarlier pattern revisions"
+      },
+      {
+        "id": "4d16fe81-263b-46aa-b8c3-a071ebd6ec20",
+        "text": "ENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nPersonal demo · personal\nPlanned risk\n75 USD\nInitial stop\n1.07600\nInitial targets\n1.09200\nDaily at entry\nLong"
+      }
+    ],
+    "id": "b7e46de5-981c-44f3-a59b-209035106afe",
+    "text": "IDEA 03 · LONG\nFollowing the idea\nEURUSD 1.08000 — русский оригинал, revision 3\nOriginal RU · source revision 3\n23 Oct, 00:15 GMT+2 · Warsaw · original thought\n\nДемонстрация. Жду pullback к 1.08000; уверенность умеренная. Flag / BnR / TPF — варианты подтверждения, не обещание результата.\nНе вхожу без подтверждения.\nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \nMixed RU/EN: EURUSD 1.08000; BnR — уверенность умеренная. \n\nBefore an entry\n\nRetest 1.08000, затем Flag / BnR / TPF. Не считаю касание подтверждением.\nRetest 1.08000, затем Flag / BnR / TPF. Не считаю касание подтверждением.\nRetest 1.08000, затем Flag / BnR / TPF. Не считаю касание подтверждением.\nRetest 1.08000, затем Flag / BnR / TPF. Не считаю касание подтверждением.\nRetest 1.08000, затем Flag / BnR / TPF. Не считаю касание подтверждением.\nRetest 1.08000, затем Flag / BnR / TPF. Не считаю касание подтверждением.\nRetest 1.08000, затем Flag / BnR / TPF. Не считаю касание подтверждением.\nRetest 1.08000, затем Flag / BnR / TPF. Не считаю касание подтверждением.\n\n\nWhat cancels the idea\n\nОтмена ниже 1.07500. Stop-loss отдельного входа независим; уверенность умеренная.\nОтмена ниже 1.07500. Stop-loss отдельного входа независим; уверенность умеренная.\nОтмена ниже 1.07500. Stop-loss отдельного входа независим; уверенность умеренная.\nОтмена ниже 1.07500. Stop-loss отдельного входа независим; уверенность умеренная.\nОтмена ниже 1.07500. Stop-loss отдельного входа независим; уверенность умеренная.\nОтмена ниже 1.07500. Stop-loss отдельного входа независим; уверенность умеренная.\n\n\nOriginal level: 1.07500\nScreenshot 1\n↗\nRevision 3 · original thought preserved\n23 Oct, 00:16 GMT+2 · Warsaw\nENTRY 1 / Flag\nNo close recorded\nLONG at 1.08000\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nProp demo · prop\nPlanned risk\n0.5%\nInitial stop\n1.07400\nInitial targets\n1.09000\nDaily at entry\nLong\nEarlier pattern revisions\n23 Oct, 00:18 GMT+2 · Warsaw\nENTRY 2 / BnR\nOpen share: 60% of original entry\nLONG at 1.08100\nEdit pattern\n\nOpen share is based on manually recorded closes, each as % of this entry’s original size. Actual volume is not recorded.\n\nAccount\nPersonal demo · personal\nPlanned risk\n75 USD\nInitial stop\n1.07600\nInitial targets\n1.09200\nDaily at entry\nLong\n23 Oct, 00:20 GMT+2 · Warsaw\n40% closed at 1.09000 · manual\nENTRY 2\n\nДемонстрационный разбор: закрыл 40% первоначального объёма Entry 2 на 1.09000. Уверенность не повысилась; это не доказательство преимущества.\nMixed review: risk 75 USD is not volume; уверенность умеренная. \nMixed review: risk 75 USD is not volume; уверенность умеренная. \nMixed review: risk 75 USD is not volume; уверенность умеренная. \nMixed review: risk 75 USD is not volume; уверенность умеренная. \nMixed review: risk 75 USD is not volume; уверенность умеренная. \nMixed review: risk 75 USD is not volume; уверенность умеренная. \nMixed review: risk 75 USD is not volume; уверенность умеренная. \nMixed review: risk 75 USD is not volume; уверенность умеренная. \nMixed review: risk 75 USD is not volume; уверенность умеренная. \nMixed review: risk 75 USD is not volume; уверенность умеренная. \n\nEdit follow-up text\nEarlier text revisions\n23 Oct, 00:22 GMT+2 · Warsaw\nFollow-up / reflection\n\nRussian translation unavailable.\nHide EN original\nOriginal EN · revision 1\nDemonstration: I did not increase confidence. EURUSD 1.08000 / Flag / BnR. Русская ремарка сохранена.\n\nEdit follow-up text\nEdit idea\nRecord another entry ↗\nAdd follow-up ＋\nSee November continuation →",
+    "times": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "entries": [],
+    "id": "3eaef46e-f18e-44f5-96a9-b7e49d89e908",
+    "text": "IDEA 04 · LONG\nWatching\nРусская запись без готового английского перевода\nOriginal RU · source revision 1\n23 Oct, 00:30 GMT+2 · Warsaw · original thought\n\n  Только демонстрация: EURUSD 1.08000 / Flag / BnR / TPF. Уверенность умеренная; без подтверждения пропускаю.\n  Только демонстрация: EURUSD 1.08000 / Flag / BnR / TPF. Уверенность умеренная; без подтверждения пропускаю.\n  Только демонстрация: EURUSD 1.08000 / Flag / BnR / TPF. Уверенность умеренная; без подтверждения пропускаю.\n  Только демонстрация: EURUSD 1.08000 / Flag / BnR / TPF. Уверенность умеренная; без подтверждения пропускаю.\n  Только демонстрация: EURUSD 1.08000 / Flag / BnR / TPF. Уверенность умеренная; без подтверждения пропускаю.\n  Только демонстрация: EURUSD 1.08000 / Flag / BnR / TPF. Уверенность умеренная; без подтверждения пропускаю.\n  Только демонстрация: EURUSD 1.08000 / Flag / BnR / TPF. Уверенность умеренная; без подтверждения пропускаю.\n  Только демонстрация: EURUSD 1.08000 / Flag / BnR / TPF. Уверенность умеренная; без подтверждения пропускаю.\n  Только демонстрация: EURUSD 1.08000 / Flag / BnR / TPF. Уверенность умеренная; без подтверждения пропускаю.\n  Только демонстрация: EURUSD 1.08000 / Flag / BnR / TPF. Уверенность умеренная; без подтверждения пропускаю.\n\n\nBefore an entry\n\nУникальные условия: retest 1.08000 и подтверждение.\n\nWhat cancels the idea\n\nУникальная отмена ниже 1.07500.\n\nOriginal level: not recorded\nEdit idea\nRecord first entry ↗\nAdd follow-up ＋\nContinue in November →",
+    "times": [
+      null
+    ]
+  }
+]

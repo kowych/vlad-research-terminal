@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-22",
+  "artifacts": {
+    "summary.json": "8688980298404f479b2404beb6865e397118be316eecd40ae4963507641a821c",
+    "lifecycle.log": "2e1b874069568b6dec3499a2d3dbf2a49b9375b8dfa68ad14f1e774c3d37cb3b",
+    "daily-aud.png": "07ea58aadaa88c01c3038933bd687a018d5df787481157f9d61a92bd6b712b52",
+    "verify.py": "9742044b0b94c6ceee049c0643d5f867b8a23b8ece69bbc648b83e1b4d1451b2",
+    "full-check.log": "006926b200f654a0a586adf33176affc364e97a30cea7f49286602c0e28522d8"
+  },
+  "runtimeAndTestSources": {
+    "lib/fx-tracker/daily-snapshot.ts": "3887d05bb3b12cf5d82865821db6e516552af59e2f3c504d6d25cc34c92739b7",
+    "app/api/fx-tracker/route.ts": "0b803f415e0a8e7db3a98f132b09418240b4985d7cade2b3606c8965138b553b",
+    "app/daily/page.tsx": "eba57b430eb8b89cbe541b0bf9e27ac5e6e5c02a5c11fbebe83f499bf1200a6f",
+    "app/api/fx-tracker/refresh/route.ts": "84930a10252d62e8c806fd4c36914be385cdb48b570ba95525077b27626937e8",
+    "lib/fx-tracker/repository.server.ts": "8c60be0851e67fb954be10d82fa6c71ccdfa0910622d75b37f9e861b46a0350e",
+    "scripts/daily-analysis-worker.mjs": "1c8415dbb4a292ee16ee4b3482bd467f33e6923ca23f8577e34f34c347d5359f",
+    "scripts/daily-worker.mjs": "4650a6b6bde1205e157181073768dceb108367a194e51b280b61c0246d624fe9",
+    "ingestion/fx_tracker_refresh.py": "6fd0149344da6ffc4c5895f996766c5816756b29a2f0dee1d3f23c7627e07931",
+    "components/FxTracker.tsx": "1ff539b10ccd66b2bbcde275863efbac71899412f5a5b3f1137b6b72ff4c9994",
+    "components/FxTracker.module.css": "b4360c64fd3b1513d467dd8781d8b12e69a9b0f37661cfe672d6a2847698e434",
+    "components/PairResearch.tsx": "81ec6d15b46c82280d27e1e8779e5457db45f0df0a65614cae97363cccc5a99b",
+    "lib/research/pair-research-view.ts": "811388c45537a84f6ddfb8bb234bc5e4847aca2f7840a87937aadc27a1feff38",
+    "lib/research/pair-research.ts": "4e0dfcd5fbc4840d425aa507f9886c1d5655e0e153d60ee33ec8fd48faa3a5dd",
+    "lib/i18n-ru.ts": "24bcf520aa83771da243603d9808e001e1041575da6903566a01d736d5003f0a",
+    "tests/fx-tracker/daily-snapshot.test.mjs": "268b4324ff66087b8f7b19d03ba42201e476f51fb84fcf187cfffd91c1f583dd",
+    "tests/fx-tracker/worker.test.py": "9a34d0803e6cab9d8003517811228e803f4b627b6bd63c0557b40101e7732c64",
+    "tests/fx-tracker/lifecycle.integration.mjs": "c2f5d1fc3e2bbf18cc81864e8bfdfeb3f5940d69661292380800e4e91b671457",
+    "tests/market/pair-research.test.mjs": "08019a8f73f5b6c1a736e6d944d44b087bed3afb5704a8775d196eacd32ab123",
+    "tests/market/pair-research-view.test.mjs": "737e07c1e5710b18e721c47200c924cde38345917ebc03a76730b431fa2e8d7b"
+  }
+}

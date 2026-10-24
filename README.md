@@ -1,6 +1,10 @@
 # Muklanovich Research
 
+Test isolation and bounded provider acceptance: [current runbook](docs/bounded-worker-test-db.md). Tests use the separate PostgreSQL on55432 via `node scripts/test-db.mjs run npm run check`. Live Twelve Data remains blocked pending explicit one-credit permission.
+
 Local research terminal: Daily, Macro, Positions and Research. PostgreSQL stores source revisions, context, reviewed analyses and position history. Current architecture and decisions: [project overview](docs/project-overview.md).
+
+Brain remains a separate Obsidian knowledge vault. The provider runtime/configuration/quota state now belong to Research; fixed old sidecar imports and offline datasets are optional explicit inputs. Research does not search or index the vault's notes. Selective knowledge use remains a separate approval-gated change. [Verified links, proposed knowledge contract and maintenance boundaries](docs/brain-research-boundary.md).
 
 ## Run
 
@@ -13,7 +17,7 @@ python3 -m venv .venv
 npm run dev
 ```
 
-Configure server-only `DATABASE_URL`. Apply pending SQL migrations before using their features; session plans require `database/migrations/066_session_plans.sql`. Keep existing data and source archives. Owner setup: `npm run owner:setup`.
+Configure server-only `DATABASE_URL`. Cached startup does not require Brain/provider credentials. Twelve Data collection currently fails closed because account allowance is unknown; [private configuration, retained-key bounded activation and rollback](docs/twelvedata-runtime.md). Apply pending SQL migrations before using their features; session plans require `database/migrations/066_session_plans.sql`. Keep existing data and source archives. Owner setup: `npm run owner:setup`.
 
 ## Updates
 
@@ -43,7 +47,7 @@ Completed Positions can record on-plan/off-plan, a broken rule, next action and 
 
 ## Research
 
-Research articles use `lib/content.ts`. Data/source contracts, model prompts and methodology live in `docs/`. Pair analysis runs only after explicit full Refresh Data, within the configured shared budget. Background collection cannot spend that budget. Older reviewed conclusions retain their original timestamp.
+Research articles use `lib/content.ts`. Data/source contracts, model prompts and methodology live in `docs/`. Daily has separate explicit commands: Refresh Data collects prices/D1/H4 screening only; Update analysis reviews retained inputs within the shared budget. The full macro/policy collection command remains available separately. Background collection cannot spend that budget. Daily streams its shell and shares a public snapshot cache (up to60 seconds, bounded by source/analysis deadlines). Heavy reconstruction runs in one worker thread; new inputs, withdrawals and contract/proof expiry invalidate the cache. Owner session data remains per-request. Archives retain original timestamps. An unchanged reviewed HTF thesis can renew across H4 candles within the bounded H4 quote cadence; obsolete H4 prose is omitted. D1/fundamental changes and unavailable sources still require review.
 
 ## Verify
 
@@ -52,4 +56,4 @@ npm run check
 npm run check:fast
 ```
 
-The full gate checks lint/types, domain and Python tests, isolated PostgreSQL cases, refresh lifecycle and an isolated production build. It disables automatic collection and uses fixture providers. Fast mode excludes SQL/lifecycle/build. [Operations](docs/operations.md).
+The full gate requires an explicit `TEST_DATABASE_URL` for a local `research_test` or `research_test_<suffix>` database; it never falls back to the operational `DATABASE_URL`. It checks lint/types, domain and Python tests, isolated PostgreSQL cases, refresh lifecycle and an isolated production build. It disables automatic collection and uses fixture providers. The bootstrap command `check:db:init` uses the same target guard before SQL initialization. Fast mode excludes SQL/lifecycle/build and removes inherited database URLs from child environments. [Operations](docs/operations.md) · [Staged technical foundation plan](docs/technical-foundation-plan.md).

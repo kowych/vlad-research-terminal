@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-22",
+  "pair": "nzd-usd",
+  "cause": "Current-contract verifier withheld candidate; retained accepted result is obsolete-contract. Not missing quote/MA inputs.",
+  "sourceRun": "22c4188e-e785-443d-8e96-6c21c366ab95",
+  "reviewRun": "bbac1f65-0ffc-4280-a32d-982a2171b254",
+  "deterministicOriginalErrors": [],
+  "retentionPreflight": true,
+  "candidate": {
+    "priceBias": "short",
+    "summary": [
+      "ma-falling",
+      "d1-down"
+    ],
+    "counter": [
+      "price-above-ma"
+    ]
+  },
+  "originalReview": {
+    "issues": [
+      "unsupported"
+    ],
+    "reason": "Short is directionally consistent with the falling MA slope and bearish H4 trigger."
+  },
+  "secondReview": {
+    "issues": [
+      "unsupported",
+      "missing-evidence"
+    ],
+    "reason": "Short is supported by monetary and H4 bearish evidence, but the D1-down claim is not directly evidenced."
+  },
+  "costUsd": 0.005649,
+  "dayActualUsd": 0.168877,
+  "dayCapUsd": 0.25,
+  "after": {
+    "observedAt": "2026-10-22T10:16:14.919Z",
+    "currentCount": 10,
+    "nzdCurrent": false
+  },
+  "limits": "One retained-candidate review only. No forced acceptance, extra retry, gate change or method-contract change. Model disagreement remains unresolved."
+}

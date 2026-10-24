@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-23",
+  "browser": {
+    "preparedRUEN": "All idea fields + custom name + follow-ups/reflection; EN view had 0 automatically substituted RU author spans",
+    "create": "Known exact bilingual fixture created through form; all 4 author fields showed prepared EN; arbitrary new RU had 4 missing EN states",
+    "editing": "Every author field edited/reopened; language toggles retain source/image; 4 stale EN fields; original visible only by labelled action",
+    "mixedOriginal": "English/mixed source keeps exact text and source language on reopen; missing RU explicitly labelled",
+    "patterns": "One combobox; manual Flag stayed Custom; explicit standard choice displayed Flag; removed extra field; Escape/reopen fixed",
+    "accounts": "Prop0.5percent + personal75USD on one idea; switch cleared risk; draft retained account/risk/pattern across language/reopen",
+    "executions": "40percent close only entry2 -> 60percent open; text edit retained close facts",
+    "safeChanges": "Month and language: no warnings, same entry IDs",
+    "internalLeave": "1 DOM dialog after Add; Stay retains record; confirmed leave reaches Feed without second dialog",
+    "back": "Known same-document Back -> 1 DOM confirmation; Stay retained draft",
+    "clean": "Read-only editor/language changes did not make dirty; clean reload had 0 new console errors",
+    "mobile": "390x844: page scroll=viewport390; editor scroll=client354; risk75 retained after language switch"
+  },
+  "native": {
+    "beforeunload": "Standard API request is covered by fixtures; dirty reload attempts retained draft",
+    "visualNativeReloadCancel": "Not exposed by in-app browser dialog API; not visually certified",
+    "nativeTabCloseCancel": "Manual acceptance pending",
+    "osTermination": "Can bypass beforeunload; no persistence guarantee",
+    "pickerAndFinder": "Earlier native picker Cancel/Finder boundary unchanged"
+  },
+  "fixtures": 32,
+  "boundaries": {
+    "productionAPIsOn3130": 403,
+    "prototypeOn3130": 200,
+    "sqlIssued": false,
+    "externalAIOrProviderCalls": false,
+    "newPersistentImageStorage": false
+  }
+}

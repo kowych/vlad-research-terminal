@@ -1,0 +1,36 @@
+{
+  "committed": true,
+  "identity": {
+    "database": "muklanovich_research",
+    "role": "research",
+    "port": 5432,
+    "system_id": "7685436378219470882"
+  },
+  "startedAt": "2026-10-23T22:06:08.738Z",
+  "committedAt": "2026-10-23T22:06:08.799Z",
+  "milliseconds": 61,
+  "migrationSha256": "00cef9e86d9f5d8c3409bd1e75654a15d1568718fadcaf5b625c0d693f1f204e",
+  "only067": true,
+  "existingPositionsAndSessionsUnchanged": true,
+  "protectedTables": [
+    "daily_session_plan_revisions",
+    "daily_session_plans",
+    "position_attachments",
+    "position_commands",
+    "position_context_snapshots",
+    "position_dashboards",
+    "position_follow_ups",
+    "position_revisions"
+  ],
+  "journalTables": [
+    "journal_entry_contexts",
+    "journal_image_links",
+    "journal_memberships",
+    "journal_months"
+  ],
+  "journalInitiallyEmpty": true,
+  "validatedConstraints": true,
+  "lockTimeout": "3s",
+  "statementTimeout": "15s",
+  "rollback": "No code rollback/fallback was invoked; guarded current reader stays active."
+}

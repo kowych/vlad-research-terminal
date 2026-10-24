@@ -1,0 +1,99 @@
+{
+  "date": "2026-10-22",
+  "beforeCutoff": "2026-10-22T09:08:55.599Z",
+  "afterCutoff": "2026-10-22T09:24:56.796Z",
+  "diagnosis": [
+    "One-hour new-analysis gate expired retained HTF review before the next H4 acquisition",
+    "Closed H4/setup/calendar-state changes invalidated unchanged D1/fundamental theses"
+  ],
+  "pairs": [
+    {
+      "id": "aud-usd",
+      "beforeCurrent": false,
+      "afterCurrent": true,
+      "direction": "long",
+      "sameRun": true,
+      "samePublication": true,
+      "sameCutoff": true,
+      "analysisCutoff": "2026-10-22T07:11:08.578Z",
+      "policy": "htf-retention-v1",
+      "quoteAcquiredAt": "2026-10-22T08:02:07.898Z",
+      "nativeH4BarEnd": "2026-10-22T12:00:00.000Z",
+      "sameActiveModelContract": true,
+      "currentClaimCodes": {
+        "summary": [
+          "price-above-ma",
+          "d1-above-ma"
+        ],
+        "counter": [
+          "ma-falling"
+        ]
+      }
+    },
+    {
+      "id": "aud-nzd",
+      "beforeCurrent": false,
+      "afterCurrent": true,
+      "direction": "short",
+      "sameRun": true,
+      "samePublication": true,
+      "sameCutoff": true,
+      "analysisCutoff": "2026-10-22T07:11:08.578Z",
+      "policy": "htf-retention-v1",
+      "quoteAcquiredAt": "2026-10-22T08:03:08.388Z",
+      "nativeH4BarEnd": "2026-10-22T12:00:00.000Z",
+      "sameActiveModelContract": true,
+      "currentClaimCodes": {
+        "summary": [
+          "price-below-ma",
+          "d1-below-ma"
+        ],
+        "counter": [
+          "rates-long"
+        ]
+      }
+    },
+    {
+      "id": "eur-usd",
+      "beforeCurrent": false,
+      "afterCurrent": true,
+      "direction": "short",
+      "sameRun": true,
+      "samePublication": true,
+      "sameCutoff": true,
+      "analysisCutoff": "2026-10-22T07:11:08.578Z",
+      "policy": "htf-retention-v1",
+      "quoteAcquiredAt": "2026-10-22T08:02:07.898Z",
+      "nativeH4BarEnd": "2026-10-22T12:00:00.000Z",
+      "sameActiveModelContract": true,
+      "currentClaimCodes": {
+        "summary": [
+          "price-below-ma",
+          "d1-below-ma"
+        ],
+        "counter": [
+          "fundamentals-limited"
+        ]
+      }
+    }
+  ],
+  "currentCount": 10,
+  "retainedCount": 14,
+  "withheld": [
+    "aud-jpy",
+    "nzd-usd",
+    "usd-chf",
+    "usd-jpy"
+  ],
+  "paidCallsThisTask": 0,
+  "dayActualMicrousd": 163228,
+  "budgetEventCount": 8,
+  "tests": 52,
+  "limits": [
+    "Acquired quote: native interval end+10m grace; hard4h10m age cap",
+    "New model inputs retain their stricter one-hour quote gate",
+    "No change to underlying model contract or original stored outputs",
+    "Risk and entry clearance remain separate",
+    "Four previously withheld/obsolete-contract analyses remain unavailable"
+  ]
+}

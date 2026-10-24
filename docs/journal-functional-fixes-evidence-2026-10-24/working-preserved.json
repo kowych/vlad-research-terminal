@@ -1,0 +1,15 @@
+{
+  "readonly": true,
+  "allEightLegacyDigestsMatch": true,
+  "tables": {
+    "daily_session_plan_revisions": true,
+    "daily_session_plans": true,
+    "position_attachments": true,
+    "position_commands": true,
+    "position_context_snapshots": true,
+    "position_dashboards": true,
+    "position_follow_ups": true,
+    "position_revisions": true
+  },
+  "workingWritesPerformed": false
+}

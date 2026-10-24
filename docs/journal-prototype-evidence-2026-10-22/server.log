@@ -1,0 +1,12 @@
+▲ Next.js 16.3.4 (webpack)
+- Local:         http://127.0.0.1:3130
+- Network:       http://127.0.0.1:3130
+✓ Ready in 325ms
+✓ Running next.config.ts took 43ms
+
+ GET /prototype/notebook?screen=trade&month=2026-10 200 in 1945ms (next.js: 1796ms, application-code: 148ms)
+ GET /prototype/notebook?screen=trade&month=2026-10 200 in 101ms (next.js: 63ms, application-code: 37ms)
+ GET /prototype/notebook?screen=trade&month=2026-10 200 in 103ms (next.js: 67ms, application-code: 36ms)
+ GET /prototype/notebook?screen=trade&month=2026-10 200 in 58ms (next.js: 39ms, application-code: 19ms)
+ GET /prototype/notebook?screen=trade 200 in 102ms (next.js: 1.6ms, application-code: 100ms)
+ GET /prototype/notebook?screen=trade&month=2026-10 200 in 33ms (next.js: 1.2ms, application-code: 32ms)

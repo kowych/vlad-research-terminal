@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:3130"))
+(deny file-read* file-write* (subpath "/Users/vladmuklanovich/Documents/Brain"))
+(deny file-read* file-write* (subpath "/Users/vladmuklanovich/Desktop/vlad-research-terminal/var"))
+(deny file-read* (literal "/Users/vladmuklanovich/Desktop/vlad-research-terminal/.env.local") (literal "/Users/vladmuklanovich/Desktop/vlad-research-terminal/ingestion/.env"))

@@ -1,0 +1,12 @@
+[
+  {
+    "port": 3138,
+    "server": "stopped verified own group",
+    "data": "retained"
+  },
+  {
+    "port": 3139,
+    "server": "stopped verified own group",
+    "data": "retained"
+  }
+]

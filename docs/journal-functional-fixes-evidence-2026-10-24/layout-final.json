@@ -1,0 +1,17 @@
+{
+  "desktop": {
+    "bodyBottom": 594,
+    "footerTop": 594,
+    "dialogWidth": 760
+  },
+  "mobile": {
+    "viewport": 390,
+    "pageScrollWidth": 390,
+    "dialogWidth": 348.796875,
+    "bodyBottom": 693.734375,
+    "footerTop": 693.734375
+  },
+  "pendingInputEnabled": false,
+  "pendingCloseEnabled": false,
+  "saveConfirmedAfterDelay": true
+}

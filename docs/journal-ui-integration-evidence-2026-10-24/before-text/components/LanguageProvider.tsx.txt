@@ -1,0 +1,21 @@
+'use client';
+import {createContext,useContext,useEffect,useState,type ReactNode} from 'react';
+import {LANGUAGE_COOKIE,language,translate,type Language} from '@/lib/i18n';
+type Value={locale:Language;setLocale:(locale:Language)=>void;t:(text?:string)=>string|undefined};
+const Context=createContext<Value>({locale:'en',setLocale:()=>{},t:(text)=>text});
+export const useLanguage=()=>useContext(Context);
+export default function LanguageProvider({initial,children}:{initial:Language;children:ReactNode}){
+ const [locale,setLocale]=useState(initial);
+ useEffect(()=>{document.documentElement.lang=locale;},[locale]);
+ useEffect(()=>{
+  const changed=(event:StorageEvent)=>{if(event.key===LANGUAGE_COOKIE&&event.newValue)setLocale(language(event.newValue));};
+  window.addEventListener('storage',changed);return()=>window.removeEventListener('storage',changed);
+ },[]);
+ function change(next:Language){
+  const selected=language(next);
+  try{document.cookie=`${LANGUAGE_COOKIE}=${selected}; Path=/; Max-Age=31536000; SameSite=Lax${window.location.protocol==='https:'?'; Secure':''}`;}catch{/* Session selection still works when cookies are blocked. */}
+  try{window.localStorage.setItem(LANGUAGE_COOKIE,selected);}catch{/* Optional cross-tab preference storage. */}
+  setLocale(selected);
+ }
+ return <Context.Provider value={{locale,setLocale:change,t:(text)=>text===undefined?undefined:translate(text,locale)}}>{children}</Context.Provider>;
+}

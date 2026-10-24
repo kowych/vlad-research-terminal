@@ -1,0 +1,11 @@
+{
+  "ownedOrigin": "http://127.0.0.1:3141",
+  "runnerPid": 78713,
+  "serverPid": 78732,
+  "ownedCwdVerified": true,
+  "signal": "SIGTERM to owned runner, harness closed own child and pools",
+  "port3141Closed": true,
+  "working3000Pid": 71811,
+  "working3000Unchanged": true,
+  "retainedSchemasAndEvidence": true
+}
