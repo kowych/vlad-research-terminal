@@ -1,3 +1,8 @@
+from pathlib import Path as _TestPath
+import sys as _test_sys
+_test_sys.path.insert(0,str(_TestPath(__file__).resolve().parents[1]/'_support'))
+from test_database import install as _install_test_database
+_install_test_database()
 import sys, unittest, os
 from uuid import uuid4
 from pathlib import Path

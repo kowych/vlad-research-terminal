@@ -22,6 +22,6 @@ export async function saveSessionPlan(input:Record<string,unknown>){
 }
 export async function weeklyProcess(){
  const range=calendarRange(new Date(),'week');
- const {rows}=await query<{content:{reflection?:Reflection}}>(`select d.content from position_dashboards d join lateral(select min(created_at) closed_at from position_revisions where dashboard_id=d.id and status='completed') r on true where d.owner_key='local-owner' and d.status='completed' and r.closed_at>=$1 and r.closed_at<$2`,[range.from,range.to]);
+ const {rows}=await query<{content:{reflection?:Reflection}}>(`select d.content from position_dashboards d join lateral(select min(created_at) closed_at from position_revisions where dashboard_id=d.id and status='completed') r on true where d.content->>'kind' is distinct from 'journal-idea-v1' and d.owner_key='local-owner' and d.status='completed' and r.closed_at>=$1 and r.closed_at<$2`,[range.from,range.to]);
  return processTotals(rows.map(r=>r.content));
 }

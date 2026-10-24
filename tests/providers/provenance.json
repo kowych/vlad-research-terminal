@@ -1,0 +1,7 @@
+{
+  "source": "Brain/morning-digest/market_context.py",
+  "captured": "2026-10-22",
+  "sourceSha256": "784042b36f81cbaa5d6e385f2efc913ed527ba8fd8c136e1563b1c20dbbd6579",
+  "reference": "legacy_provider_reference.py",
+  "scope": "Only original HTTP and candle conversion function definitions; fixture key, no live config."
+}

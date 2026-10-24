@@ -1,0 +1,31 @@
+// Explicit foreground review preview. No credentials, SQL, collection or service installation.
+import {cp,mkdtemp,open,readFile,symlink,writeFile} from 'node:fs/promises';
+import {spawn} from 'node:child_process';import path from 'node:path';import {fileURLToPath} from 'node:url';import {tmpdir} from 'node:os';import net from 'node:net';
+const root=fileURLToPath(new URL('../../../',import.meta.url));
+const index=process.argv.indexOf('--port'),port=index<0?3130:Number(process.argv[index+1]);
+if(process.platform!=='darwin')throw Error('This review launcher requires the macOS OS sandbox; no unguarded fallback.');
+if(!Number.isInteger(port)||port<1024||[3000,5432,55432].includes(port))throw Error('Use a separate review port.');
+await new Promise((resolve,reject)=>{const p=net.createServer();p.once('error',()=>reject(Error('Review port is occupied; no existing process stopped.')));p.listen(port,'127.0.0.1',()=>p.close(resolve));});
+const work=await mkdtemp(path.join(tmpdir(),'research-journal-review-')),app=path.join(work,'app');
+for(const entry of ['app','components','lib','data','content','public','scripts','instrumentation.ts','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])await cp(path.join(root,entry),path.join(app,entry),{recursive:true});
+await symlink(path.join(root,'node_modules'),path.join(app,'node_modules'));
+const configPath=path.join(app,'data/fundamental-ai-config.json'),config=JSON.parse(await readFile(configPath,'utf8'));await writeFile(configPath,JSON.stringify({...config,enabled:false,dailyUsd:0,runUsd:0}));
+const fonts=path.join(work,'fonts.cjs');await writeFile(fonts,`module.exports=new Proxy({}, {get:(_,url)=>"@font-face {font-family: '"+(String(url).includes('Geist+Mono')?'Geist Mono':'Geist')+"'; src: local('Arial'); font-weight:100 900;}"});\n`);
+const guard=path.join(work,'offline.cjs');await writeFile(guard,`
+const net=require('node:net'),dns=require('node:dns'),http=require('node:http');
+const connect=net.Socket.prototype.connect;
+net.Socket.prototype.connect=function(...args){const a=Array.isArray(args[0])?args[0]:args,o=typeof a[0]==='object'?a[0]:{port:a[0],host:typeof a[1]==='string'?a[1]:'localhost'};if(!o.path&&(!['localhost','127.0.0.1','::1'].includes(o.host??'localhost')||Number(o.port)!==${port}))throw Error('Review preview outbound access denied');return connect.apply(this,args);};
+const lookup=dns.lookup;dns.lookup=function(host,...args){if(!['localhost','127.0.0.1','::1'].includes(host))throw Error('Review preview external DNS denied');return lookup.call(this,host,...args);};
+const emit=http.Server.prototype.emit;http.Server.prototype.emit=function(event,...args){if(event==='request'){const [req,res]=args,p=new URL(req.url,'http://localhost').pathname;if(!['GET','HEAD'].includes(req.method)||!(p==='/prototype/notebook'||p.startsWith('/_next/')||p.startsWith('/__nextjs')||p==='/favicon.ico')){res.writeHead(403,{'Content-Type':'text/plain'});res.end('Isolated notebook review only; application APIs and working pages are disabled.');return true;}}return emit.call(this,event,...args);};
+`);
+const profile=path.join(work,'offline.sb');await writeFile(profile,`(version 1)\n(allow default)\n(deny network-outbound)\n(allow network-outbound (remote ip "localhost:${port}"))\n(deny file-read* file-write* (subpath ${JSON.stringify(path.join(process.env.HOME,'Documents/Brain'))}))\n(deny file-read* file-write* (subpath ${JSON.stringify(path.join(root,'var'))}))\n(deny file-read* (literal ${JSON.stringify(path.join(root,'.env.local'))}) (literal ${JSON.stringify(path.join(root,'ingestion/.env'))}))\n`);
+const env={};for(const name of ['PATH','HOME','TMPDIR','USER','LANG','SHELL'])if(process.env[name])env[name]=process.env[name];
+Object.assign(env,{NODE_ENV:'development',NODE_OPTIONS:'--require='+guard,NEXT_TELEMETRY_DISABLED:'1',NEXT_FONT_GOOGLE_MOCKED_RESPONSES:fonts,AUTO_DATA_REFRESH_ENABLED:'0',FX_TRACKER_REFRESH_ENABLED:'0',POSITIONS_WRITES_ENABLED:'0',OWNER_PASSWORD_HASH:'',DATABASE_URL:'',TWELVEDATA_API_KEY:'',OPENAI_API_KEY:'',FRED_API_KEY:'',TWELVEDATA_STATE_DIR:path.join(work,'no-provider-state')});
+const log=await open(path.join(work,'server.log'),'a',0o600);
+const child=spawn('/usr/bin/sandbox-exec',['-f',profile,process.execPath,path.join(root,'node_modules/next/dist/bin/next'),'dev','--webpack','--hostname','127.0.0.1','--port',String(port)],{cwd:app,env,stdio:['ignore',log.fd,log.fd]});await log.close();
+const manifest={purpose:'Foreground demo review only',url:`http://127.0.0.1:${port}/prototype/notebook?screen=trade&month=2026-10`,wrapperPid:process.pid,serverPid:child.pid,work,source:root,databases:'none; empty DATABASE_URL; all DB ports denied',externalNetwork:'denied',secrets:'no application env/private state copied or inherited',storage:'React memory only; reload/navigation resets',createdAt:new Date().toISOString()};
+await writeFile(path.join(work,'preview.json'),JSON.stringify(manifest,null,2));
+console.log(JSON.stringify(manifest));
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>child.kill('SIGTERM'));
+child.once('error',()=>{console.error('Review preview failed; retained source/logs in '+work);process.exitCode=1;});
+process.exitCode=await new Promise(resolve=>child.once('exit',code=>resolve(code??0)));

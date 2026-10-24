@@ -1,11 +1,12 @@
+import '../_support/database-test.mjs';
 // Retained isolated schema. No source calls or production writes.
 import assert from 'node:assert/strict';
 import pg from 'pg';
-import {createRequire} from 'node:module';
+
 import {readFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+
 const schema='ois_accept_'+randomUUID().replaceAll('-',''),base=new pg.Pool({connectionString:process.env.DATABASE_URL});
 const url=new URL(process.env.DATABASE_URL);url.searchParams.set('options','-c search_path='+schema+',public');url.search=url.search.replaceAll('+','%20');const pool=new pg.Pool({connectionString:url.href});
 try{

@@ -89,3 +89,19 @@ test('model projection preserves scope while compacting provenance and adding el
 test('price freshness and source quarantine stay strict',()=>{const p={state:'partial',price:1.3,priceAt:packet.cutoff,issues:['poi-lifecycle-gap']};assert(api.researchPriceCurrent(p,'current',packet.cutoff));for(const patch of [{price:null},{price:NaN},{price:Infinity},{price:-1},{priceAt:'invalid'},{priceAt:'2026-10-20T13:00:00Z'},{priceAt:'2026-10-20T10:00:00Z'},{issues:['source-quarantine']}])assert.equal(api.researchPriceCurrent({...p,...patch},'current',packet.cutoff),false);});
 test('production prompts require typed claims, contrary evidence and independent review',async()=>{const a=await readFile('docs/prompts/pair-analyst-v2.md','utf8'),v=await readFile('docs/prompts/pair-verifier-v2.md','utf8');for(const s of [a,v]){assert.match(s,/untrusted/i);assert.match(s,/twenty-session/i);assert.match(s,/ER10/);assert.match(s,/missing/i);assert.match(s,/claimIds/);}assert.match(v,/not rewrite/);});
 test('polling and automatic scopes cannot invoke paid research',async()=>{const worker=await readFile('scripts/daily-worker.mjs','utf8'),route=await readFile('app/api/fx-tracker/refresh/route.ts','utf8');assert.match(worker,/code===0&&args\[1\]==='--all-data'/);assert.equal(route.includes('runDailyPairResearch'),false);});
+
+test('complete only an omitted factual counter; never repair invented claims or change direction',()=>{
+ const c=candidate().pairs[0];c.counter.claimIds=['h4-neutral','fundamentals-limited'];
+ const before=structuredClone(c),fixed=api.completeCounter(packet,c);
+ assert.deepEqual(c,before);assert.equal(fixed.priceBias,c.priceBias);assert.deepEqual(fixed.summary,c.summary);
+ assert.deepEqual(fixed.counter.claimIds,['ma-falling','fundamentals-limited']);assert.deepEqual(api.checkPairAnalysis(packet,{pairs:[fixed]}),[]);
+ const falseClaim={...c,summary:{claimIds:['d1-below-ma']}};assert.deepEqual(api.completeCounter(packet,falseClaim),falseClaim);
+ const wrongRates={...c,monetary:'short'};assert.deepEqual(api.completeCounter(packet,wrongRates),wrongRates);
+});
+test('completed counter still needs the independent verifier and raw analyst is retained',async()=>{
+ const h=harness(),raw=candidate();raw.pairs[0].counter.claimIds=['fundamentals-limited'];
+ h.args.retainedAnalyst={payload:raw,invocation:{}};let checked=false,retained;
+ h.args.retain=async(role,payload)=>{if(role==='analyst')retained=structuredClone(payload);};
+ h.args.transport=async(_url,options)=>{const input=JSON.parse(options.body);assert.match(JSON.stringify(input),/ma-falling/);checked=true;return Response.json({id:'synthetic',model:config.model,status:'completed',usage:{input_tokens:120,output_tokens:80},output:[{content:[{type:'output_text',text:JSON.stringify(review('reject'))}]}]});};
+ const result=await api.runPairAgents(h.args);assert(checked);assert.deepEqual(retained,raw);assert.equal(result.accepted.length,0);
+});

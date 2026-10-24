@@ -1,0 +1,41 @@
+name: research-tests
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: research-tests-postgres
+    environment:
+      POSTGRES_USER: research_test_admin
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/test_admin_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:55432:5432"
+    command: [postgres, -c, hba_file=/etc/postgresql/test-pg_hba.conf]
+    entrypoint: [/bin/sh, /test-entrypoint.sh]
+    tmpfs:
+      - /run/research-test
+    volumes:
+      - test_pgdata:/var/lib/postgresql/data
+      - ./database/test/init.sql:/docker-entrypoint-initdb.d/01-test.sql:ro
+      - ./database/test/pg_hba.conf:/etc/postgresql/test-pg_hba.conf:ro
+      - ./database/test/entrypoint.sh:/test-entrypoint.sh:ro
+    secrets:
+      - test_admin_password
+      - test_runner_password
+      - test_instance_id
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U research_test_runner -d research_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  test_pgdata:
+    labels:
+      org.muklanovich.research.test-instance: ${RESEARCH_TEST_INSTANCE_ID:?Use node scripts/test-db.mjs up}
+secrets:
+  test_admin_password:
+    file: ./var/test-db/admin-password
+  test_runner_password:
+    file: ./var/test-db/runner-password
+  test_instance_id:
+    file: ./var/test-db/instance-id

@@ -1,14 +1,15 @@
+import '../_support/database-test.mjs';
 // Full-schema fixtures remain in an isolated schema; no provider calls.
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdtempSync} from 'node:fs';
-import {createRequire} from 'node:module';
+
 import {spawnSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import pg from 'pg';
 import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+
 const base=new pg.Pool({connectionString:process.env.DATABASE_URL});
 const schema='timeline_accept_'+randomUUID().replaceAll('-','');
 await base.query('create schema '+schema);

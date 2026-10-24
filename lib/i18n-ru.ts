@@ -1,4 +1,7 @@
 export const russian:Record<string,string>={
+ "Loading…":"Загрузка…",
+ "Update analysis":"Обновить анализ",
+ "Reviewing…":"Проверка анализа…",
  "Loss limit":"Лимит потерь",
  "Other":"Другое",
  "Setup":"Сетап",

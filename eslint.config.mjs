@@ -7,6 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    "var/providers/**", // Private credentials, state and exact rollback snapshots.
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

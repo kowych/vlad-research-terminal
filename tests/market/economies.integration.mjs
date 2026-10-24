@@ -1,11 +1,12 @@
+import '../_support/database-test.mjs';
 // Retained isolated schema. No public facts, contexts or Positions are written.
 import assert from 'node:assert/strict';
-import {createRequire} from 'node:module';
+
 import {readFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import pg from 'pg';
 import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+
 const base = new pg.Pool({connectionString:process.env.DATABASE_URL});
 const schema = 'economy_accept_'+randomUUID().replaceAll('-','');
 const url = new URL(process.env.DATABASE_URL);

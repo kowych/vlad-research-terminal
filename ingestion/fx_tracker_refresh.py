@@ -1,17 +1,15 @@
 """Local Daily refresh: shared prices, then due statistical country data.
 
-Called with a server-created job UUID. Provider keys remain in the vault config.
-The source's td_throttle file lock is shared with digest/market_context.
+Called with a server-created job UUID. Provider configuration and quota state
+are Research-owned; no Brain runtime, configuration or state access.
 """
 from __future__ import annotations
 
 import argparse
-import importlib
 import json
 import math
 import os
 import signal
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import UUID
@@ -149,17 +147,37 @@ def refresh_h1(conn,job_id,mc,completed,failed,total):
     return completed,success
 
 
-def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_pilot=False, all_data=False):
+def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_pilot=False, all_data=False, daily_data=False, td_acceptance=False):
     # The connection-level advisory lock survives individual autocommit statements.
     # A worker declared abandoned cannot overlap a still-running old worker.
     locked = conn.execute("select pg_try_advisory_lock(87203941)").fetchone()[0]
     if not locked:
+        if td_acceptance:
+            return False  # A concurrent launch must not fail the lock owner's queued/running job.
         conn.execute("update fx_tracker_refresh_jobs set status='failed', phase='another worker holds the refresh lock', finished_at=now(), updated_at=now() where id=%s and status='queued'", (job_id,))
         return
     try:
         row = conn.execute("update fx_tracker_refresh_jobs set status='running', phase='loading providers', updated_at=now() where id=%s and status='queued' returning id", (job_id,)).fetchone()
         if not row:
             return
+        if td_acceptance:
+            progress(conn, job_id, 'One-credit EUR/USD D1 acceptance', 0, [], 1)
+            try:
+                fetched = mc.fetch_td(['EUR/USD'], '1day', 60, acceptance_job=str(job_id))
+                rows = fetched.get('EUR/USD', [])
+                bars = valid_bars(rows)
+                if (len(rows) != 60 or len(bars) != 60 or len({b['datetime'] for b in bars}) != 60
+                        or any(b['low'] <= 0 or b['datetime'] > datetime.now(mc.WARSAW).date().isoformat() for b in bars)):
+                    raise ValueError('Acceptance bars invalid')
+                save_record(conn, 'market:EUR/USD', datetime.now(mc.WARSAW), 'Twelve Data daily OHLC', {'bars': bars})
+                succeeded = True
+            except Exception:
+                succeeded = False
+            conn.execute("""update fx_tracker_refresh_jobs set status=%s, phase=%s, completed=%s,total=1,
+                failed_instruments=%s,finished_at=now(),updated_at=now() where id=%s and status='running'""",
+                ('succeeded' if succeeded else 'failed', 'One-request acceptance saved' if succeeded else 'One-request acceptance stopped; no retry',
+                 1 if succeeded else 0, Jsonb([] if succeeded else ['EUR/USD']), job_id))
+            return succeeded
         failed, completed, successes = [], 0, 0
         if poi_only or poi_pilot:
             import price_location
@@ -213,7 +231,7 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
             progress(conn, job_id, "Yahoo market complete", completed, failed)
         final = "succeeded" if not failed else "partial" if successes else "failed"
         phase = 'Prices updated' if final=='succeeded' else 'Some prices unavailable' if final=='partial' else 'Prices unavailable'
-        if all_data:
+        if all_data or daily_data:
             import price_location
             offset = completed
             previous_failed = list(failed)
@@ -233,7 +251,7 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
                 failed.append('H4+ screening')
                 final='partial' if successes else 'failed'
                 phase += ' · Screening unavailable'
-        if not prices_only:
+        if not prices_only and not daily_data:
             progress(conn,job_id,'Checking country data',completed,failed)
             countries = refresh_countries(conn,job_id,completed,failed)
             completed += countries.get('completed',0)
@@ -258,25 +276,28 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--job-id", required=True, type=UUID)
-    parser.add_argument("--prices-only", action='store_true')
-    parser.add_argument("--h1-only", action="store_true")
-    parser.add_argument("--poi-only", action="store_true")
-    parser.add_argument("--poi-pilot", action="store_true")
-    parser.add_argument('--all-data', action='store_true')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--prices-only", action='store_true')
+    scope.add_argument("--h1-only", action="store_true")
+    scope.add_argument("--poi-only", action="store_true")
+    scope.add_argument("--poi-pilot", action="store_true")
+    scope.add_argument('--all-data', action='store_true')
+    scope.add_argument('--daily-data', action='store_true')
+    scope.add_argument('--td-acceptance', action='store_true')
     args = parser.parse_args()
     with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as conn:
         try:
-            vault = Path(os.environ["FX_TRACKER_VAULT_PATH"])
-            if not vault.is_absolute():
-                raise ValueError("Absolute vault path required")
-            sys.path.insert(0, str(vault / "morning-digest"))
-            mc = importlib.import_module("market_context")
-            run(conn, args.job_id, mc, args.prices_only, args.h1_only, args.poi_only, args.poi_pilot, args.all_data)
+            import twelve_data as mc
+            result = run(conn, args.job_id, mc, args.prices_only, args.h1_only, args.poi_only, args.poi_pilot, args.all_data, args.daily_data, args.td_acceptance)
+            if args.td_acceptance and not result:
+                return 1
         except Exception:
             # Never persist exception URLs/messages that may contain provider credentials.
             conn.execute("""update fx_tracker_refresh_jobs set status='failed', phase='worker configuration or execution failed',
                 finished_at=now(), updated_at=now() where id=%s and status in ('queued','running')""", (args.job_id,))
+            if args.td_acceptance:
+                return 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

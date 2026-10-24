@@ -199,3 +199,13 @@ html[data-theme] .risk-official, html[data-theme] .risk-market-confirmed, html[d
 .news-refresh-button{min-height:2.075rem}
 
 html[lang="ru"]{--font-geist-mono:"Menlo","Consolas","Liberation Mono",monospace}
+
+/* One measured header offset for journal rails and in-page anchors. */
+:root{--site-header-height:4.5rem;--sticky-offset:calc(var(--site-header-height) + 1rem)}
+.site-mobile-menu{width:100%;font-size:.8rem;color:var(--muted)}.site-mobile-menu summary{cursor:pointer;min-height:36px;padding:.4rem 0}.site-mobile-menu>div{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;padding:.5rem 0}.site-mobile-menu a{padding:.35rem 0}
+@media(max-width:767px){.site-navbar-inner{flex-wrap:wrap;gap:.35rem}.site-brand{font-size:.58rem;letter-spacing:.08em}.site-nav-controls{gap:.35rem}.site-nav-controls .live-clock{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.language-placeholder{display:inline-block;width:5.5rem;height:2rem;flex-shrink:0}
+@media(max-width:767px){.site-clock{display:none}}
+
+@media(min-width:768px) and (max-width:1279px){.site-navbar-inner{flex-wrap:wrap}.site-mobile-menu{width:100%}}

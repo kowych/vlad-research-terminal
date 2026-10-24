@@ -1,13 +1,17 @@
+import '../_support/database-test.mjs';
 // Isolated PostgreSQL acceptance; no provider requests or production dashboard writes.
 import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
 import {readFileSync} from 'node:fs';
 import {randomUUID,randomBytes,scryptSync} from 'node:crypto';
-import {createRequire} from 'node:module';
+
 import {pathToFileURL} from 'node:url';
 import ts from 'typescript';
+import {rewriteModuleSpecifiers} from '../../scripts/server-module-loader.mjs';
 import pg from 'pg';
 import {setTimeout as delay} from 'node:timers/promises';
-const require=createRequire(import.meta.url);require('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+
 const base=new pg.Pool({connectionString:process.env.DATABASE_URL});
 const schema=`positions_accept_${randomUUID().replaceAll('-','')}`;await base.query(`create schema ${schema}`);
 const url=new URL(process.env.DATABASE_URL);url.searchParams.set('options',`-c search_path=${schema},public`);url.search=url.search.replaceAll('+','%20');
@@ -32,13 +36,13 @@ function moduleUrl(file){
  if(file.pathname.endsWith('/lib/database.ts'))code='export const query=globalThis.__positionsQuery; export const databaseTransaction=globalThis.__positionsTransaction;';
  else if(file.pathname.endsWith('.json'))code=`export default ${readFileSync(file,'utf8')};`;
  else code=ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText.replace(/import ["']server-only["'];?/g,'');
- code=code.replace(/from (["'])([^"']+)\1/g,(full,q,spec)=>{
-  if(spec.startsWith('node:'))return full;
-  if(spec==='next/headers')return `from ${q}data:text/javascript;base64,${Buffer.from('export async function cookies(){return {get(){return undefined}}}').toString('base64')}${q}`;
-  if(!spec.startsWith('.')&&!spec.startsWith('@/'))return `from ${q}${pathToFileURL(require.resolve(spec)).href}${q}`;
+ code=rewriteModuleSpecifiers(code,spec=>{
+  if(spec.startsWith('node:'))return spec;
+  if(spec==='next/headers')return `data:text/javascript;base64,${Buffer.from('export async function cookies(){return {get(){return undefined}}}').toString('base64')}`;
+  if(!spec.startsWith('.')&&!spec.startsWith('@/'))return pathToFileURL(require.resolve(spec)).href;
   let target=spec.startsWith('@/')?new URL('../../'+spec.slice(2),import.meta.url):new URL(spec,file);
   if(!/\.(ts|js|mjs|json)$/.test(target.pathname))target=new URL(target.href+(target.pathname.endsWith('/calculations')?'.js':'.ts'));
-  return `from ${q}${moduleUrl(target)}${q}`;
+  return moduleUrl(target);
  });
  const output=`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;compiled.set(file.href,output);return output;
 }
@@ -144,7 +148,7 @@ try{
  console.log('Context acceptance passed: honest availability, stable IDs, concurrency, retained replay, revision isolation, canonical source mismatch, DXY dependency and future boundary.');
  const input={requestKey:randomUUID(),contextId:first.version.id,instrumentId:'eur-usd',content:{title:'EUR/USD scenario',thesis:'Original thesis',direction:'LONG'},status:'waiting'};
  const concurrent=await Promise.all([createDashboard(input),createDashboard(input)]);assert.equal(concurrent[0].slug,concurrent[1].slug);
- const {slug}=concurrent[0];let d=await readDashboard(slug);assert.equal(d.dashboard.version,1);assert.equal(d.snapshots.length,1);assert.equal(d.dashboard.status,'waiting');assert.equal(d.snapshots[0].payload.contextVersion.id,first.version.id,'Save pins the displayed version');
+ const {slug}=concurrent[0];let d=await readDashboard(slug,true);assert.equal(d.dashboard.version,1);assert.equal(d.snapshots.length,1);assert.equal(d.dashboard.status,'waiting');assert.equal(d.snapshots[0].payload.contextVersion.id,first.version.id,'Save pins the displayed version');
  await assert.rejects(createDashboard({...input,content:{title:'different'}}),/different content/);
  assert.deepEqual(d.snapshots[0].payload.currencyBias,retained.payload.currencyBias['eur-usd'],'Save pins the original reviewed policy comparison, not the newer publication');
  assert.deepEqual(d.snapshots[0].payload.dailyBias,retained.payload.dailyBias['eur-usd'],'Save pins the layered assessment, not current inputs');
@@ -163,28 +167,28 @@ try{
 
  const original=JSON.stringify(d.snapshots[0].payload);
  const edit={requestKey:randomUUID(),version:1,action:'edit',content:{...d.dashboard.content,thesis:'Updated thesis'},status:'active'};
- await updateDashboard(slug,edit);await updateDashboard(slug,edit);d=await readDashboard(slug);assert.equal(d.dashboard.version,2);assert.equal(d.revisions.length,2);
+ await updateDashboard(slug,edit);await updateDashboard(slug,edit);d=await readDashboard(slug,true);assert.equal(d.dashboard.version,2);assert.equal(d.revisions.length,2);
  await assert.rejects(updateDashboard(slug,{...edit,requestKey:randomUUID()}),/changed/);
  const follow={requestKey:randomUUID(),version:2,action:'follow-up',title:'Release check',note:'Keep watching'};
- await updateDashboard(slug,follow);await updateDashboard(slug,follow);d=await readDashboard(slug);assert.equal(d.followUps.length,1);assert.equal(d.dashboard.version,3);
- await updateDashboard(slug,{requestKey:randomUUID(),version:3,action:'capture'});d=await readDashboard(slug);assert.equal(d.snapshots.length,2);assert.equal(JSON.stringify(d.snapshots.at(-1).payload),original);assert.equal(d.dashboard.content.thesis,'Updated thesis');
+ await updateDashboard(slug,follow);await updateDashboard(slug,follow);d=await readDashboard(slug,true);assert.equal(d.followUps.length,1);assert.equal(d.dashboard.version,3);
+ await updateDashboard(slug,{requestKey:randomUUID(),version:3,action:'capture'});d=await readDashboard(slug,true);assert.equal(d.snapshots.length,2);assert.equal(JSON.stringify(d.snapshots.at(-1).payload),original);assert.equal(d.dashboard.content.thesis,'Updated thesis');
  const svg=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><text>Canvas fixture</text></svg>');
- await attachFile(slug,'canvas.svg',svg,4);await attachFile(slug,'canvas.svg',svg,4);d=await readDashboard(slug);assert.equal(d.attachments.length,1);assert.equal(d.dashboard.version,5);
- await attachFile(slug,'source.drawio',Buffer.from('<mxfile/>'),5);d=await readDashboard(slug);assert.equal(d.attachments.length,2);
+ await attachFile(slug,'canvas.svg',svg,4);await attachFile(slug,'canvas.svg',svg,4);d=await readDashboard(slug,true);assert.equal(d.attachments.length,1);assert.equal(d.dashboard.version,5);
+ await attachFile(slug,'source.drawio',Buffer.from('<mxfile/>'),5);d=await readDashboard(slug,true);assert.equal(d.attachments.length,2);
  await assert.rejects(attachFile(slug,'bad.exe',Buffer.from('bad'),6),/Use PNG/);
  await updateDashboard(slug,{requestKey:randomUUID(),version:6,action:'edit',content:d.dashboard.content,status:'completed'});
  assert.equal((await listDashboards('completed')).length,1);assert.equal((await listDashboards('waiting')).length,0);
- const gold=await readDashboard('gold-17-sep-2026');assert.equal(gold.dashboard.content.legacyCanvas.src,'/trades/gold-2026-09-17/canvas.svg');
+ const gold=await readDashboard('gold-17-sep-2026',true);assert.equal(gold.dashboard.content.legacyCanvas.src,'/trades/gold-2026-09-17/canvas.svg');
  const reopened=(await pool.query('select content,status from position_dashboards where slug=$1',[slug])).rows[0];assert.equal(reopened.status,'completed');assert.equal(reopened.content.thesis,'Updated thesis');
- assert.equal(await readDashboard('not-a-dashboard'),null);
+ assert.equal(await readDashboard('not-a-dashboard',true),null);
  const customInput={requestKey:randomUUID(),instrument:'  EUR / SEK  ',content:{description:'Custom pair',entryPrice:'1,25'},status:'waiting'};
- const custom=await createDashboard(customInput);assert.equal((await createDashboard(customInput)).slug,custom.slug);let customData=await readDashboard(custom.slug);assert.equal(customData.dashboard.instrument_label,'EUR/SEK');assert.equal(customData.dashboard.instrument_slug,null);assert.equal(customData.dashboard.content.entryPrice,'1.25');assert.equal(customData.dashboard.content.title,'EUR/SEK');assert.equal(customData.snapshots.length,0);
- await updateDashboard(custom.slug,{requestKey:randomUUID(),version:1,action:'edit',content:{...customData.dashboard.content,notes:'Edited custom entry'},status:'active'});customData=await readDashboard(custom.slug);assert.equal(customData.dashboard.content.notes,'Edited custom entry');assert.equal(customData.dashboard.content.entryPrice,'1.25');
+ const custom=await createDashboard(customInput);assert.equal((await createDashboard(customInput)).slug,custom.slug);let customData=await readDashboard(custom.slug,true);assert.equal(customData.dashboard.instrument_label,'EUR/SEK');assert.equal(customData.dashboard.instrument_slug,null);assert.equal(customData.dashboard.content.entryPrice,'1.25');assert.equal(customData.dashboard.content.title,'EUR/SEK');assert.equal(customData.snapshots.length,0);
+ await updateDashboard(custom.slug,{requestKey:randomUUID(),version:1,action:'edit',content:{...customData.dashboard.content,notes:'Edited custom entry'},status:'active'});customData=await readDashboard(custom.slug,true);assert.equal(customData.dashboard.content.notes,'Edited custom entry');assert.equal(customData.dashboard.content.entryPrice,'1.25');
  await assert.rejects(updateDashboard(custom.slug,{requestKey:randomUUID(),version:2,action:'capture'}),/not available/);
  await assert.rejects(createDashboard({...customInput,requestKey:randomUUID(),instrument:' '}),/Enter an instrument/);
  await assert.rejects(createDashboard({...customInput,requestKey:randomUUID(),instrument:'EUR\nSEK'}),/Enter an instrument/);
- const mapped=await createDashboard({requestKey:randomUUID(),instrument:'eurusd',content:{title:'Typed known pair'}});const mappedData=await readDashboard(mapped.slug);assert.equal(mappedData.dashboard.instrument_slug,'eur-usd');assert.equal(mappedData.dashboard.instrument_label,'EUR/USD');assert.equal(mappedData.snapshots.length,1);
- assert.equal((await readDashboard(slug)).dashboard.content.thesis,'Updated thesis','Hidden legacy content is retained');
+ const mapped=await createDashboard({requestKey:randomUUID(),instrument:'eurusd',content:{title:'Typed known pair'}});const mappedData=await readDashboard(mapped.slug,true);assert.equal(mappedData.dashboard.instrument_slug,'eur-usd');assert.equal(mappedData.dashboard.instrument_label,'EUR/USD');assert.equal(mappedData.snapshots.length,1);
+ assert.equal((await readDashboard(slug,true)).dashboard.content.thesis,'Updated thesis','Hidden legacy content is retained');
  const {readSessionPlan,saveSessionPlan,weeklyProcess}=await import(moduleUrl(new URL('../../lib/positions/session.server.ts',import.meta.url)));
  const {localDay}=await import(moduleUrl(new URL('../../lib/calendar/view.ts',import.meta.url)));const day=localDay(new Date());
  assert.equal((await readSessionPlan()).version,0);
@@ -195,10 +199,10 @@ try{
  assert.equal(race.filter(r=>r.status==='fulfilled').length,1);assert.equal((await readSessionPlan()).version,2);
  await assert.rejects(pool.query('update daily_session_plan_revisions set content=content'),/immutable/);
  const planTrade=await createDashboard({requestKey:randomUUID(),instrument:'EUR/SEK',status:'active',content:{title:'Planned execution'}});
- let planned=await readDashboard(planTrade.slug);assert.equal(planned.dashboard.content.sessionPlan.version,2);
+ let planned=await readDashboard(planTrade.slug,true);assert.equal(planned.dashboard.content.sessionPlan.version,2);
  await saveSessionPlan({day,version:2,content:{...plan.content,maxTrades:9}});
  await updateDashboard(planTrade.slug,{requestKey:randomUUID(),version:1,action:'edit',status:'completed',content:{...planned.dashboard.content,sessionPlan:{version:999},reflection:{onPlan:false,violation:'fomo',nextTime:'Wait for my limit',resultR:2}}});
- planned=await readDashboard(planTrade.slug);assert.equal(planned.dashboard.content.sessionPlan.version,2);assert.equal(planned.dashboard.content.reflection.onPlan,false);
+ planned=await readDashboard(planTrade.slug,true);assert.equal(planned.dashboard.content.sessionPlan.version,2);assert.equal(planned.dashboard.content.reflection.onPlan,false);
  const summary=await weeklyProcess();assert(summary.offPlan>=1);assert.equal(summary.reported,1);assert.equal(summary.netR,2);
  console.log('Session/process SQL: no defaults, same-content reuse, midnight/version conflicts, concurrent saves, immutable history, pinned entry plan, unforgeable plan and P&L-independent review pass.');
  console.log('Positions acceptance passed: local access, concurrent/idempotent create, version conflict, revisions, follow-ups, immutable captures, original attachments, filters and legacy gold. Retained schema:',schema);

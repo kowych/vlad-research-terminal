@@ -1,3 +1,4 @@
+import {journalTranslation} from './journal/i18n';
 import {russian} from './i18n-ru';
 export type Language='en'|'ru';
 export const LANGUAGE_COOKIE='muklanovich-language';
@@ -10,6 +11,7 @@ export function frequencyLabel(value:string|undefined,locale:Language){
 }
 export function translate(value:string,locale:Language):string{
  if(locale==='en')return value;
+ const journal=journalTranslation(value);if(journal!==undefined)return journal;
  const key=value.trim(),exact=russian[key];
  if(exact!==undefined)return value.replace(key,exact);
  if(key.includes(' · '))return key.split(' · ').map(part=>translate(part,locale)).join(' · ');

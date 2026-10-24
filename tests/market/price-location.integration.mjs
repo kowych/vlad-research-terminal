@@ -1,6 +1,7 @@
-import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createRequire} from 'node:module';import {randomUUID} from 'node:crypto';import pg from 'pg';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-const require=createRequire(import.meta.url);require('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
-const base=new pg.Client({connectionString:process.env.CALENDAR_TEST_DATABASE_URL||process.env.DATABASE_URL});await base.connect();const schema='poi_test_'+randomUUID().replaceAll('-','');
+import '../_support/database-test.mjs';
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {randomUUID} from 'node:crypto';import pg from 'pg';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
+
+const base=new pg.Client({connectionString:process.env.TEST_DATABASE_URL});await base.connect();const schema='poi_test_'+randomUUID().replaceAll('-','');
 try{
  await base.query(`create schema ${schema}`);await base.query(`set search_path=${schema},public`);
  for(const t of ['market_instruments','market_instrument_aliases','market_price_series']){await base.query(`create table ${t}(like public.${t} including all)`);await base.query(`insert into ${t} select * from public.${t}`);}

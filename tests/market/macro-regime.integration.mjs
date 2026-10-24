@@ -1,7 +1,8 @@
+import '../_support/database-test.mjs';
 // Isolated minimal observation store; exact same server publication/reads used by the app.
-import assert from 'node:assert/strict';import {createRequire} from 'node:module';import {randomUUID} from 'node:crypto';import {readFileSync} from 'node:fs';import pg from 'pg';
+import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import {readFileSync} from 'node:fs';import pg from 'pg';
 import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+
 const base=new pg.Pool({connectionString:process.env.DATABASE_URL});const schema='macro_accept_'+randomUUID().replaceAll('-','');await base.query('create schema '+schema);
 const url=new URL(process.env.DATABASE_URL);url.searchParams.set('options','-c search_path='+schema+',public');url.search=url.search.replaceAll('+','%20');process.env.DATABASE_URL=url.href;
 const db=new pg.Pool({connectionString:url.href});

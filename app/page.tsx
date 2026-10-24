@@ -11,7 +11,7 @@ export default function Home() {
       <p className="font-mono text-xs tracking-[0.2em] text-zinc-400"><I18nText>{"DATA · MARKETS · TRADING · RESEARCH"}</I18nText></p>
       <h1 className="mt-6 max-w-4xl text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"><I18nText>{"Muklanovich Research"}</I18nText></h1>
       <p className="mt-6 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg"><I18nText>{"Independent research on macroeconomics, market regimes and quantitative frameworks."}</I18nText></p>
-      <div className="mt-10 flex flex-wrap gap-3"><Link href="/research" className="terminal-link"><I18nText>{"VIEW RESEARCH →"}</I18nText></Link><Link href="/macro" className="terminal-link"><I18nText>{"EXPLORE MACRO →"}</I18nText></Link><Link href="/positions" className="terminal-link"><I18nText>{"OPEN POSITIONS →"}</I18nText></Link></div>
+      <div className="mt-10 flex flex-wrap gap-3"><Link href="/research" className="terminal-link"><I18nText>{"VIEW RESEARCH →"}</I18nText></Link><Link href="/macro" className="terminal-link"><I18nText>{"EXPLORE MACRO →"}</I18nText></Link><Link href="/journal" className="terminal-link"><I18nText>{"OPEN TRADING JOURNAL →"}</I18nText></Link></div>
     </section>
     <section className="mx-auto max-w-7xl px-6 pb-24 lg:px-8">
       <div className="section-label"><span><I18nText>{"01"}</I18nText></span><h2><I18nText>{"LATEST RESEARCH"}</I18nText></h2><Link href="/research"><I18nText>{"VIEW ALL →"}</I18nText></Link></div>

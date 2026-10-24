@@ -2,7 +2,6 @@
 from __future__ import annotations
 import json
 import math
-import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from psycopg.types.json import Jsonb
@@ -54,11 +53,10 @@ def store(conn,item,tf,bars,stamp,window_start,window_end,rejected=None):
 
 def fetch_page(mc,batch,tf,start,end):
     if not mc.TD_KEY:raise ValueError('Provider not configured')
-    mc.throttle(len(batch),verbose=False)
-    params={'symbol':','.join(x['symbol'] for x in batch),'interval':'4h' if tf=='H4' else '1day',
+    params={'interval':'4h' if tf=='H4' else '1day',
       'outputsize':5000,'timezone':'UTC','start_date':start.strftime('%Y-%m-%d %H:%M:%S'),
-      'end_date':end.strftime('%Y-%m-%d %H:%M:%S'),'apikey':mc.TD_KEY}
-    raw=mc.get('https://api.twelvedata.com/time_series?'+urllib.parse.urlencode(params))
+      'end_date':end.strftime('%Y-%m-%d %H:%M:%S')}
+    raw=mc.request_td([item['symbol'] for item in batch],**params)
     stamp=datetime.now(UTC)
     return {item['id']:(raw if len(batch)==1 else raw.get(item['symbol'],{})) for item in batch},stamp
 

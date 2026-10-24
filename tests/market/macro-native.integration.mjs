@@ -1,10 +1,11 @@
+import '../_support/database-test.mjs';
 // Native unit/period compatibility of the existing country API; isolated retained fixtures.
 import assert from 'node:assert/strict';
-import {createRequire} from 'node:module';
+
 import {randomUUID} from 'node:crypto';
 import pg from 'pg';
 import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+
 const schema='native_macro_accept_'+randomUUID().replaceAll('-',''),base=new pg.Pool({connectionString:process.env.DATABASE_URL});
 const url=new URL(process.env.DATABASE_URL);url.searchParams.set('options','-c search_path='+schema+',public');url.search=url.search.replaceAll('+','%20');process.env.DATABASE_URL=url.href;
 const db=new pg.Pool({connectionString:url.href});

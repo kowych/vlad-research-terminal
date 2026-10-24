@@ -1,6 +1,7 @@
+import '../_support/database-test.mjs';
 // Compare the actual country route and Coverage using saved observations only.
-import assert from 'node:assert/strict';import {moduleUrl} from '../../scripts/server-module-loader.mjs';import {createRequire} from 'node:module';import pg from 'pg';
-createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+import assert from 'node:assert/strict';import {moduleUrl} from '../../scripts/server-module-loader.mjs';import pg from 'pg';
+
 const db=new pg.Client({connectionString:process.env.DATABASE_URL});
 const {GET}=await import(moduleUrl(new URL('../../app/api/macro/[country]/route.ts',import.meta.url)));
 const {getCoverageDashboard}=await import(moduleUrl(new URL('../../lib/coverage.server.ts',import.meta.url)));

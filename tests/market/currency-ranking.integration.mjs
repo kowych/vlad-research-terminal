@@ -1,11 +1,12 @@
+import '../_support/database-test.mjs';
 // Isolated retained schema; public facts/Positions/news/calendar remain unchanged.
 import assert from 'node:assert/strict';
-import {createRequire} from 'node:module';
+
 import {readFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import pg from 'pg';
 import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+
 const base=new pg.Pool({connectionString:process.env.DATABASE_URL});
 const schema='ranking_accept_'+randomUUID().replaceAll('-',''),url=new URL(process.env.DATABASE_URL);
 url.searchParams.set('options','-c search_path='+schema+',public');url.search=url.search.replaceAll('+','%20');process.env.DATABASE_URL=url.href;

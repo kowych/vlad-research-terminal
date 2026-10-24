@@ -69,6 +69,19 @@ export function checkPairAnalysis(packet:PairPacket,value:unknown):string[]{
  }
  return [...new Set(errors)];
 }
+export function completeCounter(packet:PairPacket,row:Record<string,unknown>){
+ const errors=checkPairAnalysis(packet,{pairs:[row]});
+ if(errors.length!==1||errors[0]!==row.id+':omitted-counter')return row;
+ const pair=packet.pairs[0],options=pairClaimOptions(packet,pair),opposite=row.priceBias==='long'?'short':'long';
+ const contrary=options.filter(c=>c.direction===opposite&&c.group!=='h4');
+ // Rates first, then D1 structure/close, then slope. All codes are source-bound facts.
+ const priority=['rates-long','rates-short','d1-up','d1-down','d1-above-ma','d1-below-ma','price-above-ma','price-below-ma','ma-rising','ma-falling'];
+ contrary.sort((a,b)=>priority.indexOf(a.code)-priority.indexOf(b.code));
+ const old=(row.counter as {claimIds:string[]}).claimIds;
+ const limitation=old.filter(c=>c==='fundamentals-limited'||c==='price-unavailable');
+ const repaired={...row,counter:{claimIds:[contrary[0].code,...limitation].slice(0,2)}};
+ return checkPairAnalysis(packet,{pairs:[repaired]}).length?row:repaired;
+}
 export function checkPairReview(packet:PairPacket,value:unknown):value is {pairs:PairReview[]}{
  if(!record(value)||!keys(value,['pairs'])||!Array.isArray(value.pairs)||value.pairs.length!==packet.pairs.length)return false;
  const seen=new Set<string>();
@@ -127,7 +140,7 @@ export async function runPairAgents(args:{retainedAnalyst?:{payload:unknown;invo
   await args.retain?.('analyst',analyst.payload,analyst.invocation);
   if(!record(analyst.payload)||!keys(analyst.payload,['pairs'])||!Array.isArray(analyst.payload.pairs))throw Error('Analyst evidence check failed: schema');
   const raw=analyst.payload.pairs;
-  const valid=packet.pairs.flatMap(pair=>{const matches=raw.filter(r=>record(r)&&r.id===pair.id);return matches.length===1&&!checkPairAnalysis({...packet,pairs:[pair]},{pairs:matches}).length?matches:[];}) as Record<string,unknown>[];
+  const valid=packet.pairs.flatMap(pair=>{const matches=raw.filter(r=>record(r)&&r.id===pair.id);if(matches.length!==1)return [];const single={...packet,pairs:[pair]},row=completeCounter(single,matches[0]);return !checkPairAnalysis(single,{pairs:[row]}).length?[row]:[];}) as Record<string,unknown>[];
   if(!valid.length)throw Error('Analyst evidence check failed: no valid pairs');
   const reviewPacket={...packet,pairs:packet.pairs.filter(p=>valid.some(r=>r.id===p.id))},reviewCandidate={pairs:valid};
   if(Buffer.byteLength(JSON.stringify(reviewCandidate))>candidateByteLimit(packet.pairs.length))throw Error('Candidate exceeded review bound.');

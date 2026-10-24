@@ -1,3 +1,4 @@
+import {journalInstrument} from '@/lib/journal/instruments';
 import PriceLocationPanel from '@/components/PriceLocation';
 import CurrencyPairBias from '@/components/CurrencyPairBias';
 import I18nText from '@/components/I18nText';
@@ -24,7 +25,7 @@ export default async function Instrument({params,searchParams}:{params:Promise<{
   const contextId=id??(await resolveTrackerContext()).version.id;
   retained=await readContextVersion(contextId);
  }catch{
-  return <section className="page-shell"><h1>{instrument.label}</h1><p><I18nText>Instrument context unavailable. Saved dashboards remain accessible.</I18nText></p><Link href="/positions"><I18nText>Positions</I18nText></Link></section>;
+  return <section className="page-shell"><h1>{instrument.label}</h1><p><I18nText>Instrument context unavailable. Saved dashboards remain accessible.</I18nText></p><Link href="/journal"><I18nText>Trading Journal</I18nText></Link></section>;
  }
  if(!retained)notFound();
  const context=instrumentContext(instrument.id,retained.payload.snapshot,retained.payload.analysis,retained.manifest,retained,retained.asOf,retained.payload.calendarReasons?.[instrument.id],retained.payload.dailyRisk?.[instrument.id],retained.payload.h1Watch?.[instrument.id],retained.payload.priceLocation?.rows.find(r=>r.instrumentId===instrument.id),retained.payload.currencyBias?.[instrument.id],retained.payload.dailyBias?.[instrument.id]);
@@ -38,7 +39,7 @@ export default async function Instrument({params,searchParams}:{params:Promise<{
    <PageHeader number="02 / DAILY" title={instrument.label} showDivider={false}/>
    <div className={styles.actions}>
     {id&&<Link href={`/instruments/${instrument.id}`}><I18nText>Current context</I18nText></Link>}
-    <Link href={`/positions/new?instrument=${instrument.id}&context=${retained.id}`}><I18nText>Save to Positions →</I18nText></Link>
+    <Link href={journalInstrument(instrument.id)?`/journal?instrument=${instrument.id}`:'/journal'}><I18nText>{journalInstrument(instrument.id)?'Record in journal →':'Open Trading Journal'}</I18nText></Link>
     <a href={`/api/instruments/${instrument.id}/evidence?context=${retained.id}`}><I18nText>Export evidence</I18nText></a>
    </div>
   </div>

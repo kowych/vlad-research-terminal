@@ -3,14 +3,13 @@ import {spawn} from 'node:child_process';
 import {mkdtemp,cp,symlink,readdir,access,readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {tmpdir} from 'node:os';
-import {createRequire} from 'node:module';
 import pg from 'pg';
-const root=process.cwd(),require=createRequire(import.meta.url);
-require('@next/env').loadEnvConfig(root,false,{info(){},error(){}});
+import {checkEnvironment} from './check-environment.mjs';
+const root=process.cwd();
 const fast=process.argv.includes('--fast');
 if(process.argv.slice(2).some(a=>a!=='--fast'))throw Error('Usage: npm run check [-- --fast]');
 const python=process.env.FX_TRACKER_PYTHON||path.join(root,'.venv/bin/python');
-const env={...process.env,NEXT_TELEMETRY_DISABLED:'1',AUTO_DATA_REFRESH_ENABLED:'0'};
+let env;
 async function run(title,exe,args,cwd=root){
  console.log('CHECK '+title);
  await new Promise((resolve,reject)=>{const child=spawn(exe,args,{cwd,env,stdio:'inherit'});
@@ -19,17 +18,27 @@ async function run(title,exe,args,cwd=root){
  });
 }
 try{
+ env=checkEnvironment(process.env,{fast});
+ Object.assign(process.env,env);
+ if(!fast)await import('../tests/_support/database-test.mjs');
  await access(python);
  if(!fast){
-  const url=process.env.TEST_DATABASE_URL||process.env.DATABASE_URL;if(!url)throw Error('Full check requires TEST_DATABASE_URL or DATABASE_URL; it creates isolated schemas only.');
+  await run('Dedicated test-instance privileges',process.execPath,['tests/tooling/database-isolation.integration.mjs']);
+  await run('Bounded worker PostgreSQL fixtures',process.execPath,['tests/providers/acceptance.integration.mjs']);
+ }
+ if(!fast){
+  const url=env.TEST_DATABASE_URL;
   const db=new pg.Pool({connectionString:url,connectionTimeoutMillis:5000});try{await db.query('select 1');}finally{await db.end();}
   env.DATABASE_URL=url;env.CALENDAR_TEST_DATABASE_URL=url;
- }else{delete env.CALENDAR_TEST_DATABASE_URL;console.log('FAST ONLY: PostgreSQL, lifecycle and production build are excluded.');}
+ }else{console.log('FAST ONLY: PostgreSQL, lifecycle and production build are excluded; inherited database URLs are removed from child environments.');}
  await run('Lint',process.execPath,['node_modules/eslint/bin/eslint.js']);
  await run('Next route types (no build)',process.execPath,['node_modules/next/dist/bin/next','typegen']);
  await run('TypeScript',process.execPath,['node_modules/typescript/bin/tsc','--noEmit']);
- const nodeTests=[];for(const dir of ['fx-tracker','calendar','market','positions'])for(const name of await readdir(path.join(root,'tests',dir)))if(name.endsWith('.test.mjs'))nodeTests.push('tests/'+dir+'/'+name);
+ const nodeTests=[];for(const dir of ['fx-tracker','calendar','market','positions','tooling','journal'])for(const name of await readdir(path.join(root,'tests',dir)))if(name.endsWith('.test.mjs'))nodeTests.push('tests/'+dir+'/'+name);
  await run('Node contracts/parity',process.execPath,['--test',...nodeTests.sort()]);
+ await run('Bounded provider acceptance',python,['-B','tests/providers/acceptance.test.py']);
+ await run('Provider parity and quota',python,['-B','tests/providers/provider.test.py']);
+ await run('Provider worker autonomy',python,['-B','tests/providers/autonomy.test.py']);
  await run('Tracker Python worker',python,['tests/fx-tracker/worker.test.py']);
  await run('Price-location normalization',python,['-B','tests/market/price-location.test.py']);
  await run('Currency-gap research guards',python,['-B','tests/market/fundamental-gap-study.test.py']);
@@ -56,10 +65,12 @@ try{
  for(const file of ['test_ff_import.py','test_ff_refresh.py','test_ff_results.py','test_cpi_period.py'])await run('Calendar '+file,python,['tests/calendar/'+file]);
  if(!fast){
   console.log('CHECK Tracker SQL cache/job invariants');
-  const db=new pg.Pool({connectionString:env.DATABASE_URL});try{await db.query((await readFile('tests/fx-tracker/cache.integration.sql','utf8')).replace(/^\\set.*$/mg,''));}finally{await db.end();}
+  const db=new pg.Pool({connectionString:env.DATABASE_URL});try{const client=await db.connect();try{await client.query("select set_config('research.test_instance_id',$1,false)",[env.TEST_INSTANCE_ID]);await client.query((await readFile('tests/fx-tracker/cache.integration.sql','utf8')).replace(/^\\set.*$/mg,''));}finally{client.release();}}finally{await db.end();}
+  await run('Daily read cache PostgreSQL/thread',process.execPath,['tests/fx-tracker/daily-read.integration.mjs']);
   await run('Weekly calendar refresh PostgreSQL',process.execPath,['tests/calendar/weekly-refresh.integration.mjs']);
   await run('Calendar PostgreSQL reader',process.execPath,['tests/calendar/repository.integration.mjs']);
   await run('Automatic CPI reporting-period reader',process.execPath,['tests/calendar/cpi-release.integration.mjs']);
+  await run('Journal persistence/privacy HTTP',process.execPath,['tests/journal/persistence-http.mjs']);
   await run('Owner/Positions/context PostgreSQL',process.execPath,['tests/positions/integration.mjs']);
   await run('Shared economy PostgreSQL',process.execPath,['tests/market/economies.integration.mjs']);
   await run('Historical economy evidence PostgreSQL',process.execPath,['tests/market/economy-history.integration.mjs']);
@@ -78,7 +89,7 @@ try{
   await run('News manual refresh job and failure recovery',process.execPath,['tests/market/news-refresh.integration.mjs']);
   await run('Tracker failure/restart lifecycle',process.execPath,['tests/fx-tracker/lifecycle.integration.mjs']);
   const build=await mkdtemp(path.join(tmpdir(),'research-check-build-'));
-  for(const entry of ['instrumentation.ts','app','components','lib','data','content','docs','public','ingestion','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])try{await cp(path.join(root,entry),path.join(build,entry),{recursive:true,filter:src=>!src.includes('__pycache__')&&(!path.basename(src).startsWith('.env')||path.basename(src).endsWith('.example'))});}catch(e){if(e.code!=='ENOENT')throw e;}
+  for(const entry of ['instrumentation.ts','scripts','app','components','lib','data','content','docs','public','ingestion','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])try{await cp(path.join(root,entry),path.join(build,entry),{recursive:true,filter:src=>!src.includes('__pycache__')&&(!path.basename(src).startsWith('.env')||path.basename(src).endsWith('.example'))});}catch(e){if(e.code!=='ENOENT')throw e;}
   await symlink(path.join(root,'node_modules'),path.join(build,'node_modules'));
   await run('Production build (separate directory)',process.execPath,[path.join(root,'node_modules/next/dist/bin/next'),'build','--webpack'],build);
   console.log('Retained build: '+build);

@@ -1,5 +1,6 @@
-import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import {readFileSync} from 'node:fs';import {createRequire} from 'node:module';import pg from 'pg';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+import '../_support/database-test.mjs';
+import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import {readFileSync} from 'node:fs';import pg from 'pg';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
+
 const base=new pg.Pool({connectionString:process.env.DATABASE_URL}),schema='news_accept_'+randomUUID().replaceAll('-','');await base.query('create schema '+schema);
 const url=new URL(process.env.DATABASE_URL);url.searchParams.set('options','-c search_path='+schema+',public');url.search=url.search.replaceAll('+','%20');process.env.DATABASE_URL=url.href;const db=new pg.Pool({connectionString:url.href});
 try{

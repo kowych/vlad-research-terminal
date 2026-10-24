@@ -1,3 +1,4 @@
+import '../_support/database-test.mjs';
 // Explicit local process integration: isolated schema, fixture providers, copied app.
 // Run from terminal root: node tests/fx-tracker/lifecycle.integration.mjs
 import assert from 'node:assert/strict';
@@ -9,8 +10,7 @@ import { once } from 'node:events';
 import net from 'node:net';
 import {tmpdir} from 'node:os';
 const root=process.cwd(), require=createRequire(path.join(root,'package.json'));
-const {loadEnvConfig}=require('@next/env');
-loadEnvConfig(root,false,{info(){},error(){}});
+
 const {Pool}=require('pg');
 assert(process.env.DATABASE_URL,'DATABASE_URL must be configured locally');
 // Fail before any requests if the dedicated port belongs to another process.
@@ -79,11 +79,11 @@ async function done(id){for(let i=0;i<100;i++){const j=await latest();if(j?.id==
 async function mode(value){await fs.writeFile(path.join(source,'control.json'),JSON.stringify({mode:value}));}
 const pairs=JSON.parse(await fs.readFile(path.join(root,'tests/fx-tracker/fixtures/input.json'),'utf8')).pairs;
 function bars(close){return Array.from({length:30},(_,i)=>{const d=new Date();d.setUTCDate(d.getUTCDate()-i);return {datetime:d.toISOString().slice(0,10),open:1,high:4,low:.5,close};});}
-await fs.writeFile(path.join(source,'market_context.py'),`from pathlib import Path
+await fs.writeFile(path.join(app,'ingestion/twelve_data.py'),`from pathlib import Path
 import json, os, time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-BASE=Path(__file__).parent
+BASE=Path(${JSON.stringify(source)})
 WARSAW=ZoneInfo('Europe/Warsaw')
 TD_KEY='fixture-not-a-key'
 YAHOO_SYMBOLS={'USOIL':'CL=F','XAG/USD':'SI=F','SP500':'^GSPC','NAS100':'^NDX','GER40':'^GDAXI','EU50':'^STOXX50E'}
@@ -149,7 +149,12 @@ try{
  const macroRuns=(await db.query('select count(*)::int n from macro_refresh_runs')).rows[0].n;
  countryJob=await post('?scope=prices');assert.equal((await done(countryJob.id)).status,'succeeded');assert.equal((await db.query('select count(*)::int n from macro_refresh_runs')).rows[0].n,macroRuns);check('automatic price-gap scope does not collect country data');
  assert.equal((await fetch(url+'/api/fx-tracker/refresh?scope=unknown',{method:'POST',headers:{origin:url}})).status,400);check('invalid scope is rejected before creating a job');await mode('success');
- const combined=await post('?scope=all');const allResult=await done(combined.id);assert.equal(allResult.status,'succeeded');assert.equal(allResult.total,46);assert.equal(allResult.completed,46);assert.match(allResult.phase,/Screening updated/);assert.equal((await fs.readFile(path.join(source,'poi-calls.txt'),'utf8')).trim(),'check');check('combined refresh checks legacy prices, screening and due countries under one worker');
+ const beforeDailyMacro=(await db.query('select count(*)::int n from macro_refresh_runs')).rows[0].n;
+ const dailyJob=await post('?scope=daily');const dailyDone=await done(dailyJob.id);assert.equal(dailyDone.status,'succeeded');assert.equal(dailyDone.completed,45);assert(!dailyDone.phase.includes('Country'));assert.equal((await db.query('select count(*)::int n from macro_refresh_runs')).rows[0].n,beforeDailyMacro);check('lean Daily refresh updates prices and screening without macro acquisition');
+ const leanResponse=await fetch(url+'/api/fx-tracker?view=daily');assert.equal(leanResponse.status,200);const lean=await leanResponse.json();assert(lean.markets.every(m=>m.bars.length===0));assert(!lean.newsVersion);assert(!lean.dailyBias);check('Daily HTTP projection omits full bars and macro/news payloads');
+ const beforeAnalysisCache=(await db.query('select count(*)::int n from fx_tracker_cache')).rows[0].n,poiBeforeAnalysis=await fs.readFile(path.join(source,'poi-calls.txt'),'utf8');
+ const analysisJob=await post('?scope=analysis');await done(analysisJob.id);assert.equal((await db.query('select count(*)::int n from fx_tracker_cache')).rows[0].n,beforeAnalysisCache);assert.equal(await fs.readFile(path.join(source,'poi-calls.txt'),'utf8'),poiBeforeAnalysis);assert.equal((await db.query('select count(*)::int n from macro_refresh_runs')).rows[0].n,beforeDailyMacro);check('explicit analysis worker leaves source stores untouched with model budget disabled');
+ const combined=await post('?scope=all');const allResult=await done(combined.id);assert.equal(allResult.status,'succeeded');assert.equal(allResult.total,46);assert.equal(allResult.completed,46);assert.match(allResult.phase,/Screening updated/);assert.equal((await fs.readFile(path.join(source,'poi-calls.txt'),'utf8')).trim(),'check\ncheck');check('combined refresh checks legacy prices, screening and due countries under one worker');
  await mode('poi-failure');const poiFailure=await post('?scope=all');const partialPoi=await done(poiFailure.id);assert.equal(partialPoi.status,'partial');assert(partialPoi.failedInstruments.includes('EUR/JPY H4'));assert.match(partialPoi.phase,/Country series:/);check('screening failure preserves prices and country checks in the combined job');await mode('success');
  const good=await read();const eur=good.markets.find(m=>m.instrument==='EUR/USD');assert.equal(eur.bars[0].close,2);
  await fs.writeFile(path.join(source,'levels_data.json'),'{invalid fixture');const report=importSource();assert.match(report,/3 unavailable\/invalid/);snap=await read();assert.equal(snap.markets.find(m=>m.instrument==='EUR/USD').bars[0].close,2);check('corrupt source does not erase last-good PostgreSQL cache');

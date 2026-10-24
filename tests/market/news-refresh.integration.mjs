@@ -1,13 +1,14 @@
+import '../_support/database-test.mjs';
 import assert from 'node:assert/strict';
-import {createRequire} from 'node:module';
+
 import {randomUUID} from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {tmpdir} from 'node:os';
 import pg from 'pg';
 import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-const root=process.cwd();createRequire(import.meta.url)('@next/env').loadEnvConfig(root,false,{info(){},error(){}});
-const url=process.env.TEST_DATABASE_URL||process.env.DATABASE_URL;if(!url)throw Error('Database required');
+const root=process.cwd();
+const url=process.env.TEST_DATABASE_URL;if(!url)throw Error('Database required');
 const schema='news_refresh_accept_'+randomUUID().replaceAll('-',''),admin=new pg.Pool({connectionString:url});
 await admin.query('create schema '+schema);
 const pool=new pg.Pool({connectionString:url,options:'-c search_path='+schema});globalThis.macroPool=pool;

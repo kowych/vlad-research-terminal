@@ -1,4 +1,9 @@
 """Macro acquisition contracts and isolated PostgreSQL acceptance; no live requests."""
+from pathlib import Path as _TestPath
+import sys as _test_sys
+_test_sys.path.insert(0,str(_TestPath(__file__).resolve().parents[1]/'_support'))
+from test_database import install as _install_test_database
+_install_test_database()
 from pathlib import Path
 import contextlib
 import io

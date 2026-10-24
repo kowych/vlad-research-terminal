@@ -1,6 +1,7 @@
+import '../_support/database-test.mjs';
 // End-to-end automatic period -> retained reader -> numeric comparison. Isolated, no network.
-import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {createRequire} from 'node:module';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
+
 if(!process.env.CALENDAR_TEST_DATABASE_URL)throw Error('Isolated calendar DB required');
 const fixture=spawnSync(process.env.FX_TRACKER_PYTHON||'.venv/bin/python',['-c',`
 import importlib.util,json,os

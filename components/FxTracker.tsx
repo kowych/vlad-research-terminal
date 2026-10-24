@@ -1,9 +1,9 @@
 "use client";
 import {dailyMarkets,type DailyMarket} from '@/lib/fx-tracker/daily-markets';
 import {resolveInstrument} from '@/lib/market/catalog';
+import {journalInstrument} from '@/lib/journal/instruments';
 import {poiTag} from '@/lib/market/price-location';
 import PairResearch from './PairResearch';
-import type {ResearchStatus} from '@/lib/research/pair-research';
 import I18nText from "@/components/I18nText";
 import {useLanguage} from "@/components/LanguageProvider";
 
@@ -15,9 +15,6 @@ import type { TrackerJob } from "@/lib/fx-tracker/types";
 import styles from "./FxTracker.module.css";
 import {dailyRiskLabel,visibleDailyRisk} from '@/lib/market/daily-risk';
 const riskTime=(date:string,locale:string)=>new Intl.DateTimeFormat(locale==='ru'?'ru-RU':'en-GB',{timeZone:'Europe/Warsaw',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(date));
-import EconomicCalendar from "./EconomicCalendar";
-import sectionStyles from './MacroSection.module.css';
-import toolbarStyles from './SectionToolbar.module.css';
 import {availableMarketFilters, matchesMarketFilter, ASSET_FILTERS, matchesAssetFilter, type AssetFilter, type MarketFilter} from "@/lib/fx-tracker/presentation";
 const active=(job:TrackerJob|null)=>!!job && ['queued','running'].includes(job.status);
 function Card({row,snapshot,expanded,onExpanded,now}:{row:DailyMarket;snapshot:AssessedTrackerSnapshot;expanded:boolean;onExpanded:(open:boolean)=>void;now:string}) {
@@ -35,8 +32,8 @@ function Card({row,snapshot,expanded,onExpanded,now}:{row:DailyMarket;snapshot:A
    {point&&<span className={styles.poiTag} data-poi-tag={point.timeframe}><I18nText>{poiTag(point)}</I18nText></span>}
    {firstRelease&&<span className={styles.riskSummary}><span className={styles.releaseTitle} title={t(firstRelease.title)}><I18nText>{firstRelease.currency+' · '+firstRelease.title}</I18nText></span><time dateTime={firstRelease.scheduledAt}>~{riskTime(firstRelease.scheduledAt,locale)}</time></span>}
   </summary><div className={styles.cardBody}>
-  {isFx?<PairResearch research={snapshot.pairResearch?.[instrumentId]}/>:card?<section className={styles.verdict} aria-label={t('Bias')}><p><strong><I18nText>{bias||'Unavailable'}</I18nText></strong></p><p><I18nText>{technicalReasons(card.verdict).filter(line=>!line.startsWith('D1 close-bias')).slice(0,2).join('. ')}</I18nText></p></section>:<PairResearch/>}
-  <p><Link href={`/instruments/${instrumentId}?context=${snapshot.contextVersion.id}`}><I18nText>{"Context"}</I18nText></Link><I18nText>{" · "}</I18nText><Link href={`/positions/new?instrument=${encodeURIComponent(instrumentId)}&context=${snapshot.contextVersion.id}`}><I18nText>{"Save"}</I18nText></Link></p>
+  {isFx?<PairResearch research={snapshot.pairResearch?.[instrumentId]} now={now}/>:card?<section className={styles.verdict} aria-label={t('Bias')}><p><strong><I18nText>{bias||'Unavailable'}</I18nText></strong></p><p><I18nText>{technicalReasons(card.verdict).filter(line=>!line.startsWith('D1 close-bias')).slice(0,2).join('. ')}</I18nText></p></section>:<PairResearch/>}
+  <p><Link href={`/instruments/${instrumentId}?context=${snapshot.contextVersion.id}`}><I18nText>{"Context"}</I18nText></Link>{journalInstrument(instrumentId)&&<><I18nText>{" · "}</I18nText><Link href={`/journal?instrument=${encodeURIComponent(instrumentId)}`}><I18nText>Record in journal</I18nText></Link></>}</p>
   </div></details>
  </article>;
 }
@@ -46,45 +43,43 @@ export default function FxTracker({initialSnapshot,refreshEnabled}:{initialSnaps
  const [now,setNow]=useState(initialSnapshot?.observedAt??new Date().toISOString());
  useEffect(()=>{const tick=()=>setNow(new Date().toISOString());tick();const timer=setInterval(tick,30000);window.addEventListener('focus',tick);return()=>{clearInterval(timer);window.removeEventListener('focus',tick);};},[]);
  const [job,setJob]=useState<TrackerJob|null>(null);
- const [research,setResearch]=useState<ResearchStatus|null>(null);
  const [error,setError]=useState('');
  const [starting,setStarting]=useState(false);
  const [filter,setFilter]=useState<MarketFilter>('all');
  const [asset,setAsset]=useState<AssetFilter>('all');
  const [expanded,setExpanded]=useState<Set<string>>(new Set());
  const [search,setSearch]=useState('');
- const calendarPanel=useRef<HTMLDetailsElement>(null);
- const panelsRestored=useRef(false);
- useEffect(()=>{
-  try {for(const [ref,key] of [[calendarPanel,'fx-calendar-open']] as const){const saved=localStorage.getItem(key);if(saved!==null&&ref.current)ref.current.open=saved==='1';}}
-  catch { /* Storage can be disabled without affecting the dashboard. */ }
-  panelsRestored.current=true;
- },[]);
- const savePanel=(key:string,open:boolean)=>{if(panelsRestored.current)try{localStorage.setItem(key,open?'1':'0');}catch{}};
  const inFlight=useRef(false);
  const controller=useRef<AbortController|null>(null);
+ const pollNow=useRef<()=>void>(()=>{});
  const jobRunning=active(job);
- const reviewing=research?.status==='running';
+ const reviewing=active(job)&&job?.phase.startsWith('analysis');
  const analysis=useMemo(()=>snapshot?.assessment??null,[snapshot]);
  useEffect(()=>{
-  let disposed=false;
+  let disposed=false,first=true,wasBusy=false,polling=false,rerun=false;
   let timer:ReturnType<typeof setTimeout>;
   async function poll(){
-   const abort=new AbortController(); controller.current=abort;
-   let busy=false;
+   if(polling){rerun=true;return;}polling=true;
+   const abort=new AbortController();controller.current=abort;let busy=false;
    try{
-    const [data,status]=await Promise.all([fetch('/api/fx-tracker',{cache:'no-store',signal:abort.signal}),fetch('/api/fx-tracker/refresh',{cache:'no-store',signal:abort.signal})]);
-    if(!data.ok) throw new Error('Market cache is unavailable. Last saved values remain on screen.');
-    const next:AssessedTrackerSnapshot=await data.json();
-    const state: {job:TrackerJob|null;research?:ResearchStatus|null}=status.ok ? await status.json() : {job:null};
-    if(!disposed){setSnapshot(next);setNow(next.observedAt);setJob(state.job);setResearch(state.research??null);setError(status.ok?'':'Refresh status is unavailable.');}
-    busy=active(state.job)||state.research?.status==='running';
+    const status=await fetch('/api/fx-tracker/refresh',{cache:'no-store',signal:abort.signal});
+    if(!status.ok)throw Error('Refresh status is unavailable.');
+    const state:{job:TrackerJob|null}=await status.json();busy=active(state.job);
+    if(!disposed)setJob(state.job);
+    // Poll cheap job state while working. Read the visible snapshot once on completion.
+    if(!busy&&(!first||!initialSnapshot)||wasBusy&&!busy){
+     const data=await fetch('/api/fx-tracker?view=daily',{cache:'no-store',signal:abort.signal});
+     if(!data.ok)throw Error('Market cache is unavailable. Last saved values remain on screen.');
+     const next:AssessedTrackerSnapshot=await data.json();
+     if(!disposed){setSnapshot(next);setNow(next.observedAt);setError('');}
+    }
    }catch(err){if(!disposed)setError(err instanceof Error?err.message:'Could not read market data.');}
-   finally{if(!disposed)timer=setTimeout(poll,busy?3000:60000);}
+   finally{polling=false;first=false;wasBusy=busy;if(!disposed){timer=setTimeout(poll,rerun?0:busy?3000:60000);rerun=false;}}
   }
+  pollNow.current=()=>{clearTimeout(timer);void poll();};
   void poll();
-  return ()=>{disposed=true;clearTimeout(timer);controller.current?.abort();};
- },[jobRunning,reviewing]);
+  return ()=>{disposed=true;clearTimeout(timer);controller.current?.abort();pollNow.current=()=>{};};
+ },[initialSnapshot]);
  const refresh=useCallback(async(scope?:string)=>{
   if(inFlight.current || active(job))return;
   inFlight.current=true;setStarting(true);setError('');
@@ -92,7 +87,7 @@ export default function FxTracker({initialSnapshot,refreshEnabled}:{initialSnaps
    const response=await fetch('/api/fx-tracker/refresh'+(scope?'?scope='+scope:''),{method:'POST'});
    const result=await response.json();
    if(!response.ok)throw new Error(result.message || 'Refresh could not be started.');
-   setJob(result.job);
+   setJob(result.job);pollNow.current();
   }catch(err){setError(err instanceof Error?err.message:'Refresh failed.');}
   finally{inFlight.current=false;setStarting(false);}
  },[job]);
@@ -126,11 +121,13 @@ export default function FxTracker({initialSnapshot,refreshEnabled}:{initialSnaps
  const allCollapsed=!rows.some(c=>expanded.has(c.symbol));
  const cards=assetRows.filter(c=>matchesMarketFilter(c.state,effectiveFilter,c.screening) && c.symbol.toLowerCase().includes(search.trim().toLowerCase()));
  return <div className={styles.tracker}>
-  {job&&(active(job)||job.status==='partial'||job.status==='failed')&&<div className={styles.job} role="status"><span><I18nText>{active(job)?'Refreshing…':job.status==='partial'?'Refresh incomplete':'Refresh failed.'}</I18nText>{active(job)&&` ${job.completed}/${job.total}`}</span>{active(job)&&<progress value={job.completed} max={job.total||1}/>} {!!job.failedInstruments.length&&<span>{job.failedInstruments.join(', ')}</span>}</div>}
   {error&&<p className={styles.error} role="alert"><I18nText>{error}</I18nText></p>}
   <section className={styles.overview}><div className={styles.overviewHeader}>
   {analysis&&analysis.strength.ranking.length>0&&<section className={styles.strength} aria-label={t("Currency strength")}><h2><I18nText>{"Currency strength · 5D"}</I18nText></h2>{analysis.strength.ranking.map((row)=><span className={`${styles.currencyChip} ${row.avg>0.15?styles.positive:row.avg< -0.15?styles.negative:styles.neutralChip}`} key={row.ccy}><I18nText>{row.ccy}</I18nText> <strong><I18nText>{row.avg>=0?'+':''}</I18nText><I18nText>{row.avg.toFixed(1)}</I18nText><I18nText>{"%"}</I18nText></strong></span>)}</section>}
-  <div className={styles.toolbar}><button onClick={()=>void refresh('all')} disabled={!refreshEnabled||starting||active(job)||reviewing}><I18nText>{starting?'Starting…':active(job)?'Refreshing…':refreshEnabled?'Refresh Data →':'Refresh disabled'}</I18nText></button>{reviewing&&<span role="status">{locale==='ru'?'Проверка анализа…':'Reviewing…'}</span>}{research?.status==='partial'&&<span>{locale==='ru'?'Часть анализов не обновлена':'Some analyses not updated'}</span>}{research?.status==='budget'&&<span>{locale==='ru'?'Лимит анализа исчерпан':'Analysis budget reached'}</span>}{['failed','rejected'].includes(research?.status??'')&&<span>{locale==='ru'?'Анализ не обновлён':'Analysis not updated'}</span>}</div>
+  <div className={styles.toolbar}>
+   <button onClick={()=>void refresh('daily')} disabled={!refreshEnabled||starting||active(job)}><I18nText>{starting?'Starting…':active(job)&&!reviewing?'Refreshing…':'Refresh Data →'}</I18nText></button>
+   <button onClick={()=>void refresh('analysis')} disabled={!refreshEnabled||starting||active(job)}><I18nText>{reviewing?'Reviewing…':'Update analysis'}</I18nText></button>
+  </div>
   </div><div className={styles.overviewBody}>
 
   <div className={styles.filters}>
@@ -144,7 +141,7 @@ export default function FxTracker({initialSnapshot,refreshEnabled}:{initialSnaps
   {!cards.length&&<p className={styles.empty}><I18nText>{rows.length?'No markets match this filter.':'No market data yet. Use Refresh Data to load the Tracker.'}</I18nText></p>}
   {snapshot?.markets.some(m=>m.status==='missing')&&<p className={styles.notice}><I18nText>{"Missing instruments: "}</I18nText><I18nText>{snapshot.markets.filter(m=>m.status==='missing').map(m=>m.instrument).join(', ')}</I18nText><I18nText>{". DXY needs all five basket constituents."}</I18nText></p>}
   </div></section>
-  <details id="daily-calendar" ref={calendarPanel} className={sectionStyles.section} open onToggle={e=>savePanel('fx-calendar-open',e.currentTarget.open)}><summary className={`${toolbarStyles.header} ${sectionStyles.toggle}`}><h2><I18nText>{"ECONOMIC CALENDAR"}</I18nText></h2><span className={sectionStyles.indicator} aria-hidden="true"/></summary><div className={sectionStyles.content}><EconomicCalendar embedded version={Date.parse(job?.finishedAt || '') || 0}/></div></details>
+
 
  </div>;
 }

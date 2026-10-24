@@ -20,6 +20,15 @@ class Connection:
   self.calls.append((sql,params))
   return Result((None,None))
 class PoiTests(unittest.TestCase):
+ def test_fetch_page_preserves_utc_window_and_uses_one_credit_counted_request(self):
+  start=datetime(2026,10,1,tzinfo=UTC);end=start+timedelta(days=1);calls=[]
+  def request(symbols,**params):calls.append((symbols,params));return {'values':[]}
+  mc=SimpleNamespace(TD_KEY=True,request_td=request)
+  response,stamp=poi.fetch_page(mc,[{'id':'eur-usd','symbol':'EUR/USD'}],'H4',start,end)
+  self.assertEqual(response,{'eur-usd':{'values':[]}})
+  self.assertEqual(calls,[(['EUR/USD'],{'interval':'4h','outputsize':5000,'timezone':'UTC','start_date':'2026-10-01 00:00:00','end_date':'2026-10-02 00:00:00'})])
+  self.assertEqual(stamp.tzinfo,UTC)
+
  def test_detector_version_does_not_change_source_series_identity(self):
   self.assertNotEqual(poi.POLICY['version'],poi.POLICY['seriesSelectionPolicy'])
   self.assertEqual(len(poi.SERIES),30)

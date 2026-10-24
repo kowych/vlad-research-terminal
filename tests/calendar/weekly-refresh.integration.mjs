@@ -1,4 +1,5 @@
-import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import pg from 'pg';import '../../scripts/macro-worker-env.mjs';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
+import '../_support/database-test.mjs';
+import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import pg from 'pg';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
 const admin=new pg.Pool({connectionString:process.env.DATABASE_URL}),schema='weekly_refresh_'+randomUUID().replaceAll('-','');await admin.query('create schema '+schema);const pool=new pg.Pool({connectionString:process.env.DATABASE_URL,options:'-c search_path='+schema});globalThis.macroPool=pool;process.env.FX_TRACKER_PYTHON='/nonexistent/fixture-python';
 try{
  for(const table of ['calendar_refresh_state','calendar_source_snapshots'])await pool.query(`create table ${table}(like public.${table} including all)`);

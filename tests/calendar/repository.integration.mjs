@@ -1,3 +1,4 @@
+import '../_support/database-test.mjs';
 // Rollback-only database contract test; no real provider requests.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

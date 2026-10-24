@@ -1,0 +1,84 @@
+// Frozen guarded legacy functions for offline contracts; no credentials.
+async function fetchBatch(symbols) {
+  throw new Error("Legacy Twelve Data acquisition disabled; use Research. Cached data remains available.");
+  const q = symbols.map(encodeURIComponent).join(',');
+  const url = `https://api.twelvedata.com/time_series?symbol=${q}&interval=1day&outputsize=30&apikey=${API_KEY}`;
+  const d = await (await fetch(url)).json();
+  if (d.code && d.status === 'error') throw new Error(d.message || 'API error');
+  symbols.forEach(pair => {
+    const node = symbols.length === 1 ? d : d[pair];          // single → {values}; batch → keyed
+    const vals = node && node.values;
+    if (!vals || !vals.length) return;
+    rawOhlc[pair] = vals;                          // keep raw for the browser cache
+    const parsed = parsePairValues(pair, vals);
+    if (parsed) ohlcData[pair] = parsed;
+  });
+}
+async function fetchAllOHLC() {
+  const statusEl = document.getElementById('fetch-status');
+  const refreshBtn = document.getElementById('refresh-data-btn');
+  const myGen = ++fetchGen;
+  // Preserve cached TD candles and timestamps while refreshing keyless sources.
+  const batches = []; // Legacy Twelve Data acquisition disabled.
+  const setStatus = (txt, cls = '') => { statusEl.textContent = txt; statusEl.className = cls; };
+  if (refreshBtn) {
+    refreshBtn.disabled = true;
+    refreshBtn.textContent = `Refreshing non-Twelve-Data sources…`;
+    refreshBtn.setAttribute('aria-busy', 'true');
+    refreshBtn.removeAttribute('title');
+  }
+
+  let finishState = 'idle';
+
+  try {
+    setStatus('Refreshing non-Twelve-Data sources…');
+    await Promise.all([
+      Promise.resolve(), // No Twelve Data HTTP; Yahoo/calendar/news remain available.
+      ...Object.keys(YAHOO_SYMBOLS).map(p => fetchYahooPair(p).catch(() => null)),
+      fetchTodayEvents(), fetchMacroNews()
+    ]);
+    if (myGen !== fetchGen) return;
+    renderVolCatalyst();
+
+    for (let i = 1; i < batches.length; i++) {
+      // Countdown to the next batch (per-minute credit window).
+      for (let s = BATCH_DELAY_MS / 1000; s > 0; s--) {
+        if (myGen !== fetchGen) return;
+        setStatus(`✓ ${Object.keys(ohlcData).length}/${PAIRS.length} · batch ${i + 1}/${batches.length} in ${s}s`, 'ok');
+        if (refreshBtn) refreshBtn.textContent = `Waiting ${s}s · ${Object.keys(ohlcData).length}/${PAIRS.length}`;
+        await sleep(1000);
+      }
+      if (myGen !== fetchGen) return;
+      setStatus(`Loading batch ${i + 1}/${batches.length}…`);
+      if (refreshBtn) refreshBtn.textContent = `Refreshing ${i + 1}/${batches.length}…`;
+      await fetchBatch(batches[i]);
+      if (myGen !== fetchGen) return;
+      renderVolCatalyst();
+    }
+    // Do not re-date the mixed cache: retained Twelve Data candles were not refreshed.
+    setStatus('Yahoo/calendar/news checked; Twelve Data disabled, cached TD prices retained.', 'ok');
+    finishState = 'success';
+  } catch (e) {
+    if (myGen === fetchGen) {
+      setStatus('✗ ' + e.message, 'err');
+      finishState = 'error';
+    }
+  } finally {
+    if (myGen === fetchGen && refreshBtn) {
+      refreshBtn.disabled = false;
+      refreshBtn.removeAttribute('aria-busy');
+      if (finishState === 'success') {
+        refreshBtn.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} ✓`;
+        const completedGen = myGen;
+        setTimeout(() => {
+          if (fetchGen === completedGen) refreshBtn.textContent = 'Refresh Data →';
+        }, 4000);
+      } else if (finishState === 'error') {
+        refreshBtn.textContent = 'Refresh failed · Retry →';
+        refreshBtn.title = statusEl.textContent;
+      } else {
+        refreshBtn.textContent = 'Refresh Data →';
+      }
+    }
+  }
+}

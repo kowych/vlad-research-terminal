@@ -1,25 +1,20 @@
-
-import I18nText from "@/components/I18nText";
-import Link from "next/link";
-import LiveClock from "./LiveClock";
-import ThemeToggle from "./ThemeToggle";
+'use client';
+import {useEffect,useRef} from 'react';
+import I18nText from './I18nText';
+import Link from 'next/link';
+import LiveClock from './LiveClock';
+import ThemeToggle from './ThemeToggle';
 import LanguageToggle from './LanguageToggle';
-
-const links = [
-  { href: "/daily", label: "Daily" }, { href: "/macro", label: "Macro" },
-  { href: "/positions", label: "Positions" }, { href: "/research", label: "Research" }, { href: "/about", label: "About" },
-];
-
-export default function Navbar() {
-  return (
-    <nav className="sticky top-0 z-50 border-b border-zinc-800 bg-[#0a0a0a]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-4 lg:px-8">
-        <Link href="/" className="shrink-0 font-mono text-xs tracking-[0.16em] sm:text-sm"><I18nText>{"MUKLANOVICH / RESEARCH"}</I18nText></Link>
-        <div className="flex items-center gap-2 sm:gap-4"><div className="hidden gap-5 text-xs text-zinc-400 md:flex lg:gap-7 lg:text-sm">
-          {links.map((link) => <Link key={link.href} href={link.href} className="transition-colors hover:text-zinc-100"><I18nText>{link.label}</I18nText></Link>)}
-        </div>
-        <LanguageToggle /><ThemeToggle /><LiveClock /></div>
-      </div>
-    </nav>
-  );
+import {createPortal} from 'react-dom';
+import {useLanguage} from './LanguageProvider';
+const links=[{href:'/daily',label:'Daily'},{href:'/macro',label:'Macro'},{href:'/journal',label:'Trading Journal'},{href:'/research',label:'Research'},{href:'/about',label:'About'}];
+export default function Navbar(){
+ const {controlHost}=useLanguage();
+ const nav=useRef<HTMLElement>(null),menu=useRef<HTMLDetailsElement>(null);
+ useEffect(()=>{const node=nav.current;if(!node)return;const measure=()=>document.documentElement.style.setProperty('--site-header-height',node.getBoundingClientRect().height+'px');measure();const observer=new ResizeObserver(measure);observer.observe(node);return()=>observer.disconnect();},[]);
+ return <nav ref={nav} className="site-navbar sticky top-0 z-50 border-b border-zinc-800 bg-[#0a0a0a]/95 backdrop-blur-sm"><div className="site-navbar-inner mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-4 lg:px-8">
+  <Link href="/" className="site-brand shrink-0 font-mono text-xs tracking-[0.16em] sm:text-sm"><I18nText>MUKLANOVICH / RESEARCH</I18nText></Link>
+  <div className="site-nav-controls flex items-center gap-2 sm:gap-4"><div className="hidden gap-5 text-xs text-zinc-400 xl:flex lg:gap-7 lg:text-sm">{links.map(link=><Link key={link.href} href={link.href} className="transition-colors hover:text-zinc-100"><I18nText>{link.label}</I18nText></Link>)}</div>{controlHost?createPortal(<LanguageToggle/>,controlHost):<LanguageToggle/>}{controlHost&&<span className="language-placeholder" aria-hidden="true"/>}<ThemeToggle/><span className="site-clock"><LiveClock/></span></div>
+  <details ref={menu} className="site-mobile-menu xl:hidden"><summary><I18nText>Menu</I18nText></summary><div>{links.map(link=><Link key={link.href} href={link.href} onClick={()=>{if(menu.current)menu.current.open=false;}}><I18nText>{link.label}</I18nText></Link>)}</div></details>
+ </div></nav>;
 }

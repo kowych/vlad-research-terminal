@@ -1,6 +1,7 @@
+import '../_support/database-test.mjs';
 // Isolated retained SQL fixture; no providers or model calls.
-import assert from 'node:assert/strict';import pg from 'pg';import {readFile} from 'node:fs/promises';import {createRequire} from 'node:module';import {randomUUID} from 'node:crypto';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+import assert from 'node:assert/strict';import pg from 'pg';import {readFile} from 'node:fs/promises';import {randomUUID} from 'node:crypto';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
+
 const schema='monetary_accept_'+randomUUID().replaceAll('-',''),base=new pg.Pool({connectionString:process.env.DATABASE_URL}),u=new URL(process.env.DATABASE_URL);u.searchParams.set('options','-c search_path='+schema+',public');u.search=u.search.replaceAll('+','%20');const db=new pg.Pool({connectionString:u.href});
 try{
  await base.query('create schema '+schema);

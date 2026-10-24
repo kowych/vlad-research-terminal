@@ -1,9 +1,10 @@
+import '../_support/database-test.mjs';
 import {pairFixture,candidate} from './fixtures/pair-research.mjs';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import pg from 'pg';
-import '../../scripts/macro-worker-env.mjs';
+
 import {moduleUrl} from '../../scripts/server-module-loader.mjs';
 const schema='pair_research_accept_'+randomUUID().replaceAll('-',''),original=process.env.DATABASE_URL;
 const admin=new pg.Pool({connectionString:original}),url=new URL(original);
@@ -27,6 +28,7 @@ try{
  const contract=await (await import(moduleUrl(new URL('../../lib/research/pair-research-contract.server.ts',import.meta.url)))).activeResearchContract();
  const packet={...pairFixture(),contextId,contractHash:contract.hash,methodologyHash:contract.methodologyHash,cutoff:new Date().toISOString()};
  for(const f of packet.facts)f.knownAt=packet.cutoff;packet.facts.find(f=>f.kind==='price').data.acquiredAt=packet.cutoff;
+ Object.assign(packet.facts.find(f=>f.kind==='price').data,{state:'partial',issues:['partial-history'],nativeH4BarStart:new Date(Math.floor(Date.parse(packet.cutoff)/14400000)*14400000).toISOString(),nativeH4BarEnd:new Date((Math.floor(Date.parse(packet.cutoff)/14400000)+1)*14400000).toISOString()});
  const readResearch=(id,unused,at=new Date().toISOString(),inputs=packet)=>readPairResearch(id,undefined,at,{...structuredClone(inputs),contextId:id,cutoff:at});
  await db.query("insert into daily_pair_research_runs(id,context_id,fingerprint,status,packet,prompts,model) values($1,$2,$3,'running',$4,'{}',$5)",[runId,contextId,randomUUID().replaceAll('-','').repeat(2),packet,config.model]);
  await assert.rejects(db.query("update daily_pair_research_runs set packet='{}' where id=$1",[runId]),/immutable/);
@@ -48,6 +50,14 @@ try{
  assert.equal((await readResearch(contextId,undefined,new Date().toISOString(),updatedQuote))['gbp-usd'].current,true,'A fresh tick on the same MA side does not require another paid review');
  updatedQuote.facts.find(f=>f.id==='price:gbp-usd').data.price=1.27;
  assert.equal((await readResearch(contextId,undefined,new Date().toISOString(),updatedQuote))['gbp-usd'].current,false,'A genuine MA crossing still invalidates');
+ const rollover=structuredClone(packet),boundary=(Math.floor(Date.parse(packet.cutoff)/14400000)+1)*14400000,renewAt=new Date(boundary+2*3600000).toISOString();
+ Object.assign(rollover.facts.find(f=>f.kind==='price').data,{acquiredAt:new Date(boundary+120000).toISOString(),nativeH4BarStart:new Date(boundary).toISOString(),nativeH4BarEnd:new Date(boundary+14400000).toISOString(),price:1.31,marketCurrent:false});
+ const h4=rollover.facts.find(f=>f.kind==='technical');h4.data.candle={id:'new-confirmed-h4',end:new Date(boundary).toISOString(),direction:'short',pattern:'Bearish Engulfing'};h4.sourceIds.push('new-confirmed-h4');h4.data.legs={short:{trigger:true}};
+ rollover.pairs[0].marketCurrent=false;rollover.pairs[0].allowedPriceBias=['unknown'];rollover.pairs[0].entry='avoid';rollover.pairs[0].missing.push('current-price-or-closed-bars');
+ const renewed=(await readResearch(contextId,undefined,renewAt,rollover))['gbp-usd'];assert(renewed.current);assert.equal(renewed.runId,runId);assert.equal(renewed.cutoff,packet.cutoff);assert.equal(renewed.entry,'avoid');assert.equal(renewed.validationPolicy,'htf-retention-v1');
+ const archive=(await db.query('select packet,accepted from daily_pair_research_runs where id=$1',[runId])).rows[0];assert.deepEqual(archive.packet,packet);assert.deepEqual(archive.accepted,accepted);
+ const expired=new Date(boundary+14400000+600001).toISOString();assert.equal((await readResearch(contextId,undefined,expired,rollover))['gbp-usd'].current,false);
+ rollover.facts.find(f=>f.kind==='price').data.price=1.27;assert.equal((await readResearch(contextId,undefined,renewAt,rollover))['gbp-usd'].current,false);
  const old=await readResearch(randomUUID());assert.equal(old['gbp-usd'].current,true,'Unchanged pair evidence survives an unrelated context identity');
  assert.deepEqual(await readResearch(contextId,undefined,'2000-01-01T00:00:00Z'),{});
  const economy=randomUUID(),series=randomUUID();await db.query("insert into economies(id,slug,name,kind,currency_code) values($1,'fixture-gbp','Fixture GBP','currency-union','GBP')",[economy]);

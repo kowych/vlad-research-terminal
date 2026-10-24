@@ -1,4 +1,5 @@
 import 'server-only';
+import {revalidateHtfThesis,HTF_VALIDITY_VERSION,HTF_QUOTE_MAX_AGE_MS} from './pair-research-validity';
 import {query} from '@/lib/database';
 import type {PairAnalysis,PairPacket,PairResearch,ResearchStatus} from './pair-research';
 import {activeResearchContract} from './pair-research-contract.server';
@@ -23,11 +24,15 @@ export async function readPairResearch(contextId:string,reader:Reader={query},kn
   const {rows:[ctx]}=await reader.query<{payload:PacketContext['snapshot']&{snapshot:PacketContext['snapshot'];analysis:PacketContext['snapshot']['assessment']};manifest:PacketContext['manifest'];id:string}>(`select id::text,payload,manifest from instrument_context_versions where id=$1 and published_at<=$2`,[contextId,knownAt]);
   if(ctx)current=await buildPairPacket(reader,{version:{id:ctx.id},manifest:ctx.manifest,snapshot:{...ctx.payload.snapshot,...ctx.payload,assessment:ctx.payload.analysis}},knownAt,undefined,{},contract);
  }
- const out:Record<string,PairResearch>={};
+ const out:Record<string,PairResearch&{validationPolicy?:string;validUntil?:string}>={};
  for(const run of rows)for(const analysis of run.accepted){
   if(out[analysis.id])continue;const pair=run.packet.pairs.find(p=>p.id===analysis.id),now=current?.pairs.find(p=>p.id===analysis.id);if(!pair)continue;
-  const eligible=!!now&&!!current&&run.packet.contractHash===contract.hash&&current.contractHash===contract.hash&&run.packet.methodologyHash===contract.methodologyHash&&!!analysis.invalidationCode&&pairDecisionFingerprint(run.packet,pair)===pairDecisionFingerprint(current,now);
-  out[analysis.id]={runId:run.id,contextId:run.contextId,cutoff:run.packet.cutoff,publishedAt:new Date(run.publishedAt).toISOString(),current:eligible,validatedAt:eligible?knownAt:undefined,validatedContextId:eligible?contextId:undefined,horizon:run.packet.horizon,analysis,entry:pair.entry,missing:pair.missing};
+  const sameContract=!!now&&!!current&&run.packet.contractHash===contract.hash&&current.contractHash===contract.hash&&run.packet.methodologyHash===contract.methodologyHash&&!!analysis.invalidationCode;
+  const renewed=sameContract?revalidateHtfThesis(run.packet,pair,current!,now!,analysis):null;
+  const eligible=!!sameContract&&(pairDecisionFingerprint(run.packet,pair)===pairDecisionFingerprint(current!,now!)||!!renewed);
+  const quote=current?.facts.find(f=>f.id==='price:'+analysis.id)?.data as {acquiredAt?:string;nativeH4BarEnd?:string}|undefined;
+  const until=eligible?Math.min(Date.parse(quote?.acquiredAt??'')+(renewed?HTF_QUOTE_MAX_AGE_MS:3600000),renewed?Date.parse(quote?.nativeH4BarEnd??'')+600000:Infinity):NaN;
+  out[analysis.id]={validUntil:Number.isFinite(until)?new Date(until).toISOString():undefined,runId:run.id,contextId:run.contextId,cutoff:run.packet.cutoff,publishedAt:new Date(run.publishedAt).toISOString(),current:eligible,validationPolicy:renewed?HTF_VALIDITY_VERSION:undefined,validatedAt:eligible?knownAt:undefined,validatedContextId:eligible?contextId:undefined,horizon:run.packet.horizon,analysis:renewed??analysis,entry:now?.entry??pair.entry,missing:pair.missing};
  }
  return out;
 }

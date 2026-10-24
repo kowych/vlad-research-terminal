@@ -26,3 +26,9 @@
 .poiDetails{font:11px/1.6 var(--font-geist-mono,monospace);margin-bottom:16px;color:var(--muted)}.poiDetails p{margin:4px 0}
 
 .summaryPrice{display:block;margin-top:6px;font:11px/1.6 var(--font-geist-mono,monospace)}
+
+/* Keep the two explicit actions from squeezing the strength strip on narrow screens. */
+.strength{flex:1 1 420px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+.toolbar button+button{background:transparent;color:var(--foreground);border-color:var(--line)}
+@media(max-width:640px){.strength{flex-basis:100%}.toolbar{margin-left:0;width:100%}.toolbar button{flex:1;padding:10px 8px}}

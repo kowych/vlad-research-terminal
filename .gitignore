@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/.eslintcache
 
 # next.js
 /.next/
@@ -55,3 +56,9 @@ next-env.d.ts
 
 # Retained local research runs contain large reproducibility bundles.
 /reports/fundamental-pairs/
+
+# Private provider credentials, quota state and exact cutover rollback snapshots
+/var/providers/
+
+# Private independent test-instance credentials and identity
+/var/test-db/

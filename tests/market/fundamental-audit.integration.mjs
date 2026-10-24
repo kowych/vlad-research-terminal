@@ -1,11 +1,11 @@
+import '../_support/database-test.mjs';
 // Connection-local temporary fixtures; public data is never written.
 import assert from 'node:assert/strict';
-import {createRequire} from 'node:module';
 import {SERIES_SQL} from '../../lib/research/fundamental-audit.mjs';
-const require = createRequire(import.meta.url);
-require('@next/env').loadEnvConfig(process.cwd(), false, {info(){}, error(){}});
-const {Client} = require('pg');
-const client = new Client({connectionString: process.env.TEST_DATABASE_URL || process.env.DATABASE_URL, connectionTimeoutMillis: 5000});
+
+import pg from 'pg';
+const {Client}=pg;
+const client = new Client({connectionString: process.env.TEST_DATABASE_URL, connectionTimeoutMillis: 5000});
 try {
   await client.connect();
   await client.query(`

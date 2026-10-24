@@ -1,12 +1,16 @@
 import type {PairResearch} from './pair-research';
 // Display the reviewed price thesis. A rate score or missing H4 trigger cannot replace it.
-export function researchView(research:PairResearch|undefined,lang:'en'|'ru'){
- if(!research)return {direction:'unknown',label:'Unavailable',reason:lang==='ru'?'Актуального анализа нет.':'No current analysis.',previous:false};
+export function researchView(research:PairResearch|undefined,lang:'en'|'ru',asOf?:string){
+ const expiry=(research as PairResearch&{validUntil?:string}|undefined)?.validUntil;
+ const current=!!research?.current&&(!asOf||!expiry||Number.isFinite(Date.parse(asOf))&&Date.parse(asOf)<Date.parse(expiry));
+ if(!research||!current)return {current:false,direction:'unknown',label:'Unavailable',reason:lang==='ru'?'Нет актуального вывода.':'No current conclusion.',previous:!!research};
  const a=research.analysis;
- const summary=compactResearchReason(a.summary[lang],a.id,lang);
+ const codes=a.claimCodes?.summary??[];
+ const sameSide=['above','below'].find(side=>codes.includes('price-'+side+'-ma')&&codes.includes('d1-'+side+'-ma'));
+ const summary=sameSide?(lang==='ru'?`Цена и закрытый D1 ${sameSide==='above'?'выше':'ниже'} MA20.`:`Price and closed D1 are ${sameSide} MA20.`):compactResearchReason(a.summary[lang],a.id,lang);
  const opposed=(a.priceBias==='long'&&a.monetary==='short')||(a.priceBias==='short'&&a.monetary==='long');
  const counter=a.claimCodes&&a.counter?.[lang]?compactResearchReason(a.counter[lang],a.id,lang):'';
- return {direction:a.priceBias,label:({long:'Long',short:'Short',neutral:'Neutral',unknown:'Unavailable'})[a.priceBias],
+ return {current:true,direction:a.priceBias,label:({long:'Long',short:'Short',neutral:'Neutral',unknown:'Unavailable'})[a.priceBias],
   reason:summary+(counter?' '+counter:opposed?(lang==='ru'?' Ставки против.':' Rates oppose this bias.') :''),previous:!research.current};
 }
 
