@@ -1,0 +1,16 @@
+[
+  {
+    "stage": "before",
+    "pid": 98127,
+    "port": "3143",
+    "cwdVerified": true,
+    "portClosed": true
+  },
+  {
+    "stage": "after",
+    "pid": 98057,
+    "port": "3145",
+    "cwdVerified": true,
+    "portClosed": true
+  }
+]

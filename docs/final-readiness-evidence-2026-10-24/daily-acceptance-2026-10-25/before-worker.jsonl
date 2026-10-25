@@ -1,0 +1,4 @@
+{"event":"calculate","at":"2026-10-24T22:44:48.516Z","threadId":1}
+{"event":"completed","ok":true,"ms":4803.3369999999995,"observedAt":"2026-10-24T22:44:49.263Z","contextId":"0228d65d-2348-42b8-bcd0-41c2c131e634"}
+{"event":"calculate","at":"2026-10-24T22:46:08.042Z","threadId":1}
+{"event":"completed","ok":true,"ms":3890.037209000002,"observedAt":"2026-10-24T22:46:08.052Z","contextId":"0228d65d-2348-42b8-bcd0-41c2c131e634"}

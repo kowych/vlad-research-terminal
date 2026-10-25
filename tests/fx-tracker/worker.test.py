@@ -152,6 +152,15 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(final[2],47)
         self.assertNotIn('Country',final[1])
 
+    def test_managed_prices_do_not_release_the_full_refresh_singleton(self):
+        conn=Connection()
+        result={'completed':30,'total':30,'success':30,'failed':[]}
+        with patch.dict(sys.modules,{'price_location':SimpleNamespace(refresh=lambda *a,**kw:result)}):
+            outcome=worker.run(conn,'job',fake_source(Path('/fixture')),daily_data=True,managed=True)
+        self.assertEqual(outcome['status'],'succeeded')
+        self.assertFalse(any('set status=%s' in sql for sql,_ in conn.calls))
+        self.country_refresh.assert_not_called()
+
     def test_country_failure_does_not_erase_successful_prices(self):
         self.country_refresh.return_value={'updated':3,'unchanged':4,'failed':2,'completed':9,'total':9}
         conn=Connection()

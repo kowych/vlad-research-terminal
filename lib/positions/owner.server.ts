@@ -5,7 +5,7 @@ import {query,databaseTransaction} from '@/lib/database';
 import {PositionError} from './contracts';
 const derive=(password:string,salt:Buffer)=>new Promise<Buffer>((resolve,reject)=>scrypt(password,salt,64,{N:65536,r:8,p:2,maxmem:128*1024*1024},(error,key)=>error?reject(error):resolve(key)));
 export const OWNER_COOKIE='mr_owner';
-export const SESSION_SECONDS=12*60*60;
+export const SESSION_SECONDS=30*24*60*60;
 const digest=(s:string)=>createHash('sha256').update(s).digest('hex');
 export function ownerConfigured(){return /^scrypt\$[a-f0-9]{32}\$[a-f0-9]{128}$/.test(process.env.OWNER_PASSWORD_HASH??'');}
 export function requireOwnerOrigin(request:Request){
@@ -32,7 +32,7 @@ export async function ownerLogin(password:unknown){
  if(typeof password!=='string'||password.length>1024)throw new PositionError(401,'Invalid password.');
  const [,salt,expected]=process.env.OWNER_PASSWORD_HASH!.split('$');const key=await derive(password,Buffer.from(salt,'hex'));
  if(!timingSafeEqual(key,Buffer.from(expected,'hex')))throw new PositionError(401,'Invalid password.');
- const token=randomBytes(32).toString('base64url');await query("insert into owner_sessions(token_hash,credential_hash,expires_at) values($1,$2,clock_timestamp()+interval '12 hours')",[digest(token),digest(process.env.OWNER_PASSWORD_HASH!)]);return token;
+ const token=randomBytes(32).toString('base64url');await query("insert into owner_sessions(token_hash,credential_hash,expires_at) values($1,$2,clock_timestamp()+$3::integer*interval '1 second')",[digest(token),digest(process.env.OWNER_PASSWORD_HASH!),SESSION_SECONDS]);return token;
 }
 export async function revokeOwner(token:string){if(token)await query('update owner_sessions set revoked_at=clock_timestamp() where token_hash=$1',[digest(token)]);}
 export function ownerCookie(token:string){return `${OWNER_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${token?SESSION_SECONDS:0}${process.env.OWNER_ORIGIN?.startsWith('https:')?'; Secure':''}`;}

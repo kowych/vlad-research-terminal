@@ -1,0 +1,6 @@
+{
+  "cards": 24,
+  "errors": [],
+  "state": "ready",
+  "timing": "{\"ttfb\":12.599999964237213,\"responseEnd\":163.80000001192093,\"domInteractive\":166.89999997615814,\"firstMarketText\":376}"
+}

@@ -3,11 +3,12 @@ import path from 'node:path';
 import {Worker} from 'node:worker_threads';
 import {createHash} from 'node:crypto';
 import {query} from '../database';
+import {readSavedDailySnapshot} from './daily-publication.server';
+import {startAutomaticDataRefresh} from '../market/auto-refresh.server';
 import {localDay} from '../calendar/view';
 import {activeResearchContract} from '../research/pair-research-contract.server';
 import {HTF_VALIDITY_VERSION} from '../research/pair-research-validity';
 import type {AssessedTrackerSnapshot} from '../market/context-contract';
-import {DailyReadCache} from './daily-read-cache';
 
 // A single retained-data worker reuses loaded modules and the DB pool across cache
 // expirations. This is execution reuse, not another snapshot/source cache.
@@ -63,20 +64,17 @@ export async function dailySourceKey(){
  const row=result.rows[0];
  return {runtimeKey:contract.hash,key:createHash('sha256').update(JSON.stringify(['daily-read-v2',process.cwd(),process.env.DATABASE_URL,localDay(new Date().toISOString()),contract.hash,HTF_VALIDITY_VERSION,row.version])).digest('hex'),expiry:row.expiry?Date.parse(row.expiry):Infinity};
 }
-type State={runtimeKey:string;version:string;cache:DailyReadCache<AssessedTrackerSnapshot>;lastAccess:number;timer?:ReturnType<typeof setInterval>;warming:boolean};
-const shared=globalThis as unknown as {researchDailyRead?:State};
-function state(){
- if(!shared.researchDailyRead||shared.researchDailyRead.version!=='daily-read-v2'){if(shared.researchDailyRead?.timer)clearInterval(shared.researchDailyRead.timer);const s:State={runtimeKey:'',version:'daily-read-v2',lastAccess:0,warming:false,cache:null!};s.cache=new DailyReadCache(()=>calculateDailyInWorker(s.runtimeKey),dailyCacheUntil);shared.researchDailyRead=s;}
- return shared.researchDailyRead;
+// Legacy caches are not producers for page reads anymore. Clear a retained HMR
+// warm timer without restarting the working server or deleting saved data.
+const prior=(globalThis as unknown as {researchDailyRead?:{timer?:ReturnType<typeof setInterval>}}).researchDailyRead;
+if(prior?.timer)clearInterval(prior.timer);
+startAutomaticDataRefresh();
+export async function readDailySnapshot(_background=false){
+ void _background;
+ const snapshot=await readSavedDailySnapshot();
+ if(!snapshot)throw Error('No saved Daily snapshot. The owner can run Refresh.');
+ return {snapshot,cache:'saved' as const};
 }
-export async function readDailySnapshot(background=false){
- const s=state();if(!background)s.lastAccess=Date.now();
- // Check DB health and source generation even for a cache hit. A source change,
- // withdrawal, contract change or proof expiry never waits for the time TTL.
- const source=await dailySourceKey();s.runtimeKey=source.runtimeKey;
- const result=await s.cache.read(source.key,background,source.expiry);
- if(!background&&!s.timer&&process.env.NODE_ENV!=='test'&&process.env.AUTO_DATA_REFRESH_ENABLED!=='0'){
-  s.timer=setInterval(()=>{if(s.warming||Date.now()-s.lastAccess>120000)return;s.warming=true;void readDailySnapshot(true).catch(()=>{}).finally(()=>{s.warming=false;});},45000);s.timer.unref();
- }
- return {snapshot:result.value,cache:result.state};
+export async function readDailySnapshotForPage(){
+ const result=await readDailySnapshot();return {...result,revalidating:false};
 }

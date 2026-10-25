@@ -1,0 +1,235 @@
+diff --git a/app/daily/page.tsx b/app/daily/page.tsx
+index 1909e32..184a54c 100644
+--- a/app/daily/page.tsx
++++ b/app/daily/page.tsx
+@@ -2,15 +2,15 @@ import {Suspense} from 'react';
+ import SessionPlan from '@/components/SessionPlan';
+ import {isOwner} from '@/lib/positions/owner.server';
+ import {readSessionPlan} from '@/lib/positions/session.server';
+-import {readDailySnapshot} from '@/lib/fx-tracker/daily-read.server';
++import {readDailySnapshotForPage} from '@/lib/fx-tracker/daily-read.server';
+ import I18nText from '@/components/I18nText';
+ import FxTracker from '@/components/FxTracker';
+ export const metadata={title:'Daily · FX Tracker'};
+ export const dynamic='force-dynamic';
+ async function OwnerPlan(){const plan=await isOwner()?await readSessionPlan().catch(()=>null):null;return plan?<SessionPlan key={plan.day} initial={plan}/>:null;}
+ async function Markets(){
+- const snapshot=await readDailySnapshot().then(r=>r.snapshot).catch(()=>null);
+- return <FxTracker initialSnapshot={snapshot} refreshEnabled={process.env.FX_TRACKER_REFRESH_ENABLED==='1'&&(process.env.NODE_ENV==='development'||process.env.FX_TRACKER_LOCAL_MODE==='1')}/>;
++ const result=await readDailySnapshotForPage().catch(()=>null);
++ return <FxTracker initialSnapshot={result?.snapshot??null} initialRevalidating={result?.revalidating??false} refreshEnabled={process.env.FX_TRACKER_REFRESH_ENABLED==='1'&&(process.env.NODE_ENV==='development'||process.env.FX_TRACKER_LOCAL_MODE==='1')}/>;
+ }
+ export default function DailyPage(){
+  return <section className="page-shell"><header className="fx-page-heading"><h1><I18nText>{'FX Tracker'}</I18nText></h1></header><Suspense fallback={null}><OwnerPlan/></Suspense><Suspense fallback={<p role="status"><I18nText>{'Loading…'}</I18nText></p>}><Markets/></Suspense></section>;
+diff --git a/components/FxTracker.tsx b/components/FxTracker.tsx
+index 063ca1e..a04fb33 100644
+--- a/components/FxTracker.tsx
++++ b/components/FxTracker.tsx
+@@ -37,9 +37,10 @@ function Card({row,snapshot,expanded,onExpanded,now}:{row:DailyMarket;snapshot:A
+   </div></details>
+  </article>;
+ }
+-export default function FxTracker({initialSnapshot,refreshEnabled}:{initialSnapshot:AssessedTrackerSnapshot|null;refreshEnabled:boolean}) {
++export default function FxTracker({initialSnapshot,refreshEnabled,initialRevalidating=false}:{initialSnapshot:AssessedTrackerSnapshot|null;refreshEnabled:boolean;initialRevalidating?:boolean}) {
+  const {t,locale}=useLanguage();
+  const [snapshot,setSnapshot]=useState(initialSnapshot);
++ const [localState,setLocalState]=useState<'ready'|'rebuilding'|'retained'>(initialRevalidating?'rebuilding':'ready');
+  const [now,setNow]=useState(initialSnapshot?.observedAt??new Date().toISOString());
+  useEffect(()=>{const tick=()=>setNow(new Date().toISOString());tick();const timer=setInterval(tick,30000);window.addEventListener('focus',tick);return()=>{clearInterval(timer);window.removeEventListener('focus',tick);};},[]);
+  const [job,setJob]=useState<TrackerJob|null>(null);
+@@ -67,19 +68,19 @@ export default function FxTracker({initialSnapshot,refreshEnabled}:{initialSnaps
+     const state:{job:TrackerJob|null}=await status.json();busy=active(state.job);
+     if(!disposed)setJob(state.job);
+     // Poll cheap job state while working. Read the visible snapshot once on completion.
+-    if(!busy&&(!first||!initialSnapshot)||wasBusy&&!busy){
++    if(first&&initialRevalidating||!busy&&(!first||!initialSnapshot)||wasBusy&&!busy){
+      const data=await fetch('/api/fx-tracker?view=daily',{cache:'no-store',signal:abort.signal});
+      if(!data.ok)throw Error('Market cache is unavailable. Last saved values remain on screen.');
+      const next:AssessedTrackerSnapshot=await data.json();
+-     if(!disposed){setSnapshot(next);setNow(next.observedAt);setError('');}
++     if(!disposed){setSnapshot(next);setNow(new Date().toISOString());setLocalState('ready');setError('');}
+     }
+-   }catch(err){if(!disposed)setError(err instanceof Error?err.message:'Could not read market data.');}
++   }catch(err){if(!disposed){setLocalState(value=>value==='ready'?value:'retained');setError(err instanceof Error?err.message:'Could not read market data.');}}
+    finally{polling=false;first=false;wasBusy=busy;if(!disposed){timer=setTimeout(poll,rerun?0:busy?3000:60000);rerun=false;}}
+   }
+   pollNow.current=()=>{clearTimeout(timer);void poll();};
+   void poll();
+   return ()=>{disposed=true;clearTimeout(timer);controller.current?.abort();pollNow.current=()=>{};};
+- },[initialSnapshot]);
++ },[initialSnapshot,initialRevalidating]);
+  const refresh=useCallback(async(scope?:string)=>{
+   if(inFlight.current || active(job))return;
+   inFlight.current=true;setStarting(true);setError('');
+@@ -121,6 +122,10 @@ export default function FxTracker({initialSnapshot,refreshEnabled}:{initialSnaps
+  const allCollapsed=!rows.some(c=>expanded.has(c.symbol));
+  const cards=assetRows.filter(c=>matchesMarketFilter(c.state,effectiveFilter,c.screening) && c.symbol.toLowerCase().includes(search.trim().toLowerCase()));
+  return <div className={styles.tracker}>
++  {snapshot&&<p className={styles.notice} role="status" data-daily-snapshot={localState}>
++   <I18nText>{localState==='ready'?'Snapshot':'Saved snapshot'}</I18nText>{' · '}<time dateTime={snapshot.observedAt}>{riskTime(snapshot.observedAt,locale)}</time>
++   {localState!=='ready'&&<>{' · '}<I18nText>{localState==='rebuilding'?'Recalculating local context…':'Local calculation unavailable. Saved data remains on screen.'}</I18nText></>}
++  </p>}
+   {error&&<p className={styles.error} role="alert"><I18nText>{error}</I18nText></p>}
+   <section className={styles.overview}><div className={styles.overviewHeader}>
+   {analysis&&analysis.strength.ranking.length>0&&<section className={styles.strength} aria-label={t("Currency strength")}><h2><I18nText>{"Currency strength · 5D"}</I18nText></h2>{analysis.strength.ranking.map((row)=><span className={`${styles.currencyChip} ${row.avg>0.15?styles.positive:row.avg< -0.15?styles.negative:styles.neutralChip}`} key={row.ccy}><I18nText>{row.ccy}</I18nText> <strong><I18nText>{row.avg>=0?'+':''}</I18nText><I18nText>{row.avg.toFixed(1)}</I18nText><I18nText>{"%"}</I18nText></strong></span>)}</section>}
+diff --git a/lib/fx-tracker/daily-read-cache.ts b/lib/fx-tracker/daily-read-cache.ts
+index 338a2a2..c6a3f89 100644
+--- a/lib/fx-tracker/daily-read-cache.ts
++++ b/lib/fx-tracker/daily-read-cache.ts
+@@ -2,6 +2,11 @@
+ export class DailyReadCache<T>{
+  private entry?:{key:string;value:T;until:number};
+  private flight?:Promise<void>;
++ // Nonmutating inspection also accepts an instance retained across Next dev HMR.
++ // It neither extends the deadline nor promotes an expired/different-source value.
++ static inspect<T>(cache:DailyReadCache<T>,key:string){
++  const entry=cache.entry;return {value:entry?.value,expired:!!entry&&cache.clock()>=entry.until,fresh:!!entry&&entry.key===key&&cache.clock()<entry.until};
++ }
+  constructor(private load:()=>Promise<T>,private expires:(value:T)=>number,private clock=Date.now){}
+  async read(key:string,force=false,sourceExpiry=Infinity):Promise<{value:T;state:'hit'|'miss'}>{
+   if(!force&&this.entry?.key===key&&this.clock()<this.entry.until)return {value:this.entry.value,state:'hit'};
+diff --git a/lib/fx-tracker/daily-read.server.ts b/lib/fx-tracker/daily-read.server.ts
+index 7718ab3..3e5a5f4 100644
+--- a/lib/fx-tracker/daily-read.server.ts
++++ b/lib/fx-tracker/daily-read.server.ts
+@@ -8,6 +8,7 @@ import {activeResearchContract} from '../research/pair-research-contract.server'
+ import {HTF_VALIDITY_VERSION} from '../research/pair-research-validity';
+ import type {AssessedTrackerSnapshot} from '../market/context-contract';
+ import {DailyReadCache} from './daily-read-cache';
++import {readRetainedDailySnapshot,unvalidatedDailySnapshot} from './daily-retained.server';
+ 
+ // A single retained-data worker reuses loaded modules and the DB pool across cache
+ // expirations. This is execution reuse, not another snapshot/source cache.
+@@ -63,20 +64,59 @@ export async function dailySourceKey(){
+  const row=result.rows[0];
+  return {runtimeKey:contract.hash,key:createHash('sha256').update(JSON.stringify(['daily-read-v2',process.cwd(),process.env.DATABASE_URL,localDay(new Date().toISOString()),contract.hash,HTF_VALIDITY_VERSION,row.version])).digest('hex'),expiry:row.expiry?Date.parse(row.expiry):Infinity};
+ }
+-type State={runtimeKey:string;version:string;cache:DailyReadCache<AssessedTrackerSnapshot>;lastAccess:number;timer?:ReturnType<typeof setInterval>;warming:boolean};
++type State={runtimeKey:string;version:string;cache:DailyReadCache<AssessedTrackerSnapshot>;lastAccess:number;timer?:ReturnType<typeof setInterval>;warming:boolean;sourceFlight?:ReturnType<typeof dailySourceKey>};
+ const shared=globalThis as unknown as {researchDailyRead?:State};
+ function state(){
+  if(!shared.researchDailyRead||shared.researchDailyRead.version!=='daily-read-v2'){if(shared.researchDailyRead?.timer)clearInterval(shared.researchDailyRead.timer);const s:State={runtimeKey:'',version:'daily-read-v2',lastAccess:0,warming:false,cache:null!};s.cache=new DailyReadCache(()=>calculateDailyInWorker(s.runtimeKey),dailyCacheUntil);shared.researchDailyRead=s;}
+  return shared.researchDailyRead;
+ }
++// Only an in-flight probe is shared. No second source cache/TTL: every later read
++// rechecks DB health, withdrawals, day/contract/proof boundaries as before.
++function sourceForRead(s:State){
++ if(s.sourceFlight)return s.sourceFlight;
++ const flight=dailySourceKey();s.sourceFlight=flight;
++ void flight.finally(()=>{if(s.sourceFlight===flight)s.sourceFlight=undefined;}).catch(()=>{});
++ return flight;
++}
++function keepWarm(s:State){
++ if(!s.timer&&process.env.NODE_ENV!=='test'&&process.env.AUTO_DATA_REFRESH_ENABLED!=='0'){
++  s.timer=setInterval(()=>{if(s.warming||Date.now()-s.lastAccess>120000)return;s.warming=true;void readDailySnapshot(true).catch(()=>{}).finally(()=>{s.warming=false;});},45000);s.timer.unref();
++ }
++}
+ export async function readDailySnapshot(background=false){
+  const s=state();if(!background)s.lastAccess=Date.now();
+  // Check DB health and source generation even for a cache hit. A source change,
+  // withdrawal, contract change or proof expiry never waits for the time TTL.
+- const source=await dailySourceKey();s.runtimeKey=source.runtimeKey;
++ const source=await sourceForRead(s);s.runtimeKey=source.runtimeKey;
+  const result=await s.cache.read(source.key,background,source.expiry);
+- if(!background&&!s.timer&&process.env.NODE_ENV!=='test'&&process.env.AUTO_DATA_REFRESH_ENABLED!=='0'){
+-  s.timer=setInterval(()=>{if(s.warming||Date.now()-s.lastAccess>120000)return;s.warming=true;void readDailySnapshot(true).catch(()=>{}).finally(()=>{s.warming=false;});},45000);s.timer.unref();
+- }
++ if(!background)keepWarm(s);
+  return {snapshot:result.value,cache:result.state};
+ }
++
++// First paint may use explicitly historical data. Strict API/context consumers still
++// await readDailySnapshot; no expired value is installed as a fresh cache entry.
++export async function readDailySnapshotForPage(){
++ const s=state();s.lastAccess=Date.now();
++ const memory=DailyReadCache.inspect(s.cache,'');
++ const source=sourceForRead(s);void source.catch(()=>{});
++ // A potentially fresh entry still requires the normal authoritative source check.
++ if(memory.value&&!memory.expired){
++  const generation=await source.catch(()=>null);
++  if(generation){
++   s.runtimeKey=generation.runtimeKey;
++   const cached=DailyReadCache.inspect(s.cache,generation.key);
++   if(cached.fresh){keepWarm(s);return {snapshot:cached.value!,cache:'hit' as const,revalidating:false};}
++  }
++ }
++ // Cold/expired historical display does not wait for the global source-count and
++ // methodology probe. SQL reads the saved projection while that probe runs.
++ const retained=memory.value??await readRetainedDailySnapshot();
++ if(retained){
++  void source.then(generation=>{s.runtimeKey=generation.runtimeKey;return s.cache.read(generation.key,false,generation.expiry);}).catch(()=>{});
++  keepWarm(s);
++  return {snapshot:unvalidatedDailySnapshot(retained),cache:'retained' as const,revalidating:true};
++ }
++ const generation=await source;s.runtimeKey=generation.runtimeKey;
++ const result=await s.cache.read(generation.key,false,generation.expiry);keepWarm(s);
++ return {snapshot:result.value,cache:result.state,revalidating:false};
++}
+diff --git a/lib/research/pair-research-store.server.ts b/lib/research/pair-research-store.server.ts
+index 6edc78d..6c0150c 100644
+--- a/lib/research/pair-research-store.server.ts
++++ b/lib/research/pair-research-store.server.ts
+@@ -9,7 +9,7 @@ type Reader={query:typeof query};
+ export async function latestPairResearchStatus(reader:Reader={query}):Promise<ResearchStatus|null>{
+  const {rows}=await reader.query<ResearchStatus>("select id::text,case when status='running' and updated_at<clock_timestamp()-interval '10 minutes' then 'failed' when exists(select 1 from daily_pair_research_withdrawals w where w.run_id=daily_pair_research_runs.id) then 'partial' else status end status,reason,updated_at::text \"updatedAt\" from daily_pair_research_runs order by created_at desc,id desc limit 1");return rows[0]??null;
+ }
+-export async function readPairResearch(contextId:string,reader:Reader={query},knownAt=new Date().toISOString(),currentPacket?:PairPacket):Promise<Record<string,PairResearch>>{
++export async function readPairResearch(contextId:string,reader:Reader={query},knownAt=new Date().toISOString(),currentPacket?:PairPacket|null):Promise<Record<string,PairResearch>>{
+  // Limit per pair, never per run: repeated repairs cannot hide another pair's last-good output.
+  const {rows}=await reader.query<{id:string;contextId:string;packet:PairPacket;accepted:PairAnalysis[];publishedAt:string}>(`with latest as (
+  select distinct on(p->>'id') r.id,r.context_id,r.packet,p,r.finished_at
+@@ -18,16 +18,17 @@ export async function readPairResearch(contextId:string,reader:Reader={query},kn
+  order by p->>'id',r.finished_at desc,r.id desc)
+  select id::text,context_id::text "contextId",packet,jsonb_agg(p) accepted,finished_at::text "publishedAt" from latest group by id,context_id,packet,finished_at`,[knownAt]);
+  if(!rows.length)return {};
+- const contract=await activeResearchContract();
++ const contract=currentPacket===null?null:await activeResearchContract();
+  let current=currentPacket;
+- if(!current){
++ // Explicit null reads retained publication without claiming current validation.
++ if(!current&&currentPacket!==null){
+   const {rows:[ctx]}=await reader.query<{payload:PacketContext['snapshot']&{snapshot:PacketContext['snapshot'];analysis:PacketContext['snapshot']['assessment']};manifest:PacketContext['manifest'];id:string}>(`select id::text,payload,manifest from instrument_context_versions where id=$1 and published_at<=$2`,[contextId,knownAt]);
+-  if(ctx)current=await buildPairPacket(reader,{version:{id:ctx.id},manifest:ctx.manifest,snapshot:{...ctx.payload.snapshot,...ctx.payload,assessment:ctx.payload.analysis}},knownAt,undefined,{},contract);
++  if(ctx&&contract)current=await buildPairPacket(reader,{version:{id:ctx.id},manifest:ctx.manifest,snapshot:{...ctx.payload.snapshot,...ctx.payload,assessment:ctx.payload.analysis}},knownAt,undefined,{},contract);
+  }
+  const out:Record<string,PairResearch&{validationPolicy?:string;validUntil?:string}>={};
+  for(const run of rows)for(const analysis of run.accepted){
+   if(out[analysis.id])continue;const pair=run.packet.pairs.find(p=>p.id===analysis.id),now=current?.pairs.find(p=>p.id===analysis.id);if(!pair)continue;
+-  const sameContract=!!now&&!!current&&run.packet.contractHash===contract.hash&&current.contractHash===contract.hash&&run.packet.methodologyHash===contract.methodologyHash&&!!analysis.invalidationCode;
++  const sameContract=!!contract&&!!now&&!!current&&run.packet.contractHash===contract.hash&&current.contractHash===contract.hash&&run.packet.methodologyHash===contract.methodologyHash&&!!analysis.invalidationCode;
+   const renewed=sameContract?revalidateHtfThesis(run.packet,pair,current!,now!,analysis):null;
+   const eligible=!!sameContract&&(pairDecisionFingerprint(run.packet,pair)===pairDecisionFingerprint(current!,now!)||!!renewed);
+   const quote=current?.facts.find(f=>f.id==='price:'+analysis.id)?.data as {acquiredAt?:string;nativeH4BarEnd?:string}|undefined;
+diff --git a/tests/fx-tracker/daily-read.integration.mjs b/tests/fx-tracker/daily-read.integration.mjs
+index f030681..6f8a3d3 100644
+--- a/tests/fx-tracker/daily-read.integration.mjs
++++ b/tests/fx-tracker/daily-read.integration.mjs
+@@ -6,7 +6,7 @@ const db=new pg.Pool({connectionString:url.href});
+ try{
+  await admin.query('create schema '+schema);
+  for(const table of ['market_input_revisions','market_bar_revisions','market_interval_bar_revisions','observations','macro_series_refresh_state','macro_official_release_checks','calendar_source_snapshots','calendar_result_source_snapshots','calendar_event_revisions','calendar_refresh_state','calendar_release_period_evidence','news_context_versions','daily_pair_research_runs','daily_pair_research_withdrawals','instrument_context_versions','macro_context_versions'])await db.query(`create table ${table} (like public.${table} including all)`);
+- const {dailySourceKey,readDailySnapshot,calculateDailyInWorker}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read.server.ts',import.meta.url)));
++ const {dailySourceKey,readDailySnapshot,readDailySnapshotForPage,calculateDailyInWorker}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read.server.ts',import.meta.url)));
+  const startKey=(await dailySourceKey()).key;
+  const first=await Promise.all([readDailySnapshot(),readDailySnapshot()]);assert.equal(first.filter(r=>r.cache==='miss').length,1);assert.deepEqual(first[0].snapshot,first[1].snapshot);
+  const cached=await readDailySnapshot();assert.equal(cached.cache,'hit');assert.equal(cached.snapshot.observedAt,first[0].snapshot.observedAt);
+@@ -15,6 +15,19 @@ try{
+  const thread=globalThis.researchDailyThread.worker;
+  const {DailyReadCache}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read-cache.ts',import.meta.url)));
+  let clock=0;const cache=new DailyReadCache(()=>calculateDailyInWorker((globalThis.researchDailyThread?.generation??'fixture')),()=>clock+1000,()=>clock);
++ // Real retained SQL on a cold page: original ID/time appears before the strict
++ // cache producer completes; the page itself does not publish another context.
++ const shared=globalThis.researchDailyRead,originalCache=shared.cache;
++ let release,loads=0;const pending=new Promise(resolve=>release=resolve);
++ shared.cache=new DailyReadCache(async()=>{loads++;await pending;return changed.snapshot;},()=>Date.now()+60000);
++ try{
++  const countBefore=Number((await db.query('select count(*) n from instrument_context_versions')).rows[0].n);
++  const page=await readDailySnapshotForPage();assert.equal(page.cache,'retained');assert(page.revalidating);await shared.sourceFlight;assert.equal(page.snapshot.contextVersion.id,changed.snapshot.contextVersion.id);
++  const stored=(await db.query('select payload from instrument_context_versions where id=$1',[page.snapshot.contextVersion.id])).rows[0].payload;
++  assert.equal(page.snapshot.observedAt,stored.snapshot.observedAt);assert.equal(Number((await db.query('select count(*) n from instrument_context_versions')).rows[0].n),countBefore);assert.equal(loads,1);
++  const strict=readDailySnapshot();release();assert.deepEqual((await strict).snapshot,changed.snapshot);assert.equal((await readDailySnapshotForPage()).cache,'hit');assert.equal(loads,1);
++ }finally{release();shared.cache=originalCache;}
++ console.log('PASS real retained-page SQL: canonical original snapshot, no publication while pending, page/API one flight, strict success/hit');
+  const warm=await cache.read('fixture-source');clock=1000;const t=performance.now();const expired=await cache.read('fixture-source');const elapsed=Math.round(performance.now()-t);
+  assert.equal(expired.state,'miss');assert.equal((await cache.read('fixture-source')).state,'hit');assert.equal(globalThis.researchDailyThread.worker,thread,'TTL must reuse loaded code, not a prior snapshot');assert.deepEqual(expired.value.assessment,warm.value.assessment);
+  await calculateDailyInWorker('changed-methodology-fixture');assert.notEqual(globalThis.researchDailyThread.worker,thread,'A changed methodology must not retain loaded old modules');

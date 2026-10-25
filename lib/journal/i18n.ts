@@ -1,5 +1,33 @@
 // Service copy only. Author text must never pass through this dictionary.
 export const journalRussian:Record<string,string>={
+ "Saving summary…":"Сохранение резюме…",
+ "Visible with published analyses for this month.":"Резюме видно вместе с опубликованными анализами этого месяца.",
+ "Load latest summary":"Загрузить последнее резюме",
+ "Your draft is retained. Saving replaces the latest saved summary with this text.":"Ваш черновик сохранён. При сохранении этот текст заменит последнее резюме.",
+ "The monthly summary changed elsewhere. Your draft is retained.":"Резюме изменилось в другом окне. Ваш черновик сохранён.",
+ "Use up to 1,000 characters for the monthly summary.":"Резюме месяца — до 1000 символов.",
+ "Save the original summary before its translation.":"Сначала сохраните оригинал резюме, затем перевод.",
+ "Translation is required (up to 1000 characters).":"Заполните перевод (до 1000 символов).",
+ "Journal month not found.":"Этот месяц журнала не найден.",
+ "Summary storage is not enabled.":"Сохранение резюме пока недоступно.",
+
+ "Entry conditions (optional)":"Условия входа (необязательно)",
+ "Cancellation conditions (optional)":"Условия отмены (необязательно)",
+ "Analysis":"Анализ",
+
+ "Monthly overview":"Обзор месяца",
+ "Add analysis":"Добавить анализ",
+ "No analyses published this month.":"В этом месяце пока нет опубликованных анализов.",
+ "No analyses this month.":"В этом месяце пока нет анализов.",
+ "Previous month":"Предыдущий месяц",
+ "Next month":"Следующий месяц",
+ "Monthly summary":"Резюме месяца",
+ "Edit summary":"Редактировать резюме",
+ "Add summary":"Добавить резюме",
+ "Save summary":"Сохранить резюме",
+ "Continue this analysis in that month before recording an entry or follow-up.":"Сначала явно продолжите анализ в этом месяце, затем запишите вход или сопровождение.",
+ "Use up to 10,000 characters.":"Допустимо до 10 000 символов.",
+
 "Invalid password.":"Неверный пароль.",
 "Owner login is not configured.":"Вход владельца не настроен.",
 "Too many login attempts. Try again in 15 minutes.":"Слишком много попыток входа. Повторите через 15 минут.",

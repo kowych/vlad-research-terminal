@@ -9,7 +9,7 @@ import PageHeader from '@/components/PageHeader';
 import {CALENDAR_ZONE} from '@/lib/calendar/view';
 import {notFound} from 'next/navigation';
 import {resolveInstrument} from '@/lib/market/catalog';
-import {resolveTrackerContext,readContextVersion,instrumentContext} from '@/lib/market/context.server';
+import {latestSavedContextId,readContextVersion,instrumentContext} from '@/lib/market/context.server';
 import {stateLabel,technicalReasons} from '@/lib/fx-tracker/presentation';
 import styles from '@/components/InstrumentContext.module.css';
 
@@ -22,7 +22,7 @@ export default async function Instrument({params,searchParams}:{params:Promise<{
  const {context:id}=await searchParams;
  let retained;
  try{
-  const contextId=id??(await resolveTrackerContext()).version.id;
+  const contextId=id??await latestSavedContextId();
   retained=await readContextVersion(contextId);
  }catch{
   return <section className="page-shell"><h1>{instrument.label}</h1><p><I18nText>Instrument context unavailable. Saved dashboards remain accessible.</I18nText></p><Link href="/journal"><I18nText>Trading Journal</I18nText></Link></section>;

@@ -1,0 +1,29 @@
+{
+  "before": {
+    "path": "/api/fx-tracker?view=daily",
+    "status": 200,
+    "cache": "miss",
+    "ttfbMs": 4905.000042,
+    "totalMs": 4905.873167,
+    "contentBytesMs": null,
+    "cards": 0,
+    "observedAt": "2026-10-24T22:44:49.263Z",
+    "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+    "bytes": 85155
+  },
+  "after": {
+    "path": "/api/fx-tracker?view=daily",
+    "status": 200,
+    "cache": "miss",
+    "ttfbMs": 5810.344292,
+    "totalMs": 5811.153875,
+    "contentBytesMs": null,
+    "cards": 0,
+    "observedAt": "2026-10-24T22:44:54.170Z",
+    "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+    "bytes": 85155
+  },
+  "measureAfter": 1792881956170,
+  "readyAt": 1792881899136,
+  "source": "Real 60s TTL; warming disabled; no cache clear or clock override"
+}

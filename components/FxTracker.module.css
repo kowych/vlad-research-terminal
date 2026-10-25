@@ -32,3 +32,5 @@
 .toolbar{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
 .toolbar button+button{background:transparent;color:var(--foreground);border-color:var(--line)}
 @media(max-width:640px){.strength{flex-basis:100%}.toolbar{margin-left:0;width:100%}.toolbar button{flex:1;padding:10px 8px}}
+
+.refreshTime{font-size:.75rem;line-height:1.5;color:var(--muted);margin:0}.toolbar{flex-wrap:wrap}.toolbar>p{flex-basis:100%;max-width:44rem;overflow-wrap:anywhere}

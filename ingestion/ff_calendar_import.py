@@ -21,6 +21,8 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 SOURCE_URL = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json'
+NEXT_SOURCE_URL = 'https://nfs.faireconomy.media/ff_calendar_nextweek.json'
+LAST_SOURCE_URL = 'https://nfs.faireconomy.media/ff_calendar_lastweek.json'
 SOURCE = 'forex-factory'
 IDENTITY_VERSION = 'ff-local-day-v1'
 
@@ -90,12 +92,14 @@ def normalize_cache(cache, now=None):
 
 def archive(conn, cache, now=None):
     acquired, events, payload_hash = normalize_cache(cache, now)
+    source_url=cache.get('source_url',SOURCE_URL)
+    if source_url not in (SOURCE_URL,NEXT_SOURCE_URL,LAST_SOURCE_URL):raise ValueError('Unknown calendar endpoint')
     # Caller owns the transaction; all records become visible together.
     conn.execute('select pg_advisory_xact_lock(87203942)')
     snapshot = conn.execute('''insert into calendar_source_snapshots
         (source_slug,source_url,acquired_at,payload_hash,raw_payload,event_count)
         values(%s,%s,%s,%s,%s,%s) on conflict do nothing returning id''',
-        (SOURCE, SOURCE_URL, acquired, payload_hash, Jsonb(cache['data']), len(events))).fetchone()
+        (SOURCE, source_url, acquired, payload_hash, Jsonb(cache['data']), len(events))).fetchone()
     duplicate = not snapshot
     if duplicate:
         snapshot = conn.execute('select id from calendar_source_snapshots where source_slug=%s and acquired_at=%s and payload_hash=%s', (SOURCE, acquired, payload_hash)).fetchone()
@@ -131,7 +135,7 @@ def archive(conn, cache, now=None):
              Jsonb(event['raw'])))
         written += 1
     conn.execute('update calendar_source_snapshots set provider_week_start=%s,membership_complete=true where id=%s', (week_start,snapshot_id))
-    return {'events': len(events), 'revisions': written, 'duplicateSnapshot': duplicate}
+    return {'events': len(events), 'revisions': written, 'duplicateSnapshot': duplicate,'weekStart':week_start.isoformat()}
 
 
 def main():

@@ -1,5 +1,6 @@
 """Minimal Research provider closure; no Brain code, configuration or publications."""
 from datetime import datetime
+import os
 import json
 import urllib.error
 import urllib.parse
@@ -12,6 +13,7 @@ import time
 
 WARSAW = ZoneInfo('Europe/Warsaw')
 BATCH = 8
+_run_spent = 0
 # Compatibility for the existing worker's presence gate, never a module-level secret.
 TD_KEY = configured()
 
@@ -26,6 +28,7 @@ def _acceptance_open(request, *, timeout):
 
 
 def request_td(symbols, *, acceptance_job=None, **parameters):
+    global _run_spent
     if not symbols or len(symbols) > BATCH or any(not isinstance(s, str) or not s or ',' in s for s in symbols):
         raise ProviderUnavailable('Twelve Data request requires 1 to 8 symbols')
     if acceptance_job is not None and (symbols != ['EUR/USD'] or parameters != {
@@ -39,7 +42,11 @@ def request_td(symbols, *, acceptance_job=None, **parameters):
         if acceptance_job is not None:
             quota.reserve_acceptance(acceptance_job, ACCEPTANCE_SCOPE)
         else:
+            ceiling=os.environ.get('RESEARCH_TD_RUN_LIMIT')
+            if ceiling is not None and (not ceiling.isdigit() or _run_spent+len(symbols)>min(41,int(ceiling))):
+                raise ProviderUnavailable('Daily run credit ceiling reached')
             quota.reserve(len(symbols))
+            _run_spent+=len(symbols)
         try:
             request = urllib.request.Request(url, headers={'User-Agent': 'research-market/1.0', 'Authorization': 'apikey ' + key})
             transport = _acceptance_open if acceptance_job is not None else urllib.request.urlopen

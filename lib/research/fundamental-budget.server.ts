@@ -3,7 +3,7 @@ import {dailyBudgetPolicy,PAIR_BUDGET_FEATURE} from './fundamental-budget-policy
 import 'server-only';
 import {query,databaseTransaction} from '@/lib/database';
 import {budgetEnabled,type AIConfig,type Budget} from './fundamental-ai';
-async function dailyPolicy(config:AIConfig,feature:string,now:string){let grant:unknown;try{grant=JSON.parse(await readFile('data/fundamental-daily-allowance.json','utf8'));}catch{/* Missing or invalid grant cannot raise the standing limit. */}return dailyBudgetPolicy(config.dailyUsd,feature,now,grant);}
+async function dailyPolicy(config:AIConfig,feature:string,now:string){let grant:unknown;try{grant=JSON.parse(await readFile('data/fundamental-daily-allowance.json','utf8'));}catch{/* Missing or invalid grant cannot raise the standing limit. */}if(process.env.RESEARCH_DAILY_MANUAL==='1')return {dailyUsd:Math.min(.25,config.dailyUsd),authorization:null};return dailyBudgetPolicy(config.dailyUsd,feature,now,grant);}
 type OneRunAllowance={maxMicrousd:number;economies:string[]};
 export function rankingBudget(runId:string,config:AIConfig,allowance?:OneRunAllowance):Budget{return {
  async reserve(id,bound,metadata){

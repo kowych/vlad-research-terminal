@@ -29,3 +29,27 @@ test('a draft reopened after an uncertain committed save cannot silently drop a 
  const saved=entered(),duplicate=m.addEntry(saved,{...saved.entries[0]},'unavailable','entry');assert.throws(()=>journalDelta(saved,duplicate),/already saved.*draft is retained/);
  const withClose=close(saved),event=withClose.followUps[0];const repeated=m.addFollowUp(withClose,{...event},event.id);assert.throws(()=>journalDelta(withClose,repeated),/already saved.*draft is retained/);
 });
+
+test('an authored analysis needs no entry, pattern or execution levels',()=>{
+ const source=idea(),analysis=m.createIdea({...source,entryConditions:'',invalidation:'',invalidationLevel:null},'analysis-only');
+ assert.equal(analysis.thought,source.thought);assert.deepEqual(analysis.entries,[]);assert.equal(analysis.entryConditions,'');assert.equal(analysis.invalidationLevel,null);
+});
+
+test('monthly summary is authored independently; manual translation becomes stale after an original edit',()=>{
+ const original=m.editJournalSummary(null,{kind:'original',text:'Рендж после падения',sourceLanguage:'ru'});
+ assert.equal(original.revision,1);assert.equal(m.authorText(original,original.text,'text',true).status,'missing');
+ const translated=m.editJournalSummary(original,{kind:'translation',text:'Range after a prolonged decline',sourceRevision:1});
+ assert.equal(m.authorText(translated,translated.text,'text',true).text,'Range after a prolonged decline');
+ assert.deepEqual(m.editJournalSummary(translated,{kind:'original',text:original.text,sourceLanguage:'ru'}),translated);
+ const changed=m.editJournalSummary(translated,{kind:'original',text:'Новый контекст диапазона',sourceLanguage:'ru'});
+ assert.equal(changed.revision,2);assert.equal(m.authorText(changed,changed.text,'text',true).status,'stale');
+ assert.throws(()=>m.editJournalSummary(changed,{kind:'translation',text:'Wrong source',sourceRevision:1}),/Original changed/);
+ const revised=m.editJournalSummary(changed,{kind:'translation',text:'Updated range context',sourceRevision:2});assert.equal(revised.translationHistory[0].fields.text,'Range after a prolonged decline');
+ assert.throws(()=>m.editJournalSummary(null,{kind:'original',text:'x'.repeat(1001),sourceLanguage:'en'}),/1,000/);
+ assert.throws(()=>m.editJournalSummary(null,{kind:'translation',text:'No original',sourceRevision:1}),/original summary/);
+});
+test('monthly summary projection allowlists nested author fields, with no account or unknown JSON',async()=>{
+ const {publicJournalSummary}=await import(moduleUrl(new URL('../../lib/journal/public.ts',import.meta.url)));
+ const stored={text:'Authored summary',sourceLanguage:'en',revision:1,accountId:'DO_NOT_PUBLISH',translation:{sourceRevision:1,targetLanguage:'ru',fields:{text:'Резюме',riskUsd:'DO_NOT_PUBLISH'}},translationHistory:[{sourceRevision:1,targetLanguage:'ru',fields:{text:'Прежний перевод',privateCanary:'DO_NOT_PUBLISH'}}]};
+ const visible=publicJournalSummary(stored);assert(!JSON.stringify(visible).includes('DO_NOT_PUBLISH'));assert.equal(visible.translation.fields.text,'Резюме');assert.equal(publicJournalSummary(null),null);
+});

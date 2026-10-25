@@ -1,0 +1,196 @@
+{
+  "status": "Local Daily WIP, intentionally not committed/published. User interrupted final Daily pass to prepare this handoff.",
+  "baseRuntimeCommit": "5b9c64dabb20d8cafaf5d25301d40b1550fc790a",
+  "workingFiles": [
+    {
+      "path": "app/daily/page.tsx",
+      "sha256": "6f5cc517eb14505622d8cca36a34ece4b33971127de8deca99e3a16467749fb8",
+      "untracked": false
+    },
+    {
+      "path": "components/FxTracker.tsx",
+      "sha256": "d65d92b5da4c1655eb14a7c7e5256f845fcdef99bcc6fda7e4df5811b1b90590",
+      "untracked": false
+    },
+    {
+      "path": "lib/fx-tracker/daily-read-cache.ts",
+      "sha256": "e42d516983980426ac996e50142d34680bb03308ef85e2c1247ae6739248bbc7",
+      "untracked": false
+    },
+    {
+      "path": "lib/fx-tracker/daily-read.server.ts",
+      "sha256": "4ca17e903a11f6a0e63f3620dd7b2d15815cdec667db35a1f6c44b70d3c638c4",
+      "untracked": false
+    },
+    {
+      "path": "lib/research/pair-research-store.server.ts",
+      "sha256": "25beef29e4e6a44647e2f6efddd078765e45518f085b7444fb38f10f45bf168f",
+      "untracked": false
+    },
+    {
+      "path": "tests/fx-tracker/daily-read.integration.mjs",
+      "sha256": "5b156cf48cfe0de012919ad9f00e2c2001ae7bc41ed077922ee30c1b813bfdb5",
+      "untracked": false
+    },
+    {
+      "path": "lib/fx-tracker/daily-retained.server.ts",
+      "sha256": "ed085ac04a945069ea15a8be529460b6a1e3e55bc2402f343c042af02a1a3421",
+      "untracked": true
+    },
+    {
+      "path": "tests/fx-tracker/daily-retained.test.mjs",
+      "sha256": "6b4cfd51597dfd73f4fde359e6a42beda413c4cd4d84067d519ee6a6a8925bad",
+      "untracked": true
+    }
+  ],
+  "reconstruction": "Six tracked-file changes in working-delta.patch.txt plus two new-source/*.txt files; live working originals remain untouched.",
+  "representativeData": "78 nonprivate source tables,341138 observations,888 input revisions,92308 interval revisions,426 initial context versions. Reused verified restore through pipes into protected test volume, excluded Positions/auth/session data; no host database dump.",
+  "verified": [
+    "Final ordinary production cold: before4772ms useful content / after416ms; hit376ms both.",
+    "Final fresh dev:2392ms first useful content;524ms later hit.",
+    "Same strict context payload/manifest/research at fixed as-of;76 contracts, TS, scoped lint, build and real guarded SQL/worker tests passed.",
+    "Local reconstruction completes while an explicitly synthetic active job remains running; no worker/provider acquisition was launched for that fixture."
+  ],
+  "incomplete": [
+    "Final after-change real-expiry measurement was not completed; only before final expiry and an earlier after-expiry372ms sample exist.",
+    "No measurement of ordinary operational3000 after implementation: GET can publish context/update jobs; working writes are forbidden.",
+    "Dev framework/compile separation is partly available from logs; next.js timing is framework time, not pure compilation.",
+    "Full historical CI/cross-browser/physical-device gate not run."
+  ],
+  "remainingProducerBottleneck": "Price Location/POI lifecycle and Sydney-session conversions; background context still about3.3\u20134.3s. No trading calculation changed.",
+  "cleanup": "Owned previews3142/3143/3144/3145 stopped, synthetic job concluded; schemas and data retained. Working3000 PID71811 and preexisting3134 PID34571 preserved.",
+  "files": [
+    {
+      "path": "active-job-browser.json",
+      "sha256": "6ca69ba9ed8b6b18feb8a8b9fb929a1223c4a504f72acb8cd156d40665332cea"
+    },
+    {
+      "path": "active-job.mjs.txt",
+      "sha256": "9b197d3ed03462fa1dd7d35123e49482cf0137b97e42e46b4cd96e322beb20eb"
+    },
+    {
+      "path": "after-build.log",
+      "sha256": "bac4fa2da24518d30073ffcd8233e679aadf623bbf462a77a36816fe2b797dff"
+    },
+    {
+      "path": "before-build.log",
+      "sha256": "2ea9c44622818e5e17dd7fd2e0fdfc515b1f1fe6e0765f70ae37efd85e32220d"
+    },
+    {
+      "path": "before-production-expired-final-http.json",
+      "sha256": "1b9c6b50d2d70868c08a283b504e37e0a7d7b44e336ac5f96d40ac95d1d415a1"
+    },
+    {
+      "path": "expiry-final.mjs.txt",
+      "sha256": "100f092ccd7c568e7f69e2e7b7f4aeca63f7e173de6c70b1d04e51bf7096914d"
+    },
+    {
+      "path": "expiry-window-final.json",
+      "sha256": "a69ceaee05d3b6d667571f967f746af3beecafe38854c6080b6da9789704ed87"
+    },
+    {
+      "path": "final-contracts.log",
+      "sha256": "453730ca13abd8c11cebe86ba53af4143d929bc949626c3b5ebc9068b1bf01b7"
+    },
+    {
+      "path": "final-fresh-dev-cold.json",
+      "sha256": "fec607d57086635857646a9a88d9ff1f6147dc4ca84e7ce6a00fe07524f50a8a"
+    },
+    {
+      "path": "final-fresh-dev-hit.json",
+      "sha256": "24803865fb7dba1dbc9c5e364a3463f338a12c6a2aa734b225e7fdf89ad86673"
+    },
+    {
+      "path": "final-retained-screen.png",
+      "sha256": "40ef8975b1be83090aa6ddb25b4b703b47863aeabdf17ed10cfef23cddc99f59"
+    },
+    {
+      "path": "http.mjs.txt",
+      "sha256": "1872fb34c869c37fc2fecb158b277a01dc5cfc1f947d142509f42801f10597d8"
+    },
+    {
+      "path": "integration-final.log",
+      "sha256": "9a75452c5ff2389a41f504f718375b4f40b8d80b7da75550bb8c3d60523aef86"
+    },
+    {
+      "path": "lint-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "matched-after-production-cold.json",
+      "sha256": "ee3f164c0f6889be3cba879859d99977e7367b264e0a54d6223e6627794d0802"
+    },
+    {
+      "path": "matched-after-production-hit.json",
+      "sha256": "df2fdff918782386a31e878018f97474f8da296b5f052f63a151bc22dc27321c"
+    },
+    {
+      "path": "matched-before-production-cold.json",
+      "sha256": "3bc5c781cf4bcb25811530f222e1736fa966383301f13e28bc500207eb9f22d7"
+    },
+    {
+      "path": "matched-before-production-hit.json",
+      "sha256": "6fa22967d879d07482d1461e82fe581278d76d60c196b08645b82336b252eb4d"
+    },
+    {
+      "path": "new-source/lib/fx-tracker/daily-retained.server.ts.txt",
+      "sha256": "ed085ac04a945069ea15a8be529460b6a1e3e55bc2402f343c042af02a1a3421"
+    },
+    {
+      "path": "new-source/tests/fx-tracker/daily-retained.test.mjs.txt",
+      "sha256": "6b4cfd51597dfd73f4fde359e6a42beda413c4cd4d84067d519ee6a6a8925bad"
+    },
+    {
+      "path": "offline.sb",
+      "sha256": "1aac0d23db33a78bb4b9b7a7194e291bbbdfd77c08b8548f27f31953bed21317"
+    },
+    {
+      "path": "parity-final.log",
+      "sha256": "61acd6eb83f2e906f319c13ac1177a5010f767a8481e07f67f8298689aaf8ff4"
+    },
+    {
+      "path": "parity.mjs.txt",
+      "sha256": "59731826eccb7dd548249a7371200b8d72743356ecb6eda3e7f37514266423c8"
+    },
+    {
+      "path": "partitions.log",
+      "sha256": "e692902899f7cd499d4ad66d11c0a98adb5f902f59dc0b23fab1a9a123449b1f"
+    },
+    {
+      "path": "profile.mjs.txt",
+      "sha256": "5b27d6c35a2dd540a7b7a9b7096ac7914c9f5752856086b9761e138c5f3ba9b7"
+    },
+    {
+      "path": "representative-data.json",
+      "sha256": "7364523792f71a6a9b12be07d56304be85c139a16ac6d26b7f99f48e21483c28"
+    },
+    {
+      "path": "representative-parity.json",
+      "sha256": "1fec55431b7264a174fa4af9bf13d224b273fed3952fbf1ed51e232690351419"
+    },
+    {
+      "path": "serve.mjs.txt",
+      "sha256": "83143172245d54e079e73af49066b1590132d53dc23ba760ba78386742ce71a5"
+    },
+    {
+      "path": "setup-lab.mjs.txt",
+      "sha256": "3637fafe56ecf86178fe20fab166edec45375df3f585b32797ae62e39a5a728e"
+    },
+    {
+      "path": "stop.py.txt",
+      "sha256": "5f57cbf1787d071031cb4b3cfed4c775fdcc7b4e401d678e4b3630231de562a5"
+    },
+    {
+      "path": "tsc-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "worker-partitions.json",
+      "sha256": "17c7e8b3d002c1382eba10ad01cf963154299cadd44dd121d097a87b0827335d"
+    },
+    {
+      "path": "working-delta.patch.txt",
+      "sha256": "e6d2551d46bb268ee26228278bc9ba7e0a6dde7c8f6e9d9b1f97fba5817eeb70"
+    }
+  ]
+}

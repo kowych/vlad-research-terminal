@@ -1,0 +1,17 @@
+{
+  "headUnchanged": true,
+  "stagedFiles": [],
+  "finalSourceHashesMatch": true,
+  "originalEvidenceHashesMatch": true,
+  "listeners": {
+    "3000": [
+      "71811"
+    ],
+    "3134": [
+      "34571"
+    ],
+    "3143": [],
+    "3145": []
+  },
+  "envAndSvgWork": "Preexisting status entries remain; no env/SVG writes in this continuation."
+}

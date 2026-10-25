@@ -1,7 +1,8 @@
 // Explicit allowlists at the server boundary. Never serialize a stored aggregate to a guest.
-import {type AuthorVersion,type Translation,type Idea,type Entry,type FollowUp,type DemoImage,type TextRevision,type DailyEvidence} from './model';
+import {type AuthorVersion,type Translation,type Idea,type Entry,type FollowUp,type DemoImage,type TextRevision,type DailyEvidence,type JournalSummary} from './model';
 function translation(v:Translation|undefined,keys:string[]){return v?{sourceRevision:v.sourceRevision,targetLanguage:v.targetLanguage,revision:v.revision,fields:Object.fromEntries(keys.filter(k=>typeof v.fields[k]==='string').map(k=>[k,v.fields[k]]))}:undefined;}
 function author(a:AuthorVersion,keys:string[]):AuthorVersion{return {revision:a.revision,sourceLanguage:a.sourceLanguage,translation:translation(a.translation,keys),translationHistory:a.translationHistory?.map(t=>translation(t,keys)!)};}
+export function publicJournalSummary(value:JournalSummary|null):JournalSummary|null{return value?{text:value.text,...author(value,['text'])}:null;}
 function images(value:DemoImage[]):DemoImage[]{return value.map((v,i)=>({id:v.id,name:`Screenshot ${i+1}`,url:`/api/journal/files/${v.id}`}));}
 function history(value:TextRevision[]|undefined,keys:string[]){return value?.map(v=>({...author(v,keys),fields:Object.fromEntries(keys.filter(k=>typeof v.fields[k]==='string').map(k=>[k,v.fields[k]])),...(v.images?{images:images(v.images)}:{})}));}
 function daily(d:DailyEvidence):DailyEvidence{return {state:d.state,signal:d.signal,explanation:d.explanation,asOf:d.asOf,sourceId:d.sourceId,reason:d.reason,publishedAt:d.publishedAt,capturedAt:d.capturedAt};}

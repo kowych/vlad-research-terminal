@@ -1,0 +1,9 @@
+{
+  "via": "CUA IAB; final production preview3145; visual screenshot inspected",
+  "cards": 24,
+  "state": "ready",
+  "status": "Snapshot · 25 окт., 00:43",
+  "alerts": [],
+  "horizontalOverflow": false,
+  "note": "UI acceptance only, not a first paint benchmark; tab closed before TTL seed."
+}

@@ -51,6 +51,13 @@ class ProviderTests(unittest.TestCase):
         self.reserve = self.quota.start().return_value.reserve
         self.addCleanup(self.quota.stop)
 
+    def test_manual_run_ceiling_charges_failed_attempts_without_opening_account_budget(self):
+        with patch.dict(os.environ,{'RESEARCH_TD_RUN_LIMIT':'3'}),patch.object(provider,'_run_spent',0),patch.object(provider.time,'sleep'),patch('urllib.request.urlopen',return_value=Response({'status':'error','code':429})) as http:
+            with self.assertRaises(ProviderUnavailable):provider.request_td(['EUR/USD','EUR/JPY'],interval='4h')
+            self.assertEqual(http.call_count,1)
+            self.assertEqual(self.reserve.call_count,1)
+            self.assertEqual(provider._run_spent,2)
+
     def test_td_single_multi_batch_partial_and_numeric_parity(self):
         values = [{'datetime': '2026-10-21', 'open': '1.1', 'high': '1.4', 'low': '1', 'close': '1.3'}]
         def transport(request, **kwargs):

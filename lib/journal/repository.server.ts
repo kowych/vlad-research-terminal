@@ -4,24 +4,43 @@ import type {PoolClient} from 'pg';
 import {query,databaseTransaction} from '@/lib/database';
 import {journalInstrument} from './instruments';
 import {PositionError} from '@/lib/positions/contracts';
-import {JOURNAL_KIND,checked,visibility,object,id,text,monthInput,ideaInput,entryInput,followupInput,imageInputs,pattern,language,type JournalView} from './contracts';
-import {createIdea,editIdea,addEntry,addFollowUp,editPattern,editFollowUp,continueIn,editTranslation,type Idea,type DemoImage,type DailyEvidence,isCancelled,execution,journalMonth} from './model';
-import {publicIdea} from './public';
+import {JOURNAL_KIND,checked,visibility,object,id,text,monthInput,ideaInput,entryInput,followupInput,imageInputs,pattern,language,type JournalView,type JournalOverview} from './contracts';
+import {createIdea,editIdea,addEntry,addFollowUp,editPattern,editFollowUp,continueIn,editTranslation,editJournalSummary,type JournalSummary,type Idea,type DemoImage,type DailyEvidence,journalMonth} from './model';
+import {publicIdea,publicJournalSummary} from './public';
 type Row={id:string;slug:string;instrument_slug:string;version:number;content:{kind:string;idea:Idea}};
 export type Upload={id:string;bytes:Buffer};
 const hash=(v:unknown)=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 function instrumentInput(v:unknown){const i=typeof v==='string'?journalInstrument(v):null;if(!i)throw new PositionError(400,'Choose a supported instrument.');return i;}
 async function month(c:PoolClient,instrument:string,value:string){return (await c.query("insert into journal_months(instrument_slug,month) values($1,$2::date) on conflict(owner_key,instrument_slug,month) do update set instrument_slug=excluded.instrument_slug returning id",[instrument,value+'-01'])).rows[0].id as string;}
 export async function createMonth(input:Record<string,unknown>){const instrument=instrumentInput(input.instrumentId),value=monthInput(input.month);id(input.requestKey);return databaseTransaction(async c=>({id:await month(c,instrument.id,value),instrumentId:instrument.id,month:value}));}
+export async function readJournalOverview(monthValue:string,owner:boolean):Promise<JournalOverview>{
+ const value=monthInput(monthValue);
+ // to_jsonb keeps the existing overview readable before working068 is approved.
+ // Missing storage disables owner edits; it never pretends a save succeeded.
+ const {rows}=await query<{instrumentId:string;summary:JournalSummary|null;editable:boolean}>(`select distinct m.instrument_slug "instrumentId",to_jsonb(m)->'summary' summary,to_jsonb(m) ? 'summary' editable from journal_months m join journal_memberships j on j.month_id=m.id join position_dashboards d on d.id=j.dashboard_id where m.owner_key='local-owner' and d.owner_key=m.owner_key and d.instrument_slug=m.instrument_slug and m.month=$1::date and d.content->>'kind'=$2 and d.content->'idea'->'months' ? $3 and ($4 or (m.is_public and d.content->'idea'->>'isPublic'='true')) order by m.instrument_slug`,[value+'-01',JOURNAL_KIND,value,owner]);
+ return {month:value,instruments:rows.map(row=>{const summary=publicJournalSummary(row.summary);return {instrumentId:row.instrumentId,summary:owner||summary?.text.trim()?summary:null,...(owner?{summaryVersion:hash(summary),summaryEditable:row.editable}:{})};})};
+}
+export async function saveJournalSummary(input:Record<string,unknown>){
+ const instrument=instrumentInput(input.instrumentId),value=monthInput(input.month),p=object(input.input);
+ if(p.kind!=='original'&&p.kind!=='translation')throw new PositionError(400,'Choose original or translation.');
+ if(typeof p.text!=='string')throw new PositionError(400,'Use up to 1,000 characters for the monthly summary.');
+ return databaseTransaction(async c=>{
+  const row=(await c.query<{id:string;summary:JournalSummary|null;editable:boolean}>(`select id::text,to_jsonb(m)->'summary' summary,to_jsonb(m) ? 'summary' editable from journal_months m where owner_key='local-owner' and instrument_slug=$1 and month=$2::date for update`,[instrument.id,value+'-01'])).rows[0];
+  if(!row)throw new PositionError(404,'Journal month not found.');
+  if(!row.editable)throw new PositionError(503,'Summary storage is not enabled.');
+  const current=publicJournalSummary(row.summary);
+  if(input.version!==hash(current))throw new PositionError(409,'The monthly summary changed elsewhere. Your draft is retained.');
+  const summary=checked(()=>editJournalSummary(current,{kind:p.kind as 'original'|'translation',text:p.text as string,sourceLanguage:p.kind==='original'?language(p.sourceLanguage):undefined,sourceRevision:p.sourceRevision as number|undefined}));
+  await c.query('update journal_months set summary=$2 where id=$1',[row.id,summary]);
+  return {instrumentId:instrument.id,summary:publicJournalSummary(summary),summaryVersion:hash(publicJournalSummary(summary)),summaryEditable:true};
+ });
+}
 export async function readJournal(instrumentValue:string,monthValue:string,owner:boolean):Promise<JournalView>{
  const instrument=instrumentInput(instrumentValue),value=monthInput(monthValue);
  const m=(await query<{id:string;is_public:boolean}>('select id::text,is_public from journal_months where owner_key=\'local-owner\' and instrument_slug=$1 and month=$2::date and ($3 or is_public)',[instrument.id,value+'-01',owner])).rows[0];
- const instruments=(await query<{instrument_slug:string}>(`select distinct d.instrument_slug from position_dashboards d where d.owner_key='local-owner' and d.content->>'kind'=$1 and ($2 or (d.content->'idea'->>'isPublic'='true' and exists(select 1 from journal_memberships j join journal_months m on m.id=j.month_id where j.dashboard_id=d.id and m.is_public))) order by d.instrument_slug`,[JOURNAL_KIND,owner])).rows.map(r=>r.instrument_slug);
- const rows=(await query<Row>(`select d.id::text,d.content,d.version from position_dashboards d where d.instrument_slug=$1 and d.owner_key='local-owner' and d.content->>'kind'=$2 and ($3 or (d.content->'idea'->>'isPublic'='true' and exists(select 1 from journal_memberships j join journal_months m on m.id=j.month_id where j.dashboard_id=d.id and m.is_public))) and ($3 or not exists(select 1 from journal_months hidden where hidden.owner_key=d.owner_key and hidden.instrument_slug=d.instrument_slug and hidden.month=$4::date and not hidden.is_public)) and (exists(select 1 from journal_memberships j join journal_months m on m.id=j.month_id where j.dashboard_id=d.id and m.month=$4::date and ($3 or m.is_public)) or d.content->'idea'->>'originMonth'<$5) order by d.content->'idea'->>'at',d.id`,[instrument.id,JOURNAL_KIND,owner,value+'-01',value])).rows;
- const instrumentChoices=owner?(await query<{instrument_slug:string}>("select distinct instrument_slug from journal_months where owner_key='local-owner' order by instrument_slug")).rows.map(r=>r.instrument_slug):[];
- const continuing=rows.filter(r=>!r.content.idea.months.includes(value)&&!isCancelled(r.content.idea)&&(!r.content.idea.entries.length||r.content.idea.entries.some(e=>execution(e,r.content.idea.followUps).remaining>0)));
- const visible=rows.filter(r=>r.content.idea.months.includes(value)||continuing.includes(r));
- return {journal:m?{id:m.id,instrumentId:instrument.id,month:value,isPublic:m.is_public}:null,ideas:visible.map(r=>owner?r.content.idea:publicIdea(r.content.idea)),versions:owner?Object.fromEntries(visible.map(r=>[r.id,r.version])):{},instruments,instrumentChoices,continuingIds:continuing.map(r=>r.id)};
+ const rows=(await query<Row>(`select d.id::text,d.content,d.version from position_dashboards d where d.instrument_slug=$1 and d.owner_key='local-owner' and d.content->>'kind'=$2 and ($3 or (d.content->'idea'->>'isPublic'='true' and exists(select 1 from journal_memberships j join journal_months m on m.id=j.month_id where j.dashboard_id=d.id and m.is_public))) and ($3 or not exists(select 1 from journal_months hidden where hidden.owner_key=d.owner_key and hidden.instrument_slug=d.instrument_slug and hidden.month=$4::date and not hidden.is_public)) and exists(select 1 from journal_memberships j join journal_months m on m.id=j.month_id where j.dashboard_id=d.id and m.month=$4::date and ($3 or m.is_public)) order by d.content->'idea'->>'at',d.id`,[instrument.id,JOURNAL_KIND,owner,value+'-01'])).rows;
+ const visible=rows.filter(r=>r.content.idea.months.includes(value));
+ return {journal:m?{id:m.id,instrumentId:instrument.id,month:value,isPublic:m.is_public}:null,ideas:visible.map(r=>owner?r.content.idea:publicIdea(r.content.idea)),versions:owner?Object.fromEntries(visible.map(r=>[r.id,r.version])):{},instruments:visible.length?[instrument.id]:[],continuingIds:[]};
 }
 async function dailyAt(c:PoolClient,instrument:string,at:string):Promise<DailyEvidence>{
  const capturedAt=new Date().toISOString();
@@ -89,7 +108,7 @@ export async function journalCommand(input:Record<string,unknown>,uploads:Upload
    }else throw new PositionError(400,'Unknown journal command.');
    d.version++;
   }
-  if(action==='entry'||action==='followup'){const at=action==='entry'?next.entries.at(-1)!.at:next.followUps.find(f=>f.id===payload.id)!.at;const m=journalMonth(at);next=checked(()=>continueIn(next,m));const monthId=await month(c,d.instrument_slug,m);await c.query('insert into journal_memberships(month_id,dashboard_id) values($1,$2) on conflict do nothing',[monthId,d.id]);}
+  if(action==='entry'||action==='followup'){const at=action==='entry'?next.entries.at(-1)!.at:next.followUps.find(f=>f.id===payload.id)!.at;const m=journalMonth(at);if(!next.months.includes(m))throw new PositionError(400,'Continue this analysis in that month before recording an entry or follow-up.');}
   d.content={kind:JOURNAL_KIND,idea:next};
   await c.query('update position_dashboards set content=$2,version=$3,updated_at=clock_timestamp() where id=$1',[d.id,d.content,d.version]);
   await saveRevision(c,d,action);

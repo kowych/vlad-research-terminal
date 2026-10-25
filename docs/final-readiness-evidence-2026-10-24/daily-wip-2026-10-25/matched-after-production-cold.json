@@ -1,0 +1,7 @@
+{
+  "cards": 24,
+  "errors": [],
+  "state": "rebuilding",
+  "status": "Saved snapshot · 25 окт., 00:01 · Recalculating local context…",
+  "timing": "{\"ttfb\":56.299999952316284,\"responseEnd\":226.5999999642372,\"domInteractive\":229.89999997615814,\"firstMarketText\":416}"
+}

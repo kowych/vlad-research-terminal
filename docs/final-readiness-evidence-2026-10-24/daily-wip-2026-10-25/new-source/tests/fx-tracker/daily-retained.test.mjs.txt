@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';import {test} from 'node:test';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
+const {DailyReadCache}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read-cache.ts',import.meta.url)));
+const {unvalidatedDailySnapshot,readRetainedDailySnapshot}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-retained.server.ts',import.meta.url)));
+const {dailySourceKey,readDailySnapshot,readDailySnapshotForPage}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read.server.ts',import.meta.url)));
+const snapshot=()=>({schemaVersion:1,identityContractVersion:'fixture',observedAt:'2026-10-24T10:00:00Z',status:'partial',markets:[],feeds:[],derivedSeries:[],sourceIssues:[],assessment:{cards:[],strength:{ranking:[]}},contextVersion:{id:'retained',asOf:'2026-10-24T10:00:00Z',publishedAt:'2026-10-24T10:00:01Z',ruleVersion:'fixture',horizon:'fixture'},calendarReasons:{},pairResearch:{eur:{current:true,validatedAt:'2026-10-24T10:00:00Z',validatedContextId:'retained',validUntil:'2026-10-24T10:01:00Z',analysis:{thesis:'Original explanation'}}}});
+const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return {promise,resolve,reject};};
+test('inspection does not extend expiry or promote a different source; it works across HMR prototypes',async()=>{
+ let now=0;const cache=new DailyReadCache(async()=>snapshot(),()=>10,()=>now);await cache.read('a');const original=DailyReadCache.inspect(cache,'a');assert(original.fresh);assert(!DailyReadCache.inspect(cache,'b').fresh);now=10;assert(!DailyReadCache.inspect(cache,'a').fresh);assert.equal(DailyReadCache.inspect(cache,'a').value,original.value);
+ // Existing global instance can retain its previous class prototype in dev mode.
+ Object.setPrototypeOf(cache,{});assert.equal(DailyReadCache.inspect(cache,'a').value,original.value);assert(!DailyReadCache.inspect(cache,'a').fresh);
+});
+test('retained projection preserves original time/status/explanation but never current FX validation; no mutation',()=>{
+ const s=snapshot(),before=JSON.stringify(s),retained=unvalidatedDailySnapshot(s);assert.equal(JSON.stringify(s),before);assert.equal(retained.observedAt,s.observedAt);assert.equal(retained.status,'partial');assert.equal(retained.pairResearch.eur.current,false);assert.equal(retained.pairResearch.eur.validUntil,undefined);assert.equal(retained.pairResearch.eur.validatedContextId,undefined);assert.equal(retained.pairResearch.eur.analysis.thesis,'Original explanation');assert.equal(s.pairResearch.eur.current,true);
+});
+test('saved SQL read projects visible fields only, retains canonical ID/time, and never writes',async()=>{
+ const calls=[],s=snapshot();let n=0;const run=async(sql,values)=>{calls.push({sql,values});return {rows:++n===1?[{id:'saved-id',as_of:s.observedAt,published_at:s.contextVersion.publishedAt,snapshot:s}]:[]};};
+ const got=await readRetainedDailySnapshot(new Date('2026-10-24T12:00:00Z'),run);assert.equal(got.contextVersion.id,'saved-id');assert.equal(got.observedAt,s.observedAt);assert.equal(got.status,s.status);assert(calls.every(c=>/^\s*(select|with)\b/i.test(c.sql)));assert.equal(calls[0].values[2],'2026-10-24T12:00:00.000Z');assert.match(calls[0].sql,/published_at<=\$3/);assert.match(calls[0].sql,/rule_version=\$1/);assert.match(calls[0].sql,/jsonb_build_object/);assert(!/select\s+\*|select\s+payload\s+from/i.test(calls[0].sql));
+ assert.equal(await readRetainedDailySnapshot(new Date(),async()=>({rows:[]})),null);
+});
+test('retained page returns while one strict calculation is pending; page/API coalesce and success becomes a true hit',async()=>{
+ const previous={pool:globalThis.macroPool,state:globalThis.researchDailyRead,node:process.env.NODE_ENV,auto:process.env.AUTO_DATA_REFRESH_ENABLED};const done=deferred();let loads=0;
+ try{
+  process.env.NODE_ENV='test';process.env.AUTO_DATA_REFRESH_ENABLED='0';globalThis.macroPool={query:async()=>({rows:[{version:['retained-fixture'],expiry:null}]})};const source=await dailySourceKey(),old=snapshot(),fresh={...snapshot(),observedAt:'2026-10-24T12:00:00Z'};
+  let clock=0;const cache=new DailyReadCache(async()=>{loads++;if(loads===1)return old;await done.promise;return fresh;},()=>clock+10,()=>clock);await cache.read(source.key);clock=10;
+  globalThis.researchDailyRead={runtimeKey:'',version:'daily-read-v2',cache,lastAccess:0,warming:false};
+  const page=await Promise.race([readDailySnapshotForPage(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Page blocked on reconstruction')),500))]);assert.equal(page.cache,'retained');assert.equal(page.snapshot.observedAt,old.observedAt);assert.equal(page.snapshot.pairResearch.eur.current,false);assert(page.revalidating);await globalThis.researchDailyRead.sourceFlight;assert.equal(loads,2);
+  const again=await readDailySnapshotForPage();assert(again.revalidating);assert.equal(loads,2);const strict=readDailySnapshot();let resolved=false;strict.then(()=>resolved=true);await new Promise(r=>setTimeout(r,20));assert(!resolved,'Strict API cannot call the retained snapshot fresh');done.resolve();assert.equal((await strict).snapshot,fresh);assert.equal(loads,2);const hit=await readDailySnapshotForPage();assert.equal(hit.cache,'hit');assert.equal(hit.snapshot,fresh);assert(!hit.revalidating);assert.equal(old.pairResearch.eur.current,true);
+ }finally{done.resolve();globalThis.macroPool=previous.pool;globalThis.researchDailyRead=previous.state;for(const [key,value] of [['NODE_ENV',previous.node],['AUTO_DATA_REFRESH_ENABLED',previous.auto]])if(value===undefined)delete process.env[key];else process.env[key]=value;}
+});
+test('failed reconstruction keeps retained bytes and rejects strict success without automatic retry',async()=>{
+ const previous={pool:globalThis.macroPool,state:globalThis.researchDailyRead,node:process.env.NODE_ENV,auto:process.env.AUTO_DATA_REFRESH_ENABLED};const done=deferred();let loads=0;
+ try{
+  process.env.NODE_ENV='test';process.env.AUTO_DATA_REFRESH_ENABLED='0';globalThis.macroPool={query:async()=>({rows:[{version:['error-fixture'],expiry:null}]})};const source=await dailySourceKey(),old=snapshot(),before=JSON.stringify(old);let clock=0;
+  const cache=new DailyReadCache(async()=>{if(++loads===1)return old;return done.promise;},()=>clock+10,()=>clock);await cache.read(source.key);clock=10;globalThis.researchDailyRead={runtimeKey:'',version:'daily-read-v2',cache,lastAccess:0,warming:false};
+  assert((await readDailySnapshotForPage()).revalidating);await globalThis.researchDailyRead.sourceFlight;const strict=readDailySnapshot();const rejected=assert.rejects(strict,/fixture reconstruction failure/);await new Promise(r=>setTimeout(r,20));done.reject(Error('fixture reconstruction failure'));await rejected;assert.equal(loads,2);assert.equal(DailyReadCache.inspect(cache,source.key).value,old);assert.equal(JSON.stringify(old),before);assert(!DailyReadCache.inspect(cache,source.key).fresh);await new Promise(r=>setTimeout(r,20));assert.equal(loads,2);
+ }finally{globalThis.macroPool=previous.pool;globalThis.researchDailyRead=previous.state;for(const [key,value] of [['NODE_ENV',previous.node],['AUTO_DATA_REFRESH_ENABLED',previous.auto]])if(value===undefined)delete process.env[key];else process.env[key]=value;}
+});
+test('no retained snapshot means await real calculation; never fabricate empty success or historical ID',async()=>{
+ const previous={pool:globalThis.macroPool,state:globalThis.researchDailyRead,node:process.env.NODE_ENV,auto:process.env.AUTO_DATA_REFRESH_ENABLED};const done=deferred();
+ try{
+  process.env.NODE_ENV='test';process.env.AUTO_DATA_REFRESH_ENABLED='0';globalThis.macroPool={query:async sql=>({rows:sql.includes('jsonb_build_array')?[{version:['empty-fixture'],expiry:null}]:[]})};const fresh=snapshot(),cache=new DailyReadCache(async()=>{await done.promise;return fresh;},()=>Date.now()+60000);globalThis.researchDailyRead={runtimeKey:'',version:'daily-read-v2',cache,lastAccess:0,warming:false};
+  let returned=false;const page=readDailySnapshotForPage().then(value=>{returned=true;return value;});await new Promise(r=>setTimeout(r,20));assert(!returned);done.resolve();const result=await page;assert.equal(result.snapshot,fresh);assert(!result.revalidating);assert.equal(result.cache,'miss');
+ }finally{done.resolve();globalThis.macroPool=previous.pool;globalThis.researchDailyRead=previous.state;for(const [key,value] of [['NODE_ENV',previous.node],['AUTO_DATA_REFRESH_ENABLED',previous.auto]])if(value===undefined)delete process.env[key];else process.env[key]=value;}
+});
+test('cold historical paint overlaps a blocked source probe; concurrent API shares probe, later reads recheck',async()=>{
+ const previous={pool:globalThis.macroPool,state:globalThis.researchDailyRead,node:process.env.NODE_ENV,auto:process.env.AUTO_DATA_REFRESH_ENABLED};const gate=deferred();let probes=0,loads=0;
+ try{
+  process.env.NODE_ENV='test';process.env.AUTO_DATA_REFRESH_ENABLED='0';const old=snapshot(),fresh={...snapshot(),observedAt:'2026-10-24T12:00:00Z'};
+  globalThis.macroPool={query:async sql=>{if(sql.includes('jsonb_build_array')){probes++;return gate.promise;}return {rows:sql.includes("'schemaVersion',payload")?[{id:'saved-id',as_of:old.observedAt,published_at:old.contextVersion.publishedAt,snapshot:old}]:[]};}};
+  globalThis.researchDailyRead={runtimeKey:'',version:'daily-read-v2',cache:new DailyReadCache(async()=>{loads++;return fresh;},()=>Date.now()+60000),lastAccess:0,warming:false};
+  const page=await Promise.race([readDailySnapshotForPage(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Historical paint waited for source probe')),500))]);assert.equal(page.cache,'retained');assert.equal(page.snapshot.observedAt,old.observedAt);assert.equal(probes,1);assert.equal(loads,0);
+  const strict=readDailySnapshot();await new Promise(r=>setTimeout(r,20));assert.equal(probes,1);gate.resolve({rows:[{version:['shared-probe'],expiry:null}]});assert.equal((await strict).snapshot,fresh);assert.equal(loads,1);assert.equal((await readDailySnapshotForPage()).cache,'hit');assert.equal(probes,2,'A settled source probe is not a second TTL cache');
+ }finally{gate.resolve({rows:[{version:[],expiry:null}]});globalThis.macroPool=previous.pool;globalThis.researchDailyRead=previous.state;for(const [key,value] of [['NODE_ENV',previous.node],['AUTO_DATA_REFRESH_ENABLED',previous.auto]])if(value===undefined)delete process.env[key];else process.env[key]=value;}
+});

@@ -1,0 +1,3 @@
+PASS real retained-page SQL: canonical original snapshot, no publication while pending, page/API one flight, strict success/hit
+PASS fixture-clock expiry reconstruction 29ms; cache hit; thread reuse, methodology replacement and terminated-worker recovery
+PASS Daily cache SQL/thread: coalesced cold read, identical warm snapshot, macro/withdrawal invalidation, no source/model acquisition. Retained daily_read_accept_830748abfbf14131852d0806b67437f0

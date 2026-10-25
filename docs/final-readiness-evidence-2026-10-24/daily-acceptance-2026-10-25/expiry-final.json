@@ -1,0 +1,230 @@
+{
+  "window": {
+    "before": {
+      "path": "/api/fx-tracker?view=daily",
+      "status": 200,
+      "cache": "miss",
+      "ttfbMs": 4905.000042,
+      "totalMs": 4905.873167,
+      "contentBytesMs": null,
+      "cards": 0,
+      "observedAt": "2026-10-24T22:44:49.263Z",
+      "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+      "bytes": 85155
+    },
+    "after": {
+      "path": "/api/fx-tracker?view=daily",
+      "status": 200,
+      "cache": "miss",
+      "ttfbMs": 5810.344292,
+      "totalMs": 5811.153875,
+      "contentBytesMs": null,
+      "cards": 0,
+      "observedAt": "2026-10-24T22:44:54.170Z",
+      "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+      "bytes": 85155
+    },
+    "measureAfter": 1792881956170,
+    "readyAt": 1792881899136,
+    "source": "Real 60s TTL; warming disabled; no cache clear or clock override"
+  },
+  "measuredAt": "2026-10-24T22:46:07.926Z",
+  "stages": {
+    "before": {
+      "page": {
+        "path": "/daily",
+        "status": 200,
+        "ttfbMs": 37.963125000000005,
+        "totalMs": 4014.5531659999997,
+        "contentBytesMs": 4014.106958,
+        "cards": 24,
+        "bytes": 135051
+      },
+      "strict": [
+        {
+          "path": "/api/fx-tracker?view=daily",
+          "status": 200,
+          "cache": "hit",
+          "ttfbMs": 34.83033299999988,
+          "totalMs": 35.49208300000009,
+          "contentBytesMs": null,
+          "cards": 0,
+          "observedAt": "2026-10-24T22:46:08.052Z",
+          "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+          "bytes": 85155
+        },
+        {
+          "path": "/api/fx-tracker?view=daily",
+          "status": 200,
+          "cache": "hit",
+          "ttfbMs": 65.40724999999975,
+          "totalMs": 66.17687499999965,
+          "contentBytesMs": null,
+          "cards": 0,
+          "observedAt": "2026-10-24T22:46:08.052Z",
+          "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+          "bytes": 85155
+        },
+        {
+          "path": "/api/fx-tracker?view=daily",
+          "status": 200,
+          "cache": "hit",
+          "ttfbMs": 70.1431249999996,
+          "totalMs": 70.50816699999996,
+          "contentBytesMs": null,
+          "cards": 0,
+          "observedAt": "2026-10-24T22:46:08.052Z",
+          "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+          "bytes": 85155
+        },
+        {
+          "path": "/api/fx-tracker?view=daily",
+          "status": 200,
+          "cache": "hit",
+          "ttfbMs": 66.27250000000004,
+          "totalMs": 67.04191700000047,
+          "contentBytesMs": null,
+          "cards": 0,
+          "observedAt": "2026-10-24T22:46:08.052Z",
+          "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+          "bytes": 85155
+        }
+      ],
+      "hit": {
+        "path": "/daily",
+        "status": 200,
+        "ttfbMs": 4.111124999999447,
+        "totalMs": 31.32695799999965,
+        "contentBytesMs": 31.26233299999967,
+        "cards": 24,
+        "bytes": 135051
+      },
+      "apiHit": {
+        "path": "/api/fx-tracker?view=daily",
+        "status": 200,
+        "cache": "hit",
+        "ttfbMs": 25.796958000000814,
+        "totalMs": 26.1845000000003,
+        "contentBytesMs": null,
+        "cards": 0,
+        "observedAt": "2026-10-24T22:46:08.052Z",
+        "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+        "bytes": 85155
+      },
+      "producer": [
+        {
+          "event": "calculate",
+          "at": "2026-10-24T22:46:08.042Z",
+          "threadId": 1
+        },
+        {
+          "event": "completed",
+          "ok": true,
+          "ms": 3890.037209000002,
+          "observedAt": "2026-10-24T22:46:08.052Z",
+          "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634"
+        }
+      ]
+    },
+    "after": {
+      "page": {
+        "path": "/daily",
+        "status": 200,
+        "ttfbMs": 50.97595799999999,
+        "totalMs": 51.187291999999616,
+        "contentBytesMs": 51.052041999999346,
+        "cards": 24,
+        "state": "rebuilding",
+        "observedAt": "2026-10-24T22:44:54.170Z",
+        "bytes": 135253
+      },
+      "strict": [
+        {
+          "path": "/api/fx-tracker?view=daily",
+          "status": 200,
+          "cache": "hit",
+          "ttfbMs": 4116.135125000001,
+          "totalMs": 4116.714416000001,
+          "contentBytesMs": null,
+          "cards": 0,
+          "observedAt": "2026-10-24T22:46:12.168Z",
+          "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+          "bytes": 85155
+        },
+        {
+          "path": "/api/fx-tracker?view=daily",
+          "status": 200,
+          "cache": "hit",
+          "ttfbMs": 4116.129708,
+          "totalMs": 4117.317458000001,
+          "contentBytesMs": null,
+          "cards": 0,
+          "observedAt": "2026-10-24T22:46:12.168Z",
+          "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+          "bytes": 85155
+        },
+        {
+          "path": "/api/fx-tracker?view=daily",
+          "status": 200,
+          "cache": "hit",
+          "ttfbMs": 4116.035833,
+          "totalMs": 4117.6287919999995,
+          "contentBytesMs": null,
+          "cards": 0,
+          "observedAt": "2026-10-24T22:46:12.168Z",
+          "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+          "bytes": 85155
+        },
+        {
+          "path": "/api/fx-tracker?view=daily",
+          "status": 200,
+          "cache": "hit",
+          "ttfbMs": 4115.849582999999,
+          "totalMs": 4117.797708,
+          "contentBytesMs": null,
+          "cards": 0,
+          "observedAt": "2026-10-24T22:46:12.168Z",
+          "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+          "bytes": 85155
+        }
+      ],
+      "hit": {
+        "path": "/daily",
+        "status": 200,
+        "ttfbMs": 4.487124999999651,
+        "totalMs": 31.511249999999563,
+        "contentBytesMs": 31.46049999999923,
+        "cards": 24,
+        "state": "ready",
+        "observedAt": "2026-10-24T22:46:12.168Z",
+        "bytes": 135244
+      },
+      "apiHit": {
+        "path": "/api/fx-tracker?view=daily",
+        "status": 200,
+        "cache": "hit",
+        "ttfbMs": 26.24866699999984,
+        "totalMs": 26.657084000000395,
+        "contentBytesMs": null,
+        "cards": 0,
+        "observedAt": "2026-10-24T22:46:12.168Z",
+        "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634",
+        "bytes": 85155
+      },
+      "producer": [
+        {
+          "event": "calculate",
+          "at": "2026-10-24T22:46:12.159Z",
+          "threadId": 1
+        },
+        {
+          "event": "completed",
+          "ok": true,
+          "ms": 4077.0404579999886,
+          "observedAt": "2026-10-24T22:46:12.168Z",
+          "contextId": "0228d65d-2348-42b8-bcd0-41c2c131e634"
+        }
+      ]
+    }
+  }
+}

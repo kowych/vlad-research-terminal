@@ -1,0 +1,39 @@
+{
+  "runtimeFileCount": 367,
+  "allCopiedRuntimeBytesMatchCheckout": true,
+  "runtimeDigest": "cbfd0e254f47476d53b962a28ee15660d85fee4accc8429d0558a906c0c8ff11",
+  "workingFiles": [
+    {
+      "path": "app/daily/page.tsx",
+      "sha256": "6f5cc517eb14505622d8cca36a34ece4b33971127de8deca99e3a16467749fb8"
+    },
+    {
+      "path": "components/FxTracker.tsx",
+      "sha256": "d65d92b5da4c1655eb14a7c7e5256f845fcdef99bcc6fda7e4df5811b1b90590"
+    },
+    {
+      "path": "lib/fx-tracker/daily-read-cache.ts",
+      "sha256": "e42d516983980426ac996e50142d34680bb03308ef85e2c1247ae6739248bbc7"
+    },
+    {
+      "path": "lib/fx-tracker/daily-read.server.ts",
+      "sha256": "ba8f6458a40434a084cc07f10ea9cfdea80d9121523934f6a8234e0997d9151f"
+    },
+    {
+      "path": "lib/research/pair-research-store.server.ts",
+      "sha256": "25beef29e4e6a44647e2f6efddd078765e45518f085b7444fb38f10f45bf168f"
+    },
+    {
+      "path": "tests/fx-tracker/daily-read.integration.mjs",
+      "sha256": "5b156cf48cfe0de012919ad9f00e2c2001ae7bc41ed077922ee30c1b813bfdb5"
+    },
+    {
+      "path": "lib/fx-tracker/daily-retained.server.ts",
+      "sha256": "ed085ac04a945069ea15a8be529460b6a1e3e55bc2402f343c042af02a1a3421"
+    },
+    {
+      "path": "tests/fx-tracker/daily-retained.test.mjs",
+      "sha256": "61cb706cd1f79e90b5b259411316a3f5d365f933877812bee7798ab23a99057b"
+    }
+  ]
+}

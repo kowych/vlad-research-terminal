@@ -1,0 +1,19 @@
+{
+  "before": {
+    "port": 3143,
+    "status": 200,
+    "cache": "miss",
+    "ms": 6563.134999999999,
+    "observedAt": "2026-10-24T22:04:34.233Z"
+  },
+  "after": {
+    "port": 3145,
+    "status": 200,
+    "cache": "miss",
+    "ms": 4862.434042000001,
+    "observedAt": "2026-10-24T22:04:40.729Z"
+  },
+  "readyAt": 1792879484785,
+  "measureAfter": 1792879542729,
+  "source": "Real60s deadline, no cache clear/clock override"
+}

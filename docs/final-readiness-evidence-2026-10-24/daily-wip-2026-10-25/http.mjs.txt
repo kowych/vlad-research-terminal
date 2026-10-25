@@ -1,0 +1,6 @@
+import http from 'node:http';import {writeFile,readFile} from 'node:fs/promises';
+const e='/tmp/research-daily-performance-2026-10-24',stage=process.argv[2]??'before',mode=process.argv[3]??'dev',port=Number(process.argv[4]??3142),label=process.argv[5]??'ordinary';
+const result=[];for(const endpoint of ['/daily','/daily','/api/fx-tracker?view=daily']){
+ const start=performance.now();const row=await new Promise((resolve,reject)=>{const request=http.get({hostname:'127.0.0.1',port,path:endpoint},response=>{const ttfb=performance.now()-start;let body='',contentMs=null;response.on('data',chunk=>{body+=chunk.toString();if(contentMs===null&&body.includes('data-instrument-id='))contentMs=performance.now()-start;});response.on('end',()=>resolve({path:endpoint,status:response.statusCode,cache:response.headers['x-daily-cache'],ttfbMs:ttfb,totalMs:performance.now()-start,contentBytesMs:contentMs,bytes:Buffer.byteLength(body),cards:(body.match(/data-instrument-id=/g)??[]).length,savedBanner:body.includes('data-daily-snapshot="rebuilding"'),observedAt:endpoint.startsWith('/api/')?JSON.parse(body).observedAt:null}));});request.on('error',reject);});result.push(row);
+}
+await writeFile(`${e}/${stage}-${mode}-${label}-http.json`,JSON.stringify(result,null,2));console.log(JSON.stringify(result));

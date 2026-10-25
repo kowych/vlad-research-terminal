@@ -1,6 +1,6 @@
 """Independent FF weekly calendar owner. No vault, market or AI dependencies.
 
-Run --once for a due check, --watch for a local periodic worker. All entry points
+Run --once for an owner-triggered due check. All entry points
 share persisted cooldown and one PostgreSQL session lock. No force bypass.
 """
 from __future__ import annotations
@@ -8,13 +8,14 @@ import argparse
 import json
 import os
 import time
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
+from zoneinfo import ZoneInfo
 from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from uuid import UUID, uuid4
 import psycopg
-from ff_calendar_import import archive, SOURCE_URL
+from ff_calendar_import import archive, normalize_cache, SOURCE_URL, NEXT_SOURCE_URL, LAST_SOURCE_URL
 from ff_calendar_results import fetch_results, archive_results, ResultsError
 
 LOCK = 87203943
@@ -36,9 +37,11 @@ def retry_seconds(value, now=None):
             return 0
     return max(0, seconds)
 
-def fetch_feed():
+def fetch_feed(week='this'):
     # Fixed public endpoint, TLS verification, bounded response and timeout.
-    request = Request(SOURCE_URL, headers={'User-Agent':'MuklanovichResearch/1.0', 'Accept':'application/json'})
+    if week not in ('this','next','last'):raise FeedError('invalid-week')
+    url={'this':SOURCE_URL,'next':NEXT_SOURCE_URL,'last':LAST_SOURCE_URL}[week]
+    request = Request(url, headers={'User-Agent':'MuklanovichResearch/1.0', 'Accept':'application/json'})
     try:
         with urlopen(request, timeout=25) as response:
             if response.status != 200:
@@ -47,7 +50,7 @@ def fetch_feed():
             if len(raw)>MAX_BYTES:
                 raise FeedError('payload-too-large')
             data = json.loads(raw)
-            return {'fetched':datetime.now(UTC).timestamp(), 'data':data}
+            return {'fetched':datetime.now(UTC).timestamp(), 'data':data,'source_url':url}
     except HTTPError as error:
         raise FeedError('rate-limited' if error.code==429 else 'provider-http', retry_seconds(error.headers.get('Retry-After'))) from None
     except FeedError:
@@ -65,7 +68,31 @@ def enqueue(conn):
         and (status not in ('queued','running') or updated_at<clock_timestamp()-interval '2 minutes') returning job_id""", (job_id,)).fetchone()
     return row[0] if row else None
 
-def run(conn, job_id, fetcher=fetch_feed, results_fetcher=None, period_fetcher=None):
+def full_week_fetchers(now=None):
+    """Resolve FF Sunday rollover against the unchanged Warsaw UI week."""
+    now=now or datetime.now(UTC)
+    day=now.astimezone(ZoneInfo('Europe/Warsaw')).date()
+    current=day-timedelta(days=day.weekday()+1)
+    upcoming=current+timedelta(days=7)
+    state={}
+    def week(cache):
+        _,events,_=normalize_cache(cache)
+        first=min(e['date'] for e in events)
+        return first-timedelta(days=(first.weekday()+1)%7)
+    def first():
+        cache=fetch_feed()
+        observed=week(cache)
+        if observed not in (current,upcoming):raise FeedError('unexpected-calendar-week')
+        state['other']='last' if observed==upcoming else 'next'
+        state['expected']=current if observed==upcoming else upcoming
+        return cache
+    def second():
+        cache=fetch_feed(state['other'])
+        if week(cache)!=state['expected']:raise FeedError('unexpected-calendar-week')
+        return cache
+    return first,second,lambda:fetch_results(state['other'])
+
+def run(conn, job_id, fetcher=fetch_feed, results_fetcher=None, period_fetcher=None,next_fetcher=None,next_results_fetcher=None):
     if not conn.execute('select pg_try_advisory_lock(%s)', (LOCK,)).fetchone()[0]:
         return 'busy'
     try:
@@ -100,6 +127,14 @@ def run(conn, job_id, fetcher=fetch_feed, results_fetcher=None, period_fetcher=N
                 from ff_calendar_cpi_period import refresh
                 try:result['periodEvidence']=refresh(conn,period_fetcher)
                 except Exception:result['periodEvidence']={'error':'period-archive-unavailable'}
+            if next_fetcher is not None:
+                try:
+                    with conn.transaction():result['nextWeek']=archive(conn,next_fetcher())
+                except Exception:result['nextWeekError']='next-week-unavailable'
+            if next_results_fetcher is not None and 'nextWeekError' not in result:
+                try:
+                    with conn.transaction():result['nextWeekResults']=archive_results(conn,next_results_fetcher())
+                except Exception:result['nextWeekError']='next-week-results-unavailable'
             return result
         except Exception as error:
             code = error.code if isinstance(error,FeedError) else 'invalid-payload' if isinstance(error,(ValueError,KeyError,TypeError)) else 'archive-unavailable'
@@ -115,7 +150,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     mode=parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--once',action='store_true')
-    mode.add_argument('--watch',action='store_true')
+    # Unattended collection is disabled; this worker is owner-triggered only.
+    parser.set_defaults(watch=False)
+    parser.add_argument('--full-weeks',action='store_true')
     mode.add_argument('--job-id',type=UUID)
     args=parser.parse_args()
     while True:
@@ -123,7 +160,9 @@ def main():
             with psycopg.connect(os.environ['DATABASE_URL'],autocommit=True) as conn:
                 job_id=args.job_id or enqueue(conn)
                 from ff_calendar_cpi_period import fetch_page
-                result=run(conn,job_id,results_fetcher=fetch_results,period_fetcher=fetch_page) if job_id else {'status':'cooldown-or-busy'}
+                first,second,second_results=full_week_fetchers() if args.full_weeks else (fetch_feed,None,None)
+                result=run(conn,job_id,fetcher=first,results_fetcher=fetch_results,period_fetcher=fetch_page,
+                    next_fetcher=second,next_results_fetcher=second_results) if job_id else {'status':'cooldown-or-busy'}
                 if job_id or not args.watch:
                     print(json.dumps(result),flush=True)
                 if not args.watch and isinstance(result,dict) and 'error' in result:

@@ -7,7 +7,8 @@ import product from '@/components/Positions.module.css';
 import PatternPicker from './PatternPicker';
 import InstrumentPicker from './InstrumentPicker';
 import {journalInstrument} from '@/lib/journal/instruments';
-import { authorFieldLabel, TranslationHistory, AuthorCopy, AuthorNavTitle, AuthorPreview, type AuthorEditor } from './AuthorContent';
+import Link from 'next/link';
+import { authorFieldLabel, TranslationHistory, AuthorCopy, AuthorPreview, type AuthorEditor } from './AuthorContent';
 import MemoryLeaveDialog from './MemoryLeaveDialog';
 import useMemoryGuard from './useMemoryGuard';
 import JournalImages, { ImageGallery, type PendingImage } from './JournalImages';
@@ -190,8 +191,8 @@ function IdeaForm({ month, instrumentId, idea, onSave, onClose, draft, onDraft, 
   <label>{t("Idea title")}<input name="title" required maxLength={160} defaultValue={idea?.title} placeholder={t("What is worth watching?")}/></label>
   <div className={s.twoFields}><label>{t("Direction")}<select name="direction" defaultValue={idea?.direction ?? 'LONG'} disabled={!!idea?.entries.length}><option value="LONG">{t("LONG")}</option><option value="SHORT">{t("SHORT")}</option></select>{!!idea?.entries.length && <input type="hidden" name="direction" value={idea.direction}/>}</label><WarsawTime label="Idea noted at" value={draft?.fields.at ?? (idea ? warsawInput(idea.at) : nowInput(month))} offsetValue={draft?.fields.atOffset ?? (idea?.at ? (possibleInstants(warsawInput(idea.at))[0] === instant(idea.at) ? '+02:00' : '+01:00') : undefined)}/></div>
   <label>{t("The thought & reasoning")}<textarea name="thought" required maxLength={10000} rows={4} defaultValue={idea?.thought} placeholder={t("Your original text, in Russian or English")}/></label>
-  <label>{t("Entry conditions")}<textarea name="conditions" required maxLength={10000} rows={2} defaultValue={idea?.entryConditions}/></label>
-  <label>{t("Cancellation conditions")}<textarea name="invalidation" required maxLength={10000} rows={2} defaultValue={idea?.invalidation}/></label>
+  <label>{t("Entry conditions (optional)")}<textarea name="conditions" maxLength={10000} rows={2} defaultValue={idea?.entryConditions}/></label>
+  <label>{t("Cancellation conditions (optional)")}<textarea name="invalidation" maxLength={10000} rows={2} defaultValue={idea?.invalidation}/></label>
   <label>{t("Cancellation level ")}<span className={s.helper}>{t("Optional. This is separate from each entry\u2019s stop-loss.")}{!!idea?.entries.length && t(' After entry, record level changes in a follow-up.')}</span><input name="level" inputMode="decimal" type="number" step="any" min="0.00000001" defaultValue={idea?.invalidationLevel ?? ''} readOnly={!!idea?.entries.length}/></label>
  </FormFrame>;
 }
@@ -314,25 +315,26 @@ function TranslationForm({ idea, targetId, onSave, onClose, draft, onDraft, onPe
  {Object.entries(fields).map(([key, value]) => <label key={key}>{t(authorFieldLabel(key))}<span className={s.originalCopy} lang={target.sourceLanguage ?? 'ru'}>{value}</span><textarea name={'translation:' + key} defaultValue={target.translation?.fields[key] ?? ''} rows={3} maxLength={10000}/></label>)}
  </FormFrame>;
 }
-export default function MonthlyJournal({ initialMonth, instrumentId: initialInstrumentId, initial, owner = false, demo = false, writable = true }: {
+export default function MonthlyJournal({ initialMonth, instrumentId: initialInstrumentId, initial, owner = false, demo = false, writable = true, startNew = false }: {
     initialMonth: string;
     instrumentId: string;
     initial: JournalView;
     owner?: boolean;
     demo?: boolean;
     writable?: boolean;
+    startNew?: boolean;
 }) {
     const t = useJournalText();
     const [instrumentId, setInstrumentId] = useState(initialInstrumentId), [loading, setLoading] = useState(false);
-    const [available,setAvailable]=useState(initial.instruments??[]),[added,setAdded]=useState<string[]>(initial.instrumentChoices??[]),[adding,setAdding]=useState(false),[continuingIds,setContinuingIds]=useState(initial.continuingIds??[]);
+
     const cache = useRef(new Map<string, Idea[]>([[initialInstrumentId, initial.ideas]])), loads = useRef(latestRequest()), loadAbort = useRef<AbortController | null>(null), context = useRef({ instrumentId: initialInstrumentId, month: initialMonth });
     const canEdit = owner && writable && !loading;
-    const [ideas, setIdeas] = useState<Idea[]>(initial.ideas), [versions, setVersions] = useState(initial.versions), [journal, setJournal] = useState(initial.journal), [month, setMonth] = useState(initialMonth), [mode] = useState<DailyMode>('unavailable');
+    const [ideas, setIdeas] = useState<Idea[]>(initial.ideas), [versions, setVersions] = useState(initial.versions), [month, setMonth] = useState(initialMonth), [mode] = useState<DailyMode>('unavailable');
     const [editor, setEditor] = useState<{
         kind: 'idea' | 'edit' | 'entry' | 'followup' | 'pattern' | 'followup-edit' | 'translation';
         id?: string;
         recordId?: string;
-    } | null>(null), [notice, setNotice] = useState('');
+    } | null>(startNew && owner ? {kind:'idea'} : null), [notice, setNotice] = useState('');
     const [sessionChanged, setSessionChanged] = useState(false), [uploadsBusy, setUploadsBusy] = useState(false), [saving, setSaving] = useState(false);
     const savingRef = useRef(false), requests = useRef(new Map<string, string>());
     const { locale, setControlHost } = useLanguage();
@@ -349,6 +351,7 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
     const languageHost = useRef<HTMLDivElement>(null);
     useEffect(() => { setControlHost(editor ? languageHost.current : null); return () => setControlHost(null); }, [editor, setControlHost]);
     const modal = useRef<HTMLDialogElement>(null), lastOpener = useRef<HTMLElement | null>(null);
+    useEffect(()=>{if(startNew&&owner&&!demo){const url=new URL(location.href);url.searchParams.delete('new');window.history.replaceState(window.history.state,'',url.pathname+url.search+url.hash);}},[startNew,owner,demo]);
     useEffect(() => { if (editor) {
         lastOpener.current = document.activeElement as HTMLElement;
         modal.current?.showModal();
@@ -360,7 +363,7 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
         lastOpener.current?.focus();
     } }, [editor]);
     useEffect(()=>{if(location.hash.startsWith('#idea-'))document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start',behavior:'auto'});},[]);
-    const viewed = ideas.filter(idea => idea.months.includes(month)||continuingIds.includes(idea.id)), selected = ideas.find(i => i.id === editor?.id);
+    const viewed = ideas.filter(idea => idea.months.includes(month)), selected = ideas.find(i => i.id === editor?.id);
     const instrument = MARKET_CATALOG.instruments.find(i => i.id === instrumentId)!;
     const chooseContext = useCallback(async (pair: string, value: string, ideaId?: string, historyMode: 'push' | 'none' = 'push') => {
         const ticket = loads.current.begin();
@@ -380,7 +383,6 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
         if (!demo) {
             setLoading(true);
             setIdeas([]);
-            setJournal(null);
             try {
                 const response = await fetch(`/api/journal?instrument=${pair}&month=${value}`, { cache: 'no-store', signal: controller.signal });
                 const data = await response.json();
@@ -394,8 +396,7 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
                 cache.current.set(pair, next);
                 setIdeas(next);
                 setVersions(current => ({ ...current, ...data.versions }));
-                setJournal(data.journal);
-                setAvailable(data.instruments??[]);setAdded(current=>[...new Set([...current,...(data.instrumentChoices??[])])]);setContinuingIds(data.continuingIds??[]);
+
             }
             catch (e) {
                 if (loads.current.current(ticket))
@@ -465,10 +466,9 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
             if (context.current.instrumentId === targetInstrument)
                 setIdeas(nextIdeas);
             setVersions(current => ({ ...current, [result.idea.id]: result.version }));
-            setAdded(current=>[...new Set([...current,targetInstrument])]);
+
             const opened=targetInstrument===instrumentId||await chooseContext(targetInstrument,month,result.idea.id);
-            if(targetInstrument===instrumentId)setJournal(current => current ?? { id: 'confirmed', instrumentId, month, isPublic: true });
-            setAvailable(current=>[...new Set([...current,targetInstrument])]);
+
             setNotice(opened?'Saved.':'Saved. Reload to open this instrument.');
             requests.current.delete(signature);
         }
@@ -480,39 +480,21 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
             setSaving(false);
         }
     }
-    async function addInstrument(id:string){setSaving(true);try{const r=await fetch('/api/journal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({instrumentId:id,month,requestKey:crypto.randomUUID()})});const data=await r.json();if(!r.ok)throw Error(data.message);setAdded(current=>[...new Set([...current,id])]);await chooseContext(id,month);}catch(e){setNotice(e instanceof Error?e.message:'Journal was not created.');}finally{setSaving(false);}}
-    async function createJournal() { setSaving(true); try {
-        const r = await fetch('/api/journal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instrumentId, month, requestKey: crypto.randomUUID() }) });
-        const v = await r.json();
-        if (!r.ok)
-            throw Error(v.message);
-        setJournal({ ...v, isPublic: true });
-        setNotice('Monthly journal saved.');
-    }
-    catch (e) {
-        setNotice(e instanceof Error ? e.message : 'Journal was not created.');
-    }
-    finally {
-        setSaving(false);
-    } }
     return <Runtime.Provider value={{ demo, owner, writable: canEdit, targetId: editor?.recordId ?? editor?.id, baseVersion: editor?.id ? versions[editor.id] : undefined, loadLatest: editor?.id ? loadLatest : undefined, acceptLatest }}><section className={s.journal} id="journal-top">
-    <div className={s.monthHeading}><PageHeader eyebrow="RESEARCH / TRADING" title="Trading Journal"/></div>
-  <div className={s.journalToolbar}><div><strong>{instrument.label} · {t(monthLabel(month))}</strong><span>{t("Europe/Warsaw")}</span></div>{canEdit && <button className={s.solidButton} type="button" onClick={() => setEditor({ kind: 'idea' })}>{t("New idea \uFF0B")}</button>}</div>
-  {(demo||owner)&&<div className={s.demoNotice}><span>{demo ? t('INTERACTIVE DEMO · Changes stay in memory.') : owner ? t('Account and USD risk are private.') : ''}</span>{canEdit && !demo && !journal && <button type="button" disabled={saving} onClick={() => void createJournal()}>{t("Create monthly journal")}</button>}</div>}
-  <nav className={s.monthNav} aria-label={t("Journal months")}><button type="button" onClick={() => void chooseMonth(shiftMonth(month, -1))}>← {t(monthLabel(shiftMonth(month, -1)))}</button><span>{t(monthLabel(month))}</span><button type="button" onClick={() => void chooseMonth(shiftMonth(month, 1))}>{t(monthLabel(shiftMonth(month, 1)))} →</button></nav>
-  {!demo && <div className={s.instrumentSection}><nav className={s.instrumentStrip} aria-label={t("Journal instruments")}>{[...new Set([...available,...added,instrumentId])].filter(id=>id!=='dxy'||id===instrumentId).map(id=>{const i=journalInstrument(id);return i&&<a key={id} aria-current={id===instrumentId?'page':undefined} href={`/journal?instrument=${id}&month=${month}`} onClick={e=>{if(e.button===0&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();void chooseContext(id,month);}}}>{i.label}{available.includes(id)&&<span className={s.recordDot} role="img" aria-label={t("Has journal records")}>●</span>}</a>;})}{canEdit&&<button type="button" aria-expanded={adding} onClick={()=>setAdding(v=>!v)}>{t("Add instrument")}</button>}</nav>{adding&&canEdit&&<div className={s.addInstrument}><InstrumentPicker initial={instrumentId} onChoose={id=>{setAdding(false);void addInstrument(id);}}/></div>}</div>}
-
-
-  <div className={s.journalLayout}><aside className={s.rail}><span className={s.miniLabel}>{t("IN THIS MONTH")}</span><nav aria-label={t("Ideas in this month")}>{viewed.map((idea, index) => <a key={idea.id} href={'#idea-' + idea.id}><span>{String(index + 1).padStart(2, '0')}</span><AuthorNavTitle record={idea} text={idea.title} english={english}/></a>)}</nav></aside><div className={s.stories}>
+    {demo&&<><PageHeader eyebrow="RESEARCH / TRADING" title="Trading Journal"/><p className={s.demoNotice}>{t("INTERACTIVE DEMO · Changes stay in memory.")}</p></>}
+    {!demo&&<Link className={s.backLink} href={`/journal?month=${month}`}>← {t("Monthly overview")}</Link>}
+    <header className={s.detailHeader}><div><p className={s.miniLabel}>{t("Trading Journal")}</p><h1>{instrument.label}{instrument.id==='wti-crude'&&<span> · WTI</span>}</h1></div>{canEdit && <button className={s.solidButton} type="button" onClick={() => setEditor({kind:'idea'})}>{t("Add analysis")} ＋</button>}</header>
+    <nav className={s.periodNav} aria-label={t("Journal months")}><button disabled={!validMonth(shiftMonth(month,-1))} onClick={()=>void chooseMonth(shiftMonth(month,-1))} aria-label={t("Previous month")}>←</button><span>{t(monthLabel(month))}</span><button disabled={!validMonth(shiftMonth(month,1))} onClick={()=>void chooseMonth(shiftMonth(month,1))} aria-label={t("Next month")}>→</button></nav>
+    <div className={s.stories}>
    {loading && <p role="status">{t("Loading month\u2026")}</p>}{notice && <p role="status" className={s.notice}>{t(notice)}</p>}{!loading && !notice && !viewed.length && <p>{t("No ideas in this month.")}</p>}
-   <div className={s.storyHeading}><span className={s.miniLabel}>{viewed.length}{t(" IDEAS / ")}{t(monthLabel(month))}</span></div>
-    {viewed.map((idea, index) => {
+
+    {viewed.map(idea => {
             const timeline = [...idea.entries.map(e => ({ at: e.at, id: e.id, entry: e })), ...idea.followUps.map(f => ({ at: f.at, id: f.id, event: f }))].sort((a, b) => a.at.localeCompare(b.at));
             return <article key={idea.id} id={'idea-' + idea.id} data-idea-id={idea.id} className={s.idea}>
       {idea.originMonth !== month && <div className={s.continuation}><span>{t("Continued from ")}{t(monthLabel(idea.originMonth))}</span><button type="button" onClick={() => chooseMonth(idea.originMonth, idea.id)}>{t("Original \u00B7 ")}{t(monthLabel(idea.originMonth))} ↗</button></div>}
-      <div className={s.ideaMeta}><span>{t("IDEA ")}{String(index + 1).padStart(2, '0')} · {idea.direction}</span><span className={`${s.status} ${isCancelled(idea) ? s.cancelled : ''}`}>{isCancelled(idea) ? t('Cancelled before entry') : idea.entries.length ? t('Following the idea') : t('Watching')}</span></div>
+      <div className={s.ideaMeta}><span>{t("Analysis")} · {idea.direction}</span><span className={`${s.status} ${isCancelled(idea) ? s.cancelled : ''}`}>{isCancelled(idea) ? t('Cancelled before entry') : idea.entries.length ? t('Following the idea') : t('Watching')}</span></div>
       <h2><AuthorCopy record={idea} text={idea.title} name="title" english={english} heading/></h2><time className={s.timestamp} dateTime={idea.at}>{t(dateLabel(idea.at))}{t(" \u00B7 original thought")}</time><p className={s.thought}><AuthorCopy record={idea} text={idea.thought} name="thought" english={english}/></p>
-      <div className={s.conditions}><div><h3>{t("Before an entry")}</h3><p><AuthorCopy record={idea} text={idea.entryConditions} name="entryConditions" english={english}/></p></div><div><h3>{t("What cancels the idea")}</h3><p><AuthorCopy record={idea} text={idea.invalidation} name="invalidation" english={english}/></p><span>{t("Original level: ")}{idea.invalidationLevel === null ? t('not recorded') : price(idea.invalidationLevel)}</span>{ideaLevel(idea) !== idea.invalidationLevel && <span>{t("Current level: ")}{ideaLevel(idea) === null ? t('not recorded') : price(ideaLevel(idea)!)}</span>}</div></div>
+      {(idea.entryConditions||idea.invalidation||idea.invalidationLevel!==null)&&<div className={s.conditions}>{idea.entryConditions&&<div><h3>{t("Before an entry")}</h3><p><AuthorCopy record={idea} text={idea.entryConditions} name="entryConditions" english={english}/></p></div>}{(idea.invalidation||idea.invalidationLevel!==null)&&<div><h3>{t("What cancels the idea")}</h3>{idea.invalidation&&<p><AuthorCopy record={idea} text={idea.invalidation} name="invalidation" english={english}/></p>}{idea.invalidationLevel!==null&&<span>{t("Original level: ")}{price(idea.invalidationLevel)}</span>}{ideaLevel(idea) !== idea.invalidationLevel && <span>{t("Current level: ")}{ideaLevel(idea) === null ? t('not recorded') : price(ideaLevel(idea)!)}</span>}</div>}</div>}
       <ImageGallery images={idea.images}/><TranslationHistory record={idea}/>{!!idea.history?.length && <details className={s.revisionHistory}><summary>{t("Revision ")}{idea.revision}{t(" \u00B7 original thought preserved")}</summary>{idea.history.map(rev => <div key={rev.revision}><b>{t("Revision ")}{rev.revision} · {t(dateLabel(rev.at))}</b><h3><AuthorCopy record={rev} text={rev.title} name="title" english={english} heading/></h3><p><AuthorCopy record={rev} text={rev.thought} name="thought" english={english}/></p><p>{t("Entry conditions: ")}<AuthorCopy record={rev} text={rev.entryConditions} name="entryConditions" english={english}/></p><p>{t("Cancellation: ")}<AuthorCopy record={rev} text={rev.invalidation} name="invalidation" english={english}/></p><ImageGallery images={rev.images}/></div>)}</details>}
       <div className={s.timeline}>{timeline.map(item => <div className={s.timelineItem} key={item.id}><time className={s.timestamp} dateTime={item.at}>{t(dateLabel(item.at))}</time>{'entry' in item ? <EntryRecord entry={item.entry} idea={idea} english={english} onEditPattern={() => setEditor({ kind: 'pattern', id: idea.id, recordId: item.entry.id })} onTranslate={() => setEditor({ kind: 'translation', id: idea.id, recordId: item.entry.id })}/> : <details className={s.followup}><summary>{t(eventLabel(item.event))}</summary>{item.event.entryId && <span className={s.miniLabel}>{t("ENTRY ")}{idea.entries.findIndex(e => e.id === item.event.entryId) + 1}</span>}<p><AuthorCopy record={item.event} text={item.event.note} name="note" english={english}/></p><ImageGallery images={item.event.images}/><TranslationHistory record={item.event}/><div className={s.ideaActions}>{canEdit && <><button type="button" className={s.textButton} onClick={() => setEditor({ kind: 'followup-edit', id: idea.id, recordId: item.event.id })}>{t("Edit follow-up text")}</button><button type="button" className={s.textButton} onClick={() => setEditor({ kind: 'translation', id: idea.id, recordId: item.event.id })}>{t("Edit translation")}</button></>}</div>{!!item.event.history?.length && <details className={s.revisionHistory}><summary>{t("Earlier text revisions")}</summary>{item.event.history.map(rev => <p key={rev.revision}><AuthorCopy record={rev} text={rev.fields.note} name="note" english={english}/></p>)}</details>}</details>}</div>)}</div>
       {isCancelled(idea) && <p className={s.cancellationNote}>{t("No entry was taken. This is not a stop-loss or a losing trade.")}</p>}
@@ -520,7 +502,7 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
 
      </article>;
         })}
-  </div></div>
+  </div>
   <dialog className={s.modal} ref={modal} aria-labelledby="journal-editor-title" onKeyDown={keepEditorFocus} onCancel={e => editorCancel(e, () => { if (!uploadsBusy)
         setEditor(null); })}>
    <div ref={languageHost} className={s.languageHost}/>
@@ -543,7 +525,7 @@ function journalContext(url: URL, demo: boolean) {
         const month = url.searchParams.get('month');
         return url.pathname === '/prototype/notebook' && url.searchParams.get('screen') === 'trade' && month && validMonth(month) ? { instrumentId: 'eur-usd', month } : null;
     }
-    const pair = url.searchParams.get('instrument') ?? 'eur-usd', month = url.searchParams.get('month') ?? journalMonthNow();
+    const pair = url.searchParams.get('instrument') ?? '', month = url.searchParams.get('month') ?? journalMonthNow();
     return url.pathname === '/journal' && !!journalInstrument(pair) && validMonth(month) ? { instrumentId: pair, month } : null;
 }
 function journalMonthNow() { return warsawInput(new Date().toISOString()).slice(0, 7); }

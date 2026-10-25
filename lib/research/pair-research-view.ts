@@ -3,15 +3,15 @@ import type {PairResearch} from './pair-research';
 export function researchView(research:PairResearch|undefined,lang:'en'|'ru',asOf?:string){
  const expiry=(research as PairResearch&{validUntil?:string}|undefined)?.validUntil;
  const current=!!research?.current&&(!asOf||!expiry||Number.isFinite(Date.parse(asOf))&&Date.parse(asOf)<Date.parse(expiry));
- if(!research||!current)return {current:false,direction:'unknown',label:'Unavailable',reason:lang==='ru'?'Нет актуального вывода.':'No current conclusion.',previous:!!research};
+ if(!research)return {current:false,direction:'unknown',label:'Unavailable',reason:lang==='ru'?'Принятого анализа пока нет.':'No accepted analysis yet.',previous:false};
  const a=research.analysis;
  const codes=a.claimCodes?.summary??[];
  const sameSide=['above','below'].find(side=>codes.includes('price-'+side+'-ma')&&codes.includes('d1-'+side+'-ma'));
  const summary=sameSide?(lang==='ru'?`Цена и закрытый D1 ${sameSide==='above'?'выше':'ниже'} MA20.`:`Price and closed D1 are ${sameSide} MA20.`):compactResearchReason(a.summary[lang],a.id,lang);
  const opposed=(a.priceBias==='long'&&a.monetary==='short')||(a.priceBias==='short'&&a.monetary==='long');
  const counter=a.claimCodes&&a.counter?.[lang]?compactResearchReason(a.counter[lang],a.id,lang):'';
- return {current:true,direction:a.priceBias,label:({long:'Long',short:'Short',neutral:'Neutral',unknown:'Unavailable'})[a.priceBias],
-  reason:summary+(counter?' '+counter:opposed?(lang==='ru'?' Ставки против.':' Rates oppose this bias.') :''),previous:!research.current};
+ return {current,direction:a.priceBias,label:({long:'Long',short:'Short',neutral:'Neutral',unknown:'Unavailable'})[a.priceBias],
+  reason:(!current?(lang==='ru'?'Сохранённый анализ · устарел. ':'Saved analysis · stale. '):'')+summary+(counter?' '+counter:opposed?(lang==='ru'?' Ставки против.':' Rates oppose this bias.') :''),previous:!research.current};
 }
 
 function compactResearchReason(text:string,pairId:string,lang:'en'|'ru'){

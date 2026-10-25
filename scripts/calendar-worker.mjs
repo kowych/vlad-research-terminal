@@ -5,7 +5,7 @@ import path from 'node:path';
 const require=createRequire(import.meta.url);
 require('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
 const mode=process.argv[2];
-if(!['--once','--watch'].includes(mode))throw Error('Expected --once or --watch');
+if(!['--once'].includes(mode))throw Error('Expected --once; automatic watch is disabled');
 const child=spawn(process.env.FX_TRACKER_PYTHON||path.join(process.cwd(),'.venv/bin/python'),
  [path.join(process.cwd(),'ingestion/ff_calendar_refresh.py'),mode],
  {env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'},stdio:'inherit'});

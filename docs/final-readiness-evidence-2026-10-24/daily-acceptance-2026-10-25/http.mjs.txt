@@ -1,0 +1,28 @@
+import http from 'node:http';import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';
+const lab='/tmp/research-daily-acceptance-2026-10-25',mode=process.argv[2],api='/api/fx-tracker?view=daily';
+async function call(port,path){
+ const at=performance.now();return new Promise((resolve,reject)=>{
+  const request=http.get({hostname:'127.0.0.1',port,path},r=>{let body='',contentMs=null;const ttfbMs=performance.now()-at;r.on('data',chunk=>{body+=chunk.toString();if(contentMs===null&&body.includes('data-instrument-id='))contentMs=performance.now()-at;});r.on('end',()=>{
+   const json=path===api?JSON.parse(body):null;
+   resolve({path,status:r.statusCode,cache:r.headers['x-daily-cache'],ttfbMs,totalMs:performance.now()-at,contentBytesMs:contentMs,cards:(body.match(/data-instrument-id=/g)??[]).length,state:body.match(/data-daily-snapshot="([^"]+)"/)?.[1],observedAt:json?.observedAt??body.match(/datetime="([^"]+)"/i)?.[1],contextId:json?.contextVersion?.id,bytes:Buffer.byteLength(body)});
+  });});request.setTimeout(30000,()=>request.destroy(Error('HTTP acceptance timeout')));request.on('error',reject);
+ });
+}
+async function events(stage){return (await readFile(lab+'/'+stage+'-worker.jsonl','utf8')).trim().split('\n').filter(Boolean).map(JSON.parse);}
+if(mode==='seed'){
+ const before=await call(3143,api),after=await call(3145,api);assert.equal(before.status,200);assert.equal(after.status,200);
+ const window={before,after,measureAfter:Math.max(Date.parse(before.observedAt),Date.parse(after.observedAt))+62000,readyAt:Date.now(),source:'Real 60s TTL; warming disabled; no cache clear or clock override'};
+ await writeFile(lab+'/expiry-window.json',JSON.stringify(window,null,2));console.log(JSON.stringify(window));
+}else{
+ const window=JSON.parse(await readFile(lab+'/expiry-window.json','utf8'));assert(Date.now()>=window.measureAfter,'Wait for actual TTL before measuring');
+ const result={window,measuredAt:new Date().toISOString(),stages:{}};
+ for(const [stage,port] of [['before',3143],['after',3145]]){
+  const prior=await events(stage),page=await call(port,'/daily');assert.equal(page.status,200);assert.equal(page.cards,24);
+  if(stage==='after'){assert.equal(page.state,'rebuilding');assert.equal(page.observedAt,window.after.observedAt,'Historical page must keep the original seed time');}
+  const strict=await Promise.all(Array.from({length:4},()=>call(port,api)));assert(strict.every(r=>r.status===200));assert.equal(new Set(strict.map(r=>r.observedAt)).size,1);assert(Date.parse(strict[0].observedAt)>Date.parse(window[stage].observedAt));
+  const hit=await call(port,'/daily'),apiHit=await call(port,api);assert.equal(apiHit.cache,'hit');assert.equal(hit.cards,24);if(stage==='after')assert.equal(hit.state,'ready');
+  const next=(await events(stage)).slice(prior.length);assert.equal(next.filter(r=>r.event==='calculate').length,1,'Page/API must share one producer');assert.equal(next.filter(r=>r.event==='completed'&&r.ok).length,1,'Producer must complete successfully');
+  result.stages[stage]={page,strict,hit,apiHit,producer:next};
+ }
+ await writeFile(lab+'/expiry-final.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+}

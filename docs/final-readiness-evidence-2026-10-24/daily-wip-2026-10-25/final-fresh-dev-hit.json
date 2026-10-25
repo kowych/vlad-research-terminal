@@ -1,0 +1,5 @@
+{
+  "cards": 24,
+  "state": "ready",
+  "timing": "{\"ttfb\":50.89999997615814,\"responseEnd\":240.29999995231628,\"domInteractive\":243.39999997615814,\"firstMarketText\":524}"
+}

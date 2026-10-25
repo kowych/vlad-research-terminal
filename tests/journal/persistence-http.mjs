@@ -43,6 +43,7 @@ try{
  const legacySnapshot=async()=>JSON.stringify((await db.query('select row_to_json(d) d,(select json_agg(a) from position_attachments a where a.dashboard_id=d.id) a from position_dashboards d where d.id=$1',[legacy])).rows);
  const beforeLegacy=await legacySnapshot();
  await db.query(await readFile('database/migrations/067_journal.sql','utf8'));
+ await db.query(await readFile('database/migrations/068_journal_month_summary.sql','utf8'));
  assert.equal(await legacySnapshot(),beforeLegacy);
  assert.equal((await db.query("select count(*)::int n from information_schema.tables where table_schema=$1 and table_name in ('journal_months','journal_memberships','journal_image_links','journal_entry_contexts')",[schema])).rows[0].n,4);
  const oldContext=key(),newerContext=key();
@@ -151,27 +152,63 @@ try{
  // Catalog/strip is derived from authorized Journal records, never Daily data.
  await json('/api/journal',{method:'POST',body:{instrumentId:'eth-usd',month:'2026-10',requestKey:key()}},201);
  const emptyOwner=await json('/api/journal?instrument=eth-usd&month=2026-10'),emptyGuest=await json('/api/journal?instrument=eth-usd&month=2026-10',{auth:false});
- assert(emptyOwner.instrumentChoices.includes('eth-usd'));assert(!emptyOwner.instruments.includes('eth-usd'));assert(!emptyGuest.instrumentChoices.includes('eth-usd'));
+ assert(emptyOwner.journal);assert.equal(emptyOwner.ideas.length,0);assert.equal(emptyGuest.ideas.length,0);assert(!(await json('/api/journal?month=2026-10',{auth:false})).instruments.some(i=>i.instrumentId==='eth-usd'));
  const goldImage=image(),gold=await command({action:'create',instrumentId:'xau-usd',month:'2026-10',requestKey:key(),input:ideaInput({isPublic:false,images:[goldImage]})},[goldImage]);
  assert.equal(gold.idea.isPublic,false);assert(!(await json('/api/journal?instrument=eur-usd&month=2026-10',{auth:false})).instruments.includes('xau-usd'));
  assert((await json('/api/journal?instrument=xau-usd&month=2026-10')).instruments.includes('xau-usd'));
  assert.equal((await request('/api/journal/files/'+goldImage.id,{auth:false})).status,404);
  const btcImage=image();let btc=await command({action:'create',instrumentId:'btc-usd',month:'2026-10',requestKey:key(),input:ideaInput({title:'Synthetic BTC notebook',images:[btcImage]})},[btcImage]);
- const future=await json('/api/journal?instrument=btc-usd&month=2026-11',{auth:false});assert.equal(future.ideas[0].id,btc.idea.id);assert(future.continuingIds.includes(btc.idea.id));assert.equal((await db.query('select count(*)::int n from journal_memberships where dashboard_id=$1',[btc.idea.id])).rows[0].n,1,'Reading an ongoing idea must not create memberships');
- btc=await command({action:'entry',ideaId:btc.idea.id,version:btc.version,requestKey:key(),input:entryInput({price:60000,initialStop:59000,initialTargets:[62000],at:'2026-11-01T10:00:00Z'})});assert.equal(btc.idea.entries[0].daily.state,'unavailable');assert(btc.idea.months.includes('2026-11'));
- btc=await command({action:'followup',ideaId:btc.idea.id,version:btc.version,requestKey:key(),input:{id:key(),sourceLanguage:'en',at:'2026-12-01T10:00:00Z',entryId:btc.idea.entries[0].id,note:'Synthetic manual close',images:[],change:{kind:'close',percent:100,price:61000,reason:'manual',resultR:null}}});assert(btc.idea.months.includes('2026-12'));assert.equal((await json('/api/journal?instrument=btc-usd&month=2026-12')).ideas[0].id,btc.idea.id);assert.equal((await json('/api/journal?instrument=btc-usd&month=2027-01')).ideas.length,0);
+ const future=await json('/api/journal?instrument=btc-usd&month=2026-11',{auth:false});assert.equal(future.ideas.length,0);assert.deepEqual(future.continuingIds,[]);assert.equal((await db.query('select count(*)::int n from journal_memberships where dashboard_id=$1',[btc.idea.id])).rows[0].n,1,'Reading must not continue an analysis');
+ const nextEntry=entryInput({price:60000,initialStop:59000,initialTargets:[62000],at:'2026-11-01T10:00:00Z'});
+ await command({action:'entry',ideaId:btc.idea.id,version:btc.version,requestKey:key(),input:nextEntry},[],400);
+ const beforeContinue=structuredClone(btc.idea);
+ btc=await command({action:'continue',ideaId:btc.idea.id,version:btc.version,requestKey:key(),input:{month:'2026-11'}});assert.deepEqual(btc.idea.images,beforeContinue.images);assert.deepEqual(btc.idea.entries,beforeContinue.entries);assert.equal((await json('/api/journal?instrument=btc-usd&month=2026-11',{auth:false})).ideas[0].id,btc.idea.id);
+ assert((await json('/api/journal?month=2026-11',{auth:false})).instruments.some(i=>i.instrumentId==='btc-usd'));
+ btc=await command({action:'entry',ideaId:btc.idea.id,version:btc.version,requestKey:key(),input:nextEntry});assert.equal(btc.idea.entries[0].daily.state,'unavailable');
+ btc=await command({action:'continue',ideaId:btc.idea.id,version:btc.version,requestKey:key(),input:{month:'2026-12'}});
+ btc=await command({action:'followup',ideaId:btc.idea.id,version:btc.version,requestKey:key(),input:{id:key(),sourceLanguage:'en',at:'2026-12-01T10:00:00Z',entryId:btc.idea.entries[0].id,note:'Synthetic manual close',images:[],change:{kind:'close',percent:100,price:61000,reason:'manual',resultR:null}}});assert.equal((await json('/api/journal?instrument=btc-usd&month=2026-12')).ideas[0].id,btc.idea.id);assert.equal((await json('/api/journal?instrument=btc-usd&month=2027-01')).ideas.length,0);
  await db.query("update journal_months set is_public=false where instrument_slug='btc-usd' and month='2026-11-01'");assert.equal((await json('/api/journal?instrument=btc-usd&month=2026-11',{auth:false})).ideas.length,0);await db.query("update journal_months set is_public=true where instrument_slug='btc-usd' and month='2026-11-01'");
  assert((await json('/api/journal?instrument=btc-usd&month=2026-10',{auth:false})).instruments.includes('btc-usd'));
  await command({action:'edit',ideaId:btc.idea.id,version:btc.version,requestKey:key(),input:{...btc.idea,isPublic:false}});
  const withdrawn=await json('/api/journal?instrument=btc-usd&month=2026-10',{auth:false});assert.equal(withdrawn.ideas.length,0);assert(!withdrawn.instruments.includes('btc-usd'));assert.equal((await request('/api/journal/files/'+btcImage.id,{auth:false})).status,404);noPrivate(withdrawn);
  for(const instrumentId of ['xag-usd','eth-usd','wti-crude'])assert.equal((await json('/api/journal',{method:'POST',body:{instrumentId,month:'2026-10',requestKey:key()}},201)).instrumentId,instrumentId);
- checks.push('FX + BTC/metals/ETH/WTI reuse catalog; empty added instruments persist owner-only without record indicators; ongoing ideas need no copied membership; dated entry/close persist month membership; closed ideas do not carry forward; hidden month and public-to-private strip/file privacy');
+ const analysisOnly=await command({action:'create',instrumentId:'usd-chf',month:'2026-10',requestKey:key(),input:ideaInput({title:'Рендж после продолжительного падения',thought:'Тестовый анализ без сделки: наблюдаю границы диапазона. Вход пока не планирую.',entryConditions:'',invalidation:'',invalidationLevel:null})});
+ assert.equal(analysisOnly.idea.entries.length,0);assert.equal(analysisOnly.idea.entryConditions,'');assert.equal((await json('/api/journal?instrument=usd-chf&month=2026-10',{auth:false})).ideas[0].id,analysisOnly.idea.id);
+ for(const instrumentId of ['eth-usd','wti-crude'])await command({action:'create',instrumentId,month:'2026-10',requestKey:key(),input:ideaInput({sourceLanguage:'en',title:instrumentId==='eth-usd'?'Compression below resistance':'WTI: watching the range',thought:'Synthetic test analysis only. Waiting for a clear reaction at the edge of the range.',entryConditions:'',invalidation:'',invalidationLevel:null})});
+ const overview=await json('/api/journal?month=2026-10',{auth:false});noPrivate(overview);assert(overview.instruments.some(i=>i.instrumentId==='usd-chf'));assert(!overview.instruments.some(i=>['xau-usd','btc-usd'].includes(i.instrumentId)));assert((await json('/api/journal?month=2026-10')).instruments.some(i=>i.instrumentId==='xau-usd'));
+ assert.deepEqual((await json('/api/journal?month=2025-01',{auth:false})).instruments,[]);
+ checks.push('month-scoped public/private overview; analysis without entry/conditions/levels persists; explicit continuation reuses one analysis/images; no automatic future carry or event membership; catalog independent of Daily');
+ // A summary belongs to the instrument/month row, never an arbitrary idea.
+ await json('/api/journal',{method:'PATCH',auth:false,body:{}},403);await json('/api/journal',{method:'PATCH',foreign:true,body:{}},403);
+ const summaryRow=async(instrumentId,month='2026-10',auth=true)=>(await json('/api/journal?month='+month,{auth})).instruments.find(i=>i.instrumentId===instrumentId);
+ const patchSummary=(row,input,status=200,month='2026-10')=>json('/api/journal',{method:'PATCH',body:{instrumentId:row.instrumentId,month,version:row.summaryVersion,input}},status);
+ let summaryBase=await summaryRow('eur-usd');assert.equal(summaryBase.summary,null);assert(summaryBase.summaryEditable);
+ let savedSummary=await patchSummary(summaryBase,{kind:'original',text:'Рендж после продолжительного падения',sourceLanguage:'ru'});
+ assert.equal((await summaryRow('eur-usd')).summaryVersion,savedSummary.summaryVersion,'JSONB roundtrip must retain the optimistic version');
+ await patchSummary(summaryBase,{kind:'original',text:'Stale concurrent change',sourceLanguage:'en'},409);
+ savedSummary=await patchSummary(savedSummary,{kind:'translation',text:'Range after a prolonged decline',sourceRevision:1});
+ savedSummary=await patchSummary(savedSummary,{kind:'original',text:'Диапазон после снижения: жду выход',sourceLanguage:'ru'});assert.equal(savedSummary.summary.translation.sourceRevision,1);assert.equal(savedSummary.summary.revision,2);
+ await patchSummary(savedSummary,{kind:'translation',text:'Unreviewed stale text',sourceRevision:1},400);
+ savedSummary=await patchSummary(savedSummary,{kind:'translation',text:'Range after a decline; waiting for a breakout',sourceRevision:2});assert.equal(savedSummary.summary.translationHistory.length,1);
+ const guestSummary=await summaryRow('eur-usd','2026-10',false);assert.equal(guestSummary.summary.text,savedSummary.summary.text);assert.equal(guestSummary.summaryVersion,undefined);assert.equal(guestSummary.summaryEditable,undefined);noPrivate(guestSummary);
+ assert.equal((await summaryRow('eur-usd','2026-11')).summary,null,'Continuation cannot invent or copy a monthly summary');
+ for(const [instrumentId,text] of [['usd-chf','Рендж после продолжительного падения'],['eth-usd','Сжатие под сопротивлением'],['wti-crude','WTI: наблюдаю границы диапазона']]){
+  let row=await patchSummary(await summaryRow(instrumentId),{kind:'original',text,sourceLanguage:'ru'});
+  const english={'usd-chf':'Range after a prolonged decline','eth-usd':'Compression below resistance','wti-crude':'WTI: watching the edges of the range'}[instrumentId];await patchSummary(row,{kind:'translation',text:english,sourceRevision:1});
+ }
+ await patchSummary(await summaryRow('xau-usd'),{kind:'original',text:'DO_NOT_PUBLISH private analysis summary',sourceLanguage:'en'});noPrivate(await json('/api/journal?month=2026-10',{auth:false}));
+ await db.query("update journal_months set summary=summary || jsonb_build_object('accountId','DO_NOT_PUBLISH','internalFinance',932.17) where instrument_slug='eur-usd' and month='2026-10-01'");noPrivate(await json('/api/journal?month=2026-10',{auth:false}));
+ assert.equal((await summaryRow('eur-usd')).summaryVersion,savedSummary.summaryVersion,'Unknown stored keys cannot enter the public/owner contract');
+ const silver=await command({action:'create',instrumentId:'xag-usd',month:'2026-10',requestKey:key(),input:ideaInput({title:'Silver range study',entryConditions:'',invalidation:'',invalidationLevel:null})});assert.equal(silver.idea.entries.length,0);
+ let cleared=await patchSummary(await summaryRow('xag-usd'),{kind:'original',text:'Will be cleared',sourceLanguage:'en'});await patchSummary(cleared,{kind:'original',text:'',sourceLanguage:'en'});assert.equal((await summaryRow('xag-usd','2026-10',false)).summary,null);
+ await patchSummary(await summaryRow('xag-usd'),{kind:'original',text:'x'.repeat(1001),sourceLanguage:'en'},400);
+ checks.push('migration068 test schema only; authored month summaries persist independently, exact RU/EN/stale/history, canonical conflict409, public allowlist and private-analysis gating; clearing and bounded input');
  const beforeRestart=await json('/api/journal?instrument=eur-usd&month=2026-10');await stop();await start(env);
- const afterRestart=await json('/api/journal?instrument=eur-usd&month=2026-10');assert.deepEqual(afterRestart,beforeRestart);
+ const afterRestart=await json('/api/journal?instrument=eur-usd&month=2026-10');assert.deepEqual(afterRestart,beforeRestart);assert.equal((await summaryRow('eur-usd')).summaryVersion,savedSummary.summaryVersion);
  for(const img of idea.images){const response=await request('/api/journal/files/'+img.id,{auth:false});assert.equal(response.status,200);assert.deepEqual(Buffer.from(await response.arrayBuffer()),png);}
  assert.equal((await db.query('select count(*)::int n from fx_tracker_refresh_jobs')).rows[0].n,0);assert.equal((await db.query('select count(*)::int n from instrument_context_versions')).rows[0].n,afterLegacyContextCount,'Journal reads/saves never materialize current Daily; legacy detail GET is measured separately');
  const identities=(await readFile(path.join(work,'server-database.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);assert(identities.length>0);assert(identities.every(i=>i.database==='research_test'&&i.role==='research_test_runner'&&i.schema===schema&&i.instance===process.env.TEST_INSTANCE_ID));
  checks.push('application restart retains all records, revisions and exact image bytes; all server SQL targets only verified test instance/schema');
- const summary={runnerPid:process.pid,serverPid:server.pid,scope:'journal production code, isolated PostgreSQL + HTTP only',origin,work,schema,checks,ideaId:idea.id,version,legacyUnchanged:true,migration:'067_journal.sql',workingDatabaseAccess:false,acquisition:false};await writeFile(path.join(work,'result.json'),JSON.stringify(summary,null,2));await writeFile(path.join(process.env.JOURNAL_RESULT_DIR??'/tmp/research-journal-production-2026-10-23','http-result.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));completed=true;
+ const summary={runnerPid:process.pid,serverPid:server.pid,scope:'journal production code, isolated PostgreSQL + HTTP only',origin,work,schema,checks,ideaId:idea.id,version,legacyUnchanged:true,migration:'067 + approved test-only068',workingDatabaseAccess:false,acquisition:false};await writeFile(path.join(work,'result.json'),JSON.stringify(summary,null,2));await writeFile(path.join(process.env.JOURNAL_RESULT_DIR??'/tmp/research-journal-production-2026-10-23','http-result.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));completed=true;
  if(process.argv.includes('--serve')){console.log('Owned test preview retained for browser acceptance at '+origin+'/journal?instrument=eur-usd&month=2026-10');await new Promise(resolve=>{process.once('SIGTERM',resolve);process.once('SIGINT',resolve);});}
 }finally{await stop();await db.end();await base.end();if(!completed)console.error('Failure evidence retained at '+work);}

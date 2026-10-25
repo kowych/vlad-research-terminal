@@ -5,7 +5,7 @@ import path from 'node:path';
 createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
 const args=process.argv.slice(2);
 const job=args[1]==='--job-id'?args[2]:null;
-if(!['--once','--watch'].includes(args[0])||(args.length!==1&&!(args.length===3&&args[0]==='--once'&&job&&/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(job))))throw Error('Usage: news-worker.mjs --once | --watch [--job-id UUID]');
+if(!['--once'].includes(args[0])||(args.length!==1&&!(args.length===3&&args[0]==='--once'&&job&&/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(job))))throw Error('Usage: news-worker.mjs --once [--job-id UUID]');
 const {Client}=createRequire(import.meta.url)('pg');
 let stopped=false,child;
 for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>{stopped=true;if(child?.pid){try{if(process.platform==='win32')child.kill(signal);else process.kill(-child.pid,signal);}catch{/* Already exited. */}}});

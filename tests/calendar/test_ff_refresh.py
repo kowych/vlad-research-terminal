@@ -20,6 +20,22 @@ import ff_calendar_refresh as worker
 import psycopg
 
 class RetryPolicy(unittest.TestCase):
+    def test_full_weeks_follow_warsaw_week_and_ff_sunday_rollover(self):
+        for now,primary,other,expected,other_name in [
+            (datetime(2026,10,5,12,tzinfo=UTC),'2026-10-06','2026-10-13','2026-10-04','next'),
+            (datetime(2026,10,25,10,tzinfo=UTC),'2026-10-27','2026-10-20','2026-10-25','last'),
+        ]:
+            def cache(day):
+                return {'fetched':now.timestamp(),'data':[{'title':'CPI y/y','country':'USD','date':day+'T08:30:00-04:00','impact':'High','forecast':'3.0%','previous':'2.9%'}]}
+            with patch.object(worker,'fetch_feed',side_effect=[cache(primary),cache(other)]) as fetch:
+                first,second,_=worker.full_week_fetchers(now)
+                self.assertEqual(first()['data'][0]['date'][:10],primary)
+                self.assertEqual(second()['data'][0]['date'][:10],other)
+                self.assertEqual(fetch.call_args_list[1].args,(other_name,))
+            with patch.object(worker,'fetch_feed',side_effect=[cache(primary),cache(primary)]):
+                first,second,_=worker.full_week_fetchers(now);first()
+                with self.assertRaises(worker.FeedError):second()
+
     def test_retry_after_seconds_date_and_invalid(self):
         now=datetime(2026,10,5,12,tzinfo=UTC)
         self.assertEqual(worker.retry_seconds('7200',now),7200)

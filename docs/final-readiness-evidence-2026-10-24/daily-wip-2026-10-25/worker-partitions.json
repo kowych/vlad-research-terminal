@@ -1,0 +1,35 @@
+{
+  "measurements": [
+    {
+      "label": "cold ordinary cache read",
+      "cache": "miss",
+      "ms": 4857.909417,
+      "observedAt": "2026-10-24T21:51:49.710Z"
+    },
+    {
+      "label": "true cache hit",
+      "cache": "hit",
+      "ms": 29.128791000000092,
+      "observedAt": "2026-10-24T21:51:49.710Z"
+    },
+    {
+      "label": "warm-worker local rebuild for profiling only",
+      "cache": "miss",
+      "ms": 4066.9731250000004,
+      "observedAt": "2026-10-24T21:51:53.735Z"
+    }
+  ],
+  "workerSpans": [
+    {
+      "threadId": 1,
+      "totalMs": 4726.248500000001,
+      "onlineMs": 11.898416999999995
+    },
+    {
+      "threadId": 1,
+      "totalMs": 4041.566917,
+      "onlineMs": null
+    }
+  ],
+  "note": "Real same producer/cache on representative data. Third read explicitly forces local reconstruction only for profiling; actual60s expiry is measured independently. No external collection."
+}

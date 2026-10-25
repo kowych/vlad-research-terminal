@@ -1,4 +1,15 @@
 export const russian:Record<string,string>={
+ "Refresh":"Обновить",
+ "No saved Daily results yet.":"Сохранённых результатов Daily пока нет.",
+ "Calendar incomplete":"Календарь обновлён не полностью", "Next week unavailable":"Данные следующей недели недоступны",
+ "Last complete refresh":"Последнее полное обновление",
+ "Not completed yet":"Ещё не завершено",
+ "Incomplete attempt":"Неполная попытка",
+ "Saved analysis":"Сохранённый анализ",
+ "Saved analysis · stale":"Сохранённый анализ · устарел",
+ "Showing saved results; only the owner can refresh.":"Показаны сохранённые результаты; обновление запускает только владелец.",
+ "prices":"Свечи", "news":"Новости", "policy":"Материалы центробанков", "calendar":"Календарь", "macro":"Макроданные", "monetary":"Оценки валют", "pairs":"Анализы пар", "publication":"Сохранение результатов",
+
  "Loading…":"Загрузка…",
  "Update analysis":"Обновить анализ",
  "Reviewing…":"Проверка анализа…",

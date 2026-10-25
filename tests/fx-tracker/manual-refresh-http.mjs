@@ -1,0 +1,46 @@
+import '../_support/database-test.mjs';
+import assert from 'node:assert/strict';import {randomUUID,randomBytes,scryptSync} from 'node:crypto';
+import {cp,mkdtemp,open,readFile,writeFile,symlink} from 'node:fs/promises';import {spawn} from 'node:child_process';import {once} from 'node:events';import {tmpdir} from 'node:os';import path from 'node:path';import {setTimeout as wait} from 'node:timers/promises';import pg from 'pg';
+import {manualFixture} from './manual-fixture.mjs';
+const root=process.cwd(),work=await mkdtemp(path.join(tmpdir(),'research-daily-manual-')),app=path.join(work,'app'),schema='market_http_'+randomUUID().replaceAll('-',''),port=Number(process.env.DAILY_TEST_PORT??3150),origin='http://127.0.0.1:'+port;
+assert(port>1024&&![3000,5432,55432,3134,3147].includes(port));
+const base=new pg.Pool({connectionString:process.env.TEST_DATABASE_URL}),scoped=new URL(process.env.TEST_DATABASE_URL);scoped.searchParams.set('options','-c search_path='+schema+',public');scoped.search=scoped.search.replaceAll('+','%20');const db=new pg.Pool({connectionString:scoped.href});
+const password='Daily isolated fixture only',salt=randomBytes(16),hash=`scrypt$${salt.toString('hex')}$${scryptSync(password,salt,64,{N:65536,r:8,p:2,maxmem:128*1024*1024}).toString('hex')}`;
+let server,cookie='',keep=false;
+async function request(route,{auth=false,foreign=false,headers={},...options}={}){return fetch(origin+route,{...options,headers:{...headers,origin:foreign?'https://foreign.example':origin,...(auth?{cookie}:{})}});}
+const count=async()=>Number((await db.query('select count(*) n from fx_tracker_refresh_jobs')).rows[0].n);
+async function stopped(){if(server&&server.exitCode===null){process.kill(-server.pid,'SIGTERM');await Promise.race([once(server,'exit'),wait(5000)]);if(server.exitCode===null)process.kill(-server.pid,'SIGKILL');}}
+async function start(env){const log=await open(path.join(work,'server.log'),'a',0o600);server=spawn('/usr/bin/sandbox-exec',['-f',path.join(work,'preview.sb'),process.execPath,path.join(root,'node_modules/next/dist/bin/next'),'dev','--webpack','--hostname','127.0.0.1','--port',String(port)],{cwd:app,env,detached:true,stdio:['ignore',log.fd,log.fd]});await log.close();for(let i=0;i<150;i++){assert.equal(server.exitCode,null,'Preview exited: '+work);try{if((await request('/api/fx-tracker/refresh')).ok)return;}catch{}await wait(350);}throw Error('Preview unavailable: '+work);}
+async function finish(id){for(let i=0;i<100;i++){const j=(await db.query('select status from fx_tracker_refresh_jobs where id=$1',[id])).rows[0];if(['succeeded','partial','failed'].includes(j.status))return j.status;await wait(150);}throw Error('Fixture job did not finish');}
+try{
+ await base.query('create schema '+schema);for(const {tablename} of (await base.query("select tablename from pg_tables where schemaname='public'")).rows){assert.match(tablename,/^[a-z_][a-z0-9_]*$/);await db.query(`create table ${tablename} (like public.${tablename} including all)`);}
+ const saved=manualFixture();await db.query("insert into fx_tracker_cache(key,generated_at,provider,transport,payload) values('daily:manual:display',now(),'fixture','fixture',$1),('daily:manual:state',now(),'fixture','fixture',$2)",[saved,{lastSuccessfulAt:'2026-10-21T18:00:00.000Z',attempt:null}]);
+ await cp(root,app,{recursive:true,filter:src=>{const rel=path.relative(root,src);return !rel.split(path.sep).some(part=>part.startsWith('.env'))&&!['.git','node_modules','.next','var','backups','reports','datasets','docs','.env.local','.env.openai.local','ingestion/.env.local'].some(x=>rel===x||rel.startsWith(x+'/'))&&!rel.endsWith('.tsbuildinfo');}});
+ await symlink(path.join(root,'node_modules'),path.join(app,'node_modules'));await cp(path.join(root,'docs/prompts'),path.join(app,'docs/prompts'),{recursive:true});
+ await cp(path.join(root,'tests/_support/manual-daily-worker.mjs'),path.join(app,'scripts/daily-full-worker.mjs'));
+ const ai=JSON.parse(await readFile(path.join(app,'data/fundamental-ai-config.json'),'utf8'));await writeFile(path.join(app,'data/fundamental-ai-config.json'),JSON.stringify({...ai,enabled:false,dailyUsd:0,runUsd:0}));
+ const fonts=path.join(work,'fonts.cjs');await writeFile(fonts,"module.exports=new Proxy({}, {get:()=> '@font-face { font-family: fixture; src: url(https://fixture.invalid/font.woff2); }'});\n");
+ await writeFile(path.join(work,'preview.sb'),`(version 1)\n(allow default)\n(deny network-outbound)\n(allow network-outbound (remote ip "localhost:55432") (remote ip "localhost:${port}"))\n(deny file-read* file-write* (subpath "/Users/vladmuklanovich/Documents/Brain") (subpath "${root}/var/providers"))\n`);
+ const env={...process.env,NODE_ENV:'development',RESEARCH_TEST_ISOLATED:'1',DATABASE_URL:scoped.href,MARKET_FIXTURE_SCHEMA:schema,MARKET_FIXTURE_PORT:String(port),MARKET_FIXTURE_TRACE:path.join(work,'database-trace.jsonl'),NODE_OPTIONS:'--import='+path.join(root,'tests/_support/preview-database.mjs'),NEXT_FONT_GOOGLE_MOCKED_RESPONSES:fonts,AUTO_DATA_REFRESH_ENABLED:'1',FX_TRACKER_REFRESH_ENABLED:'1',FX_TRACKER_LOCAL_MODE:'1',FX_TRACKER_REFRESH_TOKEN:'fixture-token-cannot-authorize',OWNER_ORIGIN:origin,OWNER_PASSWORD_HASH:hash,TWELVEDATA_API_KEY:'',OPENAI_API_KEY:'',TWELVEDATA_STATE_DIR:path.join(work,'blocked-provider-state')};
+ await start(env);
+ for(const route of ['/api/fx-tracker/refresh','/api/news/refresh','/api/calendar/refresh']){assert.equal((await request(route,{method:'POST'})).status,403);assert.equal((await request(route,{method:'POST',headers:{authorization:'Bearer fixture-token-cannot-authorize'}})).status,403);}
+ const t=performance.now(),first=await request('/api/fx-tracker?view=daily');assert.equal(first.status,200);const text=await first.text();assert(!text.includes('DO_NOT_PUBLISH'));assert(!text.includes('932.17'));const readMs=Math.round(performance.now()-t);
+ const html=await(await request('/daily')).text();assert(!html.includes('Refresh Data →'));assert(!html.includes('DO_NOT_PUBLISH'));assert(html.includes('Last complete refresh'));assert(html.includes('Saved analysis'));assert.equal(await count(),0);
+ await wait(1500);assert.equal(await count(),0,'Opening and time must never create a job');
+ const login=await request('/api/owner/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password})});assert.equal(login.status,200);cookie=login.headers.get('set-cookie').split(';')[0];
+ const ownerHtml=await(await request('/daily',{auth:true})).text();assert.match(ownerHtml,/<button[^>]*>Refresh<\/button>/);
+ assert.equal((await request('/api/fx-tracker/refresh',{method:'POST',auth:true,foreign:true})).status,403);
+ assert.equal((await request('/api/fx-tracker/refresh?scope=analysis',{method:'POST',auth:true})).status,400);
+ const posts=await Promise.all([request('/api/fx-tracker/refresh',{method:'POST',auth:true}),request('/api/fx-tracker/refresh',{method:'POST',auth:true})]);assert(posts.every(r=>r.status===202));const jobs=await Promise.all(posts.map(r=>r.json()));assert.equal(jobs[0].job.id,jobs[1].job.id);assert.equal(await count(),1);
+ // No further browser/client request is needed while the detached job works.
+ assert.equal(await finish(jobs[0].job.id),'succeeded');const success=(await(await request('/api/fx-tracker/refresh')).json()).update;assert(success.lastSuccessfulAt);assert.equal(success.attempt.stages.pairs.status,'rejected');
+ await db.query("insert into fx_tracker_cache(key,generated_at,provider,transport,payload) values('daily:test:mode',now(),'fixture','fixture','{\"mode\":\"partial\"}')");
+ const partial=await(await request('/api/fx-tracker/refresh',{method:'POST',auth:true})).json();assert.equal(await finish(partial.job.id),'partial');
+ const after=(await(await request('/api/fx-tracker/refresh')).json()).update;assert.equal(after.lastSuccessfulAt,success.lastSuccessfulAt);assert.equal(after.attempt.stages.calendar.reason,'Next week unavailable');assert.deepEqual(after.attempt.stages.pairs.blockedPairs,['eur-usd']);
+ const safe=(await db.query("select payload from fx_tracker_cache where key='daily:manual:display'")).rows[0].payload;assert(!JSON.stringify(safe).includes('DO_NOT_PUBLISH'));assert(!JSON.stringify(safe).includes('932.17'));
+ const runId=safe.pairResearch['eur-usd'].runId;await db.query("insert into daily_pair_research_withdrawals(run_id,pair_id,reason) values($1,'eur-usd','fixture withdrawal')",[runId]);
+ const withdrawn=await(await request('/api/fx-tracker?view=daily')).json();assert.equal(withdrawn.pairResearch['eur-usd'],undefined);assert(withdrawn.pairResearch['gbp-usd']);
+ await stopped();await start(env);const reloaded=(await(await request('/api/fx-tracker/refresh')).json()).update;assert.deepEqual(reloaded,after);assert.equal(await count(),2);
+ console.log(JSON.stringify({passed:true,origin,work,schema,readMs,checks:'guest/token/origin denied; no GET/clock jobs; one concurrent job; detached completion; rejection is terminal; partial keeps full success; withdrawals/privacy; restart persistence',previewWorker:'test-only stage fixture; production pipeline transport not called',pid:server.pid}));
+ keep=process.env.DAILY_TEST_KEEP_PREVIEW==='1';if(keep)server.unref();
+}finally{if(!keep)await stopped();await db.end();await base.end();}

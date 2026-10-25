@@ -1,0 +1,17 @@
+{"lab":"context","phase":"archive/calendar","ms":68.94524999999999,"totalMs":68.94524999999999}
+{"lab":"context","phase":"snapshot/analysis","ms":65.72612500000002,"totalMs":134.671375}
+{"lab":"context","phase":"price-location","ms":3959.379125,"totalMs":4094.0505}
+{"lab":"context","phase":"risk/h1","ms":11.48174999999992,"totalMs":4105.53225}
+{"lab":"context","phase":"macro/news","ms":11.80224999999973,"totalMs":4117.3345}
+{"lab":"context","phase":"monetary","ms":28.728665999999976,"totalMs":4146.063166}
+{"lab":"context","phase":"currency/daily bias","ms":2.0570000000006985,"totalMs":4148.120166000001}
+{"lab":"context","phase":"fingerprint","ms":5.076208999999835,"totalMs":4153.196375}
+{"lab":"context","phase":"archive/calendar","ms":66.69633299999987,"totalMs":66.69633299999987}
+{"lab":"context","phase":"snapshot/analysis","ms":63.17637500000001,"totalMs":129.87270799999988}
+{"lab":"context","phase":"price-location","ms":3746.221209000001,"totalMs":3876.093917000001}
+{"lab":"context","phase":"risk/h1","ms":10.092082999999548,"totalMs":3886.1860000000006}
+{"lab":"context","phase":"macro/news","ms":12.851832999998805,"totalMs":3899.0378329999994}
+{"lab":"context","phase":"monetary","ms":20.06616700000086,"totalMs":3919.1040000000003}
+{"lab":"context","phase":"currency/daily bias","ms":1.6331669999999576,"totalMs":3920.737167}
+{"lab":"context","phase":"fingerprint","ms":5.058082999999897,"totalMs":3925.79525}
+PASS exact representative context/manifest/strict-research parity at fixed as-of; READ ONLY, no data output or writes.

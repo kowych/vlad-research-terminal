@@ -1,0 +1,9 @@
+import {Worker} from 'node:worker_threads';import {appendFileSync} from 'node:fs';
+const send=Worker.prototype.postMessage,log='/tmp/research-daily-acceptance-2026-10-25/'+(process.env.MARKET_FIXTURE_PORT==='3143'?'before':'after')+'-worker.jsonl';
+Worker.prototype.postMessage=function(value,...args){
+ if(value==='calculate'){
+  const started=performance.now();appendFileSync(log,JSON.stringify({event:'calculate',at:new Date().toISOString(),threadId:this.threadId})+'\n',{mode:0o600});
+  this.once('message',message=>appendFileSync(log,JSON.stringify({event:'completed',ok:message.ok,ms:performance.now()-started,observedAt:message.snapshot?.observedAt,contextId:message.snapshot?.contextVersion?.id})+'\n',{mode:0o600}));
+ }
+ return send.call(this,value,...args);
+};

@@ -1,28 +1,24 @@
 import '../_support/database-test.mjs';
-// Isolated PostgreSQL source-generation + real thread/cache acceptance. No providers/models.
-import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import pg from 'pg';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-const original=process.env.DATABASE_URL,schema='daily_read_accept_'+randomUUID().replaceAll('-',''),admin=new pg.Pool({connectionString:original}),url=new URL(original);url.searchParams.set('options','-c search_path='+schema+',public');url.search=url.search.replaceAll('+','%20');process.env.DATABASE_URL=url.href;process.env.AUTO_DATA_REFRESH_ENABLED='0';
+import assert from 'node:assert/strict';import {randomUUID} from 'node:crypto';import pg from 'pg';import {moduleUrl} from '../../scripts/server-module-loader.mjs';import {manualFixture} from './manual-fixture.mjs';
+const original=process.env.DATABASE_URL,schema='daily_read_accept_'+randomUUID().replaceAll('-',''),admin=new pg.Pool({connectionString:original}),url=new URL(original);url.searchParams.set('options','-c search_path='+schema+',public');url.search=url.search.replaceAll('+','%20');process.env.DATABASE_URL=url.href;
 const db=new pg.Pool({connectionString:url.href});
 try{
  await admin.query('create schema '+schema);
- for(const table of ['market_input_revisions','market_bar_revisions','market_interval_bar_revisions','observations','macro_series_refresh_state','macro_official_release_checks','calendar_source_snapshots','calendar_result_source_snapshots','calendar_event_revisions','calendar_refresh_state','calendar_release_period_evidence','news_context_versions','daily_pair_research_runs','daily_pair_research_withdrawals','instrument_context_versions','macro_context_versions'])await db.query(`create table ${table} (like public.${table} including all)`);
- const {dailySourceKey,readDailySnapshot,calculateDailyInWorker}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read.server.ts',import.meta.url)));
- const startKey=(await dailySourceKey()).key;
- const first=await Promise.all([readDailySnapshot(),readDailySnapshot()]);assert.equal(first.filter(r=>r.cache==='miss').length,1);assert.deepEqual(first[0].snapshot,first[1].snapshot);
- const cached=await readDailySnapshot();assert.equal(cached.cache,'hit');assert.equal(cached.snapshot.observedAt,first[0].snapshot.observedAt);
- await db.query("insert into observations(source_series_id,period_start,value,as_of_date) values($1,'2026-10-01',1,'2026-10-22')",[randomUUID()]);assert.notEqual((await dailySourceKey()).key,startKey);
- const changed=await readDailySnapshot();assert.equal(changed.cache,'miss');assert.notEqual(changed.snapshot.observedAt,cached.snapshot.observedAt);
- const thread=globalThis.researchDailyThread.worker;
- const {DailyReadCache}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read-cache.ts',import.meta.url)));
- let clock=0;const cache=new DailyReadCache(()=>calculateDailyInWorker((globalThis.researchDailyThread?.generation??'fixture')),()=>clock+1000,()=>clock);
- const warm=await cache.read('fixture-source');clock=1000;const t=performance.now();const expired=await cache.read('fixture-source');const elapsed=Math.round(performance.now()-t);
- assert.equal(expired.state,'miss');assert.equal((await cache.read('fixture-source')).state,'hit');assert.equal(globalThis.researchDailyThread.worker,thread,'TTL must reuse loaded code, not a prior snapshot');assert.deepEqual(expired.value.assessment,warm.value.assessment);
- await calculateDailyInWorker('changed-methodology-fixture');assert.notEqual(globalThis.researchDailyThread.worker,thread,'A changed methodology must not retain loaded old modules');
- const restarted=globalThis.researchDailyThread.worker;await restarted.terminate();await calculateDailyInWorker('changed-methodology-fixture');assert.notEqual(globalThis.researchDailyThread.worker,restarted,'An exited worker is replaced on the next read, without blind retries');
- console.log('PASS fixture-clock expiry reconstruction '+elapsed+'ms; cache hit; thread reuse, methodology replacement and terminated-worker recovery');
- const before=(await dailySourceKey()).key;await db.query("insert into daily_pair_research_withdrawals(run_id,pair_id,reason) values($1,'eur-usd','fixture withdrawal')",[randomUUID()]);assert.notEqual((await dailySourceKey()).key,before);
- const healthy=globalThis.macroPool;globalThis.macroPool={async query(){throw Error('fixture database offline');}};try{await assert.rejects(readDailySnapshot(),/fixture database offline/);}finally{globalThis.macroPool=healthy;}
- // This task is allowed to retain only ordinary context versions in the fixture.
- assert.equal((await db.query('select count(*)::int n from daily_pair_research_runs')).rows[0].n,0);assert.equal((await db.query('select count(*)::int n from market_input_revisions')).rows[0].n,0);
- console.log('PASS Daily cache SQL/thread: coalesced cold read, identical warm snapshot, macro/withdrawal invalidation, no source/model acquisition. Retained '+schema);
+ for(const table of ['fx_tracker_cache','fx_tracker_refresh_jobs','daily_pair_research_runs','daily_pair_research_withdrawals','instrument_context_versions'])await db.query(`create table ${table} (like public.${table} including all)`);
+ const reader=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read.server.ts',import.meta.url))),publication=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-publication.server.ts',import.meta.url)));
+ await assert.rejects(reader.readDailySnapshot(),/No saved/);assert.equal(globalThis.researchDailyThread,undefined);
+ const s=manualFixture(),full={jobId:randomUUID(),startedAt:'2026-10-22T08:00:00Z',finishedAt:'2026-10-22T08:05:00Z',status:'succeeded',stages:{pairs:{status:'rejected'}}};
+ await publication.saveDailyAttempt(full);await publication.saveDailyDisplay(s,full);
+ const before=(await db.query('select key,payload,generated_at from fx_tracker_cache order by key')).rows;
+ for(let i=0;i<3;i++){
+  const page=await reader.readDailySnapshotForPage();assert.equal(page.cache,'saved');assert.equal(page.revalidating,false);assert.equal(page.snapshot.observedAt,s.observedAt);assert.equal(page.snapshot.pairResearch['eur-usd'].current,false);assert.equal(page.snapshot.pairResearch['eur-usd'].analysis.priceBias,'long');assert(!JSON.stringify(page).includes('DO_NOT_PUBLISH'));assert(!JSON.stringify(page).includes('932.17'));
+ }
+ assert.deepEqual((await db.query('select key,payload,generated_at from fx_tracker_cache order by key')).rows,before,'GET does not write or renew saved state');
+ assert.equal((await db.query('select count(*)::int n from instrument_context_versions')).rows[0].n,0);assert.equal((await db.query('select count(*)::int n from fx_tracker_refresh_jobs')).rows[0].n,0);assert.equal(globalThis.researchDailyThread,undefined);
+ const failed={...full,jobId:randomUUID(),status:'partial',finishedAt:'2026-10-22T09:05:00Z',stages:{monetary:{status:'partial',reason:'AI budget exhausted'}}};await publication.saveDailyAttempt(failed);await publication.saveDailyDisplay(s,failed);
+ const state=await publication.readDailyUpdateState();assert.equal(state.lastSuccessfulAt,full.finishedAt);assert.equal(state.attempt.status,'partial');assert.equal(state.attempt.stages.monetary.reason,'AI budget exhausted');
+ await db.query("insert into fx_tracker_refresh_jobs(status,phase) values('failed','daily-full:worker-start-failed')");
+ const crash=await publication.readDailyUpdateState();assert.equal(crash.lastSuccessfulAt,full.finishedAt);assert.equal(crash.attempt.status,'failed');assert.match(crash.attempt.stages.publication.reason,/Worker unavailable/);
+ await db.query("insert into daily_pair_research_withdrawals(run_id,pair_id,reason) values($1,'eur-usd','fixture withdrawal')",[s.pairResearch['eur-usd'].runId]);assert.equal((await reader.readDailySnapshot()).snapshot.pairResearch['eur-usd'],undefined);
+ console.log('PASS manual saved Daily SQL: no GET producer/jobs/writes; allowlist; dated expired analysis retained; withdrawal; independent full-success/partial-attempt persistence. Retained '+schema);
 }finally{await db.end();await admin.end();await globalThis.macroPool?.end();process.env.DATABASE_URL=original;}

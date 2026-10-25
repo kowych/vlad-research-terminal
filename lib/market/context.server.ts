@@ -70,6 +70,10 @@ export function instrumentContext(instrumentId:string,snapshot:ContextPayload['s
  const market=snapshot.markets.find(m=>m.instrumentId===instrument.id)??null;const card=analysis.cards.find(c=>c.instrumentId===instrument.id)??null;
  return {schemaVersion:2,currencyBias:pairBias,dailyBias,capturedAt,dailyRisk,h1Watch,priceLocation,calendarReasons,newsReasons:manifest.newsReasons?.[instrument.id],macroVersions:manifest.macroVersions?.filter(v=>instrument.exposures.some(e=>e.kind==='currency'&&e.target==='USD')&&v.country==='US'),instrumentId:instrument.id,contextVersion:version,market,card,priceRecords:[],assessmentFeeds:snapshot.feeds,calendar:events.slice(0,100),calendarTruncated:events.length>100||manifest.calendar.hasMore,limitations:manifest.limitations,missingMarket:!card&&!priceLocation?.price};
 }
+export async function latestSavedContextId(){
+ const {rows:[row]}=await query<{id:string}>('select id::text from instrument_context_versions where published_at<=clock_timestamp() order by published_at desc,id desc limit 1');
+ if(!row)throw Error('No saved context');return row.id;
+}
 export async function currentInstrumentContext(instrumentId:string,client?:PoolClient,now=new Date()){
  const c=await resolveTrackerContext(now,client);const result=instrumentContext(instrumentId,c.snapshot,c.snapshot.assessment,c.manifest,c.version,now.toISOString(),c.snapshot.calendarReasons[instrumentId],c.snapshot.dailyRisk?.[instrumentId],c.snapshot.h1Watch?.[instrumentId],c.snapshot.priceLocation?.rows.find(r=>r.instrumentId===instrumentId),c.snapshot.currencyBias?.[instrumentId],c.snapshot.dailyBias?.[instrumentId]);const research=(await readPairResearch(c.version.id,client??{query},now.toISOString()))[instrumentId];return research?.current?{...result,pairResearch:research}:result;
 }

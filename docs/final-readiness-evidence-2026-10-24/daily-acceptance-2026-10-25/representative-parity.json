@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "representativeData": true,
+  "transaction": "repeatable read read only",
+  "fixedAsOf": "2026-10-24T22:44:33.531Z",
+  "sameContextFingerprint": "18a3c3cf83d5617d4e15b599d34127c075f6c6c9e8e53455c17627ec3158ef89",
+  "samePayloadDigest": "53fcabfd0a36caaae141a57bc8dc5d9f1ef94153dbf8b378ee10ab592a7efcaa",
+  "sameResearchDigest": "39d293b678f20d0b69bff16f595802a366e42d23bc2929f03736b33f06078d4d",
+  "sameManifestDigest": "030c58ab51d0a2c665b42cae33c5908efabd4dadca57c1e674855380294def96",
+  "marketCount": 17,
+  "researchPairCount": 14,
+  "note": "Exact before/after payload, manifest, explanations and strict HTF validation equality. Times not used as a speed benchmark (sequential imports/JIT)."
+}

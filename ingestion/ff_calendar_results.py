@@ -59,8 +59,10 @@ def numeric_actual(text,unit):
     if not match:raise ResultsError('results-unit-unverified')
     return Decimal(match[1])
 
-def fetch_results():
-    request=Request(PAGE_URL,headers={'User-Agent':'MuklanovichResearch/1.0','Accept':'text/html'})
+def fetch_results(week='this'):
+    if week not in ('this','next','last'):raise ResultsError('results-invalid-week')
+    url=PAGE_URL.replace('week=this','week='+week)
+    request=Request(url,headers={'User-Agent':'MuklanovichResearch/1.0','Accept':'text/html'})
     try:
         with urlopen(request,timeout=25) as response:
             if response.status!=200:raise ResultsError('results-provider-http')
@@ -68,7 +70,7 @@ def fetch_results():
             if len(raw)>MAX_BYTES:raise ResultsError('results-payload-too-large')
             acquired=datetime.now(UTC)
             events=parse_page(raw.decode('utf-8'),acquired)
-            return {'acquired_at':acquired,'source_url':PAGE_URL,'events':events}
+            return {'acquired_at':acquired,'source_url':url,'events':events}
     except ResultsError:raise
     except HTTPError as error:
         retry=error.headers.get('Retry-After')
@@ -82,7 +84,7 @@ def fetch_results():
 def archive_results(conn,batch,now=None):
     now=now or datetime.now(UTC)
     acquired=batch['acquired_at'];events=batch['events'];source_url=batch['source_url']
-    if acquired.tzinfo is None or acquired>now or source_url!=PAGE_URL or not events:raise ResultsError('results-invalid-batch')
+    if acquired.tzinfo is None or acquired>now or source_url not in tuple(PAGE_URL.replace('week=this','week='+w) for w in ('this','next','last')) or not events:raise ResultsError('results-invalid-batch')
     # Shared archive lock serializes occurrence/revision changes and result binding.
     conn.execute('select pg_advisory_xact_lock(87203942)')
     payload_hash=digest(events)

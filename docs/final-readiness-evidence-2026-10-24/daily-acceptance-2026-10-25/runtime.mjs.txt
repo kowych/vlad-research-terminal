@@ -1,0 +1,10 @@
+import {readFile,writeFile,open} from 'node:fs/promises';import {spawn} from 'node:child_process';
+const root='/Users/vladmuklanovich/Desktop/vlad-research-terminal',lab='/tmp/research-daily-acceptance-2026-10-25';
+const [mode,stage]=process.argv.slice(2),port=stage==='before'?'3143':'3145',app=lab+'/'+stage+'/app',meta=JSON.parse(await readFile(lab+'/representative-data.json','utf8'));
+const scoped=new URL(process.env.TEST_DATABASE_URL);scoped.searchParams.set('options','-c search_path='+meta.schema+',public');scoped.search=scoped.search.replaceAll('+','%20');
+const env={};for(const key of ['PATH','HOME','TMPDIR','USER','LANG','SHELL','TEST_DATABASE_URL','TEST_INSTANCE_ID'])if(process.env[key])env[key]=process.env[key];
+Object.assign(env,{NODE_ENV:'production',NEXT_TELEMETRY_DISABLED:'1',DATABASE_URL:scoped.href,MARKET_FIXTURE_SCHEMA:meta.schema,MARKET_FIXTURE_PORT:port,MARKET_FIXTURE_TRACE:lab+'/'+stage+'-sql.jsonl',NODE_OPTIONS:'--import='+root+'/tests/_support/preview-database.mjs --import='+lab+'/observe-worker.mjs',NEXT_FONT_GOOGLE_MOCKED_RESPONSES:lab+'/'+stage+'/fonts.cjs',AUTO_DATA_REFRESH_ENABLED:'0',FX_TRACKER_REFRESH_ENABLED:'0',POSITIONS_WRITES_ENABLED:'0',OWNER_PASSWORD_HASH:'',TWELVEDATA_API_KEY:'',OPENAI_API_KEY:'',FRED_API_KEY:'',TWELVEDATA_STATE_DIR:lab+'/blocked-provider-state'});
+const log=await open(lab+'/'+stage+'-'+mode+'.log','a',0o600);
+const proc=spawn(process.execPath,[root+'/node_modules/next/dist/bin/next',...(mode==='build'?['build','--webpack']:['start','--hostname','127.0.0.1','--port',port])],{cwd:app,env,detached:mode!=='build',stdio:['ignore',log.fd,log.fd]});await log.close();
+if(mode==='build'){const code=await new Promise(resolve=>proc.once('exit',resolve));console.log(stage+' build exit '+code);process.exitCode=code;}
+else{await writeFile(lab+'/'+stage+'-process.json',JSON.stringify({pid:proc.pid,port,app},null,2));proc.unref();console.log('Owned '+stage+' preview '+port+', PID '+proc.pid);}

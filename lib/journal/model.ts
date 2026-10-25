@@ -25,6 +25,20 @@ export function riskInput(accountId:string|undefined,risk:Risk|null|undefined):R
 }
 export type Translation={sourceRevision:number;targetLanguage:'ru'|'en';demo?:boolean;revision?:number;fields:Record<string,string>};
 export type AuthorVersion={revision?:number;sourceLanguage?:'ru'|'en';translation?:Translation;translationHistory?:Translation[]};
+export type JournalSummary=AuthorVersion&{text:string};
+export function editJournalSummary(current:JournalSummary|null,input:{kind:'original'|'translation';text:string;sourceLanguage?:'ru'|'en';sourceRevision?:number}):JournalSummary{
+ if(typeof input.text!=='string'||input.text.length>1000)throw Error('Use up to 1,000 characters for the monthly summary.');
+ if(input.kind==='original'){
+  if(input.sourceLanguage!=='ru'&&input.sourceLanguage!=='en')throw Error('Choose the original language.');
+  if(current&&current.text===input.text&&current.sourceLanguage===input.sourceLanguage)return current;
+  return {...current,text:input.text,sourceLanguage:input.sourceLanguage,revision:(current?.revision??0)+1};
+ }
+ if(!current?.text.trim())throw Error('Save the original summary before its translation.');
+ if(input.sourceRevision!==(current.revision??1))throw Error('Original changed. Review it before attaching a translation.');
+ if(!input.text.trim())throw Error('Translation is required (up to 1000 characters).');
+ const translation:Translation={sourceRevision:current.revision??1,targetLanguage:current.sourceLanguage==='en'?'ru':'en',revision:(current.translation?.revision??0)+1,fields:{text:input.text}};
+ return {...current,translation,translationHistory:[...(current.translationHistory??[]),...(current.translation?[structuredClone(current.translation)]:[])]};
+}
 export type Entry=AuthorVersion&{history?:TextRevision[];accountId?:string;risk?:Risk|null;riskR?:number|null;id:string;ideaId:string;at:string;recordedAt:string;pattern:Pattern;price:number;initialStop:number;initialTargets:number[];daily:DailyEvidence;images:DemoImage[]};
 export type Change={kind:'note'}|{kind:'stop';value:number}|{kind:'targets';values:number[]}|{kind:'close';percent:number;price:number;reason:'manual'|'target'|'stop-loss';resultR?:number|null}|{kind:'cancel'}|{kind:'idea-level';value:number};
 export type TextRevision=AuthorVersion&{images?:DemoImage[];fields:Record<string,string>};
@@ -78,10 +92,11 @@ export function ideaLevel(idea:Idea,at='9999-12-31T00:00:00.000Z'){
  const changes=idea.followUps.filter(e=>e.at<=at&&e.change.kind==='idea-level').sort((a,b)=>a.at.localeCompare(b.at));
  const last=changes.at(-1);return last?.change.kind==='idea-level'?last.change.value:idea.invalidationLevel;
 }
+function optionalIdeaText(value:string){if(typeof value!=='string'||value.length>10000)throw Error('Use up to 10,000 characters.');return value;}
 export function createIdea(input:Omit<Idea,'id'|'months'|'entries'|'followUps'>,id:string):Idea{
  if(!validMonth(input.originMonth)||!['LONG','SHORT'].includes(input.direction))throw Error('Choose a valid month and direction.');
  const at=instant(input.at);if(journalMonth(at)!==input.originMonth)throw Error('The idea date must belong to its original month in Europe/Warsaw.');
- return {...input,revision:input.revision??1,sourceLanguage:input.sourceLanguage??'ru',translation:input.translation,id,at,title:text(input.title,'Title'),thought:text(input.thought,'Thought'),entryConditions:text(input.entryConditions,'Entry conditions'),invalidation:text(input.invalidation,'Cancellation conditions'),invalidationLevel:input.invalidationLevel===null?null:numberPrice(input.invalidationLevel),months:[input.originMonth],entries:[],followUps:[],images:structuredClone(input.images)};
+ return {...input,revision:input.revision??1,sourceLanguage:input.sourceLanguage??'ru',translation:input.translation,id,at,title:text(input.title,'Title'),thought:text(input.thought,'Thought'),entryConditions:optionalIdeaText(input.entryConditions),invalidation:optionalIdeaText(input.invalidation),invalidationLevel:input.invalidationLevel===null?null:numberPrice(input.invalidationLevel),months:[input.originMonth],entries:[],followUps:[],images:structuredClone(input.images)};
 }
 export function execution(entry:Entry,followUps:FollowUp[]){
  let stop=entry.initialStop,goals=[...entry.initialTargets],closed=0;

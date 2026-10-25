@@ -1,0 +1,17 @@
+import {mkdir,cp,writeFile,readFile,symlink} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const root='/Users/vladmuklanovich/Desktop/vlad-research-terminal',lab='/tmp/research-daily-acceptance-2026-10-25',old='/tmp/research-daily-performance-2026-10-24';
+const baseline=['app/daily/page.tsx','components/FxTracker.tsx','lib/fx-tracker/daily-read-cache.ts','lib/fx-tracker/daily-read.server.ts','lib/research/pair-research-store.server.ts'];
+const hashes={};
+for(const stage of ['before','after']){
+ const app=lab+'/'+stage+'/app';await mkdir(app,{recursive:true});
+ for(const file of ['instrumentation.ts','app','components','lib','scripts','data','content','public','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])await cp(root+'/'+file,app+'/'+file,{recursive:true});
+ await cp(root+'/docs/prompts',app+'/docs/prompts',{recursive:true});await symlink(root+'/node_modules',app+'/node_modules').catch(error=>{if(error.code!=='EEXIST')throw error;});
+ if(stage==='before')for(const file of baseline)await cp(old+'/before-source/'+file+'.txt',app+'/'+file);
+ hashes[stage]={};for(const file of [...baseline,'lib/fx-tracker/daily-retained.server.ts','lib/market/context.server.ts'])hashes[stage][file]=createHash('sha256').update(await readFile(app+'/'+file)).digest('hex');
+ await cp(old+'/'+stage+'/fonts.cjs',lab+'/'+stage+'/fonts.cjs');
+}
+await cp(old+'/representative-data.json',lab+'/representative-data.json');
+await writeFile(lab+'/source-hashes.json',JSON.stringify(hashes,null,2));
+await cp(old+'/offline.sb',lab+'/offline.sb');
+console.log('Owned source-only copies created, no env/private data/build caches copied. Final runtime files are exact checkout bytes.');

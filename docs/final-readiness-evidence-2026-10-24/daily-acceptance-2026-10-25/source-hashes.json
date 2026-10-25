@@ -1,0 +1,20 @@
+{
+  "before": {
+    "app/daily/page.tsx": "8636b94fe8ceb7a5f79fd0d281919b799f1544a22dd351c4224be69d7c69f603",
+    "components/FxTracker.tsx": "f5b3920e9ec08c85f5e30d8ad11a204a15317a0499466e77188a8631bfb9414f",
+    "lib/fx-tracker/daily-read-cache.ts": "c9f7c88a72914989694ede0b7596592afda54d68f48d2cfe3f672ff15b6532d1",
+    "lib/fx-tracker/daily-read.server.ts": "58dd5e1b5e179f29a067e0fe8d8e9b829398093384492af3f5ed030af0a8c1c3",
+    "lib/research/pair-research-store.server.ts": "d3c470cfe18016ad4c9f48257457ff6fa391412b11c4b4c90d7c2b61dbe75064",
+    "lib/fx-tracker/daily-retained.server.ts": "ed085ac04a945069ea15a8be529460b6a1e3e55bc2402f343c042af02a1a3421",
+    "lib/market/context.server.ts": "8a76644e97acc615819b9072d687122de3b10e9c00b872e174fc1bc9b3b19ffb"
+  },
+  "after": {
+    "app/daily/page.tsx": "6f5cc517eb14505622d8cca36a34ece4b33971127de8deca99e3a16467749fb8",
+    "components/FxTracker.tsx": "d65d92b5da4c1655eb14a7c7e5256f845fcdef99bcc6fda7e4df5811b1b90590",
+    "lib/fx-tracker/daily-read-cache.ts": "e42d516983980426ac996e50142d34680bb03308ef85e2c1247ae6739248bbc7",
+    "lib/fx-tracker/daily-read.server.ts": "ba8f6458a40434a084cc07f10ea9cfdea80d9121523934f6a8234e0997d9151f",
+    "lib/research/pair-research-store.server.ts": "25beef29e4e6a44647e2f6efddd078765e45518f085b7444fb38f10f45bf168f",
+    "lib/fx-tracker/daily-retained.server.ts": "ed085ac04a945069ea15a8be529460b6a1e3e55bc2402f343c042af02a1a3421",
+    "lib/market/context.server.ts": "8a76644e97acc615819b9072d687122de3b10e9c00b872e174fc1bc9b3b19ffb"
+  }
+}

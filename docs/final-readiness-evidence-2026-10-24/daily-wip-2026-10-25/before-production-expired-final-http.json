@@ -1,0 +1,36 @@
+[
+  {
+    "path": "/daily",
+    "status": 200,
+    "ttfbMs": 11.062833999999999,
+    "totalMs": 4951.509666999999,
+    "contentBytesMs": 4950.953291999999,
+    "bytes": 136104,
+    "cards": 24,
+    "savedBanner": false,
+    "observedAt": null
+  },
+  {
+    "path": "/daily",
+    "status": 200,
+    "ttfbMs": 3.1984169999996084,
+    "totalMs": 30.73712499999965,
+    "contentBytesMs": 30.660541999999623,
+    "bytes": 136104,
+    "cards": 24,
+    "savedBanner": false,
+    "observedAt": null
+  },
+  {
+    "path": "/api/fx-tracker?view=daily",
+    "status": 200,
+    "cache": "hit",
+    "ttfbMs": 27.361000000000786,
+    "totalMs": 27.609333000000333,
+    "contentBytesMs": null,
+    "bytes": 85155,
+    "cards": 0,
+    "savedBanner": false,
+    "observedAt": "2026-10-24T22:07:44.576Z"
+  }
+]

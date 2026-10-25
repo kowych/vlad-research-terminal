@@ -16,16 +16,22 @@ export type MonetaryTrend={cutoff:string;referenceDate:string;lookbackDate:strin
 export type MonetaryBoard={monthlyTrend?:MonetaryTrend;status:'reviewed'|'calculated'|'pending';cutoff:string;publicationId:string|null;rows:MonetaryRow[];issues:string[];method:typeof method|typeof monetaryExpectationsMethod;
  review?:{status:'current'|'source-blocked'|'missing'|'method-changed'|'inputs-changed'|'expired';publicationId:string|null;publishedAt:string|null};
 };
+type MonetaryReference={economy:string;currency:string;source:string;sourceUrl:string;external:string;unit:string;definition:unknown;checkedAt:string|null;status:string|null;reference:string;id:string|null;date:string|null;value:number|null;knownAt:string|null;vintage:string|null;publishedAt:string|null;snapshotIds:string[];native:unknown};
+function policyReferenceIssues(facts:MonetaryReference[],currency:string,cutoff:string):string[]{
+ if(facts.length!==3)return [currency+': policy history missing'];
+ if(facts.some(r=>r.currency!==currency||r.unit!=='percent per annum'||!r.id||!r.date||r.value===null||!Number.isFinite(r.value)||!r.knownAt||!r.snapshotIds.length))return [currency+': policy evidence incomplete'];
+ const issues:string[]=[],first=facts[0];
+ if(!first.checkedAt||Date.parse(first.checkedAt)>Date.parse(cutoff)||Date.parse(cutoff)-Date.parse(first.checkedAt)>method.maximumCheckAgeHours*3600000||!['updated','unchanged'].includes(first.status??''))issues.push(currency+': source check due');
+ if(currency!=='EUR'&&facts.some(r=>!asOf([{date:r.date!,value:r.value!}],r.reference,method.maximumReferenceAgeDays)))issues.push(currency+': reference gap');
+ return issues;
+}
 async function readMonetaryReferences(client:MonetaryReader,cutoff:string,dates:string[]){
- const {rows}=await client.query<{economy:string;currency:string;source:string;sourceUrl:string;external:string;unit:string;definition:unknown;checkedAt:string|null;status:string|null;reference:string;id:string|null;date:string|null;value:number|null;knownAt:string|null;vintage:string|null;publishedAt:string|null;snapshotIds:string[];native:unknown}>(`
- with native_nz as(select exists(
- select 1 from source_series ns join sources src on src.id=ns.source_id join economy_source_series nx on nx.source_series_id=ns.id join economies ne on ne.id=nx.economy_id join observations no on no.source_series_id=ns.id
- where src.slug='reserve-bank-new-zealand-data' and ns.external_id='INM.DP1.N' and ns.frequency='daily' and ne.slug='nz' and no.ingested_at<=$1 and (no.as_of_date is null or no.as_of_date<=($1::timestamptz at time zone 'UTC')::date) and (no.published_at is null or no.published_at<=$1)) available),
- series as(select e.slug economy,e.currency_code currency,ss.id,s.slug source,case when e.slug='au' then 'https://www.rba.gov.au/statistics/tables/csv/f1-data.csv' when s.slug='reserve-bank-new-zealand-data' then 'https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/wholesale-interest-rates' else s.base_url end source_url,ss.external_id,ss.unit,x.definition,st.checked_at,st.status
+ const {rows}=await client.query<MonetaryReference>(`
+ with series as(select e.slug economy,e.currency_code currency,ss.id,s.slug source,case when e.slug='au' then 'https://www.rba.gov.au/statistics/tables/csv/f1-data.csv' when s.slug='reserve-bank-new-zealand-data' then 'https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/wholesale-interest-rates' else s.base_url end source_url,ss.external_id,ss.unit,x.definition,st.checked_at,st.status
   from source_series ss join sources s on s.id=ss.source_id join economy_source_series x on x.source_series_id=ss.id
   join economies e on e.id=x.economy_id left join macro_series_refresh_state st on st.source_series_id=ss.id
-  where (s.slug='bis-policy-rates' and e.slug=any($2::text[]) and e.slug<>'au' and (e.slug<>'nz' or not(select available from native_nz)))
-   or(e.slug='nz' and s.slug='reserve-bank-new-zealand-data' and ss.external_id='INM.DP1.N' and ss.frequency='daily' and (select available from native_nz))
+  where (s.slug='bis-policy-rates' and e.slug=any($2::text[]) and e.slug<>'au' and (e.slug<>'nz' or(ss.external_id='D.NZ' and ss.frequency='daily')))
+   or(e.slug='nz' and s.slug='reserve-bank-new-zealand-data' and ss.external_id='INM.DP1.N' and ss.frequency='daily')
    or(e.slug='au' and s.slug='reserve-bank-australia-data' and ss.external_id='FIRMMCRTD' and ss.frequency='daily') or(e.slug='euro-area' and s.slug='ecb-data-portal' and ss.external_id='FM.B.U2.EUR.4F.KR.DFR.LEV'))
  select s.economy,s.currency,s.source,s.source_url "sourceUrl",s.external_id external,s.unit,s.definition,s.checked_at::text "checkedAt",s.status,
  d::text reference,o.id::text id,o.period_start::text date,o.value::float8 value,o.ingested_at::text "knownAt",o.as_of_date::text vintage,o.published_at::text "publishedAt",coalesce(o.raw_payload->'snapshotIds','[]') "snapshotIds",o.raw_payload->'sourceMetadata' native
@@ -40,14 +46,18 @@ export async function collectMonetaryPacket(client:MonetaryReader,at=new Date())
  const rows=await readMonetaryReferences(client,cutoff,dates);
  const issues:string[]=[],cards:MonetaryRow[]=[];
  for(const e of registry.economies){
-  const facts=rows.filter(r=>r.economy===e.slug);
-  if(facts.length!==3){issues.push(e.currency+': policy history missing');continue;}
-  if(facts.some(r=>r.currency!==e.currency||r.unit!=='percent per annum'||!r.id||!r.date||r.value===null||!Number.isFinite(r.value)||!r.knownAt||!r.snapshotIds.length)){
-   issues.push(e.currency+': policy evidence incomplete');continue;
+  let facts=rows.filter(r=>r.economy===e.slug);
+  if(e.slug==='nz'){
+   const native=facts.filter(r=>r.source==='reserve-bank-new-zealand-data'),bis=facts.filter(r=>r.source==='bis-policy-rates');
+   const nativeIssues=policyReferenceIssues(native,e.currency,cutoff),bisIssues=policyReferenceIssues(bis,e.currency,cutoff);
+   // Select one complete source, never fill individual reference gaps from its peer.
+   facts=!nativeIssues.length?native:!bisIssues.length?bis:native.some(r=>r.id)?native:bis;
+   if(nativeIssues.length&&bisIssues.length)issues.push(...nativeIssues.map(s=>s.replace('NZD:','NZD (RBNZ):')),...bisIssues.map(s=>s.replace('NZD:','NZD (BIS):')));
   }
+  const factIssues=policyReferenceIssues(facts,e.currency,cutoff);
+  issues.push(...factIssues);
+  if(factIssues.some(s=>s.endsWith('policy history missing')||s.endsWith('policy evidence incomplete')))continue;
   const first=facts[0];
-  if(!first.checkedAt||Date.parse(first.checkedAt)>Date.parse(cutoff)||Date.parse(cutoff)-Date.parse(first.checkedAt)>method.maximumCheckAgeHours*3600000||!['updated','unchanged'].includes(first.status??''))issues.push(e.currency+': source check due');
-  if(e.currency!=='EUR'&&facts.some(r=>!asOf([{date:r.date!,value:r.value!}],r.reference,method.maximumReferenceAgeDays)))issues.push(e.currency+': reference gap');
   const points=facts.map(r=>({id:r.id!,date:r.date!,value:r.value!,knownAt:r.knownAt!,vintage:r.vintage,publishedAt:r.publishedAt,snapshotIds:r.snapshotIds}));
   cards.push({economy:e.slug,currency:e.currency,rate:points[0].value,change:points[0].value-points[1].value,
    score:0,unroundedScore:0,scoreChange:0,source:first.source,sourceUrl:first.sourceUrl,period:points[0].date,evidence:points,
@@ -74,7 +84,7 @@ export async function readMonthlyMonetaryTrend(client:MonetaryReader,packet:Mone
  const references=await readMonetaryReferences(client,packet.cutoff,[referenceDate,lookbackDate]);
  const priorRates:Record<string,number>={},priorChanges:Record<string,number>={},evidence:Record<string,MonetaryPoint[]>={};
  for(const economy of registry.economies){
-  const facts=references.filter(r=>r.economy===economy.slug);
+  const facts=references.filter(r=>r.economy===economy.slug&&(economy.slug!=='nz'||r.source===packet.rows.find(row=>row.currency==='NZD')?.source));
   if(facts.length!==2||facts.some(r=>r.currency!==economy.currency||r.unit!=='percent per annum'||!r.id||!r.date||r.value===null||!Number.isFinite(r.value)||!r.knownAt||!r.snapshotIds.length)){
    trend.issues.push(economy.currency+': policy history missing');continue;
   }

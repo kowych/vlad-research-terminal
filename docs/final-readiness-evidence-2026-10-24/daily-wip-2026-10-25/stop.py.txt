@@ -1,0 +1,12 @@
+from pathlib import Path
+import subprocess,json,os,signal,time,sys
+base=Path('/tmp/research-daily-performance-2026-10-24')
+for label in sys.argv[1:]:
+ p=base/(label+'-process.json');m=json.loads(p.read_text());pid=m['pid'];assert int(m['port']) in [3142,3143,3144,3145]
+ cwd=subprocess.check_output(['lsof','-a','-p',str(pid),'-d','cwd','-Fn'],text=True);assert any(line.startswith('n') and Path(line[1:]).resolve()==Path(m['app']).resolve() for line in cwd.splitlines())
+ os.killpg(pid,signal.SIGTERM)
+ for _ in range(30):
+  time.sleep(.1);x=subprocess.run(['lsof','-nP','-iTCP:'+m['port'],'-sTCP:LISTEN','-t'],capture_output=True,text=True)
+  if not x.stdout.strip():break
+ assert not x.stdout.strip(),'Owned process still listening; not escalated'
+ (base/(label+'-stopped-'+str(pid)+'.json')).write_text(json.dumps({'pid':pid,'cwdVerified':True,'portClosed':True,'signal':'SIGTERM own group only'},indent=2));print('Stopped only '+label+' '+m['port'])

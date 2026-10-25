@@ -8,7 +8,7 @@ try{
  const api=await import(moduleUrl(new URL('../lib/research/monetary-support.server.ts',import.meta.url))),packet=await api.readMonetaryPacket();
  const {databaseTransaction}=await import(moduleUrl(new URL('../lib/database.ts',import.meta.url)));
  const {structuredCall,structuredRequest,requestBound}=await import(moduleUrl(new URL('../lib/research/fundamental-ai.ts',import.meta.url)));
- const {rankingBudget}=await import(moduleUrl(new URL('../lib/research/fundamental-budget.server.ts',import.meta.url)));
+ const {rankingBudget,availableRankingBudget}=await import(moduleUrl(new URL('../lib/research/fundamental-budget.server.ts',import.meta.url)));
  const {analystSchema,verifierSchema,checkMonetaryAnalysis,checkMonetaryReview}=await import(moduleUrl(new URL('../lib/research/monetary-review.ts',import.meta.url)));
  const allowedIds=[...new Set(packet.rows.flatMap(r=>r.evidence.map(e=>e.id)))];
  for(const schema of [analystSchema,verifierSchema])schema.properties.rows.items.properties.evidenceIds.items={type:'string',enum:allowedIds};
@@ -23,6 +23,7 @@ try{
   // Preflight both bounded requests. Model calls reserve against all existing daily spend atomically.
   const worstReview=requestBound(config,structuredRequest(config,verifierPrompt,{packet,candidate:'x'.repeat(10000)},verifierSchema));
   if(analystBound+worstReview>Math.floor(config.runUsd*1e6))throw Error('Two-call maximum exceeds standing budget.');
+  if(analystBound+worstReview>await availableRankingBudget(config))throw Error('Shared daily budget cannot cover both monetary calls.');
   const key=(await readFile('.env.openai.local','utf8')).match(/^OPENAI_API_KEY=([^\r\n]+)$/m)?.[1]??'';
   if(!key.startsWith('sk-'))throw Error('API credential unavailable.');
   const runId=await databaseTransaction(async c=>{

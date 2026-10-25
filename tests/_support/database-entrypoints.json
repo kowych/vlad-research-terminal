@@ -6,6 +6,7 @@
   "tests/calendar/test_ff_results.py",
   "tests/calendar/weekly-refresh.integration.mjs",
   "tests/fx-tracker/daily-read.integration.mjs",
+  "tests/fx-tracker/manual-refresh-http.mjs",
   "tests/fx-tracker/lifecycle.integration.mjs",
   "tests/market/abs-statistics.test.py",
   "tests/market/currency-ranking.integration.mjs",

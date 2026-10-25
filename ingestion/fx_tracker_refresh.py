@@ -147,7 +147,7 @@ def refresh_h1(conn,job_id,mc,completed,failed,total):
     return completed,success
 
 
-def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_pilot=False, all_data=False, daily_data=False, td_acceptance=False):
+def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_pilot=False, all_data=False, daily_data=False, td_acceptance=False, managed=False):
     # The connection-level advisory lock survives individual autocommit statements.
     # A worker declared abandoned cannot overlap a still-running old worker.
     locked = conn.execute("select pg_try_advisory_lock(87203941)").fetchone()[0]
@@ -157,7 +157,7 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
         conn.execute("update fx_tracker_refresh_jobs set status='failed', phase='another worker holds the refresh lock', finished_at=now(), updated_at=now() where id=%s and status='queued'", (job_id,))
         return
     try:
-        row = conn.execute("update fx_tracker_refresh_jobs set status='running', phase='loading providers', updated_at=now() where id=%s and status='queued' returning id", (job_id,)).fetchone()
+        row = conn.execute("update fx_tracker_refresh_jobs set status='running', phase='loading providers', updated_at=now() where id=%s and (status='queued' or (%s and status='running')) returning id", (job_id,managed)).fetchone()
         if not row:
             return
         if td_acceptance:
@@ -266,6 +266,8 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
                 if final=='succeeded':final='partial'
                 phase += ' · Some policy feeds unavailable'
             else:phase += ' · Policy feeds checked'
+        if managed:
+            return {'status':final,'failed':failed,'completed':completed}
         conn.execute("""update fx_tracker_refresh_jobs set status=%s, phase=%s, completed=%s,
             failed_instruments=%s, finished_at=now(), updated_at=now() where id=%s and status='running'""",
                      (final, phase, completed, Jsonb(failed), job_id))
@@ -276,6 +278,7 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--job-id", required=True, type=UUID)
+    parser.add_argument('--managed',action='store_true')
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument("--prices-only", action='store_true')
     scope.add_argument("--h1-only", action="store_true")
@@ -285,14 +288,22 @@ def main():
     scope.add_argument('--daily-data', action='store_true')
     scope.add_argument('--td-acceptance', action='store_true')
     args = parser.parse_args()
+    if args.managed and not args.daily_data:
+        parser.error('--managed requires --daily-data')
     with psycopg.connect(os.environ["DATABASE_URL"], autocommit=True) as conn:
         try:
             import twelve_data as mc
-            result = run(conn, args.job_id, mc, args.prices_only, args.h1_only, args.poi_only, args.poi_pilot, args.all_data, args.daily_data, args.td_acceptance)
+            result = run(conn, args.job_id, mc, args.prices_only, args.h1_only, args.poi_only, args.poi_pilot, args.all_data, args.daily_data, args.td_acceptance,args.managed)
+            if args.managed:
+                print(json.dumps(result or {'status':'failed','failed':['worker-not-started']}),flush=True)
+                return 0 if result and result['status']=='succeeded' else 1
             if args.td_acceptance and not result:
                 return 1
         except Exception:
             # Never persist exception URLs/messages that may contain provider credentials.
+            if args.managed:
+                print(json.dumps({'status':'failed','failed':['worker-configuration-or-execution-failed']}),flush=True)
+                return 1
             conn.execute("""update fx_tracker_refresh_jobs set status='failed', phase='worker configuration or execution failed',
                 finished_at=now(), updated_at=now() where id=%s and status in ('queued','running')""", (args.job_id,))
             if args.td_acceptance:

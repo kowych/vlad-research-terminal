@@ -1,0 +1,15 @@
+from pathlib import Path
+import subprocess,json,os,signal,time
+lab=Path('/tmp/research-daily-acceptance-2026-10-25')
+result=[]
+for stage in ['before','after']:
+ m=json.loads((lab/(stage+'-process.json')).read_text());pid=m['pid'];assert m['port'] in ['3143','3145']
+ cwd=subprocess.check_output(['lsof','-a','-p',str(pid),'-d','cwd','-Fn'],text=True)
+ assert any(s.startswith('n') and Path(s[1:]).resolve()==Path(m['app']).resolve() for s in cwd.splitlines())
+ os.killpg(pid,signal.SIGTERM)
+ for _ in range(30):
+  time.sleep(.1);p=subprocess.run(['lsof','-nP','-iTCP:'+m['port'],'-sTCP:LISTEN','-t'],capture_output=True,text=True)
+  if not p.stdout.strip():break
+ assert not p.stdout.strip(),'Owned preview still listening'
+ result.append({'stage':stage,'pid':pid,'port':m['port'],'cwdVerified':True,'portClosed':True})
+(lab/'cleanup.json').write_text(json.dumps(result,indent=2)+'\n');print('Stopped only owned3143/3145; test schemas and data retained.')
