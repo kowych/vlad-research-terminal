@@ -45,9 +45,10 @@ US_SERIES = (
     SeriesDefinition("fx-usd", "DTWEXBGS", "Nominal Broad U.S. Dollar Index", "index", "daily"),
 )
 
+# IRSTCB01JPM156N (policy rate) and JPNCPIALLMINMEI (CPI) stopped returning observations after
+# 2026-09-14. Japan policy rate comes from BoJ (boj:call-rate) and BIS; CPI from e-Stat (japan_external).
+# Their saved history stays in the database.
 JAPAN_SERIES = (
-    SeriesDefinition("policy-rate", "IRSTCB01JPM156N", "Bank of Japan Central Bank Rate", "percent", "monthly"),
-    SeriesDefinition("cpi", "JPNCPIALLMINMEI", "Japan Consumer Price Index", "index", "monthly"),
     SeriesDefinition("unemployment-rate", "LRUNTTTTJPM156S", "Japan Unemployment Rate", "percent", "monthly"),
     SeriesDefinition("real-gdp", "JPNRGDPEXP", "Japan Real Gross Domestic Product", "billions of yen", "quarterly"),
     SeriesDefinition("treasury-10y", "IRLTLT01JPM156N", "Japan 10-Year Government Bond Yield", "percent", "monthly"),
