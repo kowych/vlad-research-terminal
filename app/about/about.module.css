@@ -8,3 +8,42 @@
 
 .caseNarrative{max-width:85ch;margin-top:32px}
 @media(max-width:700px){.caseNarrative{margin-top:24px}}
+
+/* Case pipeline (30.11): one "as of" dot walks the four steps once, when the block is first seen.
+   Time passes evenly, so the motion is linear and step i lights at i/4 of the run. */
+.pipelineFigure{margin:36px 0 0}
+.pipeline{--dur:3.2s;position:relative;margin-top:16px;padding-top:28px}
+.pipeline::before,.pipeline::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--line)}
+.pipeline::after{background:var(--accent);transform-origin:left;animation:pipeGrow var(--dur) linear both}
+.pipelineTrack{position:absolute;top:-4px;left:0;right:0;height:9px;pointer-events:none;animation:pipeTravel var(--dur) linear both}
+.pipelineDot{position:absolute;top:0;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--background)}
+.pipeline ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.pipeline li{position:relative;animation:pipeLit .5s ease-out both;animation-delay:calc(var(--i) * var(--dur) / 4)}
+.pipeline li::before{content:'';position:absolute;top:-32px;left:0;width:7px;height:7px;border-radius:50%;background:var(--foreground);animation:pipeNode .5s ease-out both;animation-delay:inherit}
+.stepNo{display:block;font-family:var(--font-geist-mono),monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--copy-muted)}
+.pipeline strong{display:block;margin-top:12px;font-size:clamp(22px,2.2vw,28px);font-weight:400;line-height:1.2;letter-spacing:-.03em}
+.pipeline li p{margin-top:10px;font-size:15px!important;line-height:1.6;color:var(--copy-muted)}
+.pipeline[data-wait]::after,.pipeline[data-wait] *,.pipeline[data-wait] *::before{animation-play-state:paused}
+@keyframes pipeGrow{from{transform:scaleX(0)}}
+@keyframes pipeTravel{from{transform:translateX(-100%)}}
+@keyframes pipeLit{from{opacity:.3}}
+@keyframes pipeNode{from{background:var(--line)}}
+.case .caseNarrative{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;max-width:none;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.next{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding:32px 0 40px;border-top:1px solid var(--line);font-size:15px}
+.next>a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:700px){
+ .pipeline{padding:0 0 0 28px}
+ .pipeline::before,.pipeline::after{top:0;bottom:0;left:4px;right:auto;width:1px;height:auto}
+ .pipeline::after{transform-origin:top;animation-name:pipeGrowY}
+ .pipelineTrack{top:0;bottom:0;left:0;right:auto;width:9px;height:auto;animation-name:pipeTravelY}
+ .pipelineDot{top:auto;bottom:-4px;right:auto;left:0}
+ .pipeline ol{grid-template-columns:1fr;gap:28px}
+ .pipeline li::before{top:4px;left:-25px}
+ .case .caseNarrative{grid-template-columns:1fr;gap:18px;margin-top:32px}
+ .next .primary{flex-basis:100%}
+}
+@keyframes pipeGrowY{from{transform:scaleY(0)}}
+@keyframes pipeTravelY{from{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){.pipeline::after,.pipelineTrack,.pipeline li,.pipeline li::before{animation:none}}
+.case h2.caseLead{font-size:21px;font-weight:400;line-height:1.5;letter-spacing:normal;margin-top:12px}
+@media(max-width:700px){.case h2.caseLead{font-size:19px}}
