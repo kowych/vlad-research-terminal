@@ -7,8 +7,9 @@ import RevealOnView from './RevealOnView';
 const STEPS: [string, string, string][] = [
  ['Collect', '21 markets · 9 central banks', 'Prices, economic releases and policy rates, saved with source dates.'],
  ['Check', '0 of 3,205', 'Labels checked for look-ahead: every value keeps the time it became known.'],
- ['Review', 'AI vs simple rules', 'One manual update starts an AI review of the watchlist, scored against momentum and SMA baselines.'],
- ['Record', 'Trading journal', 'I check the chart myself and record ideas, updates and outcomes.'],
+ ['Think', 'My reasoning in Notion', 'I talk through every thought about the market in Notion; each note lands in the journal with the context known at that moment.'],
+ ['Scenarios', 'AI vs simple rules', 'AI, knowing the context and my reasoning, builds scenarios, including the case against them, and is scored against simple rules.'],
+ ['Chart', 'Trading journal', 'I check the scenarios on the chart and record the decision and its outcome.'],
 ];
 export const metadata={title:'About',description:'Uladzislau Muklanovich — data analytics, automation and Applied AI projects. Explore Research, my personal market research workspace.'};
 export default function AboutPage(){return <article className={styles.page}>
@@ -23,7 +24,7 @@ export default function AboutPage(){return <article className={styles.page}>
    <figcaption className={styles.eyebrow}><I18nText>{"How it works"}</I18nText></figcaption>
    {/* Without JS nothing would release the paused animation, so show it running. */}
    <noscript><style>{`[data-wait],[data-wait] *,[data-wait]::after,[data-wait] *::before{animation-play-state:running!important}`}</style></noscript>
-   <div className={styles.pipeline} data-wait>
+   <div className={styles.pipeline} style={{'--n': STEPS.length} as CSSProperties} data-wait>
     <RevealOnView/>
     <span className={styles.pipelineTrack} aria-hidden="true"><span className={styles.pipelineDot}/></span>
     <ol>
