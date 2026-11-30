@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "public-site/next-env.d.ts",
     "var/public-site/**",
     "var/providers/**", // Private credentials, state and exact rollback snapshots.
+    "backups/**", // Retained runtime copies and evidence, not project source.
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
