@@ -1,0 +1,11 @@
+{
+  "version": "ai-context-pilot-v1",
+  "enabled": true,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "low",
+  "serviceTier": "default",
+  "inputUsdPerMillion": 0.1,
+  "outputUsdPerMillion": 0.5,
+  "priceCheckedAt": "2026-11-11",
+  "priceValidUntil": "2026-11-17"
+}

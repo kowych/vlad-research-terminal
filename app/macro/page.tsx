@@ -3,13 +3,14 @@ import I18nText from '@/components/I18nText';
 import MacroSection from '@/components/MacroSection';
 import {readNewsContext} from '@/lib/news/context.server';
 import {newsCoverage} from '@/lib/news/context';
-import {decisionNews} from '@/lib/news/decision';
+import {riskTapeEvent} from '@/lib/news/decision';
 import CurrencyRankings from '@/components/CurrencyRankings';
 import {readMonetaryBoard} from '@/lib/research/monetary-support.server';
 import PageHeader from "@/components/PageHeader";
 import GlobalMacroCalendar from "@/components/GlobalMacroCalendar";
 import MacroGlobe from "@/components/MacroGlobe";
 import GlobalRiskTape from "@/components/GlobalRiskTape";
+import {isOwner} from '@/lib/positions/owner.server';
 
 export const metadata = { title: "Macro" };
 export const dynamic = "force-dynamic";
@@ -20,10 +21,11 @@ async function MacroRankings(){
  return <CurrencyRankings board={board} embedded/>;
 }
 async function MacroNews(){
- let news;try{news=await readNewsContext();}catch{return <GlobalRiskTape embedded/>;}
+ const owner=await isOwner();
+ let news;try{news=await readNewsContext();}catch{return <GlobalRiskTape embedded owner={owner}/>;}
  const generatedAt=new Date().toISOString();
- const tape={generatedAt,events:(news?.payload.events??[]).map(event=>({...event,decision:decisionNews(event)})),newsVersionId:news?.id??null,newsCoverage:newsCoverage(news,generatedAt)};
- return <GlobalRiskTape initial={tape} embedded/>;
+ const tape={generatedAt,events:(news?.payload.events??[]).map(riskTapeEvent),newsVersionId:news?.id??null,newsCoverage:newsCoverage(news,generatedAt)};
+ return <GlobalRiskTape initial={tape} embedded owner={owner}/>;
 }
 export default function MacroPage() {
   return <section className="page-shell macro-page">

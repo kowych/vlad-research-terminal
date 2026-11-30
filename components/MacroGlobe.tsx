@@ -4,16 +4,23 @@ import {useLanguage} from "@/components/LanguageProvider";
 
 
 import dynamic from "next/dynamic";
-import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type ComponentProps } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { feature } from "topojson-client";
-import { MeshPhongMaterial } from "three";
 import type { GlobeMethods } from "react-globe.gl";
 import worldAtlas from "world-atlas/countries-110m.json";
 import { countries } from "@/data/countries";
 
-const Globe = dynamic(() => import("react-globe.gl"), { ssr: false });
+// Keep Three in the existing globe chunk instead of the page's blocking bundle.
+const Globe = dynamic(async () => {
+  const [{default:GlobeView},{MeshPhongMaterial}]=await Promise.all([import('react-globe.gl'),import('three')]);
+  return function MaterialGlobe({materialColor,...props}:ComponentProps<typeof GlobeView>&{materialColor:string}){
+    const material=useMemo(()=>new MeshPhongMaterial({color:materialColor,shininess:3}),[materialColor]);
+    useEffect(()=>()=>material.dispose(),[material]);
+    return <GlobeView {...props} globeMaterial={material}/>;
+  };
+}, { ssr: false });
 
 class GlobeBoundary extends Component<{ children: ReactNode;t:(value:string)=>string|undefined }, { failed: boolean }> {
   state = { failed: false };
@@ -53,7 +60,7 @@ const coordinates: Record<string, [number, number]> = {
 type GlobePolygon = { id?: string; properties?: { name?: string; iso2?: string } };
 type Theme = "light" | "dark";
 
-export default function MacroGlobe() {
+export default function MacroGlobe({labelTypeFace}:{labelTypeFace?:object}={}) {
  const {t}=useLanguage();
   const router = useRouter();
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
@@ -62,7 +69,6 @@ export default function MacroGlobe() {
   const [frameSize, setFrameSize] = useState({ width: 0, height: 0 });
   const [theme, setTheme] = useState<Theme>("dark");
   const countryByIso2 = useMemo(() => new Map(countries.map((country) => [country.iso2, country])), []);
-  const globeMaterial = useMemo(() => new MeshPhongMaterial({ color: theme === "light" ? "#e4e4e7" : "#101014", shininess: 3 }), [theme]);
   const polygons = useMemo(() => {
     const topology = worldAtlas as unknown as { objects: { countries: unknown } };
     const collection = feature(topology as never, topology.objects.countries as never) as unknown as { features: GlobePolygon[] };
@@ -108,7 +114,7 @@ export default function MacroGlobe() {
         height={frameSize.height}
         globeOffset={[0, Math.round(frameSize.height * GLOBE_VERTICAL_OFFSET_RATIO)]}
         backgroundColor="rgba(0,0,0,0)"
-        globeMaterial={globeMaterial}
+        materialColor={theme === "light" ? "#e4e4e7" : "#101014"}
         animateIn
         onGlobeReady={setInitialView}
         showAtmosphere
@@ -123,6 +129,7 @@ export default function MacroGlobe() {
         polygonLabel={(polygon) => { const p=polygon as GlobePolygon;const country=countryByIso2.get(p.properties?.iso2??'');return t(country?.name??p.properties?.name??'')??''; }}
         onPolygonHover={(polygon) => setHoveredIso2((polygon as GlobePolygon | null)?.properties?.iso2 ?? null)}
         onPolygonClick={(polygon) => openCountry((polygon as GlobePolygon).properties?.iso2)}
+        {...(labelTypeFace?{labelTypeFace}:{})}
         labelsData={labels}
         labelLat="lat"
         labelLng="lng"

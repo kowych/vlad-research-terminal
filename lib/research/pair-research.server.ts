@@ -1,4 +1,5 @@
 import 'server-only';
+import {isDailyPairPaused,NZD_ANALYSIS_PAUSED} from './daily-universe';
 import {readFile} from 'node:fs/promises';
 import {query,databaseTransaction} from '@/lib/database';
 import {resolveTrackerContext} from '@/lib/market/context.server';
@@ -6,11 +7,13 @@ import {rankingBudget,availableRankingBudget} from './fundamental-budget.server'
 import config from '@/data/fundamental-ai-config.json';
 import {PAIR_RESEARCH_VERSION,researchHash,researchBounds,runPairAgents,analystConfig,verifierConfig,type PairPacket} from './pair-research';
 import {readPairResearch} from './pair-research-store.server';
+import {readMonetaryBoard} from './monetary-support.server';
+import {monetaryHeadroomIssues,pairHeadroomIssues,reviewHeadroomMs} from './review-headroom';
 import {buildPairPacket} from './pair-packet.server';
 import {activeResearchContract} from './pair-research-contract.server';
 import {researchEligibility,affordableResearchBatch,retryableResearchAttempt} from './pair-research-queue';
 import {pairDecisionFingerprint,batchDecisionFingerprint,subsetPairPacket} from './pair-research-fingerprint';
-const PILOT=['gbp-usd','aud-nzd','eur-cad'];
+const PILOT=['gbp-usd','eur-cad'];
 export async function preparePairPacket(only?:string[]):Promise<PairPacket>{return databaseTransaction(async c=>{
  await c.query('set transaction isolation level repeatable read');
  const at=new Date(),ctx=await resolveTrackerContext(at,c);
@@ -24,6 +27,11 @@ export async function researchPlan(pilot=false,only?:string[]){
  return {packet,prompts,bounds:researchBounds(pairConfig,packet,prompts),fingerprint:packetFingerprint(packet,prompts)};
 }
 export async function runDailyPairResearch(options:{refreshJobId?:string;pilot?:boolean;contextId?:string;reviewRun?:string;only?:string[]}={}){
+ if(options.only?.some(isDailyPairPaused)){
+  const paused=options.only.filter(isDailyPairPaused),only=options.only.filter(id=>!isDailyPairPaused(id));
+  if(!only.length)return {created:false,status:'paused',reason:NZD_ANALYSIS_PAUSED,paused,accepted:0,remaining:0};
+  options={...options,only};
+ }
  if(options.refreshJobId){const job=(await query<{status:string}>('select status from fx_tracker_refresh_jobs where id=$1',[options.refreshJobId])).rows[0];if(!job||!['succeeded','partial'].includes(job.status))throw Error('Prices have not completed.');}
  const source=options.reviewRun?(await query<{id:string;packet:PairPacket;prompts:{analyst:string;verifier:string};analyst:unknown;invocations:{analyst:unknown};status:string;reason:string;accepted:{id:string}[]}>("select id::text,packet,prompts,analyst,invocations,status,reason,accepted from daily_pair_research_runs where id=$1",[options.reviewRun])).rows[0]:null;
  const contract=await activeResearchContract();
@@ -39,6 +47,16 @@ export async function runDailyPairResearch(options:{refreshJobId?:string;pilot?:
  const attempted:string[]=[],runs:{id:string;status:string;accepted:number}[]=[];
  let reason='';
  while(pending.length){
+  // A source check can expire while an earlier batch is being reviewed.
+  // Recheck the existing gate before each new manual batch can reserve money.
+  if(process.env.RESEARCH_DAILY_MANUAL==='1'){
+   const board=await readMonetaryBoard();
+   const until=Date.now()+reviewHeadroomMs(pending.length),issues=[...monetaryHeadroomIssues(board,until,true),...pairHeadroomIssues(plan.packet,pending,until)];
+   if(issues.length){
+    reason='monetary-inputs-not-ready: '+issues.join('; ');
+    break;
+   }
+  }
   const remaining=await availableRankingBudget(pairConfig);
   const selected=affordableResearchBatch(plan.packet,pending,remaining,pairConfig,plan.prompts,!!source);
   if(!selected){reason='daily-budget-reached';break;}

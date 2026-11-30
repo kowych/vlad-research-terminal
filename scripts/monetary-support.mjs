@@ -6,6 +6,9 @@ createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{i
 const mode=process.argv.slice(2);if(mode.length!==1||!['--plan','--run'].includes(mode[0]))throw Error('Usage: monetary:support -- --plan|--run');
 try{
  const api=await import(moduleUrl(new URL('../lib/research/monetary-support.server.ts',import.meta.url))),packet=await api.readMonetaryPacket();
+ const {monetaryHeadroomIssues,reviewHeadroomMs}=await import(moduleUrl(new URL('../lib/research/review-headroom.ts',import.meta.url)));
+ const {DAILY_FX_INSTRUMENTS}=await import(moduleUrl(new URL('../lib/research/daily-universe.ts',import.meta.url)));
+ const manual=process.env.RESEARCH_DAILY_MANUAL==='1',pairCount=DAILY_FX_INSTRUMENTS.length;
  const {databaseTransaction}=await import(moduleUrl(new URL('../lib/database.ts',import.meta.url)));
  const {structuredCall,structuredRequest,requestBound}=await import(moduleUrl(new URL('../lib/research/fundamental-ai.ts',import.meta.url)));
  const {rankingBudget,availableRankingBudget}=await import(moduleUrl(new URL('../lib/research/fundamental-budget.server.ts',import.meta.url)));
@@ -17,9 +20,11 @@ try{
  const analystBound=requestBound(config,structuredRequest(config,analystPrompt,packet,analystSchema));
  console.log(JSON.stringify({scope:packet.method.scope,issues:packet.issues,rows:packet.rows.map(r=>({currency:r.currency,score:r.score,period:r.period})),analystMaximumUsd:analystBound/1e6,dailyUsd:config.dailyUsd}));
  const published=mode[0]==='--run'?await databaseTransaction(c=>api.readMonetaryBoardFromClient(c)):null;
- if(published?.status==='reviewed'){console.log(JSON.stringify({unchanged:true,publication:published.publicationId,modelCalls:0}));}
+ const headroom=manual&&published?monetaryHeadroomIssues(published,Date.now()+reviewHeadroomMs(pairCount),true):[];
+ if(published?.status==='reviewed'&&!headroom.length){console.log(JSON.stringify({unchanged:true,publication:published.publicationId,modelCalls:0}));}
  else if(mode[0]==='--run'){
   if(packet.issues.length||packet.rows.length!==packet.universe.length)throw Error('Policy source gates failed.');
+  if(manual){const issues=monetaryHeadroomIssues(published,Date.now()+reviewHeadroomMs(pairCount,true));if(issues.length)throw Error(issues.join('; '));}
   // Preflight both bounded requests. Model calls reserve against all existing daily spend atomically.
   const worstReview=requestBound(config,structuredRequest(config,verifierPrompt,{packet,candidate:'x'.repeat(10000)},verifierSchema));
   if(analystBound+worstReview>Math.floor(config.runUsd*1e6))throw Error('Two-call maximum exceeds standing budget.');

@@ -19,22 +19,8 @@ from dataclasses import dataclass
 import psycopg
 
 
-COUNTRY_TERMS: dict[str, tuple[str, ...]] = {
-    "US": ("federal reserve", "fomc", "united states", "u.s.", "white house", "trump"),
-    "IR": ("iran", "iranian", "tehran", "strait of hormuz"),
-    "GB": ("united kingdom", "u.k.", "britain", "british"),
-    "FR": ("france", "french", "euro area", "eurosystem"),
-    "DE": ("germany", "german", "euro area", "eurosystem"),
-    "UA": ("ukraine", "ukrainian", "kyiv", "kiev"),
-    "RU": ("russia", "russian", "moscow", "kremlin"),
-    "AU": ("australia", "australian"), "CA": ("canada", "canadian"),
-    "NZ": ("new zealand", "new zealand's"), "CN": ("china", "chinese", "beijing"),
-    "JP": ("japan", "japanese", "tokyo"), "IT": ("italy", "italian"),
-    "ES": ("spain", "spanish"), "CH": ("switzerland", "swiss"),
-    "NO": ("norway", "norwegian"), "SE": ("sweden", "swedish"),
-    "TR": ("turkey", "turkish", "türkiye"), "IN": ("india", "indian"),
-    "KR": ("south korea", "korea", "korean", "seoul"), "PL": ("poland", "polish", "zloty"),
-}
+from news_countries import COUNTRY_TERMS
+
 
 TOPIC_RULES: tuple[tuple[str, tuple[str, ...], str], ...] = (
     ("policy-rate", ("interest rate", "monetary policy", "deposit facility", "refinancing operations", "fomc"), "macro_release"),
@@ -275,7 +261,7 @@ def enrich_event(cursor: psycopg.Cursor, event_id: str, article: dict[str, str],
     research_relevant = admission['disposition'] in ('essential','watch')
     research_relevance_reason = admission['reason'] if research_relevant else None
     cursor.execute("insert into news_editorial_assessments(event_id,rule_version,review_id,payload) values(%s,%s,%s,%s::jsonb)",(event_id,SELECTION_RULES,article.get('review_id'),json.dumps(admission)))
-    cursor.execute("""insert into news_event_scores (event_id, source_quality, event_significance, systemic_reach, freshness, total_score, market_moving, market_moving_reason, research_relevant, research_relevance_reason, rationale) values (%s, %s, %s, %s, 5, %s, %s, %s, %s, %s, %s) on conflict (event_id) do update set source_quality = excluded.source_quality, event_significance = excluded.event_significance, systemic_reach = excluded.systemic_reach, freshness = excluded.freshness, total_score = excluded.total_score, market_moving = excluded.market_moving, market_moving_reason = excluded.market_moving_reason, research_relevant = excluded.research_relevant, research_relevance_reason = excluded.research_relevance_reason, rationale = excluded.rationale, calculated_at = now()""", (event_id, quality, materiality, systemic, total, market_moving, market_moving_reason, research_relevant, research_relevance_reason, "Versioned Essential/Context admission is based on an evidenced change and a defined financial channel. Source reliability is separate; no realised price reaction or causal direction is inferred."))
+    cursor.execute("""insert into news_event_scores (event_id, source_quality, event_significance, systemic_reach, freshness, total_score, market_moving, market_moving_reason, research_relevant, research_relevance_reason, rationale) values (%s, %s, %s, %s, 5, %s, %s, %s, %s, %s, %s) on conflict (event_id) do update set source_quality = excluded.source_quality, event_significance = excluded.event_significance, systemic_reach = excluded.systemic_reach, freshness = excluded.freshness, total_score = excluded.total_score, market_moving = excluded.market_moving, market_moving_reason = excluded.market_moving_reason, research_relevant = excluded.research_relevant, research_relevance_reason = excluded.research_relevance_reason, rationale = excluded.rationale, calculated_at = now()""", (event_id, quality, materiality, systemic, total, market_moving, market_moving_reason, research_relevant, research_relevance_reason, "Versioned Trading admission requires a defined financial channel. World context also retains attributed geopolitical developments. Source reliability is separate; no realised price reaction or causal direction is inferred."))
 
 
 CLASSIFICATION_RULES = SELECTION_RULES
@@ -283,12 +269,17 @@ CLASSIFICATION_RULES = SELECTION_RULES
 def run(database_url: str) -> None:
     with psycopg.connect(database_url) as connection:
         with connection.cursor() as cursor:
-            cursor.execute("""select a.id,a.headline,a.summary,coalesce(a.published_at,a.normalized_at),s.slug,a.current_revision_id,r.id,r.payload,a.published_at,rv.raw_payload->'primary_facts'
+            cursor.execute("""select a.id,a.headline,a.summary,coalesce(a.published_at,a.normalized_at),s.slug,a.current_revision_id,r.id,r.payload,a.published_at,rv.raw_payload->'primary_facts',
+                (p.article_id is not null and p.revision_id is not distinct from a.current_revision_id and p.review_id is not distinct from r.id) upgrade_only
               from news_articles a join raw_documents raw on raw.id=a.raw_document_id join sources s on s.id=raw.source_id
               left join news_item_revisions rv on rv.id=a.current_revision_id
               left join news_classification_state p on p.article_id=a.id
               left join lateral(select id,payload from news_editorial_reviews where article_id=a.id order by checked_at desc,id desc limit 1) r on true
-              where p.article_id is null or p.revision_id is distinct from a.current_revision_id or p.rule_version<>%s or p.review_id is distinct from r.id
+              where p.article_id is null or p.revision_id is distinct from a.current_revision_id or p.review_id is distinct from r.id
+                or (p.rule_version<>%s and coalesce(a.published_at,a.normalized_at)>=clock_timestamp()-interval '45 days'
+                    and exists(select 1 from news_event_articles ea join news_event_clusters e on e.id=ea.event_id
+                        join news_event_scores sc on sc.event_id=e.id
+                        where ea.article_id=a.id and e.status='open' and not sc.research_relevant))
               order by a.normalized_at,a.id""",(CLASSIFICATION_RULES,))
             rows = cursor.fetchall()
             cursor.execute("select iso2, id::text from countries"); country_ids = dict(cursor.fetchall())
@@ -296,8 +287,13 @@ def run(database_url: str) -> None:
             cursor.execute("select slug, id::text from market_instruments"); instrument_ids = dict(cursor.fetchall())
         created = 0
         with connection.cursor() as cursor:
-            for article_id, headline, summary, published_at, source_slug, revision_id, review_id, review, publisher_date, primary_facts in rows:
+            for article_id, headline, summary, published_at, source_slug, revision_id, review_id, review, publisher_date, primary_facts, upgrade_only in rows:
                 article = {"headline": headline, "summary": summary, "source_slug": source_slug, "published_at":publisher_date.isoformat() if publisher_date else None, "primary_facts":primary_facts, "review_id":review_id, "review":review}
+                # A vocabulary upgrade only re-admits recent background items
+                # newly eligible for World context; never rewrite all history or
+                # reclassify already admitted Trading/World items for a version.
+                if upgrade_only and not assess(article).get('worldContext'):
+                    continue
                 # Retain previous classification and pinned publications; retire
                 # its current projection rather than mixing stale associations.
                 cursor.execute("update news_event_clusters set status='resolved',updated_at=clock_timestamp() where status='open' and id in(select event_id from news_event_articles where article_id=%s)",(article_id,))
@@ -309,7 +305,7 @@ def run(database_url: str) -> None:
                 cursor.execute("insert into news_classification_state(article_id,revision_id,rule_version,review_id) values(%s,%s,%s,%s) on conflict(article_id) do update set revision_id=excluded.revision_id,rule_version=excluded.rule_version,review_id=excluded.review_id,classified_at=clock_timestamp()",(article_id,revision_id,CLASSIFICATION_RULES,review_id))
                 created += 1
         connection.commit()
-    print(f"Created {created} event clusters and enriched {len(rows)} evidence events")
+    print(f"Created {created} event clusters and enriched {created} evidence events")
 
 
 if __name__ == "__main__":

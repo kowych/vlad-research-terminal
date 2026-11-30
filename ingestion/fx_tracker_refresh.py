@@ -179,6 +179,7 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
                  1 if succeeded else 0, Jsonb([] if succeeded else ['EUR/USD']), job_id))
             return succeeded
         failed, completed, successes = [], 0, 0
+        errors = []
         if poi_only or poi_pilot:
             import price_location
             result=price_location.refresh(conn,mc,lambda phase,done,errors,total:progress(conn,job_id,phase,done,errors,total),pilot=poi_pilot,force=poi_pilot)
@@ -203,7 +204,8 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
                     raise ValueError("Provider configuration missing")
                 # Weekends/holidays can leave 30 provider rows below the 21-closed-bar gate.
                 fetched = mc.fetch_td(batch, "1day", 60)
-            except Exception:
+            except Exception as error:
+                errors.append({'input': 'Twelve Data D1', 'code': getattr(mc, 'failure_code', lambda _: 'price-request-failed')(error)})
                 fetched = {}
             for pair in batch:
                 bars = valid_bars(fetched.get(pair, []))
@@ -220,13 +222,15 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
             progress(conn, job_id, "Yahoo daily market", completed, failed)
             try:
                 bars = valid_bars(mc.fetch_yahoo(YAHOO_SYMBOLS[pair], "1d", "3mo"))
-            except Exception:
+            except Exception as error:
+                errors.append({'input': pair + ' Yahoo D1', 'code': getattr(mc, 'failure_code', lambda _: 'price-request-failed')(error)})
                 bars = []
             if bars:
                 save_record(conn, f"market:{pair}", datetime.now(mc.WARSAW), PAIR_SERIES[pair]["providerLabel"], {"bars": bars})
                 successes += 1
             else:
                 failed.append(pair)
+                errors.append({'input': pair + ' D1', 'code': 'no-valid-candles'})
             completed += 1
             progress(conn, job_id, "Yahoo market complete", completed, failed)
         final = "succeeded" if not failed else "partial" if successes else "failed"
@@ -239,6 +243,7 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
                 result = price_location.refresh(conn,mc,lambda title,done,errors,total:progress(conn,job_id,title,offset+done,previous_failed+errors,offset+total))
                 completed += result['completed']
                 failed.extend(result['failed'])
+                errors.extend(result.get('errors', []))
                 successes += result['success']
                 if result['failed']:
                     final='partial' if successes else 'failed'
@@ -267,7 +272,7 @@ def run(conn, job_id, mc, prices_only=False, h1_only=False, poi_only=False, poi_
                 phase += ' · Some policy feeds unavailable'
             else:phase += ' · Policy feeds checked'
         if managed:
-            return {'status':final,'failed':failed,'completed':completed}
+            return {'status':final,'failed':failed,'completed':completed,'errors':errors,'tdReservedCredits':getattr(mc,'_run_spent',0)}
         conn.execute("""update fx_tracker_refresh_jobs set status=%s, phase=%s, completed=%s,
             failed_instruments=%s, finished_at=now(), updated_at=now() where id=%s and status='running'""",
                      (final, phase, completed, Jsonb(failed), job_id))

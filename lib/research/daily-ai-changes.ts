@@ -1,0 +1,13 @@
+import type {DailyAiState} from './daily-ai';
+const exact=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
+export function dailyFiveDayEnd(at:string){
+ const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}),parts=(t:number)=>Object.fromEntries(fmt.formatToParts(new Date(t)).map(p=>[p.type,Number(p.value)])),p=parts(Date.parse(at)),target=Date.UTC(p.year,p.month-1,p.day+5,p.hour,p.minute,p.second,new Date(at).getUTCMilliseconds());let guess=target;
+ for(let i=0;i<4;i++){const q=parts(guess);guess+=target-Date.UTC(q.year,q.month-1,q.day,q.hour,q.minute,q.second,new Date(guess).getUTCMilliseconds());}return new Date(guess).toISOString();
+}
+export function dailyComparisonReceipt(state:DailyAiState){
+ const snapshot=state.snapshot!,previous=state.previous,end=dailyFiveDayEnd(snapshot.asOf.localFacts);
+ return {previousRun:previous?.runId??null,previousCutoff:previous?.cutoff??null,instruments:Object.fromEntries(Object.entries(snapshot.instruments).map(([id,current])=>{
+  const old=previous?.basis?.[id],hypothesis=previous?.instruments.find(e=>e.instrumentId===id),frames=Object.fromEntries((['H4','D1'] as const).map(tf=>{const a=old?.price[tf],b=current.price[tf];const status=!a||!b||a.status!=='current'||b.status!=='current'?'unavailable':a.session!==b.session?'not-comparable':a.closedAt!==b.closedAt?'new-bar':a.close===b.close&&a.sma20===b.sma20?'same-observation':'revised-same-bar';return [tf,{change:status,priceDirectionChanged:a&&b&&a.status==='current'&&b.status==='current'?a.bias!==b.bias:null}];}));
+  const a=old?.relativeRates?.forwards,b=current.relativeRates?.forwards,comparable=!!a?.comparable&&!!b?.comparable&&['baseValuationDate','quoteValuationDate','window','quoteWindow'].every(k=>exact(a[k as keyof typeof a],b[k as keyof typeof b]));
+  return [id,{frames,previousHighlighted:hypothesis?previous?.highlights?.includes(id)??null:null,forwards:{status:!comparable?'not-comparable':a!.basePercent===b!.basePercent&&a!.quotePercent===b!.quotePercent?'unchanged':'revised-same-valuation',spreadChangePp:comparable?b!.baseMinusQuoteSpreadPp!-a!.baseMinusQuoteSpreadPp!:null}}];})),eventWindow:{from:snapshot.asOf.localFacts,through:end,timeZone:'Europe/Warsaw',calendarDays:5,timing:'source-listed/unverified; partial calendar',events:snapshot.events.upcoming.map(e=>{const at=String((e.period as Record<string,unknown>)?.sourceListedAt??'');return {factId:e.factId,withinWindow:Number.isFinite(Date.parse(at))?Date.parse(at)>=Date.parse(snapshot.asOf.localFacts)&&Date.parse(at)<=Date.parse(end):null};})}};
+}

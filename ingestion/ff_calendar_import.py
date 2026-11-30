@@ -22,6 +22,7 @@ from psycopg.types.json import Jsonb
 
 SOURCE_URL = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json'
 NEXT_SOURCE_URL = 'https://nfs.faireconomy.media/ff_calendar_nextweek.json'
+NEXT_HTML_SOURCE_URL = 'https://www.forexfactory.com/calendar?week=next'
 LAST_SOURCE_URL = 'https://nfs.faireconomy.media/ff_calendar_lastweek.json'
 SOURCE = 'forex-factory'
 IDENTITY_VERSION = 'ff-local-day-v1'
@@ -93,7 +94,7 @@ def normalize_cache(cache, now=None):
 def archive(conn, cache, now=None):
     acquired, events, payload_hash = normalize_cache(cache, now)
     source_url=cache.get('source_url',SOURCE_URL)
-    if source_url not in (SOURCE_URL,NEXT_SOURCE_URL,LAST_SOURCE_URL):raise ValueError('Unknown calendar endpoint')
+    if source_url not in (SOURCE_URL,NEXT_SOURCE_URL,LAST_SOURCE_URL,NEXT_HTML_SOURCE_URL):raise ValueError('Unknown calendar endpoint')
     # Caller owns the transaction; all records become visible together.
     conn.execute('select pg_advisory_xact_lock(87203942)')
     snapshot = conn.execute('''insert into calendar_source_snapshots

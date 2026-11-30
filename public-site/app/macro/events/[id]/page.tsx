@@ -1,0 +1,3 @@
+import Link from 'next/link';import PageHeader from '@/components/PageHeader';import I18nText from '@/components/I18nText';import {notFound} from 'next/navigation';import {demoNews} from '@/lib/public-site/demo';import {DemoNotice} from '../../../../components/Notices';
+export function generateStaticParams(){return demoNews().map(e=>({id:e.id}));}export const dynamicParams=false;
+export default async function Event({params}:{params:Promise<{id:string}>}){const {id}=await params,e=demoNews().find(e=>e.id===id);if(!e)notFound();return <section className="page-shell"><Link href="/macro/world" className="back-link"><I18nText>← World context</I18nText></Link><PageHeader title={e.title}/><DemoNotice/><p><I18nText>{e.summary}</I18nText></p></section>;}

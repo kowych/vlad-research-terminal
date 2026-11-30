@@ -100,8 +100,33 @@ def fail_series(db, sid, key, code, next_check):
         dataset_key=excluded.dataset_key,attempted_at=excluded.attempted_at,next_check_at=excluded.next_check_at,status='failed',error_code=excluded.error_code''', (sid,key,next_check,code))
 
 
-def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None, economy=None, source=None, dataset=None):
+def policy_reference_due(db, specs, check_before, now):
+    """The existing BIS daily reference gate can expire before its check TTL.
+
+    This is only an early successful-check renewal in an owner-scoped pass.
+    Failed-source backoff and the reference-age criterion are unchanged.
+    """
+    if check_before is None or not all(s.source == 'bis-policy-rates' for s in specs):
+        return False
+    from pathlib import Path
+    maximum = json.loads((Path(__file__).resolve().parents[1] / 'data/monetary-support-v5.json').read_text())['maximumReferenceAgeDays']
+    for spec in specs:
+        latest = db.execute("""select max(o.period_start) from observations o
+            join source_series ss on ss.id=o.source_series_id join sources s on s.id=ss.source_id
+            where s.slug=%s and ss.external_id=%s and o.value is not null
+            and o.period_start<=(%s::timestamptz at time zone 'UTC')::date and o.ingested_at<=%s
+            and (o.published_at is null or o.published_at<=%s)
+            and (o.as_of_date is null or o.as_of_date<=(%s::timestamptz at time zone 'UTC')::date)""",
+            (spec.source,spec.external,now,now,now,now)).fetchone()[0]
+        if latest is None or (check_before.astimezone(timezone.utc).date()-latest).days > maximum:
+            return True
+    return False
+
+
+def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None, economy=None, source=None, dataset=None, check_before=None):
     now = datetime.now(timezone.utc)
+    if check_before is not None and (os.environ.get('RESEARCH_DAILY_MANUAL') != '1' or not dataset or check_before.tzinfo is None or not now < check_before <= now+timedelta(hours=2)):
+        raise ValueError('Policy headroom requires a bounded scoped manual refresh')
     today = now.date()
     countries = dict(db.execute('select iso2,iso3 from countries where active order by iso2').fetchall())
     if country and country not in countries:
@@ -180,7 +205,10 @@ def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None, economy
                 db.commit()
                 release_ids = due_release_ids(db,key,state[2],now)
                 db.commit()
-                if not should_probe(state[0],state[1],bootstrap,release_ids,now):
+                # A manual AI pass may need the existing successful policy check
+                # renewed slightly early. Never bypass failure backoff.
+                headroom_due = check_before is not None and state[1] == 0 and (state[0] <= check_before or policy_reference_due(db,specs,check_before,now))
+                if not headroom_due and not should_probe(state[0],state[1],bootstrap,release_ids,now):
                     totals['skipped'] += len(specs)
                     report_progress()
                     continue
@@ -252,6 +280,10 @@ def cycle(db, country=None, plan=False, fetcher=fetch, on_progress=None, economy
                     report_progress()
                 if failures:
                     failure = failures[0]
+                    if key in ('rbnz:b2-daily-ocr', 'ecb:dfr') and getattr(failure, 'diagnostic', None):
+                        detail = {'dataset': key, 'error': failure.code, 'request': failure.diagnostic}
+                        totals.setdefault('sourceFailures', []).append(detail)
+                        print(json.dumps(detail, sort_keys=True), flush=True)
                     delay = max(min(86400,900*(2**min(state[1],6))),max(e.retry_seconds for e in failures))
                     db.execute("update macro_dataset_refresh_state set status='failed',failures=failures+1,error_code=%s,next_check_at=%s where dataset_key=%s",(failure.code,now+timedelta(seconds=delay),key))
                 else:
@@ -293,6 +325,7 @@ def main():
     parser.add_argument('--plan',action='store_true')
     parser.add_argument('--source')
     parser.add_argument('--dataset')
+    parser.add_argument('--check-before',type=datetime.fromisoformat)
     parser.add_argument('--economy',choices=['us','euro-area','gb','nz','jp','au','ca'])
     args = parser.parse_args()
     for sig in (signal.SIGINT,signal.SIGTERM):
@@ -301,7 +334,7 @@ def main():
         with psycopg.connect(os.environ['DATABASE_URL'],connect_timeout=5) as db:
             db.execute("set statement_timeout='30s'")
             db.commit()
-            result = cycle(db,args.country,args.plan,economy=args.economy,source=args.source,dataset=args.dataset)
+            result = cycle(db,args.country,args.plan,economy=args.economy,source=args.source,dataset=args.dataset,check_before=args.check_before)
         if result.get('failed') or result.get('publicationFailed') or STOPPED:
             return 1
         return 0

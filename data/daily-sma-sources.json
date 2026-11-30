@@ -1,0 +1,250 @@
+{
+  "version": "daily-sma-inputs-v1",
+  "deferredInputs": {
+    "xau-usd:D1": "D1 acquisition deferred by owner; retained source history is preserved"
+  },
+  "windows": {
+    "fxH4": 150,
+    "metalH4": 150,
+    "H4": 24,
+    "D1": 24
+  },
+  "instruments": [
+    {
+      "id": "xau-usd",
+      "symbol": "XAU/USD",
+      "kind": "metal",
+      "series": {
+        "H4": "xau-usd.twelvedata.poi.h4.v1",
+        "D1": "xau-usd.twelvedata.sydney.d1.v1"
+      }
+    },
+    {
+      "id": "eur-usd",
+      "symbol": "EUR/USD",
+      "kind": "fx",
+      "series": {
+        "H4": "eur-usd.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "gbp-usd",
+      "symbol": "GBP/USD",
+      "kind": "fx",
+      "series": {
+        "H4": "gbp-usd.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "usd-jpy",
+      "symbol": "USD/JPY",
+      "kind": "fx",
+      "series": {
+        "H4": "usd-jpy.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "usd-chf",
+      "symbol": "USD/CHF",
+      "kind": "fx",
+      "series": {
+        "H4": "usd-chf.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "usd-cad",
+      "symbol": "USD/CAD",
+      "kind": "fx",
+      "series": {
+        "H4": "usd-cad.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "aud-usd",
+      "symbol": "AUD/USD",
+      "kind": "fx",
+      "series": {
+        "H4": "aud-usd.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "nzd-usd",
+      "symbol": "NZD/USD",
+      "kind": "fx",
+      "series": {
+        "H4": "nzd-usd.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "eur-jpy",
+      "symbol": "EUR/JPY",
+      "kind": "fx",
+      "series": {
+        "H4": "eur-jpy.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "eur-chf",
+      "symbol": "EUR/CHF",
+      "kind": "fx",
+      "series": {
+        "H4": "eur-chf.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "eur-cad",
+      "symbol": "EUR/CAD",
+      "kind": "fx",
+      "series": {
+        "H4": "eur-cad.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "eur-nzd",
+      "symbol": "EUR/NZD",
+      "kind": "fx",
+      "series": {
+        "H4": "eur-nzd.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "aud-nzd",
+      "symbol": "AUD/NZD",
+      "kind": "fx",
+      "series": {
+        "H4": "aud-nzd.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "aud-jpy",
+      "symbol": "AUD/JPY",
+      "kind": "fx",
+      "series": {
+        "H4": "aud-jpy.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "usd-pln",
+      "symbol": "USD/PLN",
+      "kind": "fx",
+      "series": {
+        "H4": "usd-pln.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "btc-usd",
+      "symbol": "BTC/USD",
+      "kind": "crypto",
+      "series": {
+        "H4": "btc-usd.twelvedata.sma.h4.v1",
+        "D1": "btc-usd.twelvedata.sma.d1.v1"
+      }
+    },
+    {
+      "id": "eth-usd",
+      "symbol": "ETH/USD",
+      "kind": "crypto",
+      "series": {
+        "H4": "eth-usd.twelvedata.sma.h4.v1",
+        "D1": "eth-usd.twelvedata.sma.d1.v1"
+      }
+    },
+    {
+      "id": "eur-gbp",
+      "symbol": "EUR/GBP",
+      "kind": "fx",
+      "series": {
+        "H4": "eur-gbp.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "eur-aud",
+      "symbol": "EUR/AUD",
+      "kind": "fx",
+      "series": {
+        "H4": "eur-aud.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "gbp-aud",
+      "symbol": "GBP/AUD",
+      "kind": "fx",
+      "series": {
+        "H4": "gbp-aud.twelvedata.poi.h4.v1"
+      }
+    },
+    {
+      "id": "gbp-jpy",
+      "symbol": "GBP/JPY",
+      "kind": "fx",
+      "series": {
+        "H4": "gbp-jpy.twelvedata.poi.h4.v1"
+      }
+    }
+  ],
+  "preparedSources": [
+    {
+      "id": "sp500",
+      "provider": "yahoo",
+      "symbol": "^GSPC",
+      "identity": "cash-index",
+      "session": "US cash index; America/New_York; regular09:30-16:00; explicit holidays/early closes",
+      "enabled": false,
+      "blocker": "Cash-index hourly response and complete session calendar not yet verified on the existing Yahoo endpoint; native H4 is not supplied by the current D1 adapter"
+    },
+    {
+      "id": "nas100",
+      "provider": "yahoo",
+      "symbol": "^NDX",
+      "identity": "cash-index",
+      "session": "US cash index; America/New_York; regular09:30-16:00; explicit holidays/early closes",
+      "enabled": false,
+      "blocker": "NASDAQ100 cash-index hourly response and complete session calendar not yet verified on Yahoo; no ETF substitution"
+    },
+    {
+      "id": "ger40",
+      "provider": "yahoo",
+      "symbol": "^GDAXI",
+      "identity": "DAX cash index",
+      "session": "Europe/Berlin; Xetra-based calculation; first component prices/by09:06, closing auction; source grid must be verified",
+      "enabled": false,
+      "blocker": "DAX-specific hourly grid, closing auction boundary and complete calendar unverified; Xetra retail/LDAX hours cannot be substituted"
+    },
+    {
+      "id": "eu50",
+      "provider": "yahoo",
+      "symbol": "^STOXX50E",
+      "identity": "EURO STOXX50 price index",
+      "session": "European index calculation09:00-18:00 CET/CEST; own calculation calendar, not Xetra cash close",
+      "enabled": false,
+      "blocker": "EURO STOXX50 hourly grid/calculation calendar and provider timezone unverified; no future or ETF substitution"
+    },
+    {
+      "id": "wti-crude",
+      "provider": "yahoo",
+      "symbol": "CL=F",
+      "identity": "Existing WTI futures proxy; not spot",
+      "session": "NYMEX CL; America/Chicago; trade day prior17:00-current16:00 with daily break; product-specific holidays",
+      "enabled": false,
+      "blocker": "Existing CL=F is a rolling futures proxy; actual contract/roll continuity and hourly/session evidence unverified. No different contract or spot substitution authorised"
+    },
+    {
+      "id": "xag-usd",
+      "provider": "yahoo",
+      "symbol": "SI=F",
+      "identity": "Existing silver futures proxy behind XAG/USD label",
+      "session": "COMEX SI futures calendar required for SI=F; spot XAG/USD requires its own provider session",
+      "enabled": false,
+      "blocker": "Spot/futures identity unresolved: existing SI=F D1 is not spot XAG/USD and has no H4 path. Twelve Data spot commodity history is listed for Grow; Basic access is not established"
+    },
+    {
+      "id": "dxy",
+      "provider": "derived",
+      "symbol": null,
+      "identity": "Existing five-leg synthetic USD basket; SEK omitted; constant55.1557",
+      "session": "Requires exactly synchronous H4 and reconstructed D1 closes of EUR/USD, USD/JPY, GBP/USD, USD/CAD, USD/CHF",
+      "enabled": false,
+      "blocker": "Existing card is not ICE DXY: five-leg synthetic basket omits SEK. Owner must choose preserving this identity or approving actual ICE DXY/six-leg data; daily leg extremes cannot manufacture index H4 OHLC"
+    }
+  ]
+}

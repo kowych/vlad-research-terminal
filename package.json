@@ -13,6 +13,9 @@
     "tracker:import": "node scripts/tracker-import.mjs",
     "check": "node scripts/check.mjs",
     "check:fast": "node scripts/check.mjs --fast",
+    "check:unit": "node scripts/check-tests.mjs unit",
+    "check:db": "node scripts/check-tests.mjs db",
+    "check:legacy-db": "node scripts/check-tests.mjs legacy-db",
     "check:db:init": "node scripts/check-db-init.mjs",
     "doctor": "node scripts/doctor.mjs",
     "db:backup": "node scripts/database-backup.mjs backup",
@@ -37,7 +40,10 @@
     "monetary:support": "node scripts/monetary-support.mjs",
     "daily:research": "node scripts/daily-pair-research.mjs",
     "daily:outcomes": "node scripts/pair-research-outcomes.mjs",
-    "daily:data": "node scripts/daily-pair-data.mjs"
+    "daily:data": "node scripts/daily-pair-data.mjs",
+    "public:build": "node scripts/public-site-build.mjs",
+    "public:preview": "node scripts/public-site-preview.mjs",
+    "public:deploy": "node scripts/public-site-deploy.mjs"
   },
   "dependencies": {
     "@types/pg": "^8.23.1",

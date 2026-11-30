@@ -1,4 +1,4 @@
-import method from '@/data/monetary-support-v4.json';
+import method from '@/data/monetary-support-v5.json';
 import type {MonetaryPacket} from './monetary-support.server';
 import type {RateExpectations} from './rate-expectations';
 export {method as monetaryExpectationsMethod};

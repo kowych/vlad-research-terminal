@@ -8,7 +8,7 @@ import {pairDataCoverage} from './pair-data-standard';
 // and from H4 execution clearance. No new direction or model claim is generated.
 export const HTF_VALIDITY_VERSION='htf-retention-v1';
 export const HTF_QUOTE_MAX_AGE_MS=4*3600000+10*60000;
-const ignored=new Set(['knownAt','checkedAt','acquiredAt','availableAt','sourceIds','evidenceIds','barIds','snapshotIds','inputIds','inputId','id','assessedAt','policyEvidence']);
+const ignored=new Set(['validUntil','knownAt','checkedAt','acquiredAt','availableAt','sourceIds','evidenceIds','barIds','snapshotIds','inputIds','inputId','id','assessedAt','policyEvidence']);
 const object=(v:unknown)=>(v??{}) as Record<string,unknown>;
 function canonical(v:unknown):unknown{
  if(Array.isArray(v))return v.map(canonical);

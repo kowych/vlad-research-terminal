@@ -9,7 +9,7 @@ import styles from './Positions.module.css';
 const subscribeHydration=()=>()=>{};
 const clientReady=()=>true;
 const serverReady=()=>false;
-export default function OwnerAccess({owner=false,login=false,returnTo='/journal'}:{owner?:boolean;login?:boolean;returnTo?:string}){
+export default function OwnerAccess({owner=false,login=false,returnTo='/'}:{owner?:boolean;login?:boolean;returnTo?:string}){
  const ready=useSyncExternalStore(subscribeHydration,clientReady,serverReady);
  const [error,setError]=useState(''),[busy,setBusy]=useState(false);const router=useRouter();
  async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const form=e.currentTarget;if(owner&&!await confirmUnsavedNavigation(ownerReturnTo(returnTo)))return;setBusy(true);setError('');try{const response=await fetch(owner?'/api/owner/logout':'/api/owner/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(owner?{}:{password:new FormData(form).get('password')})});const result=await response.json();if(!response.ok)throw Error(result.message);form.reset();router.replace(ownerReturnTo(returnTo));router.refresh();}catch(e){setError(e instanceof Error?e.message:'Login unavailable');}finally{setBusy(false);}}

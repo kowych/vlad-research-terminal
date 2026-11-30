@@ -1,0 +1,5 @@
+// Explicit owner maintenance command. Never imported by GET, polling or workers.
+import {moduleUrl} from './server-module-loader.mjs';import {pathToFileURL} from 'node:url';import {createRequire} from 'node:module';
+if(process.argv.length!==4||process.argv[2]!=='--once'||!/^[0-9a-f-]{36}$/.test(process.argv[3]??''))throw Error('Use --once with the exact displayed successful run ID');
+createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(),false,{info(){},error(){}});
+try{const {query}=await import(moduleUrl(pathToFileURL(process.cwd()+'/lib/database.ts'))),identity=(await query('select current_database() db,inet_server_port() port')).rows[0];if(identity.db!=='muklanovich_research'||identity.port!==5432)throw Error('Explicit working translation requires verified operational target');const {translateDisplayedDailyAi}=await import(moduleUrl(pathToFileURL(process.cwd()+'/lib/research/daily-ai-translation.server.ts'))),receipt=await translateDisplayedDailyAi(process.argv[3]);console.log(JSON.stringify(receipt));if(receipt.status==='failed')process.exitCode=1;}finally{await globalThis.macroPool?.end();}

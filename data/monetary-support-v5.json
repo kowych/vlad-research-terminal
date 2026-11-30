@@ -1,0 +1,56 @@
+{
+  "version": "monetary-support-v5",
+  "scope": "comparable-observed-monetary-policy",
+  "scoreMin": 0,
+  "scoreMax": 10,
+  "center": 5,
+  "levelCoefficient": 1.5,
+  "changeCoefficient": 0.5,
+  "changeLookbackMonths": 6,
+  "minimumHistoryMonths": 12,
+  "maximumReferenceAgeDays": 10,
+  "maximumCheckAgeHours": 24,
+  "gapThreshold": 1,
+  "publicationMaxAgeHours": 24,
+  "status": "experimental",
+  "factorsExcluded": [
+    "inflation-adjusted-rates",
+    "activity",
+    "external-position",
+    "risk"
+  ],
+  "universe": [
+    "us",
+    "euro-area",
+    "gb",
+    "jp",
+    "au",
+    "ca",
+    "ch",
+    "pl"
+  ],
+  "formula": "clip(5 + 1.5*(level input - median level input) + 0.5*(six-month policy change - median policy change), 0, 10)",
+  "interpretation": "Relative nominal policy support; forwards are separate evidence, not a score substitute. No validated return forecast.",
+  "levelBasis": "observed policy level for the fixed eight currencies; NZD temporarily excluded",
+  "fallbackBasis": "none; missing required policy evidence blocks the common score",
+  "historicalDeltas": "Comparable policy-only scores within the same eight-currency method. Nine-currency reviews are historical only.",
+  "separateEvidence": "Observed forwards may inform research only with matched horizon/basis and valuation dates; never added selectively to the common score.",
+  "currencies": [
+    "USD",
+    "EUR",
+    "GBP",
+    "JPY",
+    "AUD",
+    "CAD",
+    "CHF",
+    "PLN"
+  ],
+  "pausedPairs": [
+    "nzd-usd",
+    "eur-nzd",
+    "aud-nzd"
+  ],
+  "temporaryExclusion": "NZD policy source unavailable; restoration requires a separately approved methodology version",
+  "medianConvention": "average-middle",
+  "medianDefinition": "One common median for all eight rows; for an even set, average the fourth and fifth sorted values."
+}

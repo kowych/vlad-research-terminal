@@ -1,5 +1,6 @@
-export type ResearchPost = { slug: string; title: string; summary: string; category: string; publishedAt: string; status: "ACTIVE" | "UPDATED" | "CLOSED"; thesis: string; catalysts: string[]; invalidation: string; };
-export type DailyNote = { slug: string; title: string; summary: string; publishedAt: string; tags: string[]; };
+import type {AuthorVersion} from './journal/model';
+export type ResearchPost = AuthorVersion & { slug: string; title: string; summary: string; category: string; publishedAt: string; status: "ACTIVE" | "UPDATED" | "CLOSED"; thesis: string; catalysts: string[]; invalidation: string; };
+export type DailyNote = AuthorVersion & { slug: string; title: string; summary: string; publishedAt: string; tags: string[]; };
 export type PositionFollowUp = { date: string; title: string; note: string; };
 export type Position = {
   slug: string;

@@ -1,0 +1,17 @@
+{
+  "version": "daily-ai-model-v1",
+  "enabled": true,
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "medium",
+  "serviceTier": "default",
+  "maxOutputTokens": 32000,
+  "timeoutMs": 600000,
+  "budgetPolicy": "manual-no-app-dollar-cap",
+  "priceCheckedAt": "2026-11-23",
+  "priceReviewPolicy": "reference-only",
+  "priceSources": [
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+    "https://developers.openai.com/api/docs/guides/prompt-caching"
+  ]
+}

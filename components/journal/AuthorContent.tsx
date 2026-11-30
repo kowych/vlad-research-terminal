@@ -1,17 +1,29 @@
 'use client';
-import {useState} from 'react';
 import {authorText,type AuthorVersion} from '@/lib/journal/model';
 import useJournalText from './useJournalText';
 import s from './MonthlyJournal.module.css';
-const labels:Record<string,string>={title:'Idea title',thought:'Thought & reasoning',entryConditions:'Entry conditions',invalidation:'Cancellation conditions',pattern:'Custom pattern',note:'Follow-up / reflection'};
+export const assessmentFields=[{field:'marketIntent',key:'marketIntent',label:'Which way is the market trying to go?'},{field:'marketProgress',key:'marketProgress',label:'Is it doing a good job in its attempt to go that way?'}] as const;
+const labels:Record<string,string>={title:'Idea title',thought:'Thought & reasoning',marketIntent:'Which way is the market trying to go?',marketProgress:'Is it doing a good job in its attempt to go that way?',entryConditions:'Entry conditions',invalidation:'Cancellation conditions',pattern:'Custom pattern',note:'Follow-up / reflection'};
 export const authorFieldLabel=(key:string)=>labels[key]??key;
-export function AuthorCopy({record,text,name,english,heading=false,compact=false}:{record:AuthorVersion;text:string;name:string;english:boolean;heading?:boolean;compact?:boolean}){
- const t=useJournalText(),[showOriginal,setShowOriginal]=useState(false),view=authorText(record,text,name,english),source=record.sourceLanguage??'ru';
- if(view.text!==null)return <><span lang={view.lang} data-author-field={name}>{view.text}</span>{!compact&&(view.status==='demo'||view.status==='translated'||heading)&&<small className={s.translationState}>{t(view.status==='demo'?'Demo translation':view.status==='translated'?'Manual translation':'Original')} {view.status==='original'?source.toUpperCase():''} · {t('Source revision')} {record.revision??1}</small>}</>;
- return <span data-translation-state={view.status} className={s.authorMissing}><small className={s.translationState}>{t(english?'English translation':'Russian translation')} · {t(view.status==='stale'?'Outdated':'Unavailable')}</small><button type="button" className={s.textButton} aria-expanded={showOriginal} onClick={()=>setShowOriginal(v=>!v)}>{t(showOriginal?'Hide original':'Show original')} ({source.toUpperCase()})</button>{showOriginal&&<span lang={source} className={s.originalCopy}><small className={s.translationState}>{t('Original')} {source.toUpperCase()} · {t('Revision')} {record.revision??1}</small><span data-author-field={name}>{text}</span></span>}</span>;
+export function AuthorRecordNotice({record,fields,english}:{record:AuthorVersion;fields:Record<string,string>;english:boolean}){
+ const states=Object.entries(fields).filter(([,text])=>text.trim()).map(([name,text])=>authorText(record,text,name,english));
+ if(!states.some(s=>s.text===null))return null;
+ const stale=states.some(s=>s.status==='stale'),source=(record.sourceLanguage??'ru').toUpperCase();
+ return <p className={s.translationState} role="note" data-author-notice>{english?(stale?`Translation outdated · showing ${source} original`:`${source} original · English translation unavailable`):(stale?`Перевод устарел · показан оригинал ${source}`:`Оригинал ${source} · русский перевод пока недоступен`)}</p>;
+}
+export function AuthorCopy({record,text,name,english,heading=false,compact=false,quiet=false}:{record:AuthorVersion;text:string;name:string;english:boolean;heading?:boolean;compact?:boolean;quiet?:boolean}){
+ const view=authorText(record,text,name,english),source=record.sourceLanguage??'ru';
+ const values=record as AuthorVersion&Record<string,unknown>;
+ const partial=heading&&['title','thought','entryConditions','invalidation','summary','thesis'].some(k=>typeof values[k]==='string'&&(values[k] as string).trim()&&authorText(record,values[k] as string,k,english).text===null);
+ return <><span lang={view.text===null?source:view.lang} data-author-field={name} data-translation-state={view.status}>{view.text??text}</span>{!quiet&&(partial||view.text===null&&(heading||compact||name==='note'||name==='pattern'))&&<small className={s.translationState}>{english?'Russian original · English translation pending or unavailable':'Оригинал на английском · перевод недоступен'}</small>}</>;
+}
+export function IdeaAssessment({record,english}:{record:AuthorVersion&{marketIntent?:string;marketProgress?:string};english:boolean}){
+ const t=useJournalText();const fields=assessmentFields.filter(f=>record[f.key]?.trim());
+ if(!fields.length)return null;
+ return <div className={s.initialAssessment}>{fields.map(f=><section key={f.key}><h4>{t(f.label)}</h4><p className={s.reviewText+' '+s.followupCopy}><AuthorCopy record={record} text={record[f.key]!} name={f.key} english={english} quiet/></p></section>)}</div>;
 }
 export function AuthorNavTitle({record,text,english}:{record:AuthorVersion;text:string;english:boolean}){
- const t=useJournalText(),view=authorText(record,text,'title',english);return <span lang={view.text===null?undefined:view.lang}>{view.text??((english?'EN':'RU')+' · '+t(view.status==='stale'?'Outdated':'Unavailable'))}</span>;
+ const view=authorText(record,text,'title',english);return <span lang={view.text===null?(record.sourceLanguage??'ru'):view.lang}>{view.text??text}</span>;
 }
 export type AuthorEditor={record:AuthorVersion;values:Record<string,string>;fields:{field:string;key:string;label:string}[];editing:boolean};
 export function AuthorPreview({info,fields,english}:{info:AuthorEditor;fields:Record<string,string>;english:boolean}){

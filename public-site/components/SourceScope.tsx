@@ -1,0 +1,7 @@
+'use client';
+import {useLanguage} from '@/components/LanguageProvider';
+export default function SourceScope(){const ru=useLanguage().locale==='ru';return <>
+<p>{ru?'Реальная статистика: сохранённые ставки BIS, депозитная ставка и MRO ECB, справочные валютные курсы ECB. Курсы показаны в сохранённом пересчёте USD за единицу местной валюты; это не исполнимые котировки.':'Real statistics: saved BIS policy rates, ECB deposit/MRO rates and ECB reference exchange rates. FX values use the retained USD-per-local-currency cross calculation; these are not executable quotes.'}</p>
+<p>{ru?'World Bank, Eurostat и остальные семейства источников не добавлены общим разрешением: их ряды отсутствуют в подтверждённом allowlist этой публичной версии. Это ограничение публикации, а не утверждение об отсутствии данных на Mac.':'World Bank, Eurostat and other source families are not admitted by blanket permission: their series are outside this public version’s confirmed allowlist. This is a publication boundary, not a claim that the Mac has no data.'}</p>
+<p>{ru?'Демонстрационный Macro-профиль — одна вымышленная экономика, одинаковая на всех страницах стран. Его цифры не являются показателями этих стран. Daily оценивает свои синтетические входы на фиксированное опорное время; дата сборки снимка показывается отдельно.':'The Macro demonstration is one fictional economy, identical on every country page. Its figures are not statistics for those countries. Daily evaluates its synthetic inputs at a fixed reference time; snapshot preparation is dated separately.'}</p>
+</>;}

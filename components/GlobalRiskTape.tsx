@@ -29,7 +29,7 @@ function formatCountries(event: RiskEvent) {
   return event.countryIso2.length > names.length ? `${names.join(" · ")} +${event.countryIso2.length - names.length}` : names.join(" · ");
 }
 
-export default function GlobalRiskTape({ initial,embedded=false }: { initial?: RiskTapeResponse;embedded?:boolean }) {
+export default function GlobalRiskTape({ initial,embedded=false,owner=false }: { initial?: RiskTapeResponse;embedded?:boolean;owner?:boolean }) {
  const {t}=useLanguage();
   const [tape, setTape] = useState<RiskTapeResponse | undefined>(initial);
   const [error, setError] = useState<string>();
@@ -37,24 +37,26 @@ export default function GlobalRiskTape({ initial,embedded=false }: { initial?: R
   const [period, setPeriod] = useState<(typeof periods)[number]['value']>('week');
   const [world, setWorld] = useState<WorldNews>();
   const [worldError, setWorldError] = useState(false);
-  const [refreshVersion,setRefreshVersion]=useState(0);
 
   useEffect(() => {
     let active = true;
-    const refresh = async () => {
+    const refresh = async (useInitial=false) => {
       try {
-        const response = await fetch('/api/risk-signals');
-        if (!response.ok) throw new Error('News update unavailable.');
-        const nextTape = await response.json() as RiskTapeResponse;
+        let nextTape=useInitial?initial:undefined;
+        if(!nextTape){
+          const response = await fetch('/api/risk-signals');
+          if (!response.ok) throw new Error('News update unavailable.');
+          nextTape=await response.json() as RiskTapeResponse;
+        }
         if (active) { setTape(nextTape); setError(undefined); }
       } catch {
         if (active) setError('News update unavailable. Showing saved evidence.');
       }
     };
-    void refresh();
+    void refresh(true);
     const interval = window.setInterval(() => void refresh(), REFRESH_MS);
     return () => { active = false; window.clearInterval(interval); };
-  }, [refreshVersion]);
+  }, [initial]);
 
   useEffect(() => {
     if (view !== 'world') return;
@@ -72,7 +74,7 @@ export default function GlobalRiskTape({ initial,embedded=false }: { initial?: R
     void refresh();
     const interval = window.setInterval(() => void refresh(), REFRESH_MS);
     return () => { controller.abort(); window.clearInterval(interval); };
-  }, [view, period,refreshVersion]);
+  }, [view, period]);
 
   const visible = useMemo(() => {
     if (!tape) return [];
@@ -97,7 +99,7 @@ export default function GlobalRiskTape({ initial,embedded=false }: { initial?: R
   };
 
   return <section className="risk-tape" aria-label={t("News")}>
-    <SectionToolbar title={embedded?undefined:"WORLD NEWS"} controlActions={<NewsRefresh onComplete={()=>setRefreshVersion(v=>v+1)} />} meta={
+    <SectionToolbar title={embedded?undefined:"WORLD NEWS"} controlActions={<NewsRefresh owner={owner} />} meta={
       <p role="status"><I18nText>{view === 'trading'
         ? tape ? `${visible.length} EVENT${visible.length === 1 ? '' : 'S'}` : 'LOADING'
         : worldReady ? `${world!.topics.length} TOPIC${world!.topics.length === 1 ? '' : 'S'}` : worldError ? 'UNAVAILABLE' : 'LOADING'}</I18nText></p>

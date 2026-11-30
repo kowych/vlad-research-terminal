@@ -30,14 +30,19 @@ export async function readRetainedDailySnapshot(now=new Date(),run:typeof query=
   order by published_at desc,id desc limit 1) saved`,[CONTEXT_RULE_VERSION,CONTEXT_HORIZON,now.toISOString()]);
  if(!row?.snapshot?.assessment||!Array.isArray(row.snapshot.markets)||!Number.isFinite(Date.parse(row.snapshot.observedAt)))return null;
  const contextVersion={id:row.id,asOf:new Date(row.as_of).toISOString(),publishedAt:new Date(row.published_at).toISOString(),ruleVersion:CONTEXT_RULE_VERSION,horizon:CONTEXT_HORIZON};
- const {rows:accepted}=await run<{id:string;research:PairResearch}>(`select distinct on(p->>'id') p->>'id' id,
- jsonb_build_object('runId',r.id,'contextId',r.context_id,'cutoff',r.packet->>'cutoff','publishedAt',r.finished_at,'current',false,
- 'horizon',r.packet->>'horizon','analysis',p,'entry',pair->>'entry','missing',pair->'missing') research
+ // Extract metadata from large packets only after selecting the latest valid
+ // accepted row per pair; retain the same joins, withdrawals and known-at gate.
+ const {rows:accepted}=await run<{id:string;research:PairResearch}>(`with latest as materialized (
+ select distinct on(p->>'id') r.id,r.context_id,r.packet,r.finished_at,p,pair
  from daily_pair_research_runs r cross join lateral jsonb_array_elements(r.accepted) p
  cross join lateral jsonb_array_elements(r.packet->'pairs') pair
  where pair->>'id'=p->>'id' and r.status in ('reviewed','partial') and r.finished_at<=$1
  and not exists(select 1 from daily_pair_research_withdrawals w where w.run_id=r.id and w.pair_id=p->>'id' and w.created_at<=$1)
- order by p->>'id',r.finished_at desc,r.id desc`,[now.toISOString()]);
+ order by p->>'id',r.finished_at desc,r.id desc)
+ select l.p->>'id' id,
+ jsonb_build_object('runId',l.id,'contextId',l.context_id,'cutoff',l.packet->>'cutoff','publishedAt',l.finished_at,'current',false,
+ 'horizon',l.packet->>'horizon','analysis',l.p,'entry',l.pair->>'entry','missing',l.pair->'missing') research
+ from latest l order by l.p->>'id'`,[now.toISOString()]);
  const pairResearch=Object.fromEntries(accepted.map(r=>[r.id,r.research]));
  return dailySnapshot(unvalidatedDailySnapshot({...row.snapshot,contextVersion,pairResearch}));
 }

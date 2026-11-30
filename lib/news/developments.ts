@@ -17,7 +17,8 @@ export type NewsOccurrence = {
 };
 export type NewsCase = {id: string; revisionId: string; slug: string; title: string; description: string; countries: string[]; knownAt: string; status: 'open' | 'closed'};
 export type Developments = {schemaVersion: 1; cases: NewsCase[]; occurrences: NewsOccurrence[]; truncated: boolean; windowDays: number};
-export type CountryDevelopments = {publicationId: string | null; asOf: string | null; publishedAt: string | null; coverage: string; cases: NewsCase[]; occurrences: NewsOccurrence[]; truncated: boolean; legacy: boolean};
+export type CountryNewsSource={name:string;checkedAt:string|null;status:'current'|'outdated'|'attention'|'pending';excludedItems:number;httpStatus:number|null};
+export type CountryDevelopments = {sources?:CountryNewsSource[];publicationId: string | null; asOf: string | null; publishedAt: string | null; coverage: string; cases: NewsCase[]; occurrences: NewsOccurrence[]; truncated: boolean; legacy: boolean};
 export const isUuid = (value: string) => /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value);
 
 export function occurrenceDay(event: NewsOccurrence): string | null {
@@ -25,11 +26,11 @@ export function occurrenceDay(event: NewsOccurrence): string | null {
  if (!event.reportedAt || !Number.isFinite(Date.parse(event.reportedAt))) return null;
  return new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(event.reportedAt));
 }
-export function occurrenceDateLabel(event: NewsOccurrence): string {
+export function occurrenceDateLabel(event: NewsOccurrence,locale='en'): string {
  const day = occurrenceDay(event);
  if (!day) return 'Date unknown';
- const formatted = new Intl.DateTimeFormat('en-GB', {timeZone: 'UTC', day: '2-digit', month: 'short', year: 'numeric'}).format(new Date(day + 'T12:00:00Z'));
- return event.date.precision === 'date' ? formatted : 'Reported ' + formatted;
+ const formatted = new Intl.DateTimeFormat(locale==='ru'?'ru-RU':'en-GB', {timeZone: 'UTC', day: '2-digit', month: 'short', year: 'numeric'}).format(new Date(day + 'T12:00:00Z'));
+ return event.date.precision === 'date' ? formatted : (locale==='ru'?'Опубликовано ':'Reported ') + formatted;
 }
 export function chronological(events: NewsOccurrence[]): NewsOccurrence[] {
  return [...events].sort((a, b) => (occurrenceDay(b) ?? '').localeCompare(occurrenceDay(a) ?? '') || (b.reportedAt ?? '').localeCompare(a.reportedAt ?? '') || a.id.localeCompare(b.id));
@@ -64,11 +65,22 @@ export function decisionOccurrences(version:NewsVersion|null):NewsOccurrence[]{
   return {...occurrence,decision};
  });
 }
-export function countryDevelopments(version: NewsVersion | null, country: string, coverage: string): CountryDevelopments {
+export function countryDevelopments(version: NewsVersion | null, country: string, coverage: string,at=version?.asOf??''): CountryDevelopments {
  const occurrences = decisionOccurrences(version).filter(e => e.countries.includes(country));
- return {publicationId: version?.id ?? null, asOf: version?.asOf ?? null, publishedAt: version?.publishedAt ?? null, coverage,
+ const contributing=new Set(occurrences.flatMap(e=>e.evidence.map(i=>i.feedId).filter(Boolean)));
+ const sources:CountryNewsSource[]=(version?.payload.health??[]).filter(s=>s.countries?.includes(country)||contributing.has(s.feedId)).map(s=>{
+  const checked=Date.parse(s.checkedAt??''),age=Date.parse(at)-checked;
+  const status=!Number.isFinite(checked)||age<0?'pending':age>Math.max((s.cadenceSeconds??900)*3,3600)*1000?'outdated':s.status==='CURRENT'?'current':'attention';
+  const rejected=s.error?.match(/^([1-9]\d*) invalid or conflicting items$/);
+  return {name:s.feedName??s.name,checkedAt:Number.isFinite(checked)?new Date(checked).toISOString():null,status,excludedItems:rejected?Number(rejected[1]):0,httpStatus:Number.isInteger(s.httpStatus)?s.httpStatus!:null};
+ });
+ return {sources,publicationId: version?.id ?? null, asOf: version?.asOf ?? null, publishedAt: version?.publishedAt ?? null, coverage,
   cases: (version?.payload.developments?.cases ?? []).filter(c => c.countries.includes(country)), occurrences: chronological(occurrences),
   truncated: !!(version?.payload.truncated || version?.payload.developments?.truncated), legacy: !!version && !version.payload.developments};
+}
+export type TimelineChannel='essential'|'context'|'all';
+export function selectedTimelineChannel(dated:NewsOccurrence[],explicit:TimelineChannel|null){
+ return explicit??(dated.some(e=>e.decision)||!dated.length?'essential':'context');
 }
 export function occurrenceHref(event: NewsOccurrence, publicationId: string, legacy = false): string {
  return legacy ? `/macro/news/${publicationId}#event-${event.legacyThreadIds[0] ?? event.id}` : `/macro/events/${event.id}?publication=${publicationId}`;

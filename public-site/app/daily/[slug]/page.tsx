@@ -1,0 +1,3 @@
+import {notFound} from 'next/navigation';import AuthorPublication from '@/components/AuthorPublication';import Link from 'next/link';import {snapshot} from '../../../server';
+export function generateStaticParams(){return snapshot().notes.length?snapshot().notes.map(p=>({slug:p.slug})):[{slug:'not-published'}];}export const dynamicParams=false;
+export default async function Note({params}:{params:Promise<{slug:string}>}){const {slug}=await params,p=snapshot().notes.find(p=>p.slug===slug);if(!p)notFound();return <article className="page-shell"><Link href="/daily" className="back-link">← Daily</Link><AuthorPublication post={p}/></article>;}

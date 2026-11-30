@@ -4,9 +4,10 @@ import {LANGUAGE_COOKIE,language,translate,type Language} from '@/lib/i18n';
 type Value={locale:Language;setLocale:(locale:Language)=>void;t:(text?:string)=>string|undefined;controlHost:HTMLElement|null;setControlHost:(host:HTMLElement|null)=>void};
 const Context=createContext<Value>({locale:'en',setLocale:()=>{},t:(text)=>text,controlHost:null,setControlHost:()=>{}});
 export const useLanguage=()=>useContext(Context);
-export default function LanguageProvider({initial,children}:{initial:Language;children:ReactNode}){
+export default function LanguageProvider({initial,children,restorePreference=false}:{initial:Language;children:ReactNode;restorePreference?:boolean}){
  const [locale,setLocale]=useState(initial);
  const [controlHost,setControlHost]=useState<HTMLElement|null>(null);
+ useEffect(()=>{if(!restorePreference)return;const frame=requestAnimationFrame(()=>{try{setLocale(language(window.localStorage.getItem(LANGUAGE_COOKIE)));}catch{/* Optional local preference. */}});return()=>cancelAnimationFrame(frame);},[restorePreference]);
  useEffect(()=>{document.documentElement.lang=locale;},[locale]);
  useEffect(()=>{
   const changed=(event:StorageEvent)=>{if(event.key===LANGUAGE_COOKIE&&event.newValue)setLocale(language(event.newValue));};

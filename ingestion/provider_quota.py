@@ -1,4 +1,4 @@
-"""One Research-owned POSIX file limiter; explicit account remainder, never reset on startup."""
+"""One Research-owned POSIX file limiter; explicit one-shot or standing owner allowance, never reset on startup."""
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -12,7 +12,7 @@ from uuid import UUID
 import tempfile
 import time
 
-from provider_config import ProviderUnavailable, state_directory
+from provider_config import ProviderUnavailable, state_directory, configured
 
 LIMIT, WINDOW = 8, 60
 ACCEPTANCE_SCOPE = {'endpoint': '/time_series', 'symbol': 'EUR/USD', 'interval': '1day',
@@ -67,9 +67,62 @@ class Quota:
             if budget is not None and (type(budget['remaining']) is not int or budget['remaining'] < 0
                                        or not math.isfinite(budget['validUntil'])):
                 raise ValueError()
+            policy = state.get('standingManual')
+            if policy is not None:
+                if (type(policy['dailyLimit']) is not int or not 1 <= policy['dailyLimit'] <= 800
+                        or type(policy['jobLimit']) is not int or not 1 <= policy['jobLimit'] <= 41
+                        or not math.isfinite(policy['authorizedAt']) or not isinstance(policy['days'], dict)
+                        or not isinstance(policy['jobs'], dict) or state['accountBudget'] is not None):
+                    raise ValueError()
+                for day, used in policy['days'].items():
+                    if datetime.strptime(day,'%Y-%m-%d').date().isoformat() != day or type(used) is not int or not 0 <= used <= policy['dailyLimit']:
+                        raise ValueError()
+                active = []
+                for job, row in policy['jobs'].items():
+                    job_uuid(job)
+                    if type(row['used']) is not int or not 0 <= row['used'] <= policy['jobLimit']:
+                        raise ValueError()
+                    if row['closedAt'] is None:
+                        active.append(job)
+                    elif not math.isfinite(row['closedAt']):
+                        raise ValueError()
+                if active != ([] if policy['activeJob'] is None else [policy['activeJob']]):
+                    raise ValueError()
             return state
         except (OSError, ValueError, KeyError, TypeError):
             raise ProviderUnavailable('Twelve Data state missing or invalid; collection blocked') from None
+
+    def manual_budget(self, state, now=None):
+        """Read-only view. Standing limits are local spend authority, not a provider balance."""
+        policy = state.get('standingManual')
+        if policy is None:
+            return state['accountBudget']
+        now = self.clock() if now is None else now
+        day = datetime.fromtimestamp(now, timezone.utc).date().isoformat()
+        if (not policy['authorizedAt']-5 <= now or any(d > day for d in policy['days'])):
+            raise ProviderUnavailable('Twelve Data clock/state uncertainty; collection blocked')
+        active = policy['activeJob']
+        used = policy['jobs'][active]['used'] if active else 0
+        daily_left = policy['dailyLimit']-policy['days'].get(day, 0)
+        return {'manualRefresh': True, 'standing': True, 'jobId': active,
+                'remaining': min(policy['jobLimit']-used, daily_left), 'dailyRemaining': daily_left,
+                'validUntil': (int(now//86400)+1)*86400,
+                'basis': 'owner-approved-local-ledger; not a verified provider balance'}
+
+    def enable_standing(self, daily_limit, job_limit, spent_today):
+        if (type(daily_limit) is not int or not 1 <= daily_limit <= 800
+                or type(job_limit) is not int or not 1 <= job_limit <= 41
+                or type(spent_today) is not int or not 0 <= spent_today <= daily_limit):
+            raise ProviderUnavailable('Standing owner limits must fit 800/day and 41/job')
+        with self.locked():
+            state = self.read()
+            if state.get('standingManual') is not None or state['accountBudget'] is not None or state.get('acceptancePermits'):
+                raise ProviderUnavailable('Standing approval cannot replace/reset existing authority')
+            now = self.clock()
+            day = datetime.fromtimestamp(now, timezone.utc).date().isoformat()
+            state['standingManual'] = {'dailyLimit': daily_limit, 'jobLimit': job_limit,
+                'authorizedAt': now, 'days': {day: spent_today}, 'jobs': {}, 'activeJob': None}
+            self.write(state)
 
     def write(self, state):
         temporary = None
@@ -98,9 +151,15 @@ class Quota:
                 state, now = self.read(), self.clock()
                 if state.get('acceptancePermits'):
                     raise ProviderUnavailable('Acceptance scope only; ordinary acquisition blocked')
-                budget = state['accountBudget']
+                budget = self.manual_budget(state, now)
                 if budget is None or budget['validUntil'] <= now:
                     raise ProviderUnavailable('Twelve Data account remainder unknown or expired; collection blocked')
+                if budget.get('manualRefresh') and (os.environ.get('RESEARCH_DAILY_MANUAL')!='1' or not budget.get('jobId') or os.environ.get('RESEARCH_DAILY_JOB_ID')!=budget['jobId']):
+                    raise ProviderUnavailable('Manual Daily allowance belongs to another or unclaimed job')
+                if budget.get('standing') and budget['dailyRemaining'] < credits:
+                    raise ProviderUnavailable('Daily approved credit ceiling reached')
+                if budget.get('standing') and budget['remaining'] < credits:
+                    raise ProviderUnavailable('Daily run credit ceiling reached')
                 if budget['remaining'] < credits:
                     raise ProviderUnavailable('Twelve Data confirmed account remainder exhausted; collection blocked')
                 if any(t > now + 5 for t in state['reservations']):
@@ -111,7 +170,13 @@ class Quota:
                     wait = max(wait, WINDOW - (now - recent[0]) + 0.5)
                 if not wait:
                     state['reservations'] = recent + [now] * credits
-                    budget['remaining'] -= credits
+                    if state.get('standingManual') is not None:
+                        policy = state['standingManual']
+                        day = datetime.fromtimestamp(now, timezone.utc).date().isoformat()
+                        policy['days'][day] = policy['days'].get(day, 0)+credits
+                        policy['jobs'][budget['jobId']]['used'] += credits
+                    else:
+                        budget['remaining'] -= credits
                     self.write(state)  # Durable reservation BEFORE HTTP, including failed attempts.
                     return
             self.sleep(max(wait, 0.5))
@@ -128,7 +193,7 @@ class Quota:
         with self.locked():
             state = self.read()
             permits = state.setdefault('acceptancePermits', {})
-            if state['accountBudget'] is not None or job_id in permits:
+            if state['accountBudget'] is not None or state.get('standingManual') is not None or job_id in permits:
                 raise ProviderUnavailable('Acceptance refuses normal budget or reauthorization of a job')
             if any(p.get('consumedAt') is None and p['validUntil'] > now for p in permits.values()):
                 raise ProviderUnavailable('Another acceptance permit is active')
@@ -144,7 +209,7 @@ class Quota:
         with self.locked():
             state, now = self.read(), self.clock()
             permit = state.get('acceptancePermits', {}).get(job_id)
-            if (state['accountBudget'] is not None or not permit or permit.get('jobId') != job_id
+            if (state['accountBudget'] is not None or state.get('standingManual') is not None or not permit or permit.get('jobId') != job_id
                     or any(permit.get(k) != v for k, v in ACCEPTANCE_SCOPE.items())
                     or permit.get('remaining') != 1 or permit.get('consumedAt') is not None
                     or not permit['issuedAt'] - 5 <= now < permit['validUntil']
@@ -199,15 +264,50 @@ class Quota:
                                            'sourceSha256': hashlib.sha256(raw).hexdigest(),
                                            'sourceReservations': len(reservations)}})
 
-    def confirm_budget(self, remaining, valid_until):
+    def claim_manual(self, job_id):
+        job_id=job_uuid(job_id)
+        with self.locked():
+            state=self.read();policy=state.get('standingManual')
+            if policy is not None:
+                if policy['activeJob'] == job_id:return True
+                if policy['activeJob'] is not None:raise ProviderUnavailable('Manual Daily allowance already claimed')
+                if job_id in policy['jobs'] or self.manual_budget(state)['dailyRemaining'] < policy['jobLimit']:return False
+                policy['jobs'][job_id]={'used':0,'closedAt':None}
+                policy['activeJob']=job_id;self.write(state);return True
+            budget=state['accountBudget']
+            if not budget or not budget.get('manualRefresh'):return False
+            if budget['validUntil']<=self.clock():
+                state['accountBudget']=None;self.write(state);return False
+            if budget.get('jobId') not in (None,job_id):
+                raise ProviderUnavailable('Manual Daily allowance already claimed')
+            budget['jobId']=job_id;self.write(state);return True
+
+    def close_manual(self, job_id):
+        job_id=job_uuid(job_id)
+        with self.locked():
+            state=self.read();policy=state.get('standingManual')
+            if policy is not None:
+                if policy['activeJob']!=job_id:return False
+                row=policy['jobs'][job_id];row['closedAt']=self.clock();policy['activeJob']=None
+                state['lastManualClose']={'jobId':job_id,'closedAt':self.clock(),'unusedCredits':policy['jobLimit']-row['used'],'standing':True}
+                self.write(state);return True
+            budget=state['accountBudget']
+            if not budget or not budget.get('manualRefresh') or budget.get('jobId')!=job_id:return False
+            state['lastManualClose']={'jobId':job_id,'closedAt':self.clock(),'unusedCredits':budget['remaining']}
+            state['accountBudget']=None;self.write(state);return True
+
+    def confirm_budget(self, remaining, valid_until, *, manual_refresh=False):
         now = self.clock()
         if type(remaining) is not int or remaining < 0 or not math.isfinite(valid_until) or valid_until <= now:
             raise ProviderUnavailable('Provide a verified remaining credit bound and future UTC deadline')
         with self.locked():
             state = self.read()
-            if state.get('acceptancePermits'):
+            if state.get('acceptancePermits') or state.get('standingManual') is not None:
                 raise ProviderUnavailable('Routine acquisition requires a separately reviewed reopening')
+            if manual_refresh and (not 1<=remaining<=41 or state['accountBudget'] and state['accountBudget']['validUntil']>now):
+                raise ProviderUnavailable('Manual Daily allowance must be at most 41 and cannot replace an active allowance')
             state['accountBudget'] = {'remaining': remaining, 'validUntil': valid_until, 'confirmedAt': now}
+            if manual_refresh:state['accountBudget'].update(manualRefresh=True,jobId=None,balanceObservedAt=None)
             self.write(state)
 
 
@@ -217,9 +317,17 @@ def main():
     init = commands.add_parser('initialize')
     init.add_argument('--legacy-state')
     commands.add_parser('status')
+    standing=commands.add_parser('enable-standing',help='Explicit permanent owner approval; no requests are made')
+    standing.add_argument('--daily-limit',required=True,type=int)
+    standing.add_argument('--job-limit',required=True,type=int)
+    standing.add_argument('--spent-today',required=True,type=int)
     grant = commands.add_parser('confirm-budget')
     grant.add_argument('--remaining', required=True, type=int)
     grant.add_argument('--valid-until', required=True, help='Verified account period deadline, with UTC offset')
+    grant.add_argument('--manual-refresh',action='store_true',help='At most 41 credits, claimable by one owner Daily job')
+    for name in ('claim-manual','close-manual'):
+        operation=commands.add_parser(name)
+        operation.add_argument('--job-id',required=True,type=UUID)
     acceptance = commands.add_parser('authorize-acceptance', help='Only after explicit owner live permission')
     acceptance.add_argument('--job-id', required=True, type=UUID)
     acceptance.add_argument('--account-remaining', required=True, type=int)
@@ -231,11 +339,14 @@ def main():
     try:
         if args.command == 'initialize':
             quota.initialize(args.legacy_state)
+        elif args.command == 'enable-standing':quota.enable_standing(args.daily_limit,args.job_limit,args.spent_today)
         elif args.command == 'confirm-budget':
             deadline = datetime.fromisoformat(args.valid_until.replace('Z', '+00:00'))
             if deadline.tzinfo is None:
                 raise ProviderUnavailable('Budget deadline must include a UTC offset')
-            quota.confirm_budget(args.remaining, deadline.timestamp())
+            quota.confirm_budget(args.remaining, deadline.timestamp(),manual_refresh=args.manual_refresh)
+        elif args.command == 'claim-manual':quota.claim_manual(args.job_id)
+        elif args.command == 'close-manual':quota.close_manual(args.job_id)
         elif args.command == 'authorize-acceptance':
             dates = [datetime.fromisoformat(v.replace('Z', '+00:00')) for v in [args.valid_until, args.observed_at]]
             if any(d.tzinfo is None for d in dates):
@@ -244,9 +355,9 @@ def main():
                                        live_authorized=args.live_authorized)
         with quota.locked():
             state = quota.read()
-        budget = state['accountBudget']
+        budget = quota.manual_budget(state)
         print(json.dumps({'stateDirectory': str(quota.directory), 'minuteReservations': len(state['reservations']),
-                          'accountBudget': budget, 'collectionBlocked': budget is None or budget['validUntil'] <= time.time() or budget['remaining'] == 0,
+                          'accountBudget': state['accountBudget'], 'manualAllowance': budget, 'configurationReady': configured(), 'collectionBlocked': budget is None or budget['validUntil'] <= time.time() or budget['remaining'] == 0,
                           'acceptancePermits': state.get('acceptancePermits', {}),
                           'notBeforeUTC': datetime.fromtimestamp(state['notBefore'], timezone.utc).isoformat()}))
     except (ProviderUnavailable, OSError, ValueError):

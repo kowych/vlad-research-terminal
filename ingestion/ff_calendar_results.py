@@ -6,13 +6,14 @@ remain unknown; no surprise/directional scoring is introduced here.
 from __future__ import annotations
 import json
 import re
-from datetime import UTC, datetime
+from datetime import UTC, datetime, date, timedelta
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from decimal import Decimal
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from email.utils import parsedate_to_datetime
 from psycopg.types.json import Jsonb
-from ff_calendar_import import digest
+from ff_calendar_import import digest, normalize_cache, NEXT_HTML_SOURCE_URL
 
 PAGE_URL='https://www.forexfactory.com/calendar?week=this'
 MAX_BYTES=2_000_000
@@ -25,15 +26,20 @@ MEASURES={(e['currency'],e['title']):(e['unit'],e['measure']) for e in CONTRACT[
 class ResultsError(Exception):
     def __init__(self,code,retry_after=0):self.code=code;self.retry_after=retry_after
 
-def parse_page(page,acquired_at):
+def page_days(page):
+    """Decode the embedded JSON only; never execute page scripts."""
     if len(page.encode())>MAX_BYTES:raise ResultsError('results-payload-too-large')
     markers=list(re.finditer(r'window\.calendarComponentStates\[\d+\]\s*=\s*\{\s*days:\s*',page))
     if not markers:raise ResultsError('results-schema-unavailable')
-    found={}
     for marker in markers:
         try:days,_=json.JSONDecoder().raw_decode(page[marker.end():])
         except (ValueError,TypeError):raise ResultsError('results-schema-unavailable') from None
         if not isinstance(days,list) or not 1<=len(days)<=7:raise ResultsError('results-schema-unavailable')
+        yield days
+
+def parse_page(page,acquired_at):
+    found={}
+    for days in page_days(page):
         for day in days:
             if not isinstance(day,dict) or not isinstance(day.get('events'),list):raise ResultsError('results-schema-unavailable')
             for event in day['events']:
@@ -52,6 +58,50 @@ def parse_page(page,acquired_at):
     if not found:raise ResultsError('results-empty-coverage')
     return list(found.values())
 
+def parse_next_schedule(page,acquired_at,expected_week):
+    """Full next-week schedule, independent of the narrower results contracts."""
+    zones=set(re.findall(r"\btimezone_name:\s*'([^']+)'",page))
+    if len(zones)!=1:raise ResultsError('schedule-timezone-unavailable')
+    try:display_zone=ZoneInfo(zones.pop())
+    except (ValueError,ZoneInfoNotFoundError):raise ResultsError('schedule-timezone-unavailable') from None
+    start=date.fromisoformat(expected_week)
+    if start.weekday()!=6:raise ResultsError('schedule-wrong-week')
+    found=None
+    for days in page_days(page):
+        if len(days)!=7:raise ResultsError('schedule-incomplete-week')
+        block={}
+        for offset,day in enumerate(days):
+            if not isinstance(day,dict) or type(day.get('dateline')) is not int or not isinstance(day.get('events'),list):raise ResultsError('schedule-schema-unavailable')
+            local_day=datetime.fromtimestamp(day['dateline'],display_zone).date()
+            if local_day!=start+timedelta(days=offset):raise ResultsError('schedule-wrong-week')
+            for event in day['events']:
+                if not isinstance(event,dict) or type(event.get('id')) is not int or event['id']<=0 or type(event.get('dateline')) is not int:raise ResultsError('schedule-schema-unavailable')
+                if any(not isinstance(event.get(k),str) or len(event[k])>500 for k in ('name','currency','forecast','previous','actual')) or not event['name'].strip():raise ResultsError('schedule-schema-unavailable')
+                if any(type(event.get(k)) is not bool for k in ('timeMasked','leaked')):raise ResultsError('schedule-schema-unavailable')
+                impact={'high':'High','medium':'Medium','low':'Low','holiday':'Holiday'}.get(event.get('impactName'))
+                if not impact:raise ResultsError('schedule-impact-unavailable')
+                instant=datetime.fromtimestamp(event['dateline'],UTC)
+                if instant.astimezone(display_zone).date()!=local_day:raise ResultsError('schedule-day-mismatch')
+                # Match the JSON export's Eastern local-day identity, also used
+                # by the existing CPI binding. Epoch time is never browser time.
+                provider_time=instant.astimezone(ZoneInfo('America/New_York'))
+                if not start<=provider_time.date()<start+timedelta(days=7):raise ResultsError('schedule-wrong-week')
+                raw={'title':event['name'],'country':event['currency'],'date':provider_time.isoformat(),
+                     'impact':impact,'forecast':event['forecast'],'previous':event['previous'],'actual':event['actual'],
+                     'providerEventId':event['id'],'timeMasked':event['timeMasked'],'leaked':event['leaked'],
+                     'displayTimezone':display_zone.key}
+                if event['id'] in block:raise ResultsError('schedule-conflicting-rows')
+                block[event['id']]=raw
+                if len(block)>2000:raise ResultsError('results-payload-too-large')
+        if found is not None and found!=block:raise ResultsError('schedule-conflicting-components')
+        found=block
+    if not found:raise ResultsError('schedule-empty-unconfirmed')
+    cache={'fetched':acquired_at.timestamp(),'source_url':NEXT_HTML_SOURCE_URL,'data':list(found.values())}
+    # Keep existing validation, actual-admission and duplicate-identity guards.
+    # Masked times remain explicitly unverified.
+    normalize_cache(cache,acquired_at)
+    return cache
+
 def numeric_actual(text,unit):
     pattern={'percent':r'([+-]?\d+(?:\.\d+)?)%', 'thousands':r'([+-]?\d+(?:\.\d+)?)K',
       'millions':r'([+-]?\d+(?:\.\d+)?)M','index':r'([+-]?\d+(?:\.\d+)?)'}[unit]
@@ -59,7 +109,7 @@ def numeric_actual(text,unit):
     if not match:raise ResultsError('results-unit-unverified')
     return Decimal(match[1])
 
-def fetch_results(week='this'):
+def fetch_results_page(week='this'):
     if week not in ('this','next','last'):raise ResultsError('results-invalid-week')
     url=PAGE_URL.replace('week=this','week='+week)
     request=Request(url,headers={'User-Agent':'MuklanovichResearch/1.0','Accept':'text/html'})
@@ -69,8 +119,7 @@ def fetch_results(week='this'):
             raw=response.read(MAX_BYTES+1)
             if len(raw)>MAX_BYTES:raise ResultsError('results-payload-too-large')
             acquired=datetime.now(UTC)
-            events=parse_page(raw.decode('utf-8'),acquired)
-            return {'acquired_at':acquired,'source_url':url,'events':events}
+            return {'acquired_at':acquired,'source_url':url,'page':raw.decode('utf-8')}
     except ResultsError:raise
     except HTTPError as error:
         retry=error.headers.get('Retry-After')
@@ -78,8 +127,12 @@ def fetch_results(week='this'):
         except (ValueError,TypeError):
             try:seconds=int((parsedate_to_datetime(retry)-datetime.now(UTC)).total_seconds())
             except (ValueError,TypeError,OverflowError):seconds=0
-        raise ResultsError('results-rate-limited' if error.code==429 else 'results-provider-http',max(0,seconds)) from None
+        raise ResultsError('results-rate-limited' if error.code==429 else 'results-provider-http-'+str(error.code),max(0,seconds)) from None
     except Exception:raise ResultsError('results-provider-unavailable') from None
+
+def fetch_results(week='this'):
+    page=fetch_results_page(week)
+    return {'acquired_at':page['acquired_at'],'source_url':page['source_url'],'events':parse_page(page['page'],page['acquired_at'])}
 
 def archive_results(conn,batch,now=None):
     now=now or datetime.now(UTC)

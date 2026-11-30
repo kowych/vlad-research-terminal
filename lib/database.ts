@@ -21,3 +21,5 @@ export async function databaseTransaction<T>(work: (client: import("pg").PoolCli
  try{await client.query('begin');const result=await work(client);await client.query('commit');return result;}
  catch(error){await client.query('rollback');throw error;}finally{client.release();}
 }
+
+export async function withDatabaseConnection<T>(work:(client:import("pg").PoolClient)=>Promise<T>){const client=await getPool().connect();try{return await work(client);}finally{client.release();}}

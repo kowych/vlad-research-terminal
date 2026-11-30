@@ -1,18 +1,19 @@
+import {isDailyPairPaused,NZD_ANALYSIS_PAUSED} from './daily-universe';
 import {CLAIM_CONTRACT,CLAIM_CODES,pairClaimOptions,checkedTypedClaim,renderTypedClaim} from './pair-claims';
 import {pairDataCoverage} from './pair-data-standard';
 import {createHash,randomUUID} from 'node:crypto';
 import {structuredCall,structuredRequest,requestBound,type AIConfig,type Budget} from './fundamental-ai';
 
-export const PAIR_RESEARCH_VERSION='pair-research-v3';
+export const PAIR_RESEARCH_VERSION='pair-research-v4';
 export const RESEARCH_HORIZON='20-sessions';
 export type Direction='long'|'short'|'neutral'|'unknown';
 export type Fact={id:string;kind:string;knownAt:string;sourceIds:string[];data:unknown};
 export type PairInput={dataCoverage?:import('./pair-data-standard').PairDataCoverage;id:string;symbol:string;marketCurrent:boolean;allowedPriceBias?:Direction[];monetary:Direction;entry:'wait'|'avoid'|'ready'|'unknown';evidenceIds:string[];missing:string[]};
-export type PairPacket={decisionFingerprint?:string;contractHash?:string;claimContract?:string;dataStandard?:string;version:typeof PAIR_RESEARCH_VERSION;horizon:typeof RESEARCH_HORIZON;cutoff:string;contextId:string;methodologyHash?:string;facts:Fact[];pairs:PairInput[];previous:{id:string;priceBias:Direction;summary:unknown}[]};
+export type PairPacket={monetaryMethod?:string;decisionFingerprint?:string;contractHash?:string;claimContract?:string;dataStandard?:string;version:typeof PAIR_RESEARCH_VERSION;horizon:typeof RESEARCH_HORIZON;cutoff:string;contextId:string;methodologyHash?:string;facts:Fact[];pairs:PairInput[];previous:{id:string;priceBias:Direction;summary:unknown}[]};
 export type Claim={en:string;ru:string;evidenceIds:string[]};
-export type PairAnalysis={scope?:'price-only'|'price-and-monetary';claimCodes?:{summary:string[];counter:string[]};id:string;priceBias:Direction;monetary:Direction;summary:Claim;counter:Claim;invalidation:Claim;invalidationCode?:string};
+export type PairAnalysis={limitations?:Claim[];scope?:'price-only'|'price-and-monetary';claimCodes?:{summary:string[];counter:string[]};id:string;priceBias:Direction;monetary:Direction;summary:Claim;counter:Claim;invalidation:Claim;invalidationCode?:string};
 export type PairReview={id:string;issues:string[];warnings:string[];reason:string;evidenceIds:string[]};
-export type PairResearch={validatedAt?:string;validatedContextId?:string;runId:string;contextId:string;cutoff:string;publishedAt:string;current:boolean;horizon:typeof RESEARCH_HORIZON;analysis:PairAnalysis;entry:PairInput['entry'];missing:string[]};
+export type PairResearch={monetaryMethod?:string;validatedAt?:string;validatedContextId?:string;runId:string;contextId:string;cutoff:string;publishedAt:string;current:boolean;horizon:typeof RESEARCH_HORIZON;analysis:PairAnalysis;entry:PairInput['entry'];missing:string[]};
 export type ResearchStatus={id:string;status:string;reason:string;updatedAt:string};
 // Only a fresh, finite, non-quarantined native quote can support a current price thesis.
 export function researchPriceCurrent(poi:{state:string;price:number|null;priceAt:string|null;issues:string[]}|undefined,structureStatus:string|undefined,cutoff:string){
@@ -31,17 +32,24 @@ export const pairVerifierSchema=object({pairs:{type:'array',minItems:1,maxItems:
 const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const keys=(v:Record<string,unknown>,expected:string[])=>Object.keys(v).length===expected.length&&expected.every(k=>Object.hasOwn(v,k));
 export function invalidationCode(direction:Direction){return direction==='long'?'d1-turns-bearish':direction==='short'?'d1-turns-bullish':direction==='neutral'?'d1-state-changes':'data-updated';}
+function newsLimitation(packet:PairPacket,id:string){
+ const data=packet.facts.find(f=>f.id==='limits:'+id)?.data as {news?:ReturnType<typeof import('../news/context').newsSourceCoverage>}|undefined;
+ return data?.news&&data.news.status!=='available'?data.news:null;
+}
 export function materializeAnalysis(row:Record<string,unknown>,packet:PairPacket):PairAnalysis{
  const pair=packet.pairs.find(p=>p.id===row.id);if(!pair)throw Error('Unknown pair.');
  const options=pairClaimOptions(packet,pair),summary=renderTypedClaim(row.summary,options),counter=renderTypedClaim(row.counter,options);
  const scope=pairDataCoverage(pair,packet.facts,packet.cutoff).status==='ready'?'price-and-monetary':'price-only';
  const direction=row.priceBias as Direction;
+ const news=newsLimitation(packet,pair.id),sources=news?.sources.map(s=>s.name+(s.httpStatus&&s.httpStatus>=400?' (HTTP '+s.httpStatus+')':'')).join('; ');
+ const limitations:Claim[]=news?[{en:'News coverage is limited'+(sources?': '+sources:'')+'. Missing reports do not establish absence of important events.',ru:'Новостное покрытие ограничено'+(sources?': '+sources:'')+'. Отсутствие материалов не подтверждает отсутствие важных событий.',evidenceIds:['limits:'+pair.id]}]:[];
  const text:Record<Direction,[string,string]>={long:['D1 forms a bearish structure.','На D1 формируется медвежья структура.'],short:['D1 forms a bullish structure.','На D1 формируется бычья структура.'],neutral:['The closed D1 structure changes.','Меняется структура закрытой D1.'],unknown:['Refresh missing or stale evidence.','Обновить отсутствующие или устаревшие данные.']};
- return {...row,summary,counter,scope,claimCodes:{summary:(row.summary as {claimIds:string[]}).claimIds,counter:(row.counter as {claimIds:string[]}).claimIds},invalidation:{en:text[direction][0],ru:text[direction][1],evidenceIds:[(direction==='unknown'?'limits:':'structure:')+row.id]}} as PairAnalysis;
+ return {...row,...(limitations.length?{limitations}:{}),summary,counter,scope,claimCodes:{summary:(row.summary as {claimIds:string[]}).claimIds,counter:(row.counter as {claimIds:string[]}).claimIds},invalidation:{en:text[direction][0],ru:text[direction][1],evidenceIds:[(direction==='unknown'?'limits:':'structure:')+row.id]}} as PairAnalysis;
 }
 
 export function checkPairAnalysis(packet:PairPacket,value:unknown):string[]{
  const errors:string[]=[];
+ if(packet.pairs.some(p=>isDailyPairPaused(p.id)))return ['nzd-analysis-paused'];
  if(packet.version!==PAIR_RESEARCH_VERSION||packet.claimContract!==CLAIM_CONTRACT)return ['packet-contract'];
  if(!record(value)||!keys(value,['pairs'])||!Array.isArray(value.pairs)||value.pairs.length!==packet.pairs.length)return ['pair-set'];
  const found=new Set<string>();
@@ -85,7 +93,7 @@ export function completeCounter(packet:PairPacket,row:Record<string,unknown>){
 export function checkPairReview(packet:PairPacket,value:unknown):value is {pairs:PairReview[]}{
  if(!record(value)||!keys(value,['pairs'])||!Array.isArray(value.pairs)||value.pairs.length!==packet.pairs.length)return false;
  const seen=new Set<string>();
- return value.pairs.every(r=>record(r)&&keys(r,['id','issues','warnings','reason','evidenceIds'])&&typeof r.id==='string'&&!seen.has(r.id)&&!!seen.add(r.id)&&packet.pairs.some(p=>p.id===r.id)&&Array.isArray(r.warnings)&&r.warnings.length<=5&&r.warnings.every(w=>typeof w==='string'&&['partial-fundamentals','news-incomplete','positioning-missing','horizon-unvalidated','mixed-price-evidence'].includes(w))&&typeof r.reason==='string'&&r.reason.trim().length>0&&r.reason.length<=160&&Array.isArray(r.evidenceIds)&&r.evidenceIds.length>0&&r.evidenceIds.length<=5&&r.evidenceIds.every(id=>typeof id==='string'&&packet.pairs.find(p=>p.id===r.id)!.evidenceIds.includes(id))&&Array.isArray(r.issues)&&r.issues.length<=8&&r.issues.every(i=>typeof i==='string'&&REVIEW_ISSUES.includes(i)));
+ return value.pairs.every(r=>record(r)&&(!Array.isArray(r.issues)||r.issues.length>0||!newsLimitation(packet,String(r.id))||(Array.isArray(r.warnings)&&r.warnings.includes('news-incomplete')&&Array.isArray(r.evidenceIds)&&r.evidenceIds.includes('limits:'+r.id)))&&keys(r,['id','issues','warnings','reason','evidenceIds'])&&typeof r.id==='string'&&!seen.has(r.id)&&!!seen.add(r.id)&&packet.pairs.some(p=>p.id===r.id)&&Array.isArray(r.warnings)&&r.warnings.length<=5&&r.warnings.every(w=>typeof w==='string'&&['partial-fundamentals','news-incomplete','positioning-missing','horizon-unvalidated','mixed-price-evidence'].includes(w))&&typeof r.reason==='string'&&r.reason.trim().length>0&&r.reason.length<=160&&Array.isArray(r.evidenceIds)&&r.evidenceIds.length>0&&r.evidenceIds.length<=5&&r.evidenceIds.every(id=>typeof id==='string'&&packet.pairs.find(p=>p.id===r.id)!.evidenceIds.includes(id))&&Array.isArray(r.issues)&&r.issues.length<=8&&r.issues.every(i=>typeof i==='string'&&REVIEW_ISSUES.includes(i)));
 }
 export function analystConfig(config:AIConfig,count:number):AIConfig{return {...config,maxOutputTokens:Math.min(6000,2000+500*count)};}
 export function verifierConfig(config:AIConfig,count=24):AIConfig{return {...config,maxOutputTokens:Math.min(3000,1000+250*count)};}
@@ -129,6 +137,7 @@ export function analystSchemaFor(packet:PairPacket){
 export function verifierSchemaFor(packet:PairPacket){const s=structuredClone(pairVerifierSchema) as unknown as {properties:{pairs:{minItems:number;maxItems:number;items:{properties:{id:unknown}}}}};s.properties.pairs.minItems=packet.pairs.length;s.properties.pairs.maxItems=packet.pairs.length;s.properties.pairs.items.properties.id={type:'string',enum:packet.pairs.map(p=>p.id)};return s;}
 export async function runPairAgents(args:{retainedAnalyst?:{payload:unknown;invocation:unknown};packet:PairPacket;config:AIConfig;key:string;prompts:{analyst:string;verifier:string};budget:Budget;transport?:typeof fetch;retain?:(role:string,payload:unknown,invocation:unknown)=>Promise<void>}){
  const {packet,config,prompts}=args;
+ if(packet.pairs.some(p=>isDailyPairPaused(p.id)))throw Error(NZD_ANALYSIS_PAUSED);
  if(packet.version!==PAIR_RESEARCH_VERSION||packet.claimContract!==CLAIM_CONTRACT)throw Error('Analyst evidence check failed: packet contract');
  const planned=researchBounds(config,packet,prompts),bounds=args.retainedAnalyst?{...planned,analyst:0,total:planned.verifier}:planned,chainId=randomUUID();
  // One atomic reservation covers BOTH calls before either can spend money.

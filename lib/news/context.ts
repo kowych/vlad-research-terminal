@@ -15,6 +15,15 @@ export function newsCoverage(version:NewsVersion|null|undefined,asOf:string):New
  if(reliableRules.includes(version.payload.rules)&&version.payload.health.length&&!version.payload.health.some(h=>h.status==='CURRENT'&&h.checkedAt&&Date.parse(h.checkedAt)<=Date.parse(asOf)&&Date.parse(asOf)-Date.parse(h.checkedAt)<=Math.max((h.cadenceSeconds??900)*3,3600)*1000))return 'stale';
  return Date.parse(asOf)-Date.parse(version.asOf)>36*3600000?'stale':'available';
 }
+// Source gaps accompany evidence; an empty event list never certifies no risk.
+export function newsSourceCoverage(version:NewsVersion|null|undefined,asOf:string){
+ const coverage=newsCoverage(version,asOf),now=Date.parse(asOf);
+ const sources=coverage==='missing'?[]:(version?.payload.health??[]).filter(h=>h.status!=='CURRENT'||!h.checkedAt||!Number.isFinite(Date.parse(h.checkedAt))||Date.parse(h.checkedAt)>now||now-Date.parse(h.checkedAt)>Math.max((h.cadenceSeconds??900)*3,3600)*1000).map(h=>({
+  source:h.slug,name:h.feedName??h.name,status:h.status,httpStatus:h.httpStatus??null,checkedAt:h.checkedAt??null,
+  reason:h.httpStatus&&h.httpStatus>=400?'http-error':h.status==='CURRENT'?'check-overdue':'source-check-incomplete',
+ }));
+ return {status:coverage==='available'&&version?.payload.health.length&&!sources.length?'available' as const:coverage==='missing'?'missing' as const:'limited' as const,coverage,sources,absenceOfImportantEventsConfirmed:false};
+}
 // Relevant evidence is shown without assigning a price direction or modifying technical badges.
 export function selectNewsReasons(instrumentId:string,version:NewsVersion|null|undefined,asOf:string):NewsReasons{
  const instrument=resolveInstrument(instrumentId);if(!instrument||!Number.isFinite(Date.parse(asOf)))throw Error('Invalid news selection');

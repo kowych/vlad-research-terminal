@@ -31,7 +31,7 @@ function endOfPeriod(f:EconomyFact){
  return f.period;
 }
 export function currencyMacroFacts(currency:string,profile:EconomyProfile|null,history:EconomyHistory|null,cutoff:string){
- const facts:{field:MacroField;currency:string;value:number;unit:string;period:string;periodEnd:string|null;frequency:string;knownAt:string;sourceIds:string[];inputs:{id:string;value:string;period:string;knownAt:string;unit:string}[];source:string;sourceUrl:string;externalId:string;definition:Record<string,unknown>;concept:string;transform:string;freshness:string;publishedAt:string|null;vintage:string|null;checkedAt:string|null;latestReleaseVerified:boolean;releaseStatus:'verified-latest'|'verification-missing'|'overdue'}[]=[];
+ const facts:{validUntil:string|null;field:MacroField;currency:string;value:number;unit:string;period:string;periodEnd:string|null;frequency:string;knownAt:string;sourceIds:string[];inputs:{id:string;value:string;period:string;knownAt:string;unit:string}[];source:string;sourceUrl:string;externalId:string;definition:Record<string,unknown>;concept:string;transform:string;freshness:string;publishedAt:string|null;vintage:string|null;checkedAt:string|null;latestReleaseVerified:boolean;releaseStatus:'verified-latest'|'verification-missing'|'overdue'}[]=[];
  for(const contract of CURRENCY_MACRO[currency]?.contracts??[]){
   const f=profile?.facts.find(f=>f.sourceSlug===contract.source&&f.externalId===contract.external);
   if(!f?.observationId||f.value===null||!f.period||!f.availableAt||Date.parse(f.availableAt)>Date.parse(cutoff)||f.publishedAt&&Date.parse(f.publishedAt)>Date.parse(cutoff))continue;
@@ -54,7 +54,9 @@ export function currencyMacroFacts(currency:string,profile:EconomyProfile|null,h
   const release=f.officialRelease,releaseKnown=!!release&&Number.isFinite(Date.parse(release.checkedAt))&&Date.parse(release.checkedAt)<=Date.parse(cutoff),bound=releaseKnown&&release.observationId===f.observationId;
   const verified=bound&&officialReleaseMatches({cutoff,observationId:f.observationId,externalId:f.externalId,period:f.period,periodEnd:f.periodEnd,value:f.value,officialRelease:release});
   const overdue=releaseKnown&&(!Number.isFinite(Date.parse(release.validUntil))||Date.parse(release.validUntil)<=Date.parse(cutoff));
-  facts.push({field:contract.field,currency,value,unit:contract.field==='policy-rate'?'percent per annum':contract.field==='inflation-yoy'||contract.field==='core-inflation-yoy'?'percent y/y':contract.field==='gdp-qoq'?'percent q/q':'percent of labour force',period:f.period,periodEnd,frequency:f.frequency,
+  const ageDeadline=Date.parse(cutoff)+(maxAge-age)*86400000;
+  const deadline=releaseKnown?Math.min(ageDeadline,Date.parse(release.validUntil)):ageDeadline;
+  facts.push({validUntil:Number.isFinite(deadline)?new Date(deadline).toISOString():null,field:contract.field,currency,value,unit:contract.field==='policy-rate'?'percent per annum':contract.field==='inflation-yoy'||contract.field==='core-inflation-yoy'?'percent y/y':contract.field==='gdp-qoq'?'percent q/q':'percent of labour force',period:f.period,periodEnd,frequency:f.frequency,
    knownAt:inputs.map(i=>i.knownAt).sort((a,b)=>Date.parse(b)-Date.parse(a))[0],sourceIds:inputs.map(i=>i.id),inputs,
    source:f.source,sourceUrl:f.sourceUrl,externalId:f.externalId,definition:f.definition,concept:contract.concept??f.name,transform:contract.transform??'native',
    freshness:age>=0&&age<=maxAge&&!overdue?'current':'stale',publishedAt:f.publishedAt,vintage:f.vintage,checkedAt:f.checkedAt,

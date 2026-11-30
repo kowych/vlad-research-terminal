@@ -2,6 +2,7 @@ import {energyContract} from './energy';
 import {countries} from '../../data/countries';
 import {resolveInstrument} from '../market/catalog';
 import type {NewsEvent} from './context';
+import type {RiskEvent} from '../macro';
 
 export const DECISION_NEWS_RULES='decision-news-v2';
 export type AssetExposure={id:string;label:string;kind:'currency'|'instrument';basis:'policy-expectations'|'financing'|'oil-supply'|'oil-risk'|'products-access';reason:string};
@@ -49,6 +50,15 @@ export function decisionNews(event:Candidate):DecisionNews|null {
  return assets.length?{rules:DECISION_NEWS_RULES,assets,review}:null;
 }
 export function hasAsset(decision:DecisionNews|null,asset:string){return !!decision?.assets.some(a=>a.id===asset);}
+// The Macro client needs display fields and the resolved exposure, not the
+// archived input/reaction/cluster payload. Evidence/version readers stay intact.
+export function riskTapeEvent(event:NewsEvent):RiskEvent{
+ return {id:event.id,title:event.title,eventType:event.eventType,materiality:event.materiality,score:event.score,
+  impactScope:event.impactScope,occurredAt:event.occurredAt,timeBasis:event.timeBasis,
+  sourceName:event.sourceName,sourceCount:event.sourceCount,originalUrl:event.originalUrl,
+  indicators:event.indicators,verification:event.verification,relevance:event.relevance,
+  countryIso2:event.countryIso2,editorial:event.editorial,decision:decisionNews(event)};
+}
 export function matchesInstrument(decision:DecisionNews,instrumentId:string){
  const instrument=resolveInstrument(instrumentId);if(!instrument)return false;
  return decision.assets.some(a=>a.kind==='instrument'?a.id===instrument.id:instrument.assetClass==='fx'&&(instrument.baseCurrency===a.id||instrument.quoteCurrency===a.id)||instrument.id==='dxy'&&a.id==='USD');

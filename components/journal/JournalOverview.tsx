@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
 import Link from 'next/link';
+import PublicPublicationStatus from '@/components/PublicPublicationStatus';
 import {useRouter} from 'next/navigation';
 import type {JournalOverview as Overview,JournalOverviewRow} from '@/lib/journal/contracts';
 import {journalInstrument} from '@/lib/journal/instruments';
@@ -20,7 +21,7 @@ function SummaryEditor({row,kind,onSave,onReload,onClose}:{row:JournalOverviewRo
  const guard=useMemoryGuard(busy||value!==original.value||source!==original.source),textarea=useRef<HTMLTextAreaElement>(null);
  useEffect(()=>{textarea.current?.focus();},[]);
  async function save(event:FormEvent){event.preventDefault();if(submitting.current||conflict)return;submitting.current=true;setBusy(true);setError('');
-  try{await onSave(base.summaryVersion!,{kind,text:value,...(kind==='original'?{sourceLanguage:source}:{sourceRevision:base.summary?.revision??1})});guard.release();onClose();}
+  try{await onSave(base.summaryVersion!,{kind,text:value,...(kind==='original'?{sourceLanguage:source,originalVersion:base.summarySourceVersion}:{sourceRevision:base.summary?.revision??1})});guard.release();onClose();}
   catch(e){setError(e instanceof Error?e.message:'Save failed. Your draft is retained.');setConflict(e instanceof JournalConflict);}
   finally{submitting.current=false;setBusy(false);}
  }
@@ -34,13 +35,13 @@ function SummaryEditor({row,kind,onSave,onReload,onClose}:{row:JournalOverviewRo
  </form><MemoryLeaveDialog kind={guard.pending?.kind??null} onDecision={guard.decide}/></>;
 }
 
-export default function JournalOverview({month,initial,owner,writable}:{month:string;initial:Overview|null;owner:boolean;writable:boolean}){
+export default function JournalOverview({month,initial,owner,writable,basePath='/journal',summaryOnly=false,returnTo}:{month:string;initial:Overview|null;owner:boolean;writable:boolean;basePath?:string;summaryOnly?:boolean;returnTo?:string}){
  const t=useJournalText(),router=useRouter(),[data,setData]=useState(initial),[error,setError]=useState(''),[attempt,setAttempt]=useState(0),[adding,setAdding]=useState(false);
  const {locale}=useLanguage(),[editor,setEditor]=useState<{instrumentId:string;kind:'original'|'translation'}|null>(null);
- useEffect(()=>{if(!owner)return;const abort=new AbortController();let active=true;
-  void fetch(`/api/journal?month=${month}`,{cache:'no-store',signal:abort.signal}).then(async r=>{const next=await r.json();if(!r.ok)throw Error(next.message??'Saved journal could not be loaded.');if(!next.owner)throw Error('Owner session expired. Sign in again.');if(active)setData(next);}).catch(e=>{if(active)setError(e.message);});
-  return()=>{active=false;abort.abort();};
- },[owner,month,attempt]);
+ useEffect(()=>{if(!owner)return;const abort=new AbortController();let timer:ReturnType<typeof setTimeout>|undefined;const stopAt=Date.now()+120000;
+  const refresh=async()=>{try{const r=await fetch(`/api/journal?month=${month}`,{cache:'no-store',signal:abort.signal}),next=await r.json();if(!r.ok)throw Error(next.message??'Saved journal could not be loaded.');if(!next.owner)throw Error('Owner session expired. Sign in again.');if(!abort.signal.aborted){setData(next);if(next.translationPending&&Date.now()<stopAt)timer=setTimeout(refresh,1500);}}catch(e){if(!abort.signal.aborted)setError(e instanceof Error?e.message:'Saved journal could not be loaded.');}};
+  void refresh();return()=>{abort.abort();clearTimeout(timer);};
+ },[owner,month,attempt,locale,editor]);
  async function saveSummary(row:JournalOverviewRow,version:string,input:Record<string,unknown>){
   const response=await fetch('/api/journal',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({instrumentId:row.instrumentId,month,version,input})}),result=await response.json();
   if(!response.ok)throw response.status===409?new JournalConflict(result.message):Error(result.message??'Save failed. Your draft is retained.');
@@ -48,12 +49,13 @@ export default function JournalOverview({month,initial,owner,writable}:{month:st
  }
  async function reloadSummary(instrumentId:string){const r=await fetch(`/api/journal?month=${month}`,{cache:'no-store'}),next=await r.json();if(!r.ok||!next.owner)throw Error(next.message??'Owner session expired. Sign in again.');const row=next.instruments.find((i:JournalOverviewRow)=>i.instrumentId===instrumentId);if(!row)throw Error('Journal month not found.');return row as JournalOverviewRow;}
  return <section className={s.journal}>
-  <header className={s.overviewHeader}><div><p className={s.miniLabel}>{t('Trading Journal')}</p><h1>{t(monthLabel(month))}</h1></div><nav className={s.periodNav} aria-label={t('Journal months')}>
-   {[-1,1].map(delta=>{const next=shiftMonth(month,delta);return validMonth(next)?<Link key={delta} href={`/journal?month=${next}`} aria-label={t(delta<0?'Previous month':'Next month')}>{delta<0?'←':'→'}</Link>:<span key={delta}/>;})}
-  </nav></header>
-  {owner&&writable&&!editor&&<div className={s.overviewActions}><button type="button" className={s.solidButton} aria-expanded={adding} onClick={()=>setAdding(v=>!v)}>{t('Add analysis')} ＋</button>{adding&&<div className={s.overviewPicker}><InstrumentPicker initial="" onChoose={id=>router.push(`/journal?instrument=${id}&month=${month}&new=1`)}/></div>}</div>}
+  {!summaryOnly&&<header className={s.overviewHeader}><div><p className={s.miniLabel}>{t('Trading Journal')}</p><h1>{t(monthLabel(month))}</h1></div><nav className={s.periodNav} aria-label={t('Journal months')}>
+   {[-1,1].map(delta=>{const next=shiftMonth(month,delta);return validMonth(next)?<Link key={delta} href={`${basePath}?month=${next}`} aria-label={t(delta<0?'Previous month':'Next month')}>{delta<0?'←':'→'}</Link>:<span key={delta}/>;})}
+  </nav></header>}
+  {owner&&!summaryOnly&&<PublicPublicationStatus changed={JSON.stringify(data?.instruments.map(i=>i.summaryVersion))}/>}
+  {owner&&!summaryOnly&&writable&&!editor&&<div className={s.overviewActions}><button type="button" className={s.solidButton} aria-expanded={adding} onClick={()=>setAdding(v=>!v)}>{t('Add analysis')} ＋</button>{adding&&<div className={s.overviewPicker}><InstrumentPicker initial="" onChoose={id=>router.push(`/journal?instrument=${id}&month=${month}&new=1`)}/></div>}</div>}
   {error?<p role="alert" className={s.error}>{t(error)} <button className={s.textButton} onClick={()=>{setError('');setAttempt(n=>n+1);}}>{t('Retry loading')}</button></p>:!data?<p role="status" className={s.emptyMonth}>{t('Loading saved journal…')}</p>:!data.instruments.length?<p className={s.emptyMonth}>{t(owner?'No analyses this month.':'No analyses published this month.')}</p>:<div className={s.monthList}>
-   {data.instruments.map(row=>{const instrument=journalInstrument(row.instrumentId);if(!instrument)return null;return <div className={s.monthRow} key={row.instrumentId}><Link className={s.monthInstrument} href={`/journal?instrument=${row.instrumentId}&month=${month}`}><span>{instrument.label}</span>{instrument.id==='wti-crude'&&<small>WTI crude oil</small>}<span aria-hidden="true" className={s.rowArrow}>↗</span></Link><div className={s.monthSummary}>
+   {data.instruments.map(row=>{const instrument=journalInstrument(row.instrumentId);if(!instrument)return null;return <div className={s.monthRow} key={row.instrumentId}><Link className={s.monthInstrument} href={`${basePath}?instrument=${row.instrumentId}&month=${month}${returnTo?'&overview='+encodeURIComponent(returnTo):''}`}><span>{instrument.label}</span>{instrument.id==='wti-crude'&&<small>WTI crude oil</small>}<span aria-hidden="true" className={s.rowArrow}>↗</span></Link><div className={s.monthSummary}>
     {row.summary?.text.trim()&&<AuthorCopy key={row.instrumentId+locale+row.summary.revision} record={row.summary} text={row.summary.text} name="text" english={locale==='en'} compact/>}
     {owner&&writable&&row.summaryEditable&&!editor&&<div className={s.summaryActions}><button type="button" className={s.textButton} onClick={()=>{setAdding(false);setEditor({instrumentId:row.instrumentId,kind:'original'});}}>{t(row.summary?.text.trim()?'Edit summary':'Add summary')}</button>{row.summary?.text.trim()&&<button type="button" className={s.textButton} onClick={()=>{setAdding(false);setEditor({instrumentId:row.instrumentId,kind:'translation'});}}>{t('Edit translation')}</button>}</div>}
     {editor?.instrumentId===row.instrumentId&&<SummaryEditor key={row.instrumentId+editor.kind} row={row} kind={editor.kind} onSave={(version,input)=>saveSummary(row,version,input)} onReload={()=>reloadSummary(row.instrumentId)} onClose={()=>setEditor(null)}/>}

@@ -5,7 +5,9 @@ Unknown-language/underspecified communications stay outside Essential.
 """
 import re
 
-RULES = 'essential-news-v1.8'
+from news_countries import COUNTRY_TERMS
+
+RULES = 'essential-news-v1.8+world-context-v1'
 
 def has(text, *terms):
     return any(re.search(r'(?<!\w)' + re.escape(t) + r'(?!\w)', text, re.I) for t in terms)
@@ -16,7 +18,7 @@ def assess(article):
     text = (headline + ' ' + (article.get('summary') or '') + ' ' + review.get('title', '') + ' ' + review.get('brief', '')).lower()
     source = article.get('source_slug', '')
     day = str(article.get('published_at') or '')[:10]
-    result = dict(disposition='background', reason='No evidenced change with a defined financial channel.', channel=None, caseKey=None, occurrenceKey=None, phase='report', release=None)
+    result = dict(disposition='background', reason='No evidenced financial channel or specific supported-country geopolitical development.', channel=None, caseKey=None, occurrenceKey=None, phase='report', release=None)
     def decide(disposition, channel, reason, case=None, phase='report', release=None):
         result.update(disposition=disposition, channel=channel, reason=reason, caseKey=case, phase=phase, release=release, actionDate=review.get('eventDate') or (release or {}).get('releaseDate') or day or None)
         # Only reviewed, dated release identity or narrowly named concrete cases
@@ -87,9 +89,18 @@ def assess(article):
     if has(text, 'murder', 'robbery', 'arrested', 'nuclear careers', 'strengthens expertise', 'training course'):
         return result
     if has(text, 'war', 'missile', 'missiles', 'attack', 'attacks', 'military', 'drone', 'drones', 'invasion') and has(text, 'ukraine', 'ukrainian', 'russia', 'russian', 'iran', 'iranian', 'israel', 'israeli', 'taiwan', 'houthi', 'houthis', 'north korea', 'north korean'):
-        if has(text, 'trump says', 'says trump', 'warns', 'threatens', 'let iran'):
-            return result
-        return decide('watch', 'security', 'Country security context; a specific market supply or policy change is not established.')
+        result = decide('watch', 'security', 'Reported country security development or attributed statement; no agreement, implementation or market effect is inferred.')
+        result['worldContext'] = True
+        return result
     if source in ('federal-reserve-board', 'ecb-communications', 'bank-of-canada-communications', 'reserve-bank-australia-communications', 'bank-of-japan-communications') and has(text, 'speech', 'speaks', 'remarks', 'interview', 'summary of opinions', 'minutes'):
         return decide('watch', 'monetary-policy', 'Policy communication retained as context; a new guidance delta is not established from metadata.')
+    # The shared country vocabulary establishes relevance, not market impact.
+    country = any(has(text, *terms) for terms in COUNTRY_TERMS.values()) or bool(re.search(r'(?<!\w)US(?!\w)', headline))
+    diplomacy = has(text, 'peace talks', 'peace negotiations', 'ceasefire', 'truce', 'diplomatic relations', 'security pact', 'trade talks', 'trade negotiations', 'nuclear talks', 'nuclear negotiations')
+    talks = has(text, 'talks', 'negotiations', 'summit', 'diplomacy') and has(text, 'delegations', 'president', 'prime minister', 'foreign minister', 'peace', 'diplomatic', 'trilateral', 'bilateral')
+    statement = has(text, 'says', 'said', 'warns', 'threatens', 'announces', 'statement') and has(text, 'president', 'prime minister', 'foreign minister', 'government', 'white house', 'kremlin', 'trump') and has(text, 'war', 'peace', 'ceasefire', 'sanctions', 'tariffs', 'election', 'borders', 'military', 'nuclear', 'recognition', 'diplomatic')
+    if country and (diplomacy or talks or statement):
+        result = decide('watch', 'security' if diplomacy or talks or has(text, 'war', 'military', 'ceasefire') else 'policy',
+            'Reported geopolitical development or attributed political statement; talks and claims do not establish an agreement, implementation or financial effect.')
+        result['worldContext'] = True
     return result

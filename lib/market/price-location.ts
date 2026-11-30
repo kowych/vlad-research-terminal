@@ -38,7 +38,7 @@ export function weeklyBars(d1:PoiBar[],asOf:string):PoiBar[]{
 type Interval=[number,number];
 function mergedCoverage(bars:PoiBar[],at:number):Interval[]{
  const result:Interval[]=[];
- const intervals=bars.map(b=>[ms(b.start),Math.min(ms(b.end),ms(b.availableAt),at)] as Interval).filter(([a,b])=>b>a).sort((a,b)=>a[0]-b[0]);
+ const intervals=bars.map(b=>[ms(b.start),Math.min(ms(b.end),ms(b.collectedAt??b.availableAt),ms(b.availableAt),at)] as Interval).filter(([a,b])=>b>a).sort((a,b)=>a[0]-b[0]);
  for(const [start,end] of intervals){const last=result.at(-1);if(last&&start<=last[1])last[1]=Math.max(last[1],end);else result.push([start,end]);}
  return result;
 }
@@ -47,13 +47,15 @@ function businessGap(start:number,end:number,session=false){
  for(let t=start;t<end;){if(weekday(t))return true;t=Math.min(end,Math.floor(t/DAY)*DAY+DAY);}
  return false;
 }
-function covered(start:number,end:number,intervals:Interval[],session=false){
+function covered(start:number,end:number,intervals:Interval[],session=false,alwaysOpen=false){
  let cursor=start;
- for(const [a,b] of intervals){if(b<=cursor)continue;if(a>=end)break;if(a>cursor&&businessGap(cursor,Math.min(a,end),session))return false;cursor=Math.max(cursor,b);if(cursor>=end)return true;}
- return cursor>=end||!businessGap(cursor,end,session);
+ for(const [a,b] of intervals){if(b<=cursor)continue;if(a>=end)break;if(a>cursor&&(alwaysOpen||businessGap(cursor,Math.min(a,end),session)))return false;cursor=Math.max(cursor,b);if(cursor>=end)return true;}
+ return cursor>=end||!alwaysOpen&&!businessGap(cursor,end,session);
 }
-export function detectPoi(h4:PoiBar[],d1:PoiBar[],asOf:string):PoiPoint[]{
- const at=ms(asOf),closed=(rows:PoiBar[],tf:'D1'|'H4')=>rows.filter(b=>closedPoiBar(b,tf,asOf)).sort((a,b)=>a.start.localeCompare(b.start));
+// Daily AI reuses this exact geometry/lifecycle with explicit H4 calendar; legacy callers keep their defaults.
+export function detectPoi(h4:PoiBar[],d1:PoiBar[],asOf:string,options?:{calendar:'fx'|'crypto'}):PoiPoint[]{
+ const eligible=(b:PoiBar,tf:'D1'|'H4')=>options?.calendar==='crypto'?validPoiBar(b)&&ms(b.start)%(tf==='H4'?H4:DAY)===0&&ms(b.end)-ms(b.start)===(tf==='H4'?H4:DAY):eligiblePoiBar(b,tf);
+ const at=ms(asOf),closed=(rows:PoiBar[],tf:'D1'|'H4')=>rows.filter(b=>options?eligible(b,tf)&&ms(b.end)<=ms(b.collectedAt??b.availableAt)&&Math.max(ms(b.availableAt),ms(b.collectedAt??b.availableAt))<=at:closedPoiBar(b,tf,asOf)).sort((a,b)=>a.start.localeCompare(b.start));
  const d=closed(d1,'D1'),h=closed(h4,'H4'),w=weeklyBars(d,asOf),points:PoiPoint[]=[];
  const make=(bars:PoiBar[],tf:PoiPoint['timeframe'],kind:PoiPoint['kind'],low:number,high:number):PoiPoint=>({id:[POI_RULES,tf,kind,bars[1].start].join(':'),kind,timeframe:tf,low,high,formedAt:bars[1].start,confirmedAt:bars[2].end,knownAt:new Date(Math.max(ms(known(bars)),ms(bars[2].end))).toISOString(),inputIds:[...new Set(bars.flatMap(b=>b.inputId.split(',')))],touchAt:null,fill:0,retired:false,distance:null,distanceAtr:null,location:'unknown'});
  for(let i=1;i<d.length-1;i++){const rows=d.slice(i-1,i+2);if(!contiguous(rows[0],rows[1],'D1')||!contiguous(rows[1],rows[2],'D1'))continue;
@@ -65,7 +67,7 @@ export function detectPoi(h4:PoiBar[],d1:PoiBar[],asOf:string):PoiPoint[]{
   if(rows[0].low>rows[2].high)points.push(make(rows,tf,'fvg-down',rows[2].high,rows[0].low));
  }
  // Forming H4 ranges can consume an existing point; they never create one.
- const observed=h4.filter(b=>eligiblePoiBar(b,'H4')&&ms(b.availableAt)<=at&&ms(b.start)<=at).sort((a,b)=>a.start.localeCompare(b.start));
+ const observed=h4.filter(b=>eligible(b,'H4')&&ms(b.availableAt)<=at&&(!options||ms(b.collectedAt??b.availableAt)<=at)&&ms(b.start)<=at).sort((a,b)=>a.start.localeCompare(b.start));
  // D1 ranges also reject older touches outside the three-year H4 window.
  const lifecycle=[...observed,...d].sort((a,b)=>a.start.localeCompare(b.start));
  const starts=lifecycle.map(b=>ms(b.start));
@@ -76,19 +78,19 @@ export function detectPoi(h4:PoiBar[],d1:PoiBar[],asOf:string):PoiPoint[]{
    if(p.kind==='swing-high'&&b.high>p.high||p.kind==='swing-low'&&b.low<p.low){p.retired=true;p.fill=1;break;}
    if(p.kind==='fvg-up')p.fill=Math.max(p.fill,Math.min(1,Math.max(0,(p.high-b.low)/(p.high-p.low))));
    if(p.kind==='fvg-down')p.fill=Math.max(p.fill,Math.min(1,Math.max(0,(b.high-p.low)/(p.high-p.low))));
-   if(p.fill>=1||p.kind.startsWith('fvg-')&&touched){p.retired=true;break;}
+   if(p.fill>=1||touched){p.retired=true;break;}
   }
  }
  // A missing weekday interval cannot establish that a point stayed untouched.
  // D1 ranges cover older lifecycle gaps. For an intraday formation, its own
  // day's D1 range also contains pre-formation prices: require H4 evidence there.
  const h4Coverage=mergedCoverage(observed,at),allCoverage=mergedCoverage(lifecycle,at);
- const through=allCoverage.at(-1)?.[1]??at,session=d.some(b=>b.sessionId===FX_DAILY_SESSION);
+ const through=allCoverage.at(-1)?.[1]??at,session=options?.calendar==='fx'||d.some(b=>b.sessionId===FX_DAILY_SESSION);
  for(const p of points){
   if(p.retired)continue;
-  const start=ms(p.confirmedAt),dayEnd=session?fxSessionWindow(fxSessionLabel(start)).end:Math.floor(start/DAY)*DAY+DAY;
-  const initial=p.timeframe==='H4'&&start%DAY!==0?Math.min(dayEnd,through):start;
-  p.lifecycleCoverage=covered(start,initial,h4Coverage,session)&&covered(initial,through,allCoverage,session)?'complete':'gap';
+  const start=ms(p.confirmedAt),window=session?fxSessionWindow(fxSessionLabel(start)):{start:Math.floor(start/DAY)*DAY,end:Math.floor(start/DAY)*DAY+DAY};
+  const initial=p.timeframe==='H4'&&start!==window.start?Math.min(window.end,through):start;
+  p.lifecycleCoverage=covered(start,initial,h4Coverage,session,options?.calendar==='crypto')&&covered(initial,through,allCoverage,session,options?.calendar==='crypto')?'complete':'gap';
  }
  return points;
 }

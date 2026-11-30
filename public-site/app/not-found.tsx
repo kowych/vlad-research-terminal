@@ -1,0 +1,1 @@
+import Link from 'next/link';import I18nText from '@/components/I18nText';export default function NotFound(){return <section className="page-shell"><h1><I18nText>Page not found</I18nText></h1><Link href="/"><I18nText>Home</I18nText></Link></section>;}

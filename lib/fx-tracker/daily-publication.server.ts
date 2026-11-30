@@ -3,12 +3,26 @@ import {query,databaseTransaction} from '../database';
 import {publicDailySnapshot,type DailyUpdateState,type DailyAttempt} from './daily-publication';
 import {readRetainedDailySnapshot} from './daily-retained.server';
 import type {AssessedTrackerSnapshot} from '../market/context-contract';
+import {savedScenarioStage} from './manual-refresh';
 
 export const DAILY_DISPLAY_KEY='daily:manual:display';
 export const DAILY_STATE_KEY='daily:manual:state';
 export async function readDailyUpdateState():Promise<DailyUpdateState>{
  const {rows:[r]}=await query<{payload:DailyUpdateState}>('select payload from fx_tracker_cache where key=$1',[DAILY_STATE_KEY]);
- const state=r?.payload??{lastSuccessfulAt:null,attempt:null};
+ const state:DailyUpdateState=r?.payload??{lastSuccessfulAt:null,attempt:null};
+ if(state.attempt?.stages.scenario?.status==='complete'){
+  const {rows:[execution]}=await query<{executed:boolean}>("select exists(select 1 from fundamental_assessment_runs where packet->'binding'->>'jobId'=$1) executed",[state.attempt.jobId]);
+  state.attempt.stages.scenario=savedScenarioStage(state.attempt.stages.scenario,execution.executed);
+ }
+ // Presentation metadata belongs to the saved display, not the newest attempt.
+ // Its write time is inside the producing job, including snapshot preparation.
+ const {rows:[display]}=await query<{observed_at:string;status:string|null}>(`select d.payload->>'observedAt' observed_at,
+ case when s.payload#>>'{attempt,jobId}'=j.id::text then s.payload#>>'{attempt,status}' else j.status end status
+ from fx_tracker_cache d left join fx_tracker_cache s on s.key=$2
+ left join lateral (select id,status from fx_tracker_refresh_jobs where phase like 'daily-full:%'
+ and created_at<=d.generated_at and (finished_at is null or finished_at>=d.generated_at)
+ order by created_at desc,id desc limit 1) j on true where d.key=$1`,[DAILY_DISPLAY_KEY,DAILY_STATE_KEY]);
+ if(display)state.display={observedAt:display.observed_at,status:display.status==='succeeded'?'complete':display.status&&['partial','failed'].includes(display.status)?'incomplete':null};
  const {rows:[job]}=await query<{id:string;phase:string;status:string;created_at:string;updated_at:string;finished_at:string|null}>('select id::text,phase,status,created_at::text,updated_at::text,finished_at::text from fx_tracker_refresh_jobs order by created_at desc,id desc limit 1');
  if(!job||(!job.phase.startsWith('daily-full:')&&job.id!==state.attempt?.jobId))return state;
  const expired=['queued','running'].includes(job.status)&&Date.now()-Date.parse(job.updated_at)>600000;

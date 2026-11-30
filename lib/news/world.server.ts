@@ -6,11 +6,11 @@ type Row={id:string;title:string;summary:string|null;url:string;source:string;pu
 const aliases:Record<string,string[]>= {FR:['France','French','Paris','Marseille'],US:['United States','American'],GB:['United Kingdom','British'],RU:['Russia','Russian'],UA:['Ukraine','Ukrainian'],IR:['Iran','Iranian'],JP:['Japan','Japanese'],CN:['China','Chinese']};
 const escape=(value:string)=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 export function mentionedCountries(text:string){return countries.filter(c=>new RegExp('\\b(?:'+[c.name,...(aliases[c.iso2]??[])].map(escape).join('|')+')\\b','i').test(text)).map(c=>c.iso2);}
-export async function readWorldNews({country='',search='',period='week',asOf=new Date().toISOString()}:{country?:string;search?:string;period?:string;asOf?:string}={}){
+export async function readWorldNews({country='',search='',period='week',asOf=new Date().toISOString()}:{country?:string;search?:string;period?:string;asOf?:string}={},run:typeof query=query){
  if(country&&!countries.some(c=>c.iso2===country)||!['day','week','month','retained'].includes(period)||search.length>120||!Number.isFinite(Date.parse(asOf)))throw RangeError('Invalid world-news filter');
  const window=period==='day'?1:period==='week'?7:period==='month'?31:45;
  const countryPattern=country?'\\m(?:'+[countries.find(c=>c.iso2===country)!.name,...(aliases[country]??[])].map(escape).join('|')+')\\M':null;
- const result=await query<Row>(`
+ const result=await run<Row>(`
   with retained as (
    select a.id::text,coalesce(rv.headline,a.headline) title,case when rv.id is not null then rv.summary else a.summary end summary,
     coalesce(rv.original_url,r.original_url) url,s.name source,

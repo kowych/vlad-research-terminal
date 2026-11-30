@@ -16,7 +16,7 @@ from urllib.request import Request, urlopen
 from uuid import UUID, uuid4
 import psycopg
 from ff_calendar_import import archive, normalize_cache, SOURCE_URL, NEXT_SOURCE_URL, LAST_SOURCE_URL
-from ff_calendar_results import fetch_results, archive_results, ResultsError
+from ff_calendar_results import fetch_results, fetch_results_page, parse_next_schedule, parse_page, archive_results, ResultsError
 
 LOCK = 87203943
 INTERVAL = 3600
@@ -52,7 +52,7 @@ def fetch_feed(week='this'):
             data = json.loads(raw)
             return {'fetched':datetime.now(UTC).timestamp(), 'data':data,'source_url':url}
     except HTTPError as error:
-        raise FeedError('rate-limited' if error.code==429 else 'provider-http', retry_seconds(error.headers.get('Retry-After'))) from None
+        raise FeedError('rate-limited' if error.code==429 else 'provider-http-'+str(error.code), retry_seconds(error.headers.get('Retry-After'))) from None
     except FeedError:
         raise
     except (json.JSONDecodeError, UnicodeDecodeError):
@@ -76,6 +76,9 @@ def full_week_fetchers(now=None):
     upcoming=current+timedelta(days=7)
     state={}
     def week(cache):
+        # An empty export supplies no week identity. Do not invent coverage or
+        # infer that the market has no scheduled events from this response.
+        if cache.get('data')==[]:raise FeedError('week-export-empty-unconfirmed')
         _,events,_=normalize_cache(cache)
         first=min(e['date'] for e in events)
         return first-timedelta(days=(first.weekday()+1)%7)
@@ -87,10 +90,17 @@ def full_week_fetchers(now=None):
         state['expected']=current if observed==upcoming else upcoming
         return cache
     def second():
-        cache=fetch_feed(state['other'])
+        try:cache=fetch_feed(state['other'])
+        except FeedError as error:
+            # The known absent JSON export only. No retry, 403/429 bypass or
+            # fallback to another source; reuse this HTML for release results.
+            if state['other']!='next' or error.code!='provider-http-404':raise
+            page=fetch_results_page('next')
+            cache=parse_next_schedule(page['page'],page['acquired_at'],state['expected'].isoformat())
+            state['htmlResults']={'acquired_at':page['acquired_at'],'source_url':page['source_url'],'events':parse_page(page['page'],page['acquired_at'])}
         if week(cache)!=state['expected']:raise FeedError('unexpected-calendar-week')
         return cache
-    return first,second,lambda:fetch_results(state['other'])
+    return first,second,lambda:state['htmlResults'] if 'htmlResults' in state else fetch_results(state['other'])
 
 def run(conn, job_id, fetcher=fetch_feed, results_fetcher=None, period_fetcher=None,next_fetcher=None,next_results_fetcher=None):
     if not conn.execute('select pg_try_advisory_lock(%s)', (LOCK,)).fetchone()[0]:
@@ -130,11 +140,14 @@ def run(conn, job_id, fetcher=fetch_feed, results_fetcher=None, period_fetcher=N
             if next_fetcher is not None:
                 try:
                     with conn.transaction():result['nextWeek']=archive(conn,next_fetcher())
-                except Exception:result['nextWeekError']='next-week-unavailable'
+                except Exception as error:
+                    code=error.code if isinstance(error,(FeedError,ResultsError)) else 'invalid-payload' if isinstance(error,(ValueError,KeyError,TypeError)) else 'archive-unavailable'
+                    result['nextWeekError']='next-week-'+code
             if next_results_fetcher is not None and 'nextWeekError' not in result:
                 try:
                     with conn.transaction():result['nextWeekResults']=archive_results(conn,next_results_fetcher())
-                except Exception:result['nextWeekError']='next-week-results-unavailable'
+                except Exception as error:
+                    result['nextWeekError']='next-week-'+(error.code if isinstance(error,ResultsError) else 'results-archive-unavailable')
             return result
         except Exception as error:
             code = error.code if isinstance(error,FeedError) else 'invalid-payload' if isinstance(error,(ValueError,KeyError,TypeError)) else 'archive-unavailable'

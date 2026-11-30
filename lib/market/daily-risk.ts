@@ -72,10 +72,19 @@ export function dailyRiskLabel(risk:DailyRisk|undefined){return risk?.state==='s
 // Poll failure or a sleeping tab must not leave an old positive screen on display.
 export function visibleDailyRisk(risk:DailyRisk|undefined,now:string):DailyRisk|undefined {
  if(!risk)return undefined;
- const age=(time(now)-time(risk.assessedAt))/1000;
- if(age>=0&&age<=DAILY_RISK_POLICY.checkMaxAgeSeconds)return risk;
- const events=risk.events.filter(e=>time(e.scheduledAt)>=time(now));
- return {...risk,state:events.length?'skip':'check-data',events,eventCount:events.length,reasons:[...risk.reasons,'check-expired']};
+ const current=time(now),age=(current-time(risk.assessedAt))/1000;
+ const recent=age>=0&&age<=DAILY_RISK_POLICY.checkMaxAgeSeconds;
+ const today=Number.isFinite(current)?localDay(now):null;
+ // Daily's badge is for today's Warsaw date. Keep the retained holding-risk
+ // window and its future events unchanged for Calendar/Context.
+ const events=risk.events.filter(e=>Number.isFinite(time(e.scheduledAt))&&localDay(e.scheduledAt)===today&&(recent||time(e.scheduledAt)>=current));
+ const reasons=events.length?risk.reasons:risk.reasons.filter(r=>r!=='red-news');
+ if(recent){
+  const otherSkip=reasons.includes('weekend-flat')||reasons.includes('weekend-hold');
+  const state=risk.state==='skip'&&!events.length&&!otherSkip?(reasons.length?'check-data':'review'):risk.state;
+  return {...risk,state,events,eventCount:events.length,reasons};
+ }
+ return {...risk,state:events.length?'skip':'check-data',events,eventCount:events.length,reasons:[...reasons,'check-expired']};
 }
 export function dailyRiskReasons(risk:DailyRisk){
  const reasons=new Set(risk.reasons),out:string[]=[];

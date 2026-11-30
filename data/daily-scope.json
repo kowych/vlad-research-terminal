@@ -1,0 +1,26 @@
+{
+  "version": "daily-scope-21-v1",
+  "instrumentIds": [
+    "eur-usd",
+    "gbp-usd",
+    "usd-jpy",
+    "usd-chf",
+    "usd-cad",
+    "aud-usd",
+    "nzd-usd",
+    "eur-jpy",
+    "eur-chf",
+    "eur-cad",
+    "eur-nzd",
+    "aud-nzd",
+    "aud-jpy",
+    "usd-pln",
+    "xau-usd",
+    "btc-usd",
+    "eth-usd",
+    "eur-gbp",
+    "eur-aud",
+    "gbp-aud",
+    "gbp-jpy"
+  ]
+}

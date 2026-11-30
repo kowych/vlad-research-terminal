@@ -1,0 +1,2 @@
+import PageHeader from '@/components/PageHeader';import EconomicCalendar from '@/components/EconomicCalendar';import {demoCalendar} from '@/lib/public-site/demo';import {DemoNotice} from '../../components/Notices';
+export const metadata={title:'Calendar'};export default function Calendar(){return <section className="page-shell"><PageHeader title="ECONOMIC CALENDAR"/><DemoNotice/><EconomicCalendar initial={demoCalendar()} publicSnapshot/></section>;}

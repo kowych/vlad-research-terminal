@@ -6,6 +6,8 @@ import {useSearchParams} from 'next/navigation';
 import OwnerAccess from '@/components/OwnerAccess';
 import {ownerReturnTo} from '@/lib/positions/return-to';
 export default function JournalAccess({owner,instrumentId,month}:{owner:boolean;instrumentId?:string;month:string}){
- const params=useSearchParams(),instrument=params.get('instrument')??instrumentId,returnTo=ownerReturnTo('/journal?'+(instrument?'instrument='+encodeURIComponent(instrument)+'&':'')+'month='+encodeURIComponent(params.get('month')??month));
+ const params=useSearchParams(),target=new URLSearchParams(params.toString());
+ if(!target.has('month'))target.set('month',month);if(instrumentId&&!target.has('instrument'))target.set('instrument',instrumentId);
+ const returnTo=ownerReturnTo('/journal?'+target);
  return <div className={s.accessLinks}>{owner&&<Link href={"/journal/archive?returnTo="+encodeURIComponent(returnTo)}><I18nText>Archive</I18nText></Link>}{owner?<Link href={'/owner?next='+encodeURIComponent(returnTo)}><I18nText>Owner access</I18nText></Link>:<OwnerAccess returnTo={returnTo}/>}</div>;
 }

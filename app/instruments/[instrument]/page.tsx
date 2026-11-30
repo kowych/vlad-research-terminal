@@ -1,3 +1,4 @@
+import {isDailyPairPaused,NZD_ANALYSIS_PAUSED,DAILY_MONETARY_METHOD} from '@/lib/research/daily-universe';
 import {journalInstrument} from '@/lib/journal/instruments';
 import PriceLocationPanel from '@/components/PriceLocation';
 import CurrencyPairBias from '@/components/CurrencyPairBias';
@@ -29,7 +30,7 @@ export default async function Instrument({params,searchParams}:{params:Promise<{
  }
  if(!retained)notFound();
  const context=instrumentContext(instrument.id,retained.payload.snapshot,retained.payload.analysis,retained.manifest,retained,retained.asOf,retained.payload.calendarReasons?.[instrument.id],retained.payload.dailyRisk?.[instrument.id],retained.payload.h1Watch?.[instrument.id],retained.payload.priceLocation?.rows.find(r=>r.instrumentId===instrument.id),retained.payload.currencyBias?.[instrument.id],retained.payload.dailyBias?.[instrument.id]);
- const card=context.card;
+ const card=context.card,paused=isDailyPairPaused(instrument.id),historicalPolicy=!!context.currencyBias?.base&&!!context.currencyBias?.quote&&(paused||context.currencyBias.methodVersion!==DAILY_MONETARY_METHOD);
  const displayPrice=(value:number)=>instrument.assetClass==='fx'?value.toFixed(instrument.quoteCurrency==='JPY'?3:5):formatPrice(value);
  const technical=card?.verdict.split('\n')[0].replace('Bias - ','');
  const events=context.calendarReasons?.items??[];
@@ -44,6 +45,7 @@ export default async function Instrument({params,searchParams}:{params:Promise<{
    </div>
   </div>
   <p className={styles.meta}><time dateTime={retained.asOf}>{new Date(retained.asOf).toLocaleString('en-GB',{timeZone:CALENDAR_ZONE,dateStyle:'medium',timeStyle:'short'})}</time><I18nText> Warsaw</I18nText></p>
+  {paused&&<p role="status" data-analysis-paused="nzd-policy"><I18nText>{NZD_ANALYSIS_PAUSED}</I18nText></p>}
   {context.priceLocation&&<PriceLocationPanel data={{rules:retained.payload.priceLocation?.rules??'price-location-v1',asOf:retained.asOf,nearAtr:.25,rows:[context.priceLocation]}} now={retained.asOf} contextId={retained.id} compact/>}
   {card&&<div className={styles.metrics}>
    <div><span><I18nText>Latest price</I18nText></span><strong>{displayPrice(context.priceLocation?.price??card.latest.c)}</strong></div>
@@ -51,7 +53,7 @@ export default async function Instrument({params,searchParams}:{params:Promise<{
    <div><span><I18nText>Technical bias</I18nText></span><strong><I18nText>{technical??'Unavailable'}</I18nText></strong></div>
    <div><span>ATR14</span><strong>{displayPrice(card.atr14)}</strong></div>
   </div>}
-  <div className={styles.policy}><CurrencyPairBias bias={context.currencyBias}/></div>
+  <div className={styles.policy}>{historicalPolicy?<details><summary><I18nText>Historical analysis</I18nText>{' · '}{context.currencyBias?.methodVersion}</summary><CurrencyPairBias bias={context.currencyBias}/></details>:<CurrencyPairBias bias={context.currencyBias}/>}</div>
   <div className={styles.grid}>
    {card&&<section><h2><I18nText>Reasons</I18nText></h2><ul>{technicalReasons(card.verdict).map((reason,i)=><li key={i}><I18nText>{reason}</I18nText></li>)}</ul></section>}
    {events.length>0&&<section><h2><I18nText>Economic calendar</I18nText></h2><CalendarReasons evidence={context.calendarReasons} asOf={retained.asOf} showStatus={false}/></section>}

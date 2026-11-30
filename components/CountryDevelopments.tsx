@@ -6,14 +6,12 @@ import Link from 'next/link';
 import {useEffect,useState} from 'react';
 import {chronological, occurrenceDateLabel, type CountryDevelopments as Data} from '@/lib/news/developments';
 import NewsTimeline from './NewsTimeline';
-import NewsRefresh from './NewsRefresh';
 import styles from './NewsTimeline.module.css';
 
-export default function CountryDevelopments({country,initial}:{country:string;initial:Data}) {
- const {t}=useLanguage();
+export default function CountryDevelopments({country,initial,owner=false}:{country:string;initial:Data;owner?:boolean}) {
+ const {t,locale}=useLanguage();
  const [data,setData]=useState(initial);
  const [error,setError]=useState(false);
- const [refreshVersion,setRefreshVersion]=useState(0);
  useEffect(()=>{
   let active=true,pending=false;const controller=new AbortController();
   const refresh=async()=>{
@@ -26,17 +24,30 @@ export default function CountryDevelopments({country,initial}:{country:string;in
   };
   void refresh();const timer=setInterval(()=>void refresh(),60000);
   return()=>{active=false;controller.abort();clearInterval(timer);};
- },[country,refreshVersion]);
- return <div className={styles.section}>
-  <NewsRefresh onComplete={()=>setRefreshVersion(v=>v+1)} />
-  <p className={styles.meta}><I18nText>{"Selected retained evidence"}</I18nText><I18nText>{data.asOf?` · As of ${new Date(data.asOf).toLocaleDateString('en-GB',{timeZone:'Europe/Warsaw'})}`:''}</I18nText><I18nText>{data.coverage==='stale'?' · Source checks are outdated':''}</I18nText></p>
-  {error&&<p className={styles.notice}><I18nText>{"Update unavailable. Showing the last saved view."}</I18nText></p>}
-  {data.truncated&&<p className={styles.notice}><I18nText>{"The retained selection is incomplete."}</I18nText></p>}
-  <p className={styles.notice}><Link href={`/macro/world?country=${country.toUpperCase()}`}><I18nText>{"World context for this country →"}</I18nText></Link></p>
+ },[country]);
+ const date=(stamp:string)=>new Intl.DateTimeFormat(locale==='ru'?'ru-RU':'en-GB',{timeZone:'Europe/Warsaw',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(stamp));
+ const sources=data.sources??[];
+ const sourceStatus=!sources.length?'Source coverage not confirmed':sources.some(s=>s.status==='outdated')?'Sources need checking':sources.every(s=>s.status==='current')?'Sources checked':'Some sources need attention';
+ return <section className={styles.countrySection} aria-label={t('Country news')}>
+  <header className={styles.countryHeading}>
+   <h2><I18nText>{'NEWS'}</I18nText></h2>
+   <div className={styles.countryActions}><Link href={`/macro/world?country=${country.toUpperCase()}`}><I18nText>{'World context →'}</I18nText></Link>{owner&&<Link href="/daily"><I18nText>{'Update in Daily →'}</I18nText></Link>}</div>
+  </header>
+  <div className={styles.countryStatus}>
+   <p>{data.asOf?<><I18nText>{'Saved'}</I18nText>{' '}<time dateTime={data.asOf}>{date(data.asOf)}</time>{' · Europe/Warsaw'}</>:<I18nText>{'No saved publication'}</I18nText>}</p>
+   <details><summary><I18nText>{sourceStatus}</I18nText></summary>
+    <p><I18nText>{'Source checks and saved news have separate dates. Opening this page does not collect news.'}</I18nText></p>
+    <ul>{sources.map(s=><li key={s.name}><strong>{s.name}</strong>{' · '}<I18nText>{({current:'Checked',outdated:'Check overdue',attention:'Needs attention',pending:'Not checked'})[s.status]}</I18nText>{s.checkedAt&&<>{' · '}<time dateTime={s.checkedAt}>{date(s.checkedAt)}</time></>}{s.httpStatus&&<>{' · HTTP '}{s.httpStatus}</>}{s.excludedItems>0&&<>{' · '}<I18nText>{'Excluded by validation'}</I18nText>{': '}{s.excludedItems}</>}</li>)}</ul>
+    <p><I18nText>{'Only saved reports linked to this country are shown. Trading requires a confirmed asset link; other relevant reports remain in World context.'}</I18nText></p>
+    <p><I18nText>{'The archive covers selected reports from the last 45 days, not a complete news history.'}</I18nText></p>
+    {data.truncated&&<p><I18nText>{'The retained selection is incomplete.'}</I18nText></p>}
+   </details>
+  </div>
+  {error&&<p className={styles.notice} role="status"><I18nText>{'Saved news could not be checked. Showing the last available view.'}</I18nText></p>}
+  {data.publicationId?<NewsTimeline countryView readError={error} occurrences={data.occurrences} publicationId={data.publicationId} asOf={data.asOf!} legacy={data.legacy}/>:!error&&<p className={styles.empty}><I18nText>{'No saved news for this country yet.'}</I18nText></p>}
   {data.cases.length>0&&<details className={styles.details}><summary><I18nText>{"World context · continuing cases"}</I18nText></summary><section aria-label={t("Active cases")}><h2 className={styles.meta}><I18nText>{"Active cases"}</I18nText></h2><div className={styles.cases}>{data.cases.map(record=>{
    const events=chronological(data.occurrences.filter(e=>e.caseSlugs.includes(record.slug)));
-   return <Link className={styles.case} href={`/macro/cases/${record.slug}?publication=${data.publicationId}`} key={record.id}><strong>{record.title}</strong><p><I18nText>{events.length}</I18nText><I18nText>{" selected development"}</I18nText><I18nText>{events.length===1?'':'s'}</I18nText><I18nText>{events[0]?` · ${occurrenceDateLabel(events[0])}`:''}</I18nText></p><p><I18nText>{"Limited retained coverage"}</I18nText></p></Link>;
+   return <Link className={styles.case} href={`/macro/cases/${record.slug}?publication=${data.publicationId}`} key={record.id}><strong>{record.title}</strong><p>{events[0]?occurrenceDateLabel(events[0],locale):''}</p></Link>;
   })}</div></section></details>}
-  {data.publicationId?<NewsTimeline occurrences={data.occurrences} publicationId={data.publicationId} asOf={data.asOf!} legacy={data.legacy}/>:<p className={styles.empty}><I18nText>{"No retained news publication is available for this country."}</I18nText></p>}
- </div>;
+ </section>;
 }

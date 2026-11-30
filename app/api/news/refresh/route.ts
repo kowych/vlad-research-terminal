@@ -1,18 +1,14 @@
 import {ownerRefreshAllowed} from '@/lib/fx-tracker/refresh-owner.server';
-import {isOwner} from '@/lib/positions/owner.server';
-import {newsRefreshState,startNewsRefresh} from '@/lib/news/refresh.server';
+import {newsRefreshState} from '@/lib/news/refresh.server';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 const headers={'Cache-Control':'no-store'};
 export async function GET(){
- try{const state=await newsRefreshState();return Response.json({...state,enabled:state.enabled&&await isOwner()},{headers});}
+ try{const state=await newsRefreshState();return Response.json({...state,enabled:false,refreshPath:'/daily'},{headers});}
  catch{return Response.json({message:'News refresh status unavailable.'},{status:503,headers});}
 }
 export async function POST(request:Request){
  if(!await ownerRefreshAllowed(request))
   return Response.json({message:'News refresh is disabled or unauthorised.'},{status:403,headers});
- try{
-  const result=await startNewsRefresh();
-  return Response.json(result,{status:result.created?(result.status==='failed'?503:202):200,headers});
- }catch{return Response.json({message:'News refresh could not start.'},{status:503,headers});}
+ return Response.json({message:'News updates run only from Daily Refresh.',refreshPath:'/daily'},{status:410,headers});
 }

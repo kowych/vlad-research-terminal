@@ -1,7 +1,7 @@
 import 'server-only';
 import type {query} from '@/lib/database';
 import type {AssessedTrackerSnapshot,ContextManifest} from '@/lib/market/context-contract';
-import {MARKET_CATALOG} from '@/lib/market/catalog';
+import {DAILY_FX_INSTRUMENTS,DAILY_CURRENCIES,DAILY_MONETARY_METHOD} from './daily-universe';
 import {readEconomyProfileFromClient} from '@/lib/market/economies.server';
 import {CURRENCY_MACRO,currencyMacroFacts,macroSeriesIds} from './currency-research-facts';
 import {readEconomyHistoryFromClient} from './economy-history.server';
@@ -12,17 +12,19 @@ import {currencyPolicyContext} from './currency-policy-context.server';
 import {PAIR_DATA_STANDARD,currencyEvidenceSlots,pairDataCoverage} from './pair-data-standard';
 import {CLAIM_CONTRACT} from './pair-claims';
 import {activeResearchContract} from './pair-research-contract.server';
+import {newsSourceCoverage} from '@/lib/news/context';
 export type PacketContext={version:{id:string};manifest:ContextManifest;snapshot:AssessedTrackerSnapshot};
 export async function buildPairPacket(c:{query:typeof query},ctx:PacketContext,cutoff:string,only?:string[],previous:Record<string,PairResearch>={},contract=undefined as Awaited<ReturnType<typeof activeResearchContract>>|undefined):Promise<PairPacket>{
  contract??=await activeResearchContract();
  const snapshot=ctx.snapshot;
+ const newsCoverage=newsSourceCoverage(ctx.manifest.newsVersion,cutoff);
  const facts:Fact[]=[],pairs:PairPacket['pairs']=[];
  const add=(id:string,kind:string,sourceIds:string[],data:unknown,knownAt=cutoff)=>{if(!facts.some(f=>f.id===id))facts.push({id,kind,sourceIds:[...new Set(sourceIds)].sort(),knownAt,data});return id;};
  const {methodologyHash}=contract;
  const {rows:nativeIntervals}=await c.query<{series:string;start:string;end:string;id:string}>(`select distinct on(v.series_slug) v.series_slug series,v.bar_start::text start,v.bar_end::text "end",v.id::text from market_interval_bar_revisions v join market_input_revisions r on r.id=v.input_revision_id where v.series_slug like '%.twelvedata.poi.h4.v1' and r.available_at<=$1 and r.generated_at<=$1 and v.bar_start<=$1 order by v.series_slug,v.bar_start desc,r.generated_at desc,r.available_at desc,r.id desc`,[cutoff]);
  const currencyFacts=new Map<string,string[]>(),board=ctx.manifest.currencyScores;
  const expectations=await readRateExpectationsFromClient(c,new Date(cutoff));
- for(const [currency,contract] of Object.entries(CURRENCY_MACRO)){
+ for(const [currency,contract] of Object.entries(CURRENCY_MACRO).filter(([currency])=>DAILY_CURRENCIES.includes(currency))){
   const row=board?.rows.find(row=>row.currency===currency);
   const selected:string[]=[];
   if(row)selected.push(add('rates:'+row.currency,'monetary',row.evidence.map(e=>e.id).concat(row.expectation?.evidenceIds??[]),{currency:row.currency,scope:'calculated-monetary-only',score:row.score,unroundedScore:row.unroundedScore,policyRate:row.rate,change6m:row.change,policyPeriod:row.period,source:row.source,sourceUrl:row.sourceUrl,definition:row.definition,policyEvidence:row.evidence,forward:row.expectation??null,method:board!.method.version}));
@@ -40,7 +42,7 @@ export async function buildPairPacket(c:{query:typeof query},ctx:PacketContext,c
   for(const f of standard){const existing=facts.findIndex(old=>old.id===f.id);if(existing>=0)facts[existing]=f;else facts.push(f);}
   currencyFacts.set(currency,standard.map(f=>f.id));
  }
- for(const i of MARKET_CATALOG.instruments.filter(i=>i.assetClass==='fx'&&!!i.baseCurrency&&!!i.quoteCurrency&&(!only||only.includes(i.id)))){
+ for(const i of DAILY_FX_INSTRUMENTS.filter(i=>!only||only.includes(i.id))){
   const poi=snapshot.priceLocation?.rows.find(r=>r.instrumentId===i.id),structure=snapshot.priceLocation?.structures?.[i.id],bias=snapshot.currencyBias?.[i.id],daily=snapshot.dailyBias?.[i.id];
   const evidenceIds=[...(currencyFacts.get(i.baseCurrency!)??[]),...(currencyFacts.get(i.quoteCurrency!)??[])];
   const inputIds=ctx.manifest.inputs.filter(r=>r.key.includes(i.label)||structure?.evidenceIds.includes(r.id)).map(r=>r.id);
@@ -65,12 +67,12 @@ export async function buildPairPacket(c:{query:typeof query},ctx:PacketContext,c
   if(!marketCurrent)missing.push('current-price-or-closed-bars');
   if(monetary==='unknown')missing.push('currency-scores');
   if(!bias?.comparison?.some(c=>c.metric==='forward'))missing.push('comparable-forwards');
-  if(!news||news.coverage!=='available'||news.truncated)missing.push('current-complete-news');
-  evidenceIds.push(add('limits:'+i.id,'coverage',[],{missing,scope:'partial-research-not-trade-permission',entry:daily?.state??'unknown',sourceCoverage:'latest-retained-evidence-not-certified-latest-release'}));
+  if(!news||news.coverage!=='available'||news.truncated||newsCoverage.status!=='available')missing.push('current-complete-news');
+  evidenceIds.push(add('limits:'+i.id,'coverage',ctx.manifest.newsVersion?[ctx.manifest.newsVersion.id]:[],{missing,news:newsCoverage,scope:'partial-research-not-trade-permission',entry:daily?.state??'unknown',sourceCoverage:'latest-retained-evidence-not-certified-latest-release'}));
   pairs.push({id:i.id,symbol:i.label,marketCurrent,allowedPriceBias,monetary,entry:daily?.state==='not-applicable'?'unknown':daily?.state??'unknown',evidenceIds:[...new Set(evidenceIds)].sort(),missing});
  }
  if(!pairs.length||only?.some(id=>!pairs.some(p=>p.id===id)))throw Error('Unknown FX pair selection.');
  const used=new Set(pairs.flatMap(p=>p.evidenceIds));
  for(const pair of pairs)pair.dataCoverage=pairDataCoverage(pair,facts,cutoff);
- return {contractHash:contract.hash,claimContract:CLAIM_CONTRACT,dataStandard:PAIR_DATA_STANDARD,version:PAIR_RESEARCH_VERSION,horizon:RESEARCH_HORIZON,cutoff,contextId:ctx.version.id,methodologyHash,facts:facts.filter(f=>used.has(f.id)).sort((a,b)=>a.id.localeCompare(b.id)),pairs,previous:Object.entries(previous).filter(([id])=>pairs.some(p=>p.id===id)).map(([id,r])=>({id,priceBias:r.analysis.priceBias,summary:r.analysis.summary}))};
+ return {monetaryMethod:DAILY_MONETARY_METHOD,contractHash:contract.hash,claimContract:CLAIM_CONTRACT,dataStandard:PAIR_DATA_STANDARD,version:PAIR_RESEARCH_VERSION,horizon:RESEARCH_HORIZON,cutoff,contextId:ctx.version.id,methodologyHash,facts:facts.filter(f=>used.has(f.id)).sort((a,b)=>a.id.localeCompare(b.id)),pairs,previous:Object.entries(previous).filter(([id])=>pairs.some(p=>p.id===id)).map(([id,r])=>({id,priceBias:r.analysis.priceBias,summary:r.analysis.summary}))};
 }

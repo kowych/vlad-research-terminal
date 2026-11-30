@@ -11,6 +11,7 @@ import {newsCoverage} from "@/lib/news/context";
 import {countryDevelopments} from "@/lib/news/developments";
 import PageHeader from "@/components/PageHeader";
 import { countries } from "@/data/countries";
+import {isOwner} from '@/lib/positions/owner.server';
 
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,8 @@ export default async function CountryMacroPage({ params }: { params: Promise<{ c
   if (!country) notFound();
 
   const newsVersion = await readNewsContext();
-  const developments = countryDevelopments(newsVersion,country.iso2,newsCoverage(newsVersion,new Date().toISOString()));
+  const now=new Date().toISOString();
+  const developments = countryDevelopments(newsVersion,country.iso2,newsCoverage(newsVersion,now),now);
 
   return (
     <section className="page-shell">
@@ -44,7 +46,7 @@ export default async function CountryMacroPage({ params }: { params: Promise<{ c
         <CountryMacroDesk key={country.iso2} country={country.iso2} />
       </div>
       <div className="mt-10"><EconomicCalendar currency={COUNTRY_CURRENCY[country.iso2] ?? "UNSUPPORTED"} /></div>
-      <CountryDevelopments country={country.iso2} initial={developments} />
+      <CountryDevelopments key={country.iso2} country={country.iso2} initial={developments} owner={await isOwner()} />
     </section>
   );
 }

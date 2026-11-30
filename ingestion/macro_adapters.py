@@ -6,10 +6,12 @@ import hashlib
 import io
 import json
 import os
+import socket
+import ssl
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
-from decimal import Decimal
-from urllib.error import HTTPError
+from decimal import Decimal, InvalidOperation
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 from urllib.request import Request, urlopen
 import fred_us as fred
@@ -91,6 +93,35 @@ def retry_delay(value):
             return 0
 
 
+def ecb_failure(code, stage, field, expected, observed, retry_seconds=0):
+    failure = AcquisitionError(code, retry_seconds)
+    failure.diagnostic = {'source': 'ecb-data-portal', 'stage': stage,
+        'field': field, 'expected': expected, 'observed': observed}
+    return failure
+
+
+def ecb_transport_failure(error):
+    cause = error.reason if isinstance(error, URLError) else error
+    if isinstance(cause, ssl.SSLCertVerificationError):
+        kind = 'tls-certificate-verification'
+    elif isinstance(cause, ssl.SSLError):
+        kind = 'tls'
+    elif isinstance(cause, (TimeoutError, socket.timeout)):
+        kind = 'timeout'
+    elif isinstance(cause, socket.gaierror):
+        kind = 'dns'
+    elif isinstance(cause, ConnectionError):
+        kind = 'connection'
+    elif isinstance(cause, UnicodeDecodeError):
+        kind = 'utf8-decode'
+    else:
+        kind = 'transport-or-format'
+    # No exception message/URL/body: these can contain arbitrary upstream text.
+    return ecb_failure('ecb-'+kind, 'decode' if kind=='utf8-decode' else 'transport',
+        'response' if kind=='utf8-decode' else 'https',
+        'UTF-8 CSV' if kind=='utf8-decode' else 'successful HTTPS response within 25s', kind)
+
+
 def request(url, json_response=True, body=None):
     if urlsplit(url).scheme != 'https' or urlsplit(url).hostname not in HOSTS:
         raise AcquisitionError('unsupported-host')
@@ -118,10 +149,28 @@ def request(url, json_response=True, body=None):
             return raw.decode('cp932')
         return json.loads(raw) if json_response else raw.decode('utf-8-sig')
     except HTTPError as error:
-        raise AcquisitionError(f'http-{error.code}', retry_delay(error.headers.get('Retry-After'))) from None
-    except AcquisitionError:
+        failure = AcquisitionError(f'http-{error.code}', retry_delay((error.headers or {}).get('Retry-After')))
+        if urlsplit(url).hostname == 'data-api.ecb.europa.eu':
+            failure = ecb_failure(f'http-{error.code}', 'transport', 'http.status',
+                200, error.code, retry_delay((error.headers or {}).get('Retry-After')))
+        if urlsplit(url).hostname == 'www.rbnz.govt.nz':
+            # Only public B2 endpoint metadata; never store cookies, headers or
+            # arbitrary upstream HTML in the job/error text.
+            final = urlsplit(error.url)
+            failure.diagnostic = {
+                'httpStatus': error.code,
+                'responseEndpoint': urlunsplit((final.scheme, final.netloc, final.path, '', ''))
+                    if final.scheme == 'https' and final.hostname == 'www.rbnz.govt.nz' else 'unapproved-redirect',
+                'redirected': error.url != url,
+            }
+        raise failure from None
+    except AcquisitionError as error:
+        if urlsplit(url).hostname == 'data-api.ecb.europa.eu' and not getattr(error, 'diagnostic', None):
+            raise ecb_failure(error.code, 'transport', 'response', 'bounded response from approved host', error.code) from None
         raise
-    except Exception:
+    except Exception as error:
+        if urlsplit(url).hostname == 'data-api.ecb.europa.eu':
+            raise ecb_transport_failure(error) from None
         # Never retain URLs or raw upstream errors: FRED URLs contain credentials.
         raise AcquisitionError('request-or-format-error') from None
 
@@ -160,14 +209,20 @@ def fetch(specs, start, today):
         snapshots.append({'url':safe_url, 'payload':retained, 'hash':hashlib.sha256(canonical.encode()).hexdigest()})
         return payload
     if s.dataset=='rbnz:b2-daily-ocr':
-        from rbnz_policy import parse as parse_rbnz_policy, URL as rbnz_url
-        # This public static file intermittently returns403 to identical requests.
-        # One identical retry; no alternate identity, cookies or access route.
-        try:payload=checked_request(rbnz_url,'binary')
-        except AcquisitionError as exc:
-            if exc.code!='http-403':raise
-            payload=checked_request(rbnz_url,'binary')
-        try:points=parse_rbnz_policy(payload,start,today,Point)
+        from rbnz_policy import parse as parse_rbnz_policy, parse_html, URL as rbnz_url, DOC as rbnz_page
+        # Preserve the full official workbook for an initial history/bootstrap.
+        # Normal overlapping updates can use the same B2/OCR series published
+        # in the official page, without retrying or bypassing a denied file.
+        binary = (today-date.fromisoformat(start)).days > 365
+        endpoint = rbnz_url if binary else rbnz_page
+        try:
+            payload=checked_request(endpoint,'binary' if binary else False)
+        except AcquisitionError as error:
+            error.diagnostic = {**getattr(error, 'diagnostic', {}),
+                'endpoint': endpoint, 'format': 'xlsx' if binary else 'html',
+                'method': 'GET', 'transport': 'python-urllib'}
+            raise
+        try:points=(parse_rbnz_policy if binary else parse_html)(payload,start,today,Point)
         except (ValueError,KeyError,IndexError,TypeError,ArithmeticError):raise AcquisitionError('rbnz-policy-definition-mismatch') from None
         return AcquisitionBatch({s:points},snapshots)
     if s.dataset == 'eurex:overnight-discounts':
@@ -257,12 +312,46 @@ def fetch(specs, start, today):
         else:
             params['lastNObservations'] = 20
         text = checked_request(f"{ecb_url}?{urlencode(params)}", False)
-        rows = list(csv.DictReader(io.StringIO(text)))
+        reader = csv.DictReader(io.StringIO(text), strict=True)
+        required = {'KEY', 'TIME_PERIOD', 'OBS_VALUE'}
+        try:
+            if not required.issubset(reader.fieldnames or []):
+                raise ecb_failure('ecb-csv-columns', 'format', 'csv.columns', sorted(required),
+                    {'missing': sorted(required-set(reader.fieldnames or []))})
+            rows = list(reader)
+        except csv.Error:
+            raise ecb_failure('ecb-csv-malformed', 'format', 'csv.rows', 'well-formed CSV', 'invalid') from None
+        if not rows:
+            raise ecb_failure('ecb-empty-response', 'format', 'csv.rows', 'at least one observation', 0)
         if any(r.get('KEY')!=s.external for r in rows):
-            raise AcquisitionError('series-mismatch')
+            raise ecb_failure('series-mismatch', 'metadata', 'KEY', s.external,
+                {'matching': sum(r.get('KEY')==s.external for r in rows), 'rows': len(rows),
+                 'responseSha256': hashlib.sha256(text.encode()).hexdigest()})
         if len(rows) > (10000 if any(x.metadata for x in specs) else 20):
-            raise AcquisitionError('incomplete-response')
-        points = [Point(r['TIME_PERIOD'], r['TIME_PERIOD'], Decimal(r['OBS_VALUE'])) for r in rows if r.get('OBS_VALUE', '').strip()]
+            raise ecb_failure('incomplete-response', 'format', 'csv.rows',
+                10000 if any(x.metadata for x in specs) else 20, len(rows))
+        points = []
+        for index, row in enumerate(rows):
+            period, value = row.get('TIME_PERIOD'), row.get('OBS_VALUE')
+            try:
+                valid_date = bool(period) and date.fromisoformat(period).isoformat()==period and period<=today.isoformat()
+            except (ValueError, TypeError):
+                valid_date = False
+            if not valid_date:
+                raise ecb_failure('ecb-period-invalid', 'format', 'TIME_PERIOD',
+                    'ISO effective date no later than request endPeriod', {'row': index, 'state': 'invalid'})
+            if value is None:
+                raise ecb_failure('ecb-value-invalid', 'format', 'OBS_VALUE', 'finite decimal or empty', {'row': index, 'state': 'missing'})
+            if not value.strip():
+                continue
+            try:
+                number = Decimal(value)
+                if not number.is_finite():raise ValueError()
+            except (InvalidOperation, ValueError):
+                raise ecb_failure('ecb-value-invalid', 'format', 'OBS_VALUE', 'finite decimal', {'row': index, 'state': 'invalid'}) from None
+            points.append(Point(period, period, number))
+        if not points:
+            raise ecb_failure('ecb-empty-response', 'format', 'OBS_VALUE', 'at least one numeric observation', 0)
         result = {x: points for x in specs}
     elif s.source == 'bank-of-england':
         params = {'csv.x':'yes','Datefrom':date.fromisoformat(start).strftime('%d/%b/%Y'),'Dateto':'now','SeriesCodes':s.external,'UsingCodes':'Y','CSVF':'TN','VPD':'Y'}

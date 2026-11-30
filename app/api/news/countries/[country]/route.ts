@@ -9,6 +9,7 @@ export async function GET(request: Request, {params}: {params: Promise<{country:
   const country = (await params).country.toUpperCase();
   if (!countries.some(c => c.iso2 === country)) throw new NewsReadError(404, 'Unknown country.');
   const version = await selectedNewsVersion(new URL(request.url).searchParams.get('publication') ?? undefined);
-  return Response.json(countryDevelopments(version,country,newsCoverage(version,new Date().toISOString())), {headers:{'Cache-Control':'no-store'}});
+  const now=new Date().toISOString();
+  return Response.json(countryDevelopments(version,country,newsCoverage(version,now),now), {headers:{'Cache-Control':'no-store'}});
  } catch (error) {return newsReadFailure(error);}
 }

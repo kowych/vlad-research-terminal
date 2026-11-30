@@ -1,0 +1,49 @@
+import type {AssessedTrackerSnapshot} from '../market/context-contract';
+import type {SharedCalendar} from '../calendar/service.server';
+import type {JournalOverview,JournalView} from '../journal/contracts';
+import {MARKET_CATALOG} from '../market/catalog';
+import {publicIdea} from '../journal/public';
+import type {Idea} from '../journal/model';
+import {assessDailyRisk} from '../market/daily-risk';
+import type {PublicStatistic} from './snapshot';
+export const DEMO_AT='2024-06-17T12:00:00.000Z';
+export const DEMO_JOURNAL_AT='2024-07-01T12:00:00.000Z';
+export const DEMO_VALID_UNTIL='2024-06-17T13:00:00.000Z';
+export const DEMO_IDS=['eur-usd','gbp-usd','usd-jpy','xau-usd','btc-usd','eth-usd','nzd-usd','eur-nzd','aud-nzd'];
+// Authored synthetic examples. No provider data, ingestion or model output.
+export function demoDaily():AssessedTrackerSnapshot{
+ const prices=[1.11,1.28,150,2300,60000,3000,.61,1.77,1.08];
+ const cards=DEMO_IDS.map((id,index)=>({instrumentId:id,seriesId:'synthetic:'+id,pair:MARKET_CATALOG.instruments.find(i=>i.id===id)!.label,state:index===0?'trend':index===2?'trend':'range',score:6-index,badge:index===0?'Trend':'Range',verdict:'Bias - Sideways\nSynthetic example: price is consolidating.',atr14:prices[index]*.01,isLive:false,pattern:null,candleCount:0,closedCount:0,metrics:{},latest:{date:'2024-06-17',o:prices[index]*.99,h:prices[index]*1.01,l:prices[index]*.98,c:prices[index],live:false},biasStrip:[],closeBias:null}));
+ const rows=cards.slice(0,3).map((c,index)=>{const p={id:'synthetic-zone-'+c.instrumentId,kind:index===1?'swing-high':index===2?'fvg-down':'fvg-up',timeframe:index===1?'D1':'H4',low:prices[index]*.99,high:prices[index]*1.01,formedAt:'2024-06-14T08:00:00Z',confirmedAt:'2024-06-14T12:00:00Z',knownAt:'2024-06-14T12:00:00Z',inputIds:['synthetic-bars'],touchAt:null,lifecycleCoverage:'complete',fill:0,retired:false,distance:0,distanceAtr:0,location:'inside'};return {instrumentId:c.instrumentId,symbol:c.pair,state:'current',marketState:c.state,price:prices[index],priceAt:DEMO_AT,nextCheckAt:'2024-06-17T12:02:00Z',atrH4:.01,points:[p],nearest:p,activeCount:1,retiredCount:0,news:null,newsStatus:'synthetic',coverage:{h4From:'2024-06-03T00:00:00Z',d1From:'2024-05-01T00:00:00Z',h4Bars:60,d1Bars:32,weeks:6},issues:[]};});
+ const pairResearch=Object.fromEntries(DEMO_IDS.slice(0,3).map((id,index)=>[id,{runId:'synthetic-scenario',contextId:'synthetic-context',cutoff:DEMO_AT,publishedAt:DEMO_AT,current:true,validUntil:DEMO_VALID_UNTIL,horizon:'20-sessions',entry:'wait',missing:['full-fundamentals'],analysis:{id,priceBias:['long','neutral','short'][index],monetary:'unknown',summary:{en:'Illustrative price scenario at the demo reference time. Synthetic observations only; no AI review was performed.',ru:'Учебный ценовой сценарий на опорную дату demo. Наблюдения синтетические; AI-проверка не выполнялась.',evidenceIds:[]},counter:{en:'Demonstration only; no trading conclusion.',ru:'Только демонстрация, без торгового вывода.',evidenceIds:[]},invalidation:{en:'Not a trading analysis.',ru:'Не является торговым анализом.',evidenceIds:[]}}}]));
+ const snapshot={schemaVersion:1,observedAt:DEMO_AT,status:'partial',contextVersion:{id:'synthetic-context',asOf:DEMO_AT,publishedAt:DEMO_AT,ruleVersion:'synthetic-demo',horizon:'D1-technical'},markets:cards.map(c=>({instrumentId:c.instrumentId,instrument:c.pair,generatedAt:DEMO_AT,bars:[{datetime:'2024-06-17',open:c.latest.o,high:c.latest.h,low:c.latest.l,close:c.latest.c}],status:'demo',quality:{state:'fresh',eligible:true}})),feeds:[],derivedSeries:[],sourceIssues:[],assessment:{cards,order:DEMO_IDS,activeOrder:[],strength:{ranking:[],total:0,rankMap:{}},macroRead:{byCcy:{}}},priceLocation:{rules:'synthetic-demo',asOf:DEMO_AT,nearAtr:.25,rows},dailyRisk:{},calendarReasons:{},pairResearch} as unknown as AssessedTrackerSnapshot;
+ snapshot.dailyRisk=Object.fromEntries(DEMO_IDS.map(id=>[id,assessDailyRisk(id,snapshot,demoCalendar(),DEMO_AT)]));
+ return snapshot;
+}
+export function demoCalendar():SharedCalendar{
+ const events=[['demo-policy','USD','Demo policy decision','2024-06-17T14:00:00Z'],['demo-prices','EUR','Demo price index','2024-06-18T08:00:00Z']].map(([id,currency,title,at])=>({occurrenceId:id,revisionId:id+'-r1',currency,title,providerTimestamp:at,availableAt:DEMO_AT,observedAt:DEMO_AT,impact:'High',forecast:'2.0',previous:'1.8',actual:null,result:null,possibleSameReleaseIds:[],sourceUrl:'/sources'}));
+ return {asOf:DEMO_AT,events,hasMore:false,nextCursor:null,coverage:{status:'current',acquiredAt:DEMO_AT,availableAt:DEMO_AT,sourceAgeSeconds:0,scheduleWeeks:[{snapshotId:'synthetic-week',fromDate:'2024-06-17',toDate:'2024-06-24',acquiredAt:DEMO_AT,availableAt:DEMO_AT}]}} as unknown as SharedCalendar;
+}
+export function demoJournal(){
+ const author={revision:1,sourceLanguage:'en' as const};
+ const idea=publicIdea({...author,id:'demo-idea',originMonth:'2024-06',months:['2024-06','2024-07'],title:'Illustrative range scenario',thought:'Synthetic portfolio example. I would wait for a range break and then reassess the scenario. This is not an actual author trade.',entryConditions:'Demonstration of an entry plan.',invalidation:'Demonstration only.',invalidationLevel:1.08,direction:'LONG',at:DEMO_AT,images:[{id:'demo-chart',name:'Synthetic chart',url:'/media/demo-chart.svg'}],entries:[{...author,id:'demo-entry',ideaId:'demo-idea',at:DEMO_AT,recordedAt:DEMO_AT,pattern:{kind:'standard',code:'Flag'},price:1.11,initialStop:1.08,initialTargets:[1.14],riskR:1,daily:{state:'unavailable',signal:null,explanation:null,asOf:null,sourceId:null,reason:'Synthetic demonstration; no real market context.'},images:[]}],followUps:[{...author,id:'demo-followup',ideaId:'demo-idea',entryId:'demo-entry',at:'2024-06-18T12:00:00Z',note:'Illustrative follow-up. A recorded result in R is entered manually, never inferred from money.',change:{kind:'close',percent:100,price:1.14,reason:'manual',resultR:1},images:[]}]} as Idea);
+ // publicIdea rewrites image URLs to the local protected reader; static media is explicit here.
+ const original={title:idea.title,thought:idea.thought,entryConditions:idea.entryConditions,invalidation:idea.invalidation};
+ Object.assign(idea,{sourceLanguage:'ru',title:'Учебный сценарий диапазона',thought:'Синтетический пример для портфолио. В этом сценарии я жду выхода из диапазона, затем пересматриваю идею. Это не реальная авторская сделка.',entryConditions:'Демонстрация плана входа.',invalidation:'Только демонстрация.',translation:{sourceRevision:1,targetLanguage:'en',revision:1,fields:original}});
+ const note=idea.followUps[0].note;Object.assign(idea.followUps[0],{sourceLanguage:'ru',note:'Учебный follow-up. Результат в R записан вручную, а не рассчитан из денежного риска.',translation:{sourceRevision:1,targetLanguage:'en',revision:1,fields:{note}}});
+ idea.entries[0].riskR=1;
+ idea.images=[{id:'demo-chart',name:'Synthetic chart',url:'/media/demo-chart.svg'}];
+ const views:Record<string,JournalView>={},overviews:Record<string,JournalOverview>={};
+ for(const month of idea.months){views['eur-usd|'+month]={journal:null,ideas:[idea],versions:{},instruments:['eur-usd']};overviews[month]={month,instruments:[{instrumentId:'eur-usd',summary:{revision:1,sourceLanguage:'ru',text:'Учебный пример диапазона',translation:{sourceRevision:1,targetLanguage:'en',revision:1,fields:{text:'Synthetic range example'}}}}]};}
+ return {views,overviews};
+}
+export const demoChart=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520"><rect width="1000" height="520" fill="#111"/><g stroke="#303030"><path d="M60 100H940M60 200H940M60 300H940M60 400H940"/></g><text x="60" y="56" fill="#fafafa" font-family="monospace" font-size="20">SYNTHETIC DEMONSTRATION — NOT MARKET DATA</text><rect x="60" y="210" width="880" height="130" fill="#333" opacity=".5"/><path d="M60 300L130 245L200 280L270 230L340 310L410 265L480 320L550 240L620 270L690 215L760 250L830 160L940 120" fill="none" stroke="#b3c7ba" stroke-width="4"/><text x="60" y="470" fill="#aaa" font-family="monospace" font-size="16">Original illustrative drawing · no provider, trade or AI output</text></svg>`;
+
+export function demoNews():import('../news/developments').NewsOccurrence[]{return [{id:'demo-news',revisionId:'demo-news-r1',knownAt:DEMO_AT,previousRevisionId:null,title:'Demo: a policy scenario changes',summary:'Synthetic example showing how a retained development can be reviewed in context. No publisher text is reproduced.',actionType:'policy',phase:'reported',date:{precision:'date',day:'2024-06-17',basis:'synthetic'},reportedAt:DEMO_AT,channel:'context',state:'reported',caseSlugs:[],countries:['US'],roles:[],claims:[],evidence:[],legacyThreadIds:[],reviewed:false}];}
+
+// A fictional economy, shared unchanged by every country demo. These values are
+// never exported as country observations or attributed to a statistics source.
+export function demoMacro():PublicStatistic[]{
+ const definitions=[['core-cpi','Core inflation · YoY','Базовая инфляция · г/г','percent',3.4,-.045],['gdp-current-usd','GDP · current USD','ВВП · текущие USD','bn USD',120,.9],['unemployment-rate','Unemployment rate','Безработица','percent',6.4,-.035],['policy-rate','Policy rate','Ставка ЦБ','percent',3.1,.008],['sovereign-10y','10Y sovereign yield','Доходность гособлигаций · 10 лет','percent',3.8,-.012],['fx-usd','FX · USD per local currency','Валюта · USD за единицу','USD per local currency',1.2,.002]] as const;
+ return definitions.map(([slug,name,,unit,base,step],index)=>({country:'DEMO',slug,name,source:'Demo',sourceUrl:'/sources',externalId:'synthetic:'+slug,unit,frequency:'monthly',sampling:'monthly',points:Array.from({length:24},(_,n)=>({date:new Date(Date.UTC(2022,5+n,1)).toISOString().slice(0,10),value:Number((base+step*n+Math.sin(n*.7+index)*Math.abs(step)*2).toFixed(4))}))}));
+}

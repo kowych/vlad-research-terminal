@@ -1,0 +1,30 @@
+.root{max-width:1050px;margin:auto;color:var(--foreground,#e4e4e7)}
+.root h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;letter-spacing:-.035em;margin:.6rem 0 1rem}
+.muted{color:color-mix(in srgb,currentColor 72%,transparent);font-size:.85rem;line-height:1.7}
+.bar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1.5rem 0}
+.root button,.root select{font:inherit;background:transparent;border:1px solid #71717a;border-radius:3px;padding:.65rem .9rem;min-height:44px;color:inherit;max-width:100%}
+.root button:disabled{opacity:.5;cursor:not-allowed}
+.root :is(button,select,textarea,a,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.notice{padding:1rem;border:1px solid #71717a;margin:1rem 0;line-height:1.7;overflow-wrap:anywhere}
+.card{padding:1.5rem 0;border-top:1px solid #52525b;overflow-wrap:anywhere}
+.card h2{font-size:1.5rem;font-weight:500;margin-bottom:.7rem}
+.card h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb,currentColor 72%,transparent);margin:1.2rem 0 .4rem}
+.card p,.card li{line-height:1.7;white-space:pre-wrap}
+.card ul{padding-left:1.3rem;list-style:disc}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.tableWrap{overflow:auto;margin:1rem 0}
+.table{width:100%;border-collapse:collapse;font-size:.85rem;line-height:1.6}
+.table td,.table th{text-align:left;vertical-align:top;padding:.6rem;border-bottom:1px solid #52525b;min-width:110px}
+.table td:last-child{min-width:220px}
+.question{display:block;width:100%;background:transparent;border:1px solid #71717a;min-height:110px;padding:.8rem;color:inherit;font:inherit;margin:.6rem 0}
+.sources{margin:1rem 0;font-size:.82rem;line-height:1.7;overflow-wrap:anywhere}
+.sources li{margin:.65rem 0}
+.sources a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.root details{margin:1rem 0}.root summary{cursor:pointer;min-height:44px;padding:.5rem 0}
+.root pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.eyebrow{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase}
+@media(max-width:640px){.blocks{grid-template-columns:1fr;gap:0}.card{padding:1rem 0}.bar{align-items:stretch}.bar button,.bar select{width:100%}}
+
+.citations{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;line-height:1.7;margin:.5rem 0}.citations a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;min-height:28px}
+.sourceFact{padding:.8rem;border:1px solid #71717a;scroll-margin-top:5rem}.sourceFact:focus{outline:2px solid currentColor;outline-offset:3px}.sourceFact p{margin:.35rem 0}
+.dates{font-size:.8rem}.dates div{display:flex;flex-wrap:wrap;gap:.3rem 1rem}.dates dt{min-width:160px;font-weight:600}.dates dd{margin:0;overflow-wrap:anywhere}

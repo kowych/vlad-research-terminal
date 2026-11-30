@@ -13,6 +13,18 @@ export async function calendarRefreshState() {
   lastSuccessfulCheckAt:row?.last_successful_check_at?.toISOString()??null,errorCode:row?.error_code??null,resultsErrorCode:row?.results_error_code??null,
   cooling:!!row&&row.next_allowed_at.getTime()>Date.now(),enabled:process.env.FX_TRACKER_REFRESH_ENABLED==='1'};
 }
+// Reuse only a positively checked complete pair of weeks during the existing
+// one-hour cooldown. Never infer an empty week or refresh acquisition timestamps.
+export async function savedCalendarRefreshIssues(now=new Date()){
+ const at=now.toISOString(),current=currentProviderWeek(now),next=new Date(Date.parse(current+'T12:00:00Z')+7*86400000).toISOString().slice(0,10);
+ const {rows:[health]}=await query<{status:string;last_successful_check_at:string|null;error_code:string|null;results_error_code:string|null;results_successful_check_at:string|null}>("select status,last_successful_check_at::text,error_code,results_error_code,results_successful_check_at::text from calendar_refresh_state where source_slug='forex-factory'");
+ const issues:string[]=[];
+ if(!health||health.status!=='succeeded'||health.error_code||!health.last_successful_check_at)issues.push('saved calendar check unavailable'+(health?.error_code?': '+health.error_code:''));
+ if(!health?.results_successful_check_at||health.results_error_code||Date.parse(health.results_successful_check_at)<Date.parse(health.last_successful_check_at??''))issues.push('saved release results unavailable'+(health?.results_error_code?': '+health.results_error_code:''));
+ const {rows}=await query<{week:string;results_ok:boolean}>(`select distinct on (w.provider_week_start) w.provider_week_start::text week,exists(select 1 from calendar_result_source_snapshots r where r.source_url=case w.source_url when 'https://nfs.faireconomy.media/ff_calendar_thisweek.json' then 'https://www.forexfactory.com/calendar?week=this' when 'https://nfs.faireconomy.media/ff_calendar_nextweek.json' then 'https://www.forexfactory.com/calendar?week=next' when 'https://nfs.faireconomy.media/ff_calendar_lastweek.json' then 'https://www.forexfactory.com/calendar?week=last' else w.source_url end and r.acquired_at>=$3 and r.acquired_at<=$2 and r.available_at<=$2) results_ok from calendar_source_snapshots w where w.source_slug='forex-factory' and w.membership_complete and w.event_count>0 and w.provider_week_start=any($1::date[]) and w.acquired_at<=$2 and w.available_at<=$2 and w.acquired_at>=$3 order by w.provider_week_start,w.acquired_at desc,w.available_at desc,w.id desc`,[[current,next],at,health?.last_successful_check_at??at]);
+ for(const week of [current,next])if(!rows.some(r=>r.week===week))issues.push('saved calendar week missing or not checked: '+week);else if(!rows.find(r=>r.week===week)?.results_ok)issues.push('saved release-result check missing: '+week);
+ return issues;
+}
 export async function startCalendarRefresh(options:{weeklyOnly?:boolean}={}) {
  const week=options.weeklyOnly?currentProviderWeek(new Date()):null;
  const id=randomUUID();

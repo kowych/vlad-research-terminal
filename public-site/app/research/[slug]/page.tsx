@@ -1,0 +1,3 @@
+import {notFound} from 'next/navigation';import AuthorPublication from '@/components/AuthorPublication';import Link from 'next/link';import {snapshot} from '../../../server';
+export function generateStaticParams(){return snapshot().research.length?snapshot().research.map(p=>({slug:p.slug})):[{slug:'not-published'}];}export const dynamicParams=false;
+export default async function Research({params}:{params:Promise<{slug:string}>}){const {slug}=await params,p=snapshot().research.find(p=>p.slug===slug);if(!p)notFound();return <article className="page-shell"><Link href="/research" className="back-link">← Research</Link><AuthorPublication post={p}/></article>;}
