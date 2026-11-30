@@ -2,7 +2,8 @@ import {confidenceInput} from './confidence';
 // Shared journal contract. Pure functions; no storage, acquisition or generated translation.
 export type DemoImage = {id:string;name:string;url:string;publication?:{approved:boolean;sha256:string};publicationReason?:'not-approved'|'file-changed'|'unlinked'};
 export type DailyMode = 'signal'|'no-signal'|'missing-explanation'|'unavailable';
-export type DailyEvidence = {fixture?:true;publishedAt?:string|null;capturedAt?:string;state:'available'|'unavailable';signal:string|null;explanation:string|null;asOf:string|null;sourceId:string|null;reason:string|null};
+// stale: a Daily existed but was older than DAILY_CONTEXT_MAX_AGE_HOURS at entry time. Optional fields are absent in older records.
+export type DailyEvidence = {fixture?:true;publishedAt?:string|null;capturedAt?:string;state:'available'|'unavailable'|'stale';signal:string|null;explanation:string|null;asOf:string|null;sourceId:string|null;reason:string|null;source?:'daily-ai'|'legacy';runId?:string|null;disposition?:string|null;explanationRu?:string|null;ageHours?:number|null;agreement?:'yes'|'no'|'none'};
 export const PATTERNS=['Flag','BnR','TPF'] as const;
 export type StandardPattern=typeof PATTERNS[number];
 export type Pattern={kind:'standard';code:StandardPattern}|{kind:'custom';name:string};

@@ -89,15 +89,17 @@ const subscribeIdeaHash=(callback:()=>void)=>{window.addEventListener('hashchang
 const currentIdeaHash=()=>location.hash;
 const price = (v: number) => v.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:8});
 const field = (data: FormData, name: string) => String(data.get(name) ?? '');
-function DailyPanel({ evidence }: {
+export function DailyPanel({ evidence }: {
     evidence: DailyEvidence;
 }) {
-    const t = useJournalText();
+    const t = useJournalText(), { locale } = useLanguage();
     if (evidence.reason?.startsWith('Historical snapshot is resolved by the server'))
         return <div className={s.daily}><strong>{t("Daily at entry")}</strong><p>{t("Retained history is checked on save. Current context is never substituted and no acquisition is started.")}</p></div>;
     return <div className={s.daily}>
- <div className={s.dailyTitle}><strong>{t("Daily at entry")}</strong><span className={s.status}>{evidence.fixture ? t('Demo') : t('Retained history')}</span></div>
- <dl><div><dt>{t("Signal at entry")}</dt><dd>{evidence.state === 'unavailable' ? t('Historical data unavailable') : t(evidence.signal ?? 'No signal')}</dd></div><div><dt>{t("Explanation available then")}</dt><dd>{evidence.state === 'unavailable' ? t('No historical snapshot was saved for this time.') : evidence.explanation ?? t('No explanation saved.')}</dd></div></dl>
+ <div className={s.dailyTitle}><strong>{t("Daily at entry")}</strong><span className={s.status}>{evidence.fixture ? t('Demo') : evidence.state === 'stale' ? t('Stale') : t('Retained history')}</span></div>
+ <dl><div><dt>{t("Signal at entry")}</dt><dd>{evidence.state === 'unavailable' ? t('Historical data unavailable') : t(evidence.signal ?? 'No signal')}{evidence.disposition ? ' · ' + t(evidence.disposition) : ''}</dd></div><div><dt>{t("Explanation available then")}</dt><dd>{evidence.state === 'unavailable' ? t('No historical snapshot was saved for this time.') : (locale === 'ru' && evidence.explanationRu) || evidence.explanation || t('No explanation saved.')}</dd></div>
+ {evidence.agreement && <div><dt>{t("Idea matches Daily")}</dt><dd>{t({ yes: 'Yes', no: 'No', none: 'No directional card' }[evidence.agreement])}</dd></div>}</dl>
+ {typeof evidence.ageHours === 'number' && <small>{t("Daily age at entry")}: {evidence.ageHours} {t("h")}{evidence.runId ? ' · ' + t("run") + ' ' + evidence.runId.slice(0, 8) : ''}</small>}
  {evidence.reason && <p className={s.helper}>{t(evidence.reason)}</p>}{evidence.publishedAt && <small>{t("Known since: ")}{t(dateLabel(evidence.publishedAt))}</small>}{evidence.asOf && <small>{t("Snapshot: ")}{t(dateLabel(evidence.asOf))}</small>}
  </div>;
 }

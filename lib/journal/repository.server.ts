@@ -9,6 +9,8 @@ import {query,databaseTransaction} from '@/lib/database';
 import {journalInstrument} from './instruments';
 import {PositionError} from '@/lib/positions/contracts';
 import {JOURNAL_KIND,checked,visibility,object,id,text,monthInput,ideaInput,entryInput,followupInput,imageInputs,pattern,language,type JournalView,type JournalOverview} from './contracts';
+import {dailyAiEvidence,legacyEvidence,type DailyAiCard} from './daily-context';
+import {DAILY_AI_VERSION} from '../research/daily-ai';
 import {createIdea,editIdea,correctCloseEvent,addEntry,correctEntry,removeEntry,restoreEntry,addFollowUp,editPattern,editFollowUp,continueIn,editTranslation,editJournalSummary,type JournalSummary,type Idea,type DemoImage,type DailyEvidence,journalMonth} from './model';
 import {publicIdea,publicJournalSummary} from './public';
 import {imagePublicationAllowed} from './media';
@@ -63,7 +65,18 @@ async function ownerImages(idea:Idea,run:typeof query):Promise<Idea>{
  for(const record of records)record.images=record.images.map(image=>{const file=rows.find(f=>f.id===image.id&&f.target_id===record.id),approved=!!file&&imagePublicationAllowed(image,file.sha256);return {...image,publication:{approved,sha256:file?.sha256??''},...(!approved?{publicationReason:!file?'unlinked' as const:image.publication?.approved&&image.publication.sha256!==file.sha256?'file-changed' as const:'not-approved' as const}:{})};});
  return copy;
 }
-async function dailyAt(c:PoolClient,instrument:string,at:string):Promise<DailyEvidence>{
+// Daily AI (saved terminal runs known by the entry time) is the current source; the older
+// context table still covers entries dated before Daily AI existed. Both apply the same age rule.
+async function dailyAt(c:PoolClient,instrument:string,at:string,ideaDirection:string|null|undefined):Promise<DailyEvidence>{
+ const {rows:[run]}=await c.query<{id:string;published_at:Date;as_of:string|null;card:DailyAiCard}>(`select r.id::text,r.created_at published_at,r.packet#>>'{state,snapshot,asOf,localFacts}' as_of,c card
+   from fundamental_assessment_runs r cross join lateral jsonb_array_elements(r.packet#>'{state,result,instruments}') c
+   where r.packet->>'kind'='terminal' and r.packet->>'version'=$3 and r.packet#>>'{state,status}' in ('completed','partial')
+   and r.created_at<=$1::timestamptz and r.cutoff<=$1::timestamptz and c->>'instrumentId'=$2
+   order by r.created_at desc,r.id desc limit 1`,[at,instrument,DAILY_AI_VERSION]);
+ if(run)return dailyAiEvidence({id:run.id,publishedAt:run.published_at.toISOString(),asOf:run.as_of},run.card,at,ideaDirection,new Date().toISOString());
+ return legacyEvidence(await legacyDailyAt(c,instrument,at),at);
+}
+async function legacyDailyAt(c:PoolClient,instrument:string,at:string):Promise<DailyEvidence>{
  const capturedAt=new Date().toISOString();
  const row=(await c.query<{id:string;as_of:string;published_at:string;bias:{direction?:string;reason?:string;state?:string}|null;card:{closeBias?:{sig?:string;label?:string};verdict?:string}|null}>(`select id::text,as_of::text,published_at::text,payload->'dailyBias'->$2 as bias,(select value from jsonb_array_elements(coalesce(payload->'analysis'->'cards','[]'::jsonb)) where value->>'instrumentId'=$2 limit 1) as card from instrument_context_versions where as_of<=$1::timestamptz and published_at<=$1::timestamptz and (payload->'dailyBias' ? $2 or payload->'analysis'->'cards' @> jsonb_build_array(jsonb_build_object('instrumentId',$2::text))) order by published_at desc,id desc limit 1`,[at,instrument])).rows[0];
  if(!row)return {state:'unavailable',signal:null,explanation:null,asOf:null,sourceId:null,publishedAt:null,capturedAt,reason:'No retained Daily snapshot was known at this entry time. Current context was not substituted.'};
@@ -146,8 +159,8 @@ export async function journalCommand(input:Record<string,unknown>,uploads:Upload
    }else if(action==='entry'){
     const entryId=id(payload.id);if([...old.entries,...old.followUps,...(old.removedEntries??[]).map(r=>r.entry),...(old.removedEntries??[]).flatMap(r=>r.followUps)].some(x=>x.id===entryId))throw new PositionError(400,'Entry ID already exists.');
     next=checked(()=>addEntry(old,entryInput(payload),'unavailable',entryId));const entry=next.entries.at(-1)!;
-    entry.daily=await dailyAt(c,d.instrument_slug,entry.at);entry.images=await linkImages(c,d.id,'entry',entry.id,entry.images,uploads);
-    await c.query('insert into journal_entry_contexts(dashboard_id,entry_id,context_id,payload) values($1,$2,$3,$4)',[d.id,entry.id,entry.daily.sourceId,entry.daily]);
+    entry.daily=await dailyAt(c,d.instrument_slug,entry.at,old.direction);entry.images=await linkImages(c,d.id,'entry',entry.id,entry.images,uploads);
+    await c.query('insert into journal_entry_contexts(dashboard_id,entry_id,context_id,payload) values($1,$2,$3,$4)',[d.id,entry.id,entry.daily.source==='legacy'?entry.daily.sourceId:null,entry.daily]);
    }else if(action==='followup'){
     const eventId=id(payload.id);if([...old.entries,...old.followUps,...(old.removedEntries??[]).map(r=>r.entry),...(old.removedEntries??[]).flatMap(r=>r.followUps)].some(x=>x.id===eventId))throw new PositionError(400,'Record ID already exists.');
     next=checked(()=>addFollowUp(old,followupInput(payload),eventId));const event=next.followUps.find(f=>f.id===eventId)!;event.images=await linkImages(c,d.id,'followup',event.id,event.images,uploads);
