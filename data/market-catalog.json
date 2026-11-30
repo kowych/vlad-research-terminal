@@ -50,6 +50,13 @@
       "timezone": "UTC",
       "weekends": "24/7, including Saturday and Sunday",
       "calendarStatus": "continuous"
+    },
+    {
+      "id": "td-xau-sydney-day-v1",
+      "dateMeaning": "Twelve Data provider-calendar D1 for XAU/USD: Australia/Sydney local day 00:00-00:00 with explicit Sydney metadata. Not the Sydney07 H4 research grid; legacy UTC bars are never relabelled.",
+      "timezone": "Australia/Sydney",
+      "weekends": "all calendar days; absent rows are gaps",
+      "calendarStatus": "provider-calendar-provisional"
     }
   ],
   "instruments": [

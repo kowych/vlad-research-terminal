@@ -7,7 +7,7 @@
     "ingestion/market_catalog.py": "119a7476af1bfab1e60bbc3d895e0b711d89f1276786a7ce5b529de7771ac526",
     "ingestion/provider_config.py": "e6bb400fd2a888c108824a8b491677f48580d982c6272d2a22752e3786d0a209",
     "ingestion/provider_quota.py": "37ed63e5862e0c866f2fc309152e6e01a50cc8a31cf03c08a9b67ad6447b96bb",
-    "data/market-catalog.json": "14e59320e190a96dca395b28bd73f052a0ebbb7434d307941f13902db6088f35",
+    "data/market-catalog.json": "ad8a2df2fe1a5b62cfa5bdfdcd81a07713f5e462f4f23c070c830e57b45be170",
     "data/daily-sma-sources.json": "255b42986f8d27214a8524551d223c5261fde34a4d5d30f2ae22a4f630223510",
     "data/daily-scope.json": "16e8895dfa0cca753e2785044d4e7a925424666190c65317d77c2784abaa245b",
     "data/price-location.json": "8cadd2623d7b41be75be2021c4da3723f9529e42cd84b3bc859df3692899a073",
