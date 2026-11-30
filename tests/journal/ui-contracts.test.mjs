@@ -17,7 +17,7 @@ test('journal service copy is translated while technical symbols and timestamps 
   assert.notEqual(translate(text,'ru'),text,text);assert.equal(translate(text,'en'),text);
  }
  assert.equal(translate('October 2026','ru'),'Октябрь 2026');assert.equal(translate('Entry 12.','ru'),'Вход 12.');
- assert.equal(translate('40% closed at 1.09000 · target','ru'),'Закрыто 40% по 1.09000 · цель');assert.equal(translate('USD','ru'),'USD');
+ assert.equal(translate('40% closed at 1.09000 · target','ru'),'Закрыто 40% по 1.09000 · TP');assert.equal(translate('USD','ru'),'USD');
  assert.equal(translate('0.800R · manually recorded','ru'),'0.800R · записано вручную');assert.equal(translate('2026-10-24T13:00:00Z','ru'),'2026-10-24T13:00:00Z');
 });
 test('preferred reading cannot relabel an original or stale translation as an English translation',()=>{

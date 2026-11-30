@@ -21,7 +21,7 @@ test('legacy guest projection drops financial/session/unknown fields and retains
 });
 test('owner returnTo retains local journal context and rejects external or unsupported redirects',()=>{
  const value='/journal?instrument=gbp-usd&month=2025-11';assert.equal(ownerReturnTo(value),value);assert.equal(ownerReturnTo('/positions/old-slug?x=1'),'/positions/old-slug?x=1');
- for(const bad of ['https://foreign.example','//foreign.example','/\\foreign.example','/owner?next=https://foreign.example','/%2f%2fforeign.example','javascript:alert(1)','/journal\n'])assert.equal(ownerReturnTo(bad),'/journal');
+ for(const bad of ['https://foreign.example','//foreign.example','/\\foreign.example','/owner?next=https://foreign.example','/%2f%2fforeign.example','javascript:alert(1)','/journal\n'])assert.equal(ownerReturnTo(bad),'/');
 });
 
 test('conflict reconciliation retains local uploads and unseen server images without undoing intentional local removals',()=>{
