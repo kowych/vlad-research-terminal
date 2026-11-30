@@ -11,7 +11,7 @@
     "data/daily-sma-sources.json": "255b42986f8d27214a8524551d223c5261fde34a4d5d30f2ae22a4f630223510",
     "data/daily-scope.json": "16e8895dfa0cca753e2785044d4e7a925424666190c65317d77c2784abaa245b",
     "data/price-location.json": "8cadd2623d7b41be75be2021c4da3723f9529e42cd84b3bc859df3692899a073",
-    "lib/fx-tracker/manual-refresh.server.ts": "b990fccb462f8f8c38cc9df7c69e161e021918cdf9c35caba3ab173fcbaa079a",
+    "lib/fx-tracker/manual-refresh.server.ts": "3f5b8406ae7e8d29bfc9744d08ce27903aa3c38b3f1197bca9f2c3fe21155224",
     "lib/fx-tracker/manual-refresh.ts": "3dd4fcaaff825fed12ecc74b3f5af019e44cae61ddbb08a8e9b23db3b611f940",
     "lib/fx-tracker/daily-sma.server.ts": "a6f6da066e01e676f5bbebe25530e4cc7bacd2b7b9ba8c25c78197f773eaf2e0",
     "lib/fx-tracker/daily-sma-inputs.ts": "488144e4e0449e1399b98c78176b8a4224033380efc50cacc47e11809e15b9dd",
@@ -64,6 +64,7 @@
     "lib/research/assistant-ledger.server.ts": "2dfcb6218391f777dbea54f06a5d1826c72a7b9b72bc41d27a29ffce382ae078",
     "lib/research/daily-ai-execution.server.ts": "74f8626beb303ddbaef812f0c9b414b4b2e67c928d6db9af4de7ef39d9f8df9b",
     "lib/research/daily-ai-recovery.server.ts": "420557eca966c3919ca3752139bb78af8d31e2d64f9abaefb658f287d8984af8",
-    "lib/database.ts": "2cf2e9f9299d3e0a648801eebc398c375d05aa44b1dcbb790ead5b7de31357f3"
+    "lib/database.ts": "2cf2e9f9299d3e0a648801eebc398c375d05aa44b1dcbb790ead5b7de31357f3",
+    "lib/fx-tracker/refresh-known-limits.ts": "ea6ef1364c60af163589a7d9e6b43bcce20a598a4087792867d5f6b5cc3fd751"
   }
 }

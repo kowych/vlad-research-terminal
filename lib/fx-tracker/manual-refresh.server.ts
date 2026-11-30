@@ -12,6 +12,7 @@ import {readNewsRefreshChecks} from '../news/feed-health.server';
 import {collectDailySma,updateDailySma} from './daily-sma.server';
 import {smaInputKeys,smaFetchInputs,type SmaInputResult} from './daily-sma-inputs';
 import {checkDailySmaRuntime,DailySmaRuntimeError} from '../../scripts/check-daily-sma-runtime.mjs';
+import {classifyMacroFailures,classifySmaBoard} from './refresh-known-limits';
 
 type CommandResult={code:number;result:Record<string,unknown>};
 async function command(executable:string,args:string[],timeoutMs=15*60_000):Promise<CommandResult>{
@@ -38,7 +39,7 @@ export async function runManualDailyRefresh(jobId:string,language:'ru'|'en'='ru'
  let requested=smaInputKeys(),inputResults:SmaInputResult[]=[];
 
  try{
-  await checkDailySmaRuntime();
+  const runtimeCheck=await checkDailySmaRuntime();
   await command(python(),['-B','ingestion/provider_quota.py','claim-manual','--job-id',jobId],10000);
   await executeDailyRefresh(attempt,async(name:DailyStageName):Promise<DailyStageResult>=>{
    if(name==='prices'){
@@ -79,18 +80,25 @@ export async function runManualDailyRefresh(jobId:string,language:'ru'|'en'='ru'
    }
    if(name==='macro'){
     // Existing collectors, restricted to the economies used by Daily facts.
-    const failures:{country:string;count:number}[]=[];
+    const stageStart=new Date().toISOString(),failures:{country:string;count:number}[]=[];
     for(const country of ['US','GB','NZ','JP','AU','CA','CH','PL']){
      const r=await command(process.execPath,['scripts/macro-worker.mjs','--country',country]);if(r.code||r.result.failed)failures.push({country,count:typeof r.result.failed==='number'?r.result.failed:0});
     }
     const euro=await command(process.execPath,['scripts/macro-worker.mjs','--economy','euro-area']);if(euro.code||euro.result.failed)failures.push({country:'EUR',count:typeof euro.result.failed==='number'?euro.result.failed:0});
-    return failures.length?{status:'partial',reason:'Independent Macro context incomplete: '+failures.map(f=>f.country).join(', ')}:complete;
+    if(!failures.length)return complete;
+    // Name the failing datasets of this run; documented limits and scheduled releases become warnings, anything else stays partial.
+    const {rows:datasets}=await query<{dataset_key:string;error_code:string|null}>("select dataset_key,error_code from macro_dataset_refresh_state where status='failed' and attempted_at>=$1::timestamptz order by dataset_key",[stageStart]);
+    const {fresh,warnings}=classifyMacroFailures(datasets.map(d=>({dataset:d.dataset_key,error:d.error_code})));
+    const unexplained=datasets.length?[]:failures.map(f=>f.country+' (collector failed)');
+    return fresh.length||unexplained.length?{status:'partial',reason:'Independent Macro context incomplete: '+[...fresh,...unexplained].join('; '),warnings}:{status:'complete',warnings};
    }
    if(name==='monetary'||name==='scenario'||name==='pairs')return {status:'skipped',reason:'Daily SMA20: archived AI analysis is not executed'};
    if(name==='sma'){
     const board=await updateDailySma(jobId,inputResults,requested),counts={updated:0,partial:0,retained:0,unconfigured:0};
     for(const s of Object.values(board))counts[s.attempt.dataStatus??'retained']++;
-    return {status:counts.partial||counts.retained||counts.unconfigured?'partial':'complete',reason:`SMA20: ${counts.updated} updated; ${counts.partial} partially updated; ${counts.retained} unsuccessful attempts, prior results retained where available; ${counts.unconfigured} sources not configured; ${Object.keys(board).length} instruments total`};
+    // Inputs the owner deferred (e.g. XAU D1) are a known limit, not a failure of this run.
+    const {deferred,problems}=classifySmaBoard(board,runtimeCheck.coverage.deferredInputs);
+    return {status:problems.length?'partial':'complete',reason:`SMA20: ${counts.updated} updated; ${counts.partial} partially updated; ${counts.retained} unsuccessful attempts, prior results retained where available; ${counts.unconfigured} sources not configured; ${Object.keys(board).length} instruments total`,...(deferred.length?{warnings:deferred.map(k=>k+' deferred by owner')}:{})};
    }
    return {status:'skipped',reason:'Public snapshot preparation is a separate explicit publication action'};
   },save);
