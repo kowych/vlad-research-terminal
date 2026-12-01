@@ -40,3 +40,19 @@ export function publicJournalPage(data:Pick<PublicSnapshot,'asOf'|'journal'>,mon
  const groupTotals={observing:0,open:0,closed:0};for(const row of rows)groupTotals[row.group]++;
  return {month,filter:'',q:'',asOf:data.asOf,total:rows.length,groupTotals,instruments:[...new Set(rows.map(i=>i.instrumentId))].sort(),ideas:rows.slice(offset,offset+50),next:offset+50<rows.length?String(offset+50):null,monthResult:{known:values.length,missing,resultR:values.length?sumRecordedR(values):null}};
 }
+
+// Every public idea once (latest revision), with its instrument: the input of the public deal line.
+export function publicJournalIdeas(journal:PublicSnapshot['journal']):{idea:Idea;instrumentId:string}[]{
+ const rows=new Map<string,{idea:Idea;instrumentId:string}>();
+ for(const [key,view] of Object.entries(journal.views)){
+  const [instrumentId,m,...extra]=key.split('|');
+  if(extra.length||!validMonth(m)||!journalInstrument(instrumentId))continue;
+  for(const idea of view.ideas){
+   if(idea.isPublic===false)continue;
+   const old=rows.get(idea.id);
+   if(old&&old.instrumentId!==instrumentId)continue;
+   if(!old||(idea.revision??1)>(old.idea.revision??1))rows.set(idea.id,{idea,instrumentId});
+  }
+ }
+ return [...rows.values()];
+}

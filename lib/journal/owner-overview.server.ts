@@ -4,6 +4,8 @@ import {query} from '../database';
 import {PositionError,uuid} from '../positions/contracts';
 import {monthInput,JOURNAL_KIND,type OwnerJournalPage} from './contracts';
 import {journalInstrument} from './instruments';
+import {journalMonth,type Idea} from './model';
+import {dealLineData} from './deal-line';
 
 type Cursor={scope:string;asOf:string;at:string;id:string};
 function stamp(v:unknown):v is string{
@@ -71,4 +73,12 @@ export async function readOwnerJournalPage(input:{month:string;filter?:string;q?
  [month,JOURNAL_KIND,filter,q,cursor?.asOf??null,cursor?.at??null,cursor?.id??null,observation]);
  const {last,hasMore,...result}=page.result;
  return {...result,next:hasMore&&last?Buffer.from(JSON.stringify({scope,asOf:result.asOf,at:last.at,id:last.id})).toString('base64url'):null};
+}
+
+// Owner deal line: every journal idea, private ones included (owner session only). Read-only; no Daily or translation work.
+export async function readOwnerDealLine(run:typeof query=query){
+ const {rows}=await run<{instrument_slug:string;idea:Idea}>(`select instrument_slug,content->'idea' idea from position_dashboards
+ where owner_key='local-owner' and content->>'kind'=$1`,[JOURNAL_KIND]);
+ const ideas=rows.filter(r=>journalInstrument(r.instrument_slug)&&r.idea&&typeof r.idea.at==='string').map(r=>({idea:r.idea,instrumentId:r.instrument_slug}));
+ return dealLineData(ideas,journalMonth(new Date().toISOString()));
 }

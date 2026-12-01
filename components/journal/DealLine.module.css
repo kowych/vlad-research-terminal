@@ -1,0 +1,46 @@
+/* Deal line: position = time of writing, shape = direction, colour AND fill = outcome (readable without colour). */
+.line{--win:#4ade80;--loss:#f87171;--soft:color-mix(in srgb,var(--foreground) 72%,var(--background));margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+:global(html[data-theme="light"]) .line{--win:#15803d;--loss:#b91c1c}
+.controls{display:flex;align-items:center;gap:12px}
+.line .controls button{min-width:44px;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--foreground);font-size:16px;cursor:pointer}
+.line .controls button:disabled{opacity:.35;cursor:default}
+.current{font-size:15px}
+.viewport{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-top:12px;outline-offset:4px;scrollbar-width:thin}
+.viewport:focus-visible,.label:focus-visible,.controls button:focus-visible{outline:2px solid var(--foreground);outline-offset:3px}
+.month{flex:0 0 50%;min-width:280px;scroll-snap-align:start;border-left:1px solid var(--line)}
+.month[data-active]{background:color-mix(in srgb,var(--foreground) 4%,transparent)}
+.plot{position:relative;border-bottom:1px solid var(--line)}
+.tick{position:absolute;bottom:4px;transform:translateX(-50%);font-family:var(--font-geist-mono),monospace;font-size:10px;color:var(--soft)}
+.mark{position:absolute;display:inline-flex;align-items:center;justify-content:center;width:24px;height:18px;transform:translateX(-50%);color:var(--foreground)}
+.mark svg{width:14px;height:14px;overflow:visible}
+.mark path{stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;fill:currentColor}
+/* Without colour: win = the only large solid fill; loss = outline crossed out; open = plain outline;
+   observing = dashed outline; closed without a result = small and faint. */
+.mark .strike{display:none;fill:none}
+.mark[data-outcome="win"]{color:var(--win)}
+.mark[data-outcome="loss"]{color:var(--loss)}
+.mark[data-outcome="loss"] path,.mark[data-outcome="open"] path,.mark[data-outcome="flat"] path,.mark[data-outcome="observing"] path{fill:none}
+.mark[data-outcome="loss"] .strike{display:inline;stroke-width:1.8}
+.mark[data-outcome="loss"] path{stroke-width:2}
+.mark[data-outcome="flat"],.mark[data-outcome="observing"]{color:var(--soft)}
+.mark[data-outcome="observing"] path{stroke-dasharray:2 1.6}
+.mark[data-outcome="closed"]{color:color-mix(in srgb,var(--foreground) 55%,var(--background))}
+.mark[data-outcome="closed"] svg{width:9px;height:9px}
+.mark[data-private]::after{content:'';position:absolute;bottom:-3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--soft)}
+.mark:focus-visible{outline:2px solid var(--foreground);outline-offset:1px}
+.tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:2;padding:4px 8px;white-space:nowrap;background:var(--foreground);color:var(--background);font-size:12px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .12s}
+a.mark:hover .tip,a.mark:focus-visible .tip{opacity:1}
+.line .month .label{display:flex;justify-content:space-between;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:0;appearance:none;background:transparent;font-family:inherit;color:var(--foreground);font-size:13px;text-align:left;cursor:pointer}
+.label span{color:var(--soft);font-family:var(--font-geist-mono),monospace}
+.month[data-active] .label{font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;list-style:none;font-size:12px;color:var(--soft)}
+.key li{display:inline-flex;align-items:center;gap:6px}
+.key .mark{position:static;transform:none;width:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}.viewport{scroll-behavior:auto}}
+@media (max-width:700px){.month{flex-basis:85%}}
+.stats{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
+.stats li{padding-top:14px;border-top:1px solid var(--line)}
+.stats strong{display:block;font-size:clamp(22px,2.2vw,28px);font-weight:400;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:6px;font-size:13px;line-height:1.5;color:color-mix(in srgb,var(--foreground) 72%,var(--background))}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}

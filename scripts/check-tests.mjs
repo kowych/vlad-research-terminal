@@ -16,7 +16,7 @@ async function run(command,args){
  });
 }
 // Only suites already converted to the real current schema belong in this list.
-const currentDatabase=['tests/fx-tracker/daily-scope.integration.mjs','tests/fx-tracker/sma-market-sessions.integration.mjs','tests/fx-tracker/daily-sma.integration.mjs','tests/fx-tracker/daily-sma-refresh.integration.mjs','tests/journal/api.integration.mjs','tests/journal/persistence-http.mjs','tests/market/daily-scenario-verifier-storage.integration.mjs'];
+const currentDatabase=['tests/journal/deal-line.integration.mjs','tests/fx-tracker/daily-scope.integration.mjs','tests/fx-tracker/sma-market-sessions.integration.mjs','tests/fx-tracker/daily-sma.integration.mjs','tests/fx-tracker/daily-sma-refresh.integration.mjs','tests/journal/api.integration.mjs','tests/journal/persistence-http.mjs','tests/market/daily-scenario-verifier-storage.integration.mjs'];
 // Preserved during migration; these are NOT current-backend acceptance.
 const legacyDatabase=[
  'tests/providers/acceptance.integration.mjs',

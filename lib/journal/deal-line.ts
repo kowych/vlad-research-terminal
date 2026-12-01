@@ -1,0 +1,67 @@
+// The deal line: every idea is a mark at the time it was written; month totals follow the board's close-date rule.
+import {journalMonth, shiftMonth, type Idea} from './model';
+import {journalBoardGroup} from './presentation';
+import {ideaRecordedResult, sumRecordedR} from './results';
+
+export type DealOutcome = 'win' | 'loss' | 'flat' | 'closed' | 'open' | 'observing';
+export type DealRow = {id: string; instrumentId: string; title: string; direction: 'LONG' | 'SHORT'; at: string; group: 'observing' | 'open' | 'closed'; entryCount: number; resultR: number | null; isPublic?: boolean};
+export type DealMark = DealRow & {outcome: DealOutcome; day: string; month: string; stack: number};
+export type MonthCloses = {resultR: number | null; known: number; missing: number};
+
+const warsawDay = new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit'});
+
+// Colour shows the trade result: a fully closed trade with a known R is a win or a loss even while the idea is still
+// being observed. Ideas without a trade, or with a missing R, stay neutral and are never shown as a win or a loss.
+export function dealOutcome(row: Pick<DealRow, 'group' | 'entryCount' | 'resultR'>): DealOutcome {
+  if (row.group === 'open') return 'open';
+  if (row.entryCount && row.resultR !== null) return row.resultR > 0 ? 'win' : row.resultR < 0 ? 'loss' : 'flat';
+  return row.group === 'closed' ? 'closed' : 'observing';
+}
+
+// Public adapter: the full idea is available, so group and R come from the same helpers as the board.
+export function dealRowFromIdea(idea: Idea, instrumentId: string): DealRow {
+  return {id: idea.id, instrumentId, title: idea.title, direction: idea.direction, at: idea.at, group: journalBoardGroup(idea), entryCount: idea.entries.length, resultR: ideaRecordedResult(idea), isPublic: idea.isPublic !== false};
+}
+
+// Sorted by the time of writing; ideas of the same Warsaw day stack upwards in that order.
+export function dealMarks(rows: DealRow[]): DealMark[] {
+  const perDay = new Map<string, number>();
+  return rows.filter(r => Number.isFinite(Date.parse(r.at)))
+    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at) || a.id.localeCompare(b.id))
+    .map(row => {
+      const day = warsawDay.format(new Date(row.at)), stack = perDay.get(day) ?? 0;
+      perDay.set(day, stack + 1);
+      return {...row, outcome: dealOutcome(row), day, month: journalMonth(row.at), stack};
+    });
+}
+
+// Same rule as the month board: closes tied to an active entry, counted once, in the Warsaw month of the close.
+export function monthCloses(ideas: Idea[], month: string): MonthCloses {
+  const values: number[] = [], seen = new Set<string>();
+  let missing = 0;
+  for (const idea of ideas) {
+    const entries = new Set(idea.entries.map(e => e.id));
+    for (const f of idea.followUps) {
+      if (f.change.kind !== 'close' || !f.entryId || !entries.has(f.entryId) || seen.has(f.id) || journalMonth(f.at) !== month) continue;
+      seen.add(f.id);
+      if (typeof f.change.resultR === 'number' && Number.isFinite(f.change.resultR)) values.push(f.change.resultR); else missing++;
+    }
+  }
+  return {resultR: values.length ? sumRecordedR(values) : null, known: values.length, missing};
+}
+
+// Months shown on the line: from the first written idea to the current month, without gaps.
+export function dealMonths(marks: DealMark[], current: string): string[] {
+  const out: string[] = [];
+  for (let month = marks[0]?.month ?? current; month <= current; month = shiftMonth(month, 1)) out.push(month);
+  return out;
+}
+
+// Everything the line and the totals need, from one list of ideas (public snapshot or owner database).
+export function dealLineData(ideas: {idea: Idea; instrumentId: string}[], current: string) {
+  const marks = dealMarks(ideas.map(({idea, instrumentId}) => dealRowFromIdea(idea, instrumentId))), months = dealMonths(marks, current);
+  const closes = months.map(m => monthCloses(ideas.map(i => i.idea), m)), known = closes.flatMap(c => c.resultR === null ? [] : [c.resultR]);
+  const total: MonthCloses = {resultR: known.length ? sumRecordedR(known) : null, known: closes.reduce((n, c) => n + c.known, 0), missing: closes.reduce((n, c) => n + c.missing, 0)};
+  return {marks, months, withEntries: ideas.filter(i => i.idea.entries.length).length, total};
+}
+export type DealLineData = ReturnType<typeof dealLineData>;
