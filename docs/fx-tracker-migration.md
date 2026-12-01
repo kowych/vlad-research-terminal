@@ -4213,3 +4213,8 @@ Vault: `/Users/vladmuklanovich/Documents/Brain/log.md` appended task record. No 
 ## Handoff token efficiency — 2026-10-22
 
 Updated `docs/handoff-2026-10-22.md` with owner-approved rules for targeted reads, bounded outputs, justified verification, canonical documentation and concise reporting. This ledger and vault `log.md` record the edit. Documentation only; section content and diff whitespace checked.
+
+
+## Journal FX identities — applied 2026-11-13
+
+Owner explicitly authorized working application of four Journal-only pairs. Additive `070_journal_fx_instruments.sql` inserted EUR/GBP, EUR/AUD, GBP/AUD, GBP/JPY identities, preserving all existing31market rows and all constraints; repeat produced no changes. No DDL/bootstrap/baseline/series/bindings/acquisition. Catalog definitions + catalog composition SHA; existing Journal paths unchanged. Guarded55432 SQL/API lifecycle7groups and targeted confidence/Daily7groups PASS; isolated RUEN desktop/mobile picker/record UI PASS. Applied build `ndd3QdcsEdGCHMlUn63mR` at12:45:51Warsaw, based on latest concurrent Daily build `-wr70YVQj3SmqReBP-fhl`, preserving its fixes. Working HTTP/read-only acceptance and protected controls PASS; zero operational Journal fixtures or external calls. [Full report and recovery limits](journal-fx-pairs-2026-11-13.md).

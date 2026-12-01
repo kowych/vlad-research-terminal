@@ -1,8 +1,20 @@
 # Research-owned Twelve Data runtime — 2026-10-22
 
-Current owner decision — 2026-10-22: keep the existing server-side key. Revocation/replacement is not an activation condition; old copied/open-page credentials remain an accepted limitation. Fresh balance and separate explicit bounded live permission are still required. No live test is authorized.
+## Permanent runtime binding repaired —2026-11-09
 
-Current implementation — 2026-10-22: [bounded worker and isolated test DB runbook](bounded-worker-test-db.md). One-job/no-retry EUR/USD D1 acceptance and the separate constrained test instance are implemented/offline-verified. No actual live permit, key rotation or routine budget activation. General `confirm-budget` refuses after any acceptance record; reopening needs separate review and consumption reconciliation. Earlier preparation/stage notes below remain historical.
+Each permanent runtime must bind `var/providers/twelvedata` to the EXISTING canonical Research state at `/Users/vladmuklanovich/Desktop/vlad-research-terminal/var/providers/twelvedata`. The9November runtime omitted var during packaging, so the correct Python/script default ROOT found no state. Symlink binding is now present in previous R5 and current Home runtimes. Do not copy/reset/reinitialize a ledger or change limits to repair packaging. No env file changed. Exact local preflight passed under network deny with byte-identical credits.json and the same lock inode; no live Refresh. [Proof/runbook](daily-runtime-home-verification-2026-11-09.md).
+
+## Current owner-only standing policy — 2026-10-27
+
+The owner approved and the application now enforces800 credits per UTC-day,41 total per owner Refresh job and the unchanged8/rolling60s rate limit. The existing private `credits.json`/`credits.lock` store also holds `standingManual` daily/job charges; no coordinator, service or dependency was added. Daily UTC rollover no longer requires a new dated grant or an agent. The legacy `accountBudget` can remain null: inspect `status.manualAllowance` for the current **local** standing allowance. This is not a live provider-account balance and cannot count outside consumers of the same key.
+
+Only the existing owner-created singleton can claim a job allowance. Every child/attempt shares its durable41-credit limit, including failed requests and midnight/restarts. Completing, failing or killing a job closes that job without refunding charged usage or disabling the standing permission. Day/job history, minute reservations and cooldown remain; status/page reads never reset or spend them. Terminal/expired-job recovery closes a stranded allowance before the next owner launch. Closed IDs cannot reopen credit. Preflight requires41 local daily credits to queue a new bounded pass; actual provider/freshness/budget checks remain authoritative throughout. AI remains$0.25/shared UTC-day.41 is not a guarantee that all inputs/providers will succeed.
+
+Initial known local27 October use was0; activation27 October11:08:18 Europe/Warsaw made no provider/AI request or job. Working usage and source suitability are separate: enabling TD does not repair NZD or publish a current analysis. `confirm-budget` cannot overwrite/reset a standing policy. The earlier one-credit acceptance and one-use dated-grant sections below remain historical contracts, not permission to mix authorities. Keep the key server-only and all previous data/WIP intact.
+
+Historical owner decision — 2026-10-22: superseded for the current owner-only standing mode. keep the existing server-side key. Revocation/replacement is not an activation condition; old copied/open-page credentials remain an accepted limitation. Fresh balance and separate explicit bounded live permission are still required. No live test is authorized.
+
+Historical implementation — 2026-10-22: [bounded worker and isolated test DB runbook](bounded-worker-test-db.md). One-job/no-retry EUR/USD D1 acceptance and the separate constrained test instance are implemented/offline-verified. No actual live permit, key rotation or routine budget activation. General `confirm-budget` refuses after any acceptance record; reopening needs separate review and consumption reconciliation. Earlier preparation/stage notes below remain historical.
 
 Option A is approved and locally implemented. The provider worker no longer imports Brain code/configuration or writes quota state there. **Whole-account exclusivity is not established:** the old credential is still valid, and already open/copied HTML pages are outside these local guards. No external provider acceptance, rotation, commit or push was performed.
 
@@ -18,7 +30,7 @@ Option A is approved and locally implemented. The provider worker no longer impo
 
 `FX_TRACKER_VAULT_PATH` now belongs only to the explicit legacy sidecar importer, not provider startup. Optional offline studies still require their explicitly supplied retained datasets. Keeping their original Brain inputs is compatible with an autonomous application; those commands are not startup dependencies. The complete production worker packaging/TypeScript-loader review remains separate work.
 
-## Account uncertainty and current safe state
+## Historical account uncertainty and safe state — 2026-10-22
 
 `credits.json.accountBudget` is currently **null**, meaning unknown, not zero use or a fully available allowance. Twelve Data acquisition refuses before HTTP while this is unknown/expired/exhausted. Yahoo and non-Twelve-Data workflows are not treated as spending this allowance. Failed/partial jobs retain last-good data; no fake fresh quote is published.
 
