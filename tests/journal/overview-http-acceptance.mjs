@@ -1,0 +1,18 @@
+import '../_support/database-test.mjs';
+import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import pg from 'pg';
+const work='/tmp/research-r2-01-20261102',p=JSON.parse(await readFile(work+'/preview.json','utf8')),db=new pg.Client({connectionString:p.env.DATABASE_URL});await db.connect();
+const call=(url,auth=true)=>fetch(p.origin+url,{headers:auth?{cookie}:{},redirect:'manual'});
+const login=await fetch(p.origin+'/api/owner/login',{method:'POST',headers:{origin:p.origin,'content-type':'application/json'},body:JSON.stringify({password:p.password})});assert.equal(login.status,200);const cookie=login.headers.get('set-cookie').split(';')[0];
+const counts=async()=>(await db.query(`select (select md5(string_agg(row_to_json(d)::text,'' order by id)) from position_dashboards d) dashboards,(select count(*) from position_commands) commands,(select count(*) from position_revisions) revisions,(select count(*) from journal_memberships) memberships,(select count(*) from fx_tracker_refresh_jobs) jobs,(select count(*) from fundamental_ai_budget_events) ai,(select md5(string_agg(row_to_json(c)::text,'' order by key)) from fx_tracker_cache c) cache,(select count(*) from macro_refresh_runs) macro,(select count(*) from owner_sessions) sessions`)).rows[0];
+const before=await counts();
+const guest=await call('/',false);assert.equal(guest.status,200);assert((await guest.text()).includes('Muklanovich Research'));
+const owner=await call('/');assert.equal(owner.status,200);assert((await owner.text()).includes('Independent research on macroeconomics, market regimes and quantitative frameworks.'));
+const target='/journal?instrument=eur-usd&month=2026-10#idea-existing',next=await call('/owner?next='+encodeURIComponent(target),false);assert.equal(next.status,200);assert((await next.text()).includes('idea-existing'));
+const a=await(await call('/api/journal?view=owner-overview&month=2026-11')).json();assert.equal(a.total,57);assert.equal(a.ideas.length,50);assert(!JSON.stringify(a).includes('932.17'));const b=await(await call('/api/journal?view=owner-overview&month=2026-11&after='+a.next)).json();assert.equal(b.ideas.length,7);assert.equal(new Set([...a.ideas,...b.ideas].map(x=>x.id)).size,57);
+assert.equal((await call('/api/journal?view=owner-overview&month=2026-11',false)).status,403);
+const dto=await(await call('/api/journal?month=2026-11',false)).json();assert(!('ideas' in dto));assert.equal(dto.owner,false);
+const empty=await(await call('/api/journal?view=owner-overview&month=2026-12')).json();assert.equal(empty.total,0);
+assert.equal((await call('/api/journal?view=owner-overview&month=2026-11&after=invalid')).status,400);
+const historic=await call('/journal?instrument=eur-usd&month=2026-11');assert.equal(historic.status,200);assert(!(await historic.text()).includes('932.17'));
+assert.deepEqual(await counts(),before);
+await writeFile(work+'/http-checks.json',JSON.stringify({guestRoot:200,ownerRoot:200,explicitNext:true,firstPage:50,secondPage:7,guestDenied:403,guestDtoPreserved:true,noPrivateSsr:true,before,after:await counts()},null,2));await db.end();console.log('PASS real Next HTTP: owner/guest/default/next/month50+7/privacy/invalid/empty/no read side effects.');

@@ -1,0 +1,15 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createRequire} from 'node:module';import {pathToFileURL} from 'node:url';import ts from 'typescript';import React from 'react';import {renderToStaticMarkup} from 'react-dom/server';import {moduleUrl,rewriteModuleSpecifiers} from '../../scripts/server-module-loader.mjs';
+const req=createRequire(import.meta.url),data=code=>'data:text/javascript;base64,'+Buffer.from(code).toString('base64');
+// Render the actual shared AuthorCopy, without a browser or a second text-selection implementation.
+let code=ts.transpileModule(readFileSync(new URL('../../components/journal/AuthorContent.tsx',import.meta.url),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+code=rewriteModuleSpecifiers(code,s=>s.endsWith('.css')?data('export default {}'):s==='./useJournalText'?data('export default ()=>x=>x'):s==='@/lib/journal/model'?moduleUrl(new URL('../../lib/journal/model.ts',import.meta.url)):pathToFileURL(req.resolve(s)).href);
+const {AuthorCopy}=await import(data(code));
+const copy=(record,key,en)=>renderToStaticMarkup(React.createElement(AuthorCopy,{record,text:key==='title'?record.title:record.excerpt,name:key,english:en,heading:key==='title',compact:true}));
+const ru={sourceLanguage:'ru',revision:2,title:'Оригинал',excerpt:'Исходная мысль',translation:{sourceRevision:2,targetLanguage:'en',fields:{title:'English title',thought:'English excerpt'}}};
+const en={sourceLanguage:'en',revision:3,title:'Original',excerpt:'Original excerpt',translation:{sourceRevision:3,targetLanguage:'ru',fields:{title:'Русский заголовок',thought:'Русский краткий текст'}}};
+test('mixed author rows render the saved language, then switch back without mutating originals',()=>{const saved=JSON.stringify([ru,en]);for(const english of [true,false,true])for(const row of [ru,en])for(const key of ['title','thought']){const html=copy(row,key,english);assert(html.includes(`lang="${english?'en':'ru'}"`));assert(!html.includes('недоступен'));assert(!html.includes('unavailable'));}assert(copy(ru,'title',true).includes('English title'));assert(copy(en,'thought',false).includes('Русский краткий текст'));assert.equal(JSON.stringify([ru,en]),saved);});
+test('missing, stale, partial and wrong-target translations show the existing localized fallback notice',()=>{
+ for(const row of [{...ru,translation:undefined},{...ru,translation:{...ru.translation,sourceRevision:1}},{...ru,translation:{...ru.translation,targetLanguage:'ru'}}]){const html=copy(row,'title',true);assert(html.includes('Оригинал'));assert(html.includes('English translation pending or unavailable'));assert(!html.includes('English title'));}
+ assert(copy({...en,translation:undefined},'thought',false).includes('Оригинал на английском · перевод недоступен'));
+ assert(copy({...ru,translation:{...ru.translation,fields:{title:'English title'}}},'thought',true).includes('English translation pending or unavailable'));
+});
