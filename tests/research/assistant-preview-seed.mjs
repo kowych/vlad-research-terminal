@@ -1,0 +1,4 @@
+import '../_support/database-test.mjs';
+import {createCurrentTestDatabase} from '../_support/current-schema.mjs';import {randomBytes,createHash} from 'node:crypto';import {writeFile,mkdir} from 'node:fs/promises';
+const dir=process.cwd()+'/backups/ai-assistant-a3-20261110';const db=await createCurrentTestDatabase();
+try{const credential='scrypt$'+'c'.repeat(32)+'$'+'d'.repeat(128),token=randomBytes(32).toString('base64url');await db.pool.query("insert into owner_sessions(token_hash,credential_hash,expires_at) values($1,$2,clock_timestamp()+interval '1 day')",[createHash('sha256').update(token).digest('hex'),createHash('sha256').update(credential).digest('hex')]);await writeFile(dir+'/preview.json',JSON.stringify({schema:db.schema,url:db.url,credential,token}),{mode:0o600});console.log('Guarded preview schema/session created; no operational database accessed.');}finally{await db.close();}
