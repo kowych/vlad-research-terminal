@@ -1,0 +1,35 @@
+# План компактного Daily — задание ресёрчеру
+
+11 ноября2026. Владелец прямо запросил **сейчас план ресёрчера**, который затем реализует билдер. **Приложение не менять/не применять; не запускать AI/Refresh.** Сохранить текущий работающий результат17/5interesting/3highlights.
+
+## Цель и текущий контекст
+
+Сделать owner Daily спокойным списком инструментов: маленькая точка у приоритетных; при раскрытии **Long/Short/Unclear** и краткий AI-тезис; единственное основное дополнительное раскрытие — **AI details**. Убрать большой служебный блок над карточками и самостоятельный технический SMA/D1 UI.
+
+Прочитать AGENTS.md, верхний checkpoint, актуальный implementation-report и этот brief. Последняя записанная рабочая сборка **PlRZzBeEypwIirzOed_dq**, runtime `backups/daily-ai-highlight-fix-20261111/runtime`; по отчёту восстановлен run7dcad5c0-1c73-471a-994f-b68d5cd04797,17entries/5interesting/3highlights USDJPY/AUDUSD/GBPUSD, cost$0.010047, без новых calls. Не путать с rejected candidates/old prototypes. Самостоятельно проверять только нужное для плана, не повторять все backend audits.
+
+Адресные файлы: `components/FxTracker.tsx` (Card/summary/header/global DailyAiOverview/Refresh Details), `components/DailyAi.tsx` и moduleCSS (global overview/история/карточка/AI details), `components/DailySma.tsx`/moduleCSS (H4bias/D1/refresh/Details), `components/FxTracker.module.css`, `app/daily/page.tsx`. Источники данных/AI-service/calculations не менять; чтение только для доказательства, откуда берутся direction/highlights/current saved version.
+
+## Подтверждённые требования владельца
+
+1. **Убрать весь глобальный Daily AI block:** заголовок/подзаголовок next3–5days, инструкцию Refresh, latestattempt/status, history selector, дата/dayzone/launch-language/cost, общую длинную summary, отдельный список highlighted и no-previousday. Не переносить этот же блок в новое большое раскрытие/панель. Историю/данные/previous-day memory/расходы в backend не удалять. Не придумывать новую страницу управления историей как часть cleanup.
+2. **Точка справа в шапке приоритетной карточки.** Только IDs из `result.highlights` выбранного сохранённого completed AIreview; не все dispositioninteresting и не SMA/прошлыйстатусиздругойверсии. Цвет/размер в существующем монохромном стиле, заметна в светлой/тёмной теме/на320–390px, не конфликтует с +/−/названием пары/календарём. Accessible title/label «Приоритет AI» или эквивалент; точка не отдельная кнопка и не colour-only смысл.
+3. **Раскрытая карточка:** первым жирно **Long / Short / Unclear** из AI direction (`up/down/unclear`), затем короткий тезис. Эти названия владелец запросил явно; не путать с техническим H4 bias и не показывать одновременно два конкурирующих направления. Никаких искусственных направлений при пустом/failed result.
+4. **Только AI details как основное дополнительное раскрытие пары.** Убрать самостоятельные H4/D1/SMA panels, D1bias/таблицы20закрытий/старый Details/legacy analysis из этого owner Daily presentation. Учесть headerDailySmaCross как отдельный технический бейдж: предложить убрать из нового owner-summary, чтобы он не конкурировал с AI-marker/direction. Не отключать сбор свечей/SMA/D1/POI/calculations/model input/API/history или удалять evidence: эти данные продолжат поступать AI.
+5. В AI details оставить читабельные причины/противоречия/риски/обоснованные POI/пересмотр/короткое изменение с прошлого дня/источники. Входные H4/D1/SMA факты могут оставаться в глубине сохранённых источников для проверки; не создавать вторую отдельную техническую секцию. Не переписывать уже сохранённый model thesis/вывод ради cosmetic cleanup и не вызывать модель для нового текста. Типовые/пустые служебные секции не должны раздувать карточку; существенные данные/неизвестное не скрывать.
+
+## Что ресёрчер должен решить в плане самостоятельно
+
+- Дать **один минимальный вариант** размещения/иерархии/spacing в текущем стиле, без общего redesign/новой навигации/вариантов на выбор. Небольшой текстовый эскиз before→after достаточно; отдельный прототип только если он реально нужен, не код приложения.
+- Разобрать все текущие видимые Details: user просит оставить AI details; обязательно удалить duplicate per-pair SMA Details. Для global Refresh diagnostics предложить компактный способ сохранить только полезные loading/error/action-needed сообщения у существующего Refresh, без большого DailyAIbanner/новой панели; удалить мёртвый текст «See Details», если соответствующего UI больше нет. Не менять сам Refresh/data→AI flow, фильтры, сортировку, карточечные ссылки Context/Journal и гостевой/public режим без нужды.
+- Явно описать состояния: нет savedAI/идёт первыйrun, refreshrunningсlastsuccess, failednewattemptсlastsuccess, allinsufficient, completed0highlights, unavailabledata. Большая шапка не возвращается, но пользователь не должен принимать старую рекомендацию/точку за обновлённую: достаточно одной короткой уместной подписи/сообщения в существующем месте, дату/source freshness можно оставить вAI details. Не прятать ошибки молча.
+- Уточнить источник единой выбранной версии для dot/direction/details/источников; закрытые R1–R5 и восстановленный paid run не перерабатывать. Отсутствующий previousday не нужно каждыйразпоказывать крупным текстом, backend память сохраняется.
+- Составить список точных затрагиваемых компонентов/условий rendering и короткую таблицу «элемент сейчас → удалить/оставить/изменить → зачем». Предпочесть малое локальное изменение существующих components, без новых presentation frameworks/универсальных UI abstractions. Не добавлять статистику/оценкуconfidence/новый model output contract.
+
+## Проверка и выход
+
+Создать **`docs/ai-research-assistant/daily-ui-cleanup-plan.md`**: краткая рекомендуемая компоновка, table изменений, mapping AI direction/highlights, состояния и конкретное готовое задание билдеру в форме цель→изменения→границы→проверка/применение. Отделить userrequirements от решений/предложений ресёрчера. Не выдумывать backend changes/рефактор ради чистки UI.
+
+Для последующего билдера достаточны scoped render/type/lint checks и один законченный isolated desktop/mobile/RUEN/light-dark/keyboard pass по изменённому UI. На exact сохранённом восстановленном результате должны быть **3точки**, а не5; boldShort/Long соответствует AI, не H4bias; нет большогоoverview/duplicateDetails/SMApanel; AI details/citations/POI/readhistory0model calls. Owner/public isolation/пустое/загрузка/ошибка/stale-result не теряются. Полный backend suite/новый AIrun не нужен.
+
+Кратко обновить checkpoint ссылкой и планом, не объявлять implementation/application начатыми. Если нужен браузер для обоснования плана — только собственный isolated read-only preview/сохранённая exact-data копия; active owner tab/рабочие actions не трогать и ограничения Computer Use не обходить. Без Save/Refresh/paidAI/providers/новых моделей/бюджетов/ключей/миграций/upload/Git; operational5432 и production history не менять. Сам план не является разрешением применения — билдер получает отдельное следующее задание через владельца. Никакого нового общего UX/security audit.
