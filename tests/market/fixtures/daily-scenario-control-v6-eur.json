@@ -1,0 +1,21 @@
+{
+  "description": "Exact original completed v6 analyst; rejected for time-unverified price location. Regression only.",
+  "responseText": "{\"pair\":\"eur-usd\",\"base\":\"EUR\",\"quote\":\"USD\",\"cutoff\":\"2026-10-28T11:54:00.000Z\",\"D1\":\"down\",\"H4\":\"down\",\"outcome\":\"scenario\",\"skipBasis\":\"none\",\"scenario\":{\"ru\":\"D1 и H4 согласованно направлены вниз: последовательность понижающихся свинг-максимумов и минимумов указывает на сохраняющуюся нисходящую структуру. Наблюдение, которое изменило бы эту картину, — закрепление выше последнего H4 максимума 1.12118; пока его нет, данные не показывают разворота (structure:D1,structure:H4,H4:s15).\",\"en\":\"D1 and H4 are aligned to the downside: successively lower swing highs and lows indicate that the bearish structure remains intact. A close above the latest H4 swing high at 1.12118 would change that picture; absent it, the evidence does not show a reversal (structure:D1,structure:H4,H4:s15).\",\"factIds\":[\"structure:D1\",\"structure:H4\",\"H4:s15\"]},\"zones\":[{\"id\":\"D1:z0\",\"ru\":\"Дневной свинг-максимум выше цены; возможное сопротивление при возврате.\",\"en\":\"Daily swing high above price; potential resistance on a retracement.\"},{\"id\":\"H4:z0\",\"ru\":\"H4 свинг-максимум выше цены; ближайший структурный ориентир для проверки ослабления снижения.\",\"en\":\"H4 swing high above price; a structural reference for assessing whether the decline is easing.\"}],\"location\":{\"ref\":\"price\",\"zoneId\":\"D1:z0\",\"side\":\"below\"},\"factor\":{\"ru\":\"Сильный контекстный риск: запланировано заявление FOMC с высоким уровнем важности на 28 октября в 18:00 UTC, но время не подтверждено; календарный риск остаётся неопределённым (calendar:0,coverage:calendar).\",\"en\":\"The main contextual risk is a scheduled high-impact FOMC statement on 28 October at 18:00 UTC, though its timing is unverified; calendar risk remains uncertain (calendar:0,coverage:calendar).\",\"factIds\":[\"calendar:0\",\"coverage:calendar\"]}}",
+  "sha256": "a9a9fab1e9c139395e93792ebeb5fed7563a06e4e14fe7fda0a2b7db57a9c66c",
+  "price": {
+    "id": "price",
+    "kind": "price",
+    "data": {
+      "value": 1.11287,
+      "date": "2026-10-28",
+      "datePrecision": "day",
+      "acquiredAt": "2026-10-28T11:51:10.993Z",
+      "status": "time-unverified"
+    }
+  },
+  "zone": {
+    "id": "D1:z0",
+    "low": 1.12551,
+    "high": 1.12551
+  }
+}

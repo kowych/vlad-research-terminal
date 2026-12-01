@@ -60,6 +60,34 @@ test('sleeping tab/poll failure removes old positive status but preserves known 
  const skip=assess([event('cpi')]);assert.equal(visibleDailyRisk(skip,hours(.1)).state,'skip');assert.equal(visibleDailyRisk(skip,hours(2)).state,'check-data');
  assert.equal(visibleDailyRisk(undefined,at),undefined);assert.equal(dailyRiskLabel(undefined),'Check data');
 });
+test('Daily shows only today while retaining the saved 72-hour Context unchanged',()=>{
+ const saved=assess([event('tomorrow',{providerTimestamp:hours(30)})]),original=structuredClone(saved);
+ assert.equal(saved.state,'skip');
+ assert.notEqual(visibleDailyRisk(saved,at).state,'skip');
+ assert.equal(visibleDailyRisk(saved,at).events.length,0);
+ assert(!visibleDailyRisk(saved,at).reasons.includes('red-news'));
+ assert.notEqual(visibleDailyRisk(saved,hours(.1)).state,'skip');
+ assert.equal(visibleDailyRisk(saved,hours(29)).state,'skip');
+ assert.equal(visibleDailyRisk(saved,hours(29)).events[0].occurrenceId,'tomorrow');
+ assert.deepEqual(saved,original);
+ const today=visibleDailyRisk(assess([event('today'),event('later',{providerTimestamp:hours(30)})]),at);
+ assert.equal(dailyRiskLabel(today),'Skip · red news');assert.deepEqual(today.events.map(e=>e.occurrenceId),['today']);
+});
+test('saved Daily changes at Warsaw midnight on both sides of the DST change',()=>{
+ for(const [before,midnight] of [['2026-10-24T21:59:59Z','2026-10-24T22:00:00Z'],['2026-10-25T22:59:59Z','2026-10-25T23:00:00Z']]){
+  const saved={...assess([event('midnight')]),assessedAt:before,events:[{...assess([event('midnight')]).events[0],scheduledAt:midnight}]};
+  assert.notEqual(visibleDailyRisk(saved,before).state,'skip');
+  assert.equal(visibleDailyRisk(saved,midnight).state,'skip');
+  assert.notEqual(visibleDailyRisk(saved,new Date(Date.parse(midnight)+86400000+3600000).toISOString()).state,'skip');
+ }
+});
+test('today follows Warsaw rather than UTC; weekend Skip remains separate',()=>{
+ const now='2026-10-26T23:15:00Z';
+ const saved={...assess([event('today')]),assessedAt:now,events:[{...assess([event('today')]).events[0],scheduledAt:'2026-10-26T23:30:00Z'}]};
+ assert.equal(visibleDailyRisk(saved,now).state,'skip');
+ const weekend=assessDailyRisk('eur-usd',snapshot(),calendar(),'2026-10-17T11:00:00Z');
+ assert.equal(dailyRiskLabel(visibleDailyRisk(weekend,weekend.assessedAt)),'Skip · weekend');
+});
 test('invalid release time remains an explicit data problem; duplicate occurrences do not inflate counts',()=>{
  assert.equal(assess([event('bad',{providerTimestamp:'unknown'})]).state,'check-data');
  assert.equal(assess([event('a'),event('a')]).eventCount,1);

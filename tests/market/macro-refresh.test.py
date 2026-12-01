@@ -10,7 +10,7 @@ import io
 import os
 import sys
 import unittest
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 from decimal import Decimal
 from unittest.mock import patch
 from uuid import uuid4
@@ -95,6 +95,48 @@ class Database(unittest.TestCase):
    self.assertEqual(w.append_points(db,sid,spec,[point('b'*64)],today),1)
    self.assertEqual(w.append_points(db,sid,spec,[point('a'*64)],today),1)
    self.assertEqual(db.execute('select count(*),count(distinct value) from observations where source_series_id=%s',(sid,)).fetchone(),(3,1))
+ def test_manual_headroom_scoped_early_check_keeps_history_and_failed_backoff(self):
+  import psycopg
+  today=datetime.now(timezone.utc).date()
+  def payload(specs,*_):return {s:[a.Point(today.isoformat(),today.isoformat(),Decimal('4'),today.isoformat())] for s in specs}
+  with psycopg.connect(self.url) as db,patch.object(w,'registry',return_value=[self.gb,self.us]),patch('publish_context.publish_context'),patch.dict(os.environ,{'RESEARCH_DAILY_MANUAL':'1'}),contextlib.redirect_stdout(io.StringIO()):
+   db.execute("update macro_dataset_refresh_state set next_check_at=now()-interval '1 minute' where dataset_key='fixture:shared'");db.commit()
+   w.cycle(db,dataset='fixture:shared',fetcher=payload)
+   original=db.execute('select id,value,ingested_at from observations order by id').fetchall();db.commit()
+   db.execute("update macro_dataset_refresh_state set next_check_at=now()+interval '20 seconds' where dataset_key='fixture:shared'");db.commit()
+   horizon=datetime.now(timezone.utc)+timedelta(minutes=47)
+   with patch.object(w,'fetch') as live:
+    self.assertEqual(w.cycle(db,dataset='fixture:shared',fetcher=payload,check_before=horizon)['unchanged'],2);live.assert_not_called()
+   self.assertEqual(db.execute('select id,value,ingested_at from observations order by id').fetchall(),original)
+   db.execute("update macro_dataset_refresh_state set next_check_at=now()+interval '20 seconds',checked_at=now()-interval '24 hours' where dataset_key='fixture:shared'");db.commit()
+   result=w.cycle(db,dataset='fixture:shared',fetcher=lambda specs,*_:{s:a.AcquisitionError('fixture-unavailable',900) for s in specs},check_before=horizon)
+   self.assertEqual(result['failed'],2)
+   failed_check=db.execute("select checked_at from macro_dataset_refresh_state where dataset_key='fixture:shared'").fetchone()[0];db.commit()
+   with patch.object(w,'fetch') as fetch:
+    self.assertEqual(w.cycle(db,dataset='fixture:shared',fetcher=fetch,check_before=horizon)['skipped'],2);fetch.assert_not_called()
+   self.assertEqual(db.execute("select checked_at from macro_dataset_refresh_state where dataset_key='fixture:shared'").fetchone()[0],failed_check)
+   with self.assertRaises(ValueError):w.cycle(db,fetcher=payload,check_before=horizon)
+   with self.assertRaises(ValueError):w.cycle(db,dataset='fixture:shared',fetcher=payload,check_before=horizon+timedelta(hours=3))
+ def test_manual_bis_reference_expiry_renews_successful_cooldown_once_and_keeps_backoff(self):
+  import psycopg
+  today=datetime.now(timezone.utc).date();old=today-timedelta(days=11)
+  spec=a.Spec('NZ','bis-policy-rates','policy-rate','D.NZ','NZ policy','percent per annum','daily','bis:cbpol:NZ')
+  with psycopg.connect(self.url) as db,patch.object(w,'registry',return_value=[spec]),patch('publish_context.publish_context'),patch.dict(os.environ,{'RESEARCH_DAILY_MANUAL':'1'}),contextlib.redirect_stdout(io.StringIO()):
+   db.execute("insert into countries(iso2,iso3,name) values('NZ','NZL','Fixture NZ')")
+   db.execute("insert into sources(slug,name,tier,source_type,base_url) values('bis-policy-rates','BIS',1,'official','https://example.com')")
+   sid=w.series_id(db,spec);w.append_points(db,sid,spec,[a.Point(old.isoformat(),old.isoformat(),Decimal('4'),today.isoformat())],today)
+   db.execute("insert into macro_dataset_refresh_state(dataset_key,status,failures,checked_at,attempted_at,next_check_at) values('bis:cbpol:NZ','unchanged',0,now()-interval '18 hours',now()-interval '18 hours',now()+interval '6 hours')");db.commit()
+   horizon=datetime.now(timezone.utc)+timedelta(minutes=47);calls=[]
+   def fresh(specs,*_):
+    calls.append(1);day=today-timedelta(days=1)
+    return {s:[a.Point(day.isoformat(),day.isoformat(),Decimal('4'),today.isoformat())] for s in specs}
+   self.assertEqual(w.cycle(db,dataset=spec.dataset,fetcher=fresh,check_before=horizon)['updated'],1)
+   self.assertEqual(w.cycle(db,dataset=spec.dataset,fetcher=fresh,check_before=horizon)['skipped'],1)
+   self.assertEqual(len(calls),1)
+   db.execute("update macro_dataset_refresh_state set status='failed',failures=1,next_check_at=now()+interval '1 hour' where dataset_key='bis:cbpol:NZ'");db.commit()
+   with patch.object(w,'policy_reference_due',return_value=True),patch.object(w,'fetch') as transport:
+    self.assertEqual(w.cycle(db,dataset=spec.dataset,fetcher=transport,check_before=horizon)['skipped'],1);transport.assert_not_called()
+
  def test_cycle_revision_reversion_partial_failure_and_read_only_plan(self):
   import psycopg
   today=datetime.now(timezone.utc).date();point=lambda v:a.Point(today.isoformat(),today.isoformat(),Decimal(v),today.isoformat())

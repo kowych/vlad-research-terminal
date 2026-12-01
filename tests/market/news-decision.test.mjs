@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
 import {readFileSync} from 'node:fs';
-const {decisionNews,matchesInstrument}=await import(moduleUrl(new URL('../../lib/news/decision.ts',import.meta.url)));
+const {decisionNews,matchesInstrument,riskTapeEvent}=await import(moduleUrl(new URL('../../lib/news/decision.ts',import.meta.url)));
 const event=(extra={})=>({title:'US employment',relevance:'MARKET_MOVING',verification:'OFFICIAL',countryIso2:['US','FR'],countryScopes:{US:'direct',FR:'spillover'},instrumentIds:[],indicators:['nonfarm-payrolls'],editorial:{disposition:'essential',channel:'monetary-policy',phase:'report',reviewId:'review',brief:'September payrolls rise by 29,000; two earlier months are revised down by 60,000.',release:{currency:'USD',kind:'employment'}},...extra});
 test('Labour evidence gets USD and conditional gold exposure without a directional forecast',()=>{
  const e=event(),copy=structuredClone(e),d=decisionNews(e);assert.deepEqual(d.assets.map(a=>a.id),['USD','xau-usd']);assert.equal(matchesInstrument(d,'eur-usd'),true);assert.equal(matchesInstrument(d,'dxy'),true);assert.equal(matchesInstrument(d,'xau-usd'),true);assert.equal(matchesInstrument(d,'ger40'),false);assert.match(d.review,/prior-period change alone is not a surprise/i);assert.deepEqual(e,copy);
@@ -41,4 +41,16 @@ test('Explicit energy exposure rejects twelve misleading or unsupported inputs',
 });
 test('A casualty count cannot satisfy the legacy oil-volume gate',()=>{
  assert.equal(decisionNews(event({editorial:{...event().editorial,channel:'energy-supply',brief:'An oil-region airport attack kills 13 people; disruption risks persist.'}})),null);
+});
+
+
+test('Macro client projection preserves exposure, dates and period filters without archived payloads',async()=>{
+ const {formatNewsDate,isNewsInPeriod}=await import(moduleUrl(new URL('../../lib/news/editorial.ts',import.meta.url)));
+ const e=event({id:'fixture-event',eventType:'policy',impactScope:'direct',occurredAt:'2026-10-22T12:00:00Z',timeBasis:'publisher',materiality:4,score:4,sourceName:'Fixture official',sourceCount:2,originalUrl:'https://example.com/statement',inputs:[{privateCanary:'DO_NOT_TRANSFER_ARCHIVE'}],reactions:[{privateCanary:'DO_NOT_TRANSFER_ARCHIVE'}],clusterIds:['unused-cluster'],scoreReasons:['unused-score-reason'],unknown:'DO_NOT_TRANSFER_ARCHIVE'});
+ const original=structuredClone(e),projected=riskTapeEvent(e);
+ assert.deepEqual(e,original);assert.deepEqual(projected.decision,decisionNews(e));assert.deepEqual(projected.editorial,e.editorial);assert.equal(projected.originalUrl,e.originalUrl);assert.equal(projected.id,e.id);assert.equal(projected.sourceName,e.sourceName);assert.equal(projected.sourceCount,e.sourceCount);
+ assert.equal(formatNewsDate(projected),formatNewsDate(e));
+ for(const duration of [86400000,7*86400000,31*86400000])assert.equal(isNewsInPeriod(projected,Date.parse('2026-10-26T12:00:00Z'),duration),isNewsInPeriod(e,Date.parse('2026-10-26T12:00:00Z'),duration));
+ assert(!JSON.stringify(projected).includes('DO_NOT_TRANSFER_ARCHIVE'));assert(!('inputs' in projected));assert(!('clusterIds' in projected));
+ assert.equal(riskTapeEvent({...e,editorial:undefined}).decision,null);
 });

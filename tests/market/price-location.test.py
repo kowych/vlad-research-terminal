@@ -67,6 +67,12 @@ class PoiTests(unittest.TestCase):
   t=datetime(2026,10,15,tzinfo=UTC);conn=Connection();bars=poi.normalise([row(t)],'D1',t)
   poi.store(conn,{'id':'eur-usd','symbol':'EUR/USD'},'D1',bars,t,t-timedelta(days=7),t,[{'reason':'invalid-ohlc','raw':{}}])
   payload=conn.calls[-1][1][-1].obj;self.assertEqual(payload['seriesId'],'eur-usd.twelvedata.poi.d1.v1');self.assertEqual(payload['timezone'],'UTC');self.assertEqual(payload['rejected'][0]['reason'],'invalid-ohlc')
+ def test_request_failure_keeps_interval_reason_without_raw_exception(self):
+  with patch.object(poi,'fetch_page',side_effect=ValueError('SECRET')):
+   result=poi.refresh(Connection(),SimpleNamespace(failure_code=lambda _: 'td-account-budget-unconfirmed'),lambda *a:None,pilot=True)
+  self.assertEqual(result['success'],0)
+  self.assertEqual({e['input'] for e in result['errors'] if e['code']=='td-account-budget-unconfirmed'},{'Twelve Data D1','Twelve Data H4'})
+  self.assertNotIn('SECRET',str(result))
  def test_conflicting_timestamp_quarantines_both_versions_and_later_duplicates(self):
   t=datetime(2026,10,15,tzinfo=UTC);issues=[];a=row(t);b=row(t,c=1.6)
   self.assertEqual(poi.normalise([a,b,a],'H4',t+timedelta(hours=1),issues),[])

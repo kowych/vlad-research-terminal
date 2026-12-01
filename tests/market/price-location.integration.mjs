@@ -48,5 +48,22 @@ try{
  const historical=(await base.query("select r.generated_at<v.bar_end forming from market_interval_bar_revisions v join market_input_revisions r on r.id=v.input_revision_id where v.series_slug='usd-jpy.twelvedata.poi.h4.v1' and r.available_at<=$1",[firstProof])).rows;
  assert.equal(historical.length,1);assert.equal(historical[0].forming,true,'Confirmation never leaks into an earlier availability cutoff');
  await base.query(readFileSync('database/migrations/064_poi_closed_confirmation.sql','utf8'));assert.equal(await proofCount(),2,'Migration is idempotent');
+ // A delayed import of forming OHLC must not certify an unobserved lifecycle gap.
+ const xau=(start,open,high,low,close)=>({start:new Date(start).toISOString(),end:new Date(start+14400000).toISOString(),open,high,low,close});
+ const saveXau=async(bars,hours)=>base.query(`insert into fx_tracker_cache(key,generated_at,provider,transport,payload) values('poi:xau-usd:H4',$1,'Twelve Data · UTC H4','manual-refresh',$2) on conflict(key) do update set generated_at=excluded.generated_at,payload=excluded.payload`,[new Date(t+hours*3600000).toISOString(),{instrumentId:'xau-usd',symbol:'XAU/USD',seriesId:'xau-usd.twelvedata.poi.h4.v1',timeframe:'H4',timezone:'UTC',sessionId:'twelve-data-utc-provider-v1',bars}]);
+ await saveXau([xau(t,10,12,8,10),xau(t+14400000,10,15,9,14),xau(t+28800000,15,18,14,16)],12);
+ await saveXau([xau(t+43200000,16,19,15,17)],14);
+ await saveXau([xau(t+57600000,17,20,15,18)],20);
+ const observed=(await base.query('select max(available_at)::text at from market_input_revisions')).rows[0].at;
+ const xauRow=(await readPriceLocation(observed,[],calendar,run)).rows.find(r=>r.instrumentId==='xau-usd');
+ assert(xauRow.unverifiedCount>0,'Unknown14–16 range is not established by a later import timestamp');
+ assert(!xauRow.points.some(p=>p.kind==='fvg-up'&&p.formedAt===new Date(t+14400000).toISOString()),'Unproven untouched zone cannot enter Daily/Context point projection');
+ const dailyXau=[xau(t,10,12,8,10),xau(t+86400000,10,15,5,10),xau(t+172800000,10,13,7,10)].map(b=>({...b,end:new Date(Date.parse(b.start)+86400000).toISOString()}));
+ await base.query(`insert into fx_tracker_cache(key,generated_at,provider,transport,payload) values('poi:xau-usd:D1',$1,'Twelve Data · UTC D1','manual-refresh',$2)`,[new Date(t+72*3600000).toISOString(),{instrumentId:'xau-usd',symbol:'XAU/USD',seriesId:'xau-usd.twelvedata.poi.d1.v1',timeframe:'D1',timezone:'UTC',sessionId:'twelve-data-utc-provider-v1',bars:dailyXau}]);
+ await saveXau([xau(t+72*3600000,10,15,8,12)],73);
+ const touchCutoff=(await base.query('select max(available_at)::text at from market_input_revisions')).rows[0].at;
+ const afterTouch=(await readPriceLocation(touchCutoff,[],calendar,run)).rows.find(r=>r.instrumentId==='xau-usd');
+ assert(!afterTouch.points.some(p=>p.kind==='swing-high'&&p.high===15),'A native D1 swing boundary touch cannot remain in the untouched Daily/Context list');
+ assert(afterTouch.retiredCount>=2,'FVG and swing lifecycle both record consumption');
  console.log('PASS POI PostgreSQL: as-of availability, interval revisions, unchanged-bar deduplication, source identity, D1 isolation and immutable history. Retained '+schema);
 }finally{await base.end();}

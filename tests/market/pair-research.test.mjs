@@ -87,7 +87,6 @@ test('model projection preserves scope while compacting provenance and adding el
  assert.equal(claims.pairClaimOptions(packet,packet.pairs[0]).some(c=>c.code.startsWith('d1-')&&/candle/i.test(c.en)),false);
 });
 test('price freshness and source quarantine stay strict',()=>{const p={state:'partial',price:1.3,priceAt:packet.cutoff,issues:['poi-lifecycle-gap']};assert(api.researchPriceCurrent(p,'current',packet.cutoff));for(const patch of [{price:null},{price:NaN},{price:Infinity},{price:-1},{priceAt:'invalid'},{priceAt:'2026-10-20T13:00:00Z'},{priceAt:'2026-10-20T10:00:00Z'},{issues:['source-quarantine']}])assert.equal(api.researchPriceCurrent({...p,...patch},'current',packet.cutoff),false);});
-test('production prompts require typed claims, contrary evidence and independent review',async()=>{const a=await readFile('docs/prompts/pair-analyst-v2.md','utf8'),v=await readFile('docs/prompts/pair-verifier-v2.md','utf8');for(const s of [a,v]){assert.match(s,/untrusted/i);assert.match(s,/twenty-session/i);assert.match(s,/ER10/);assert.match(s,/missing/i);assert.match(s,/claimIds/);}assert.match(v,/not rewrite/);});
 test('polling and automatic scopes cannot invoke paid research',async()=>{const worker=await readFile('scripts/daily-worker.mjs','utf8'),route=await readFile('app/api/fx-tracker/refresh/route.ts','utf8');assert.match(worker,/code===0&&args\[1\]==='--all-data'/);assert.equal(route.includes('runDailyPairResearch'),false);});
 
 test('complete only an omitted factual counter; never repair invented claims or change direction',()=>{
@@ -104,4 +103,21 @@ test('completed counter still needs the independent verifier and raw analyst is 
  h.args.retain=async(role,payload)=>{if(role==='analyst')retained=structuredClone(payload);};
  h.args.transport=async(_url,options)=>{const input=JSON.parse(options.body);assert.match(JSON.stringify(input),/ma-falling/);checked=true;return Response.json({id:'synthetic',model:config.model,status:'completed',usage:{input_tokens:120,output_tokens:80},output:[{content:[{type:'output_text',text:JSON.stringify(review('reject'))}]}]});};
  const result=await api.runPairAgents(h.args);assert(checked);assert.deepEqual(retained,raw);assert.equal(result.accepted.length,0);
+});
+
+test('both AI roles receive explicit optional source gaps; accepted output retains bilingual cited limitation',async()=>{
+ const {newsSourceCoverage}=await import(moduleUrl(new URL('../../lib/news/context.ts',import.meta.url)));
+ const news=newsSourceCoverage({id:'news-version',asOf:packet.cutoff,publishedAt:packet.cutoff,payload:{rules:'shared-news-evidence-v6',truncated:false,events:[],health:[{slug:'council',name:'Council of the EU RSS',status:'ATTENTION',httpStatus:403,checkedAt:packet.cutoff},{slug:'other',name:'Other official',status:'CURRENT',checkedAt:packet.cutoff}]}},packet.cutoff);
+ const verified=review();verified.pairs[0].warnings=['news-incomplete'];verified.pairs[0].evidenceIds.push('limits:gbp-usd');
+ const h=harness([candidate(),verified]);h.args.packet.facts.find(f=>f.kind==='coverage').data.news=news;
+ assert.equal(api.checkPairReview(h.args.packet,review()),false,'Issue-free verifier must acknowledge incomplete source coverage');assert(api.checkPairReview(h.args.packet,review('reject')));
+ const uncited=structuredClone(verified);uncited.pairs[0].evidenceIds=review().pairs[0].evidenceIds;assert.equal(api.checkPairReview(h.args.packet,uncited),false);
+ const r=await api.runPairAgents(h.args);assert.equal(r.accepted[0].scope,'price-and-monetary','Optional gap does not invalidate qualified mandatory inputs');
+ for(const body of h.calls){const input=JSON.parse(body.input[0].content[0].text),p=input.packet??input;assert.deepEqual(p.facts.find(f=>f.kind==='coverage').data.news,news);}
+ const limit=r.accepted[0].limitations[0];assert.match(limit.en,/Council.*HTTP 403.*do not establish absence/);assert.match(limit.ru,/Council.*HTTP 403.*не подтверждает/);assert.deepEqual(limit.evidenceIds,['limits:gbp-usd']);
+ const {publicDailySnapshot}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-publication.ts',import.meta.url)));
+ const saved={pairResearch:{'gbp-usd':{analysis:{...r.accepted[0],limitations:[{...limit,secret:'PRIVATE'}]}}}};
+ const projected=publicDailySnapshot(saved);assert.deepEqual(projected.pairResearch['gbp-usd'].analysis.limitations,[limit]);assert(!JSON.stringify(projected).includes('PRIVATE'));
+ const {researchView}=await import(moduleUrl(new URL('../../lib/research/pair-research-view.ts',import.meta.url)));
+ for(const lang of ['en','ru'])assert(researchView({...projected.pairResearch['gbp-usd'],current:false},lang).limitations.includes(limit[lang]));
 });

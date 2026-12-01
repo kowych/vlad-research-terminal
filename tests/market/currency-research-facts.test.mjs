@@ -39,6 +39,7 @@ test('release proof binds the exact observation, known check and unexpired verif
  const base=fact('abs','A84423050A','4.7',{frequency:'monthly'}),proof={id:'check',observationId:'latest',checkedAt:'2026-10-20T10:00:00Z',validUntil:'2026-10-21T00:00:00Z',snapshotIds:['official-snapshot'],proof:{method:'abs-current-workbook-v1',identity:base.externalId,latestPeriod:base.period,latestPeriodEnd:base.periodEnd,latestValue:base.value,sourceUrl:'https://www.abs.gov.au/statistics/labour',publicationPrecision:'date',publicationDate:'2026-10-19',acquisitionStartedAt:'2026-10-20T09:59:00Z'}};
  assert.equal(find('AUD',base,null).releaseStatus,'verification-missing');
  assert.equal(find('AUD',{...base,officialRelease:proof},null).releaseStatus,'verified-latest');
+ assert.equal(find('AUD',{...base,officialRelease:proof},null).validUntil,proof.validUntil.replace('Z','.000Z'));
  for(const validUntil of [cutoff,'2026-10-19T00:00:00Z','invalid']){const f=find('AUD',{...base,officialRelease:{...proof,validUntil}},null);assert.equal(f.releaseStatus,'overdue');assert.equal(f.freshness,'stale');assert.equal(f.latestReleaseVerified,false);}
  for(const change of [{observationId:'other'},{checkedAt:'2026-10-21T00:00:00Z'},{checkedAt:'invalid'}]){const f=find('AUD',{...base,officialRelease:{...proof,...change}},null);assert.equal(f.latestReleaseVerified,false);assert.equal(f.releaseStatus,'verification-missing');}
 });

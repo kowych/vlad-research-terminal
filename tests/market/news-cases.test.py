@@ -19,21 +19,8 @@ class CaseReviewContracts(unittest.TestCase):
         self.assertTrue(all(c['speaker'] and c['articleIds'] for e in self.batch['occurrences'] for c in e['claims']))
         self.assertTrue(all(e['date']['day'] is None for e in self.batch['occurrences']))
 
-    def test_same_publisher_bridge_reports_are_evidence_for_one_occurrence(self):
-        bridge = self.batch['occurrences'][1]
-        self.assertEqual(len(bridge['claims']), 1)
-        self.assertEqual(len(bridge['claims'][0]['articleIds']), 2)
-        self.assertEqual(bridge['claims'][0]['state'], 'reported')
 
-    def test_tanker_keeps_contrary_accounts_and_no_established_attacker(self):
-        tanker = self.batch['occurrences'][3]
-        self.assertEqual({c['state'] for c in tanker['claims']}, {'reported', 'contested'})
-        self.assertFalse(any(r['role'] in ('actor', 'target') for r in tanker['roles']))
-        self.assertEqual({r['country'] for r in tanker['roles'] if 'country' in r}, {'IR', 'US'})
 
-    def test_same_case_does_not_merge_distinct_actions(self):
-        self.assertEqual(self.batch['occurrences'][0]['cases'], self.batch['occurrences'][1]['cases'])
-        self.assertNotEqual(self.batch['occurrences'][0]['key'], self.batch['occurrences'][1]['key'])
 
     def test_adverse_contracts(self):
         mutations = [

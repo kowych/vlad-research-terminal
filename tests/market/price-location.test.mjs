@@ -107,3 +107,26 @@ test('post-close source acquisition is required for H4/D1 points and ATR',()=>{
  const d=[bar(t,day,12,8),bar(t+day,day,15,5),bar(t+2*day,day,13,7)];d[2].collectedAt=d[2].start;d[2].availableAt=at;
  assert.equal(detectPoi([],d,at).length,0);
 });
+
+test('UTC-midnight H4 confirmation still needs intraday coverage inside a Sydney research day',()=>{
+ const start=Date.parse('2026-10-12T12:00:00Z'),h=[bar(start,4*hour,12,8),bar(start+4*hour,4*hour,15,9,14),{...bar(start+8*hour,4*hour,18,14,16),open:15}];
+ const d=[{...bar(Date.parse('2026-10-12T20:00:00Z'),day,20,9,17),sessionId:'fx-h4-sydney07-v1',sessionDate:'2026-10-13'}];
+ const at=new Date(Date.parse(d[0].end)).toISOString();
+ const p=detectPoi(h,d,at).find(p=>p.kind==='fvg-up'&&p.formedAt===h[1].start);
+ assert(p&&!p.retired);assert.equal(p.confirmedAt,'2026-10-13T00:00:00.000Z');assert.equal(p.lifecycleCoverage,'gap','The same session D1 range cannot prove post-formation H4 untouched');
+});
+test('delayed availability cannot extend the observed range of a forming acquisition',()=>{
+ const h=[bar(t,4*hour,12,8),bar(t+4*hour,4*hour,15,9,14),{...bar(t+8*hour,4*hour,18,14,16),open:15}];
+ const forming={...bar(t+12*hour,4*hour,19,15,17),open:16,collectedAt:new Date(t+14*hour).toISOString(),availableAt:new Date(t+17*hour).toISOString()};
+ const after={...bar(t+16*hour,4*hour,20,15,18),open:17};
+ const p=detectPoi([...h,forming,after],[],new Date(t+20*hour).toISOString()).find(p=>p.kind==='fvg-up'&&p.formedAt===h[1].start);
+ assert(p&&!p.retired);assert.equal(p.lifecycleCoverage,'gap','OHLC acquired at14 cannot cover14–16 merely because imported at17');
+});
+
+test('a swing leaves untouched zones at its first boundary touch without requiring a break',()=>{
+ const d=[bar(t,day,12,8),bar(t+day,day,15,5),bar(t+2*day,day,13,7)];
+ const touch={...bar(t+3*day,4*hour,15,8,12),availableAt:new Date(t+3*day+hour).toISOString()};
+ const points=detectPoi([touch],d,touch.availableAt),high=points.find(p=>p.kind==='swing-high');
+ assert.equal(high.touchAt,touch.start);assert(high.retired,'Equality consumes the untouched level; the owner evaluates the reaction');
+ assert(!points.find(p=>p.kind==='swing-low').retired);
+});

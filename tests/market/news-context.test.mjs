@@ -22,3 +22,13 @@ test('Unverified/research-only/old/future facts are excluded and originals remai
 });
 
 test('Direct country alone cannot make an unrelated story an FX catalyst',()=>{const v=version([event('unrelated',{indicators:[]})]);assert.equal(selectNewsReasons('eur-usd',v,at).items.length,0);});
+
+test('source gaps explicitly survive empty news selection without claiming absence of events',async()=>{
+ const {newsSourceCoverage}=await import(moduleUrl(new URL('../../lib/news/context.ts',import.meta.url)));
+ const v=version([]);v.payload.rules='shared-news-evidence-v6';v.payload.health=[{slug:'official',name:'Official',status:'CURRENT',checkedAt:at},{slug:'council',name:'Council of the EU',feedName:'Council RSS',status:'ATTENTION',checkedAt:'2026-10-06T07:00:00Z',httpStatus:403,error:'PRIVATE_NOT_EXPORTED'}];
+ const gap=newsSourceCoverage(v,at);assert.equal(gap.status,'limited');assert.equal(gap.coverage,'available');assert.equal(gap.absenceOfImportantEventsConfirmed,false);assert.equal(gap.sources[0].name,'Council RSS');assert.equal(gap.sources[0].httpStatus,403);assert(!JSON.stringify(gap).includes('PRIVATE_NOT_EXPORTED'));
+ assert.deepEqual(selectNewsReasons('eur-usd',v,at).items,[]);
+ const {evidencePacket}=await import(moduleUrl(new URL('../../lib/market/evidence.ts',import.meta.url)));
+ const exported=evidencePacket({asOf:at,payload:{},manifest:{newsVersion:v,calendar:{coverage:{}},limitations:[]}},{instrumentId:'eur-usd'});assert.deepEqual(exported.newsSourceCoverage,gap);
+ v.payload.health.pop();assert.equal(newsSourceCoverage(v,at).status,'available');assert.equal(newsSourceCoverage(v,'2026-10-07T12:00:00Z').status,'limited');assert.equal(newsSourceCoverage(null,at).status,'missing');
+});

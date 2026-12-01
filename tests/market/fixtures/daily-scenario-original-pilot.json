@@ -1,0 +1,15 @@
+{
+  "source": "Original rejected analyst responses; 2026-10-28T11:54:00Z historical cutoff; no repaired text",
+  "samples": [
+    {
+      "pair": "eur-usd",
+      "responseText": "{\n  \"pair\": \"EUR/USD\",\n  \"base\": \"EUR\",\n  \"quote\": \"USD\",\n  \"cutoff\": \"2026-10-28T11:54:00.000Z\",\n  \"D1\": \"down\",\n  \"H4\": \"down\",\n  \"scenario\": {\n    \"ru\": \"D1 и H4 имеют нисходящую структуру: на обоих таймфреймах последовательно ниже максимумы и минимумы. Пока структура сохраняется, снижение может продолжиться; близость цены к какой-либо зоне сейчас не установлена.\",\n    \"en\": \"D1 and H4 structures are bearish, with successively lower highs and lows on both timeframes. If the structure holds, declines could continue; current proximity to any zone is not established.\",\n    \"factIds\": [\n      \"structure:D1\",\n      \"coverage:D1\",\n      \"structure:H4\",\n      \"coverage:H4\"\n    ]\n  },\n  \"zoneIds\": [\n    \"D1:z0\"\n  ],\n  \"factor\": {\n    \"ru\": \"В календаре указан запланированный релиз заявления FOMC на сегодня, но его время не подтверждено. Это риск события, а не свидетельство направления цены или причины движения.\",\n    \"en\": \"The calendar lists an FOMC statement scheduled today, but its timing is unverified. This is an event risk, not evidence of price direction or the cause of a move.\",\n    \"factIds\": [\n      \"calendar:0\"\n    ]\n  }\n}",
+      "sha256": "22724cb15d5c074e1115f61325dfee35c260266b908632f6f67fdc261abb923a"
+    },
+    {
+      "pair": "usd-jpy",
+      "responseText": "{\"pair\":\"USD-JPY\",\"base\":\"USD\",\"quote\":\"JPY\",\"cutoff\":\"2026-10-28T11:54:00.000Z\",\"D1\":\"down\",\"H4\":\"up\",\"scenario\":{\"ru\":\"В историческом срезе D1 направлен вниз, тогда как H4 — вверх: это разнонаправленная структура, но не подтверждённый разворот или коррекция. При сохранении подъёма H4 он может продолжиться; его ослабление само по себе не подтверждает продолжение снижения D1. Текущую ценовую пози了\",\"en\":\"In this historical snapshot D1 is down while H4 is up: the structures diverge, but this is not a confirmed reversal or correction. If the H4 rise persists, it may continue; its weakening alone would not confirm renewed D1 decline. Current price location cannot be established.\",\"factIds\":[\"structure:D1\",\"coverage:D1\",\"structure:H4\",\"coverage:H4\"]},\"zoneIds\":[],\"factor\":{\"ru\":\"В календаре указан релиз заявления FOMC для USD, но время события не подтверждено, а календарный риск неизвестен; это контекст, не свидетельство ценовой причинности или направления.\",\"en\":\"The calendar lists a USD FOMC statement, but its timing is unverified and calendar risk is unknown; this is context, not evidence of price causation or direction.\",\"factIds\":[\"calendar:0\",\"coverage:calendar\"]}}",
+      "sha256": "4fb96215ba012a0bcdb69bfa79b8fd99d700664132012301a8e932c3821298dc"
+    }
+  ]
+}

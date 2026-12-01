@@ -21,7 +21,7 @@ try{
  }
  const api=await import(moduleUrl(new URL('../../lib/research/monetary-support.server.ts',import.meta.url))),at=new Date('2026-10-16T12:00:00Z');
  const c=await db.connect();try{
-  await c.query('begin isolation level repeatable read read only');const p=await api.collectMonetaryPacket(c,at);assert.deepEqual(p.issues,[]);assert.equal(p.rows.length,9);assert.ok(p.rows.every(r=>r.evidence.length===3&&r.score>=0&&r.score<=10));assert.equal(p.calculations.medianRate,3);await c.query('commit');
+  await c.query('begin isolation level repeatable read read only');const p=await api.collectMonetaryPacket(c,at);assert.deepEqual(p.issues,[]);assert.equal(p.rows.length,8);assert.ok(p.rows.every(r=>r.evidence.length===3&&r.score>=0&&r.score<=10));assert.equal(p.calculations.medianRate,3.25);await c.query('commit');
   const run=(await db.query("insert into fundamental_assessment_runs(cutoff,evidence_hash,rubric_version,packet) values($1,$2,'monetary-support-v1',$3) returning id",[p.cutoff,api.monetaryHash(p),p])).rows[0].id;
   assert.equal(p.rows.find(r=>r.currency==='AUD').source,'reserve-bank-australia-data');
   // A recent BIS check with stale daily data must not replace the native AUD target.
@@ -32,14 +32,48 @@ try{
   await c.query("update observations set period_start=period_start-interval '12 days' where source_series_id in(select id from source_series where external_id='FIRMMCRTD')");
   assert.ok((await api.collectMonetaryPacket(c,at)).issues.includes('AUD: reference gap'));
   await c.query('rollback');
-  const initial=await api.readMonetaryBoardFromClient(c,at);assert.equal(initial.status,'calculated');assert.equal(initial.rows.length,9);assert.equal(initial.review.status,'missing');assert.equal(initial.publicationId,null);
+  const initial=await api.readMonetaryBoardFromClient(c,at);assert.equal(initial.status,'calculated');assert.equal(initial.rows.length,8);assert.equal(initial.review.status,'missing');assert.equal(initial.publicationId,null);
   const payload={kind:'monetary-support',methodHash:p.methodHash,fingerprint:p.fingerprint,rows:p.rows};
   await db.query("insert into fundamental_ranking_publications(run_id,content_hash,payload,published_at) values($1,$2,$3,'2026-10-16T12:00:00Z')",[run,api.monetaryHash(payload),payload]);
-  assert.equal((await api.readMonetaryBoardFromClient(c,at)).rows.length,9);assert.equal((await api.readMonetaryBoardFromClient(c,at)).review.status,'current');
+  assert.equal((await api.readMonetaryBoardFromClient(c,at)).rows.length,8);assert.equal((await api.readMonetaryBoardFromClient(c,at)).review.status,'current');
   const publicationBefore=(await db.query('select id,payload from fundamental_ranking_publications')).rows;
+  const {monetaryHeadroomIssues,reviewHeadroomMs}=await import(moduleUrl(new URL('../../lib/research/review-headroom.ts',import.meta.url)));
+  const near=new Date('2026-10-17T10:59:40Z'),until=+near+reviewHeadroomMs(14,true);
+  const nearBoard=await api.readMonetaryBoardFromClient(c,near);
+  assert.equal(nearBoard.review.status,'current');assert.equal(nearBoard.policyChecks.length,8);
+  assert(nearBoard.policyChecks.every(check=>check.validUntil==='2026-10-17T11:00:00.000Z'));
+  assert.equal(monetaryHeadroomIssues(nearBoard,until,true).filter(s=>s.includes('policy check expires')).length,8);
+  await c.query('begin');
+  await c.query("update macro_series_refresh_state set checked_at=$1,status='unchanged'",[near.toISOString()]);
+  const renewed=await api.readMonetaryBoardFromClient(c,near);
+  assert.deepEqual(monetaryHeadroomIssues(renewed,until,true),[]);
+  assert.equal((await api.collectMonetaryPacket(c,near)).fingerprint,p.fingerprint,'Check deadlines are provenance; unchanged observations retain the reviewed monetary fingerprint');
+  await c.query('rollback');
+  // The BIS reference gate expires at UTC midnight even with a fresh source check.
+  await c.query('begin');
+  await c.query("update macro_series_refresh_state set checked_at='2026-10-26T23:49:00Z',status='unchanged'");
+  const midnight=new Date('2026-10-26T23:50:00Z'),nextDay=+midnight+reviewHeadroomMs(14,true);
+  const boundary=await api.readMonetaryBoardFromClient(c,midnight);
+  assert.deepEqual(boundary.issues,[]);
+  assert.equal(boundary.policyChecks.find(check=>check.currency==='USD').validUntil,'2026-10-27T00:00:00.000Z');
+  assert(monetaryHeadroomIssues(boundary,nextDay).some(issue=>issue.startsWith('USD: policy check expires')));
+  const referenceExpired=await api.collectMonetaryPacket(c,new Date('2026-10-27T00:00:00Z'));
+  assert(referenceExpired.issues.includes('USD: reference gap'));
+  assert(!referenceExpired.issues.includes('USD: source check due'),'Fresh source check and missing daily coverage are different gates');
+  assert(!referenceExpired.issues.includes('EUR: reference gap'),'The direct ECB effective-change contract remains separate');
+  // Repeated, unchanged daily levels extend BIS coverage without a rate move.
+  const stableSeries=p.rows.find(row=>row.currency==='USD');
+  await c.query("insert into observations(source_series_id,period_start,value,ingested_at,raw_payload) select source_series_id,case period_start when '2026-10-16' then date '2026-10-26' when '2026-04-16' then date '2026-04-27' else date '2025-10-27' end,value,'2026-10-26T23:45:00Z',raw_payload from observations where id=any($1::uuid[])",[stableSeries.evidence.map(point=>point.id)]);
+  const unchangedCovered=await api.collectMonetaryPacket(c,new Date('2026-10-27T00:00:00Z'));
+  assert.deepEqual(unchangedCovered.policyChecks.find(check=>check.currency==='USD').issues,[]);
+  assert.equal(unchangedCovered.rows.find(row=>row.currency==='USD').rate,stableSeries.rate);
+  await c.query("update macro_series_refresh_state set checked_at='2026-10-23' where dataset_key='ecb-data-portal:EUR'");
+  assert((await api.collectMonetaryPacket(c,new Date('2026-10-27T00:00:00Z'))).issues.includes('EUR: source check due'),'An unchanged ECB rate still requires a fresh independent source check');
+
+  await c.query('rollback');
   // Adding display-only monthly history cannot invalidate the exact core approval.
   assert.equal((await api.readMonetaryBoardFromClient(c,at)).monthlyTrend.rows.length,0);
-  const trendSeries=(await db.query("select ss.id,e.currency_code currency from source_series ss join economy_source_series x on x.source_series_id=ss.id join economies e on e.id=x.economy_id where ss.external_id<>'D.AU'")).rows;
+  const trendSeries=(await db.query("select ss.id,e.currency_code currency from source_series ss join economy_source_series x on x.source_series_id=ss.id join economies e on e.id=x.economy_id where ss.external_id<>'D.AU' and e.slug<>'nz'")).rows;
   for(const series of trendSeries){
    const rate=p.rows.find(r=>r.currency===series.currency).rate;
    for(const [date,value] of [['2026-09-16',series.currency==='USD'?1.25:rate-.125],['2026-03-16',series.currency==='USD'?.5:rate-.375]]){
@@ -47,7 +81,7 @@ try{
    }
   }
   const monthly=await api.readMonetaryBoardFromClient(c,at);assert.equal(monthly.status,'reviewed');assert.equal(monthly.review.status,'current');assert.deepEqual(monthly.rows,p.rows);assert.equal((await api.collectMonetaryPacket(c,at)).fingerprint,p.fingerprint);
-  assert.equal(monthly.monthlyTrend.referenceDate,'2026-09-16');assert.equal(monthly.monthlyTrend.lookbackDate,'2026-03-16');assert.equal(monthly.monthlyTrend.rows.length,9);
+  assert.equal(monthly.monthlyTrend.referenceDate,'2026-09-16');assert.equal(monthly.monthlyTrend.lookbackDate,'2026-03-16');assert.equal(monthly.monthlyTrend.rows.length,8);
   assert.equal(monthly.monthlyTrend.rows.find(r=>r.currency==='USD').scoreChange,-.8);assert.equal(monthly.rows.find(r=>r.currency==='USD').scoreChange,0);
   const usdSeries=trendSeries.find(r=>r.currency==='USD').id;
   await db.query("insert into observations(source_series_id,period_start,value,as_of_date,ingested_at,raw_payload) values($1,'2026-09-16',999,'2026-10-18','2026-10-18','{}')",[usdSeries]);
@@ -55,20 +89,20 @@ try{
   await db.query("insert into observations(source_series_id,period_start,value,as_of_date,ingested_at,raw_payload,revision_no) values($1,'2026-03-16',.5,'2026-10-15','2026-10-16T11:15:00Z','{}',1)",[usdSeries]);
   const missingMonthly=await api.readMonetaryBoardFromClient(c,at);assert.equal(missingMonthly.status,'reviewed');assert.deepEqual(missingMonthly.rows,p.rows);assert.equal(missingMonthly.monthlyTrend.rows.length,0);assert.ok(missingMonthly.monthlyTrend.issues.includes('USD: policy history missing'));
   await db.query("insert into observations(source_series_id,period_start,value,as_of_date,ingested_at,raw_payload,revision_no) select source_series_id,'2026-03-16',.5,'2026-10-15','2026-10-16T11:30:00Z',raw_payload,2 from observations where source_series_id=$1 and period_start='2026-10-16'",[usdSeries]);
-  assert.equal((await api.readMonetaryBoardFromClient(c,at)).monthlyTrend.rows.length,9);
+  assert.equal((await api.readMonetaryBoardFromClient(c,at)).monthlyTrend.rows.length,8);
 
   const sid=(await db.query("select ss.id from source_series ss join countries c on c.id=ss.country_id where c.iso2='US'")).rows[0].id;
   await db.query("insert into observations(source_series_id,period_start,value,as_of_date,ingested_at,raw_payload) values($1,'2026-10-16',999,'2026-10-18','2026-10-18','{}')",[sid]);
-  assert.equal((await api.readMonetaryBoardFromClient(c,at)).rows.length,9); // Future-known revision cannot invalidate or enter the packet.
+  assert.equal((await api.readMonetaryBoardFromClient(c,at)).rows.length,8); // Future-known revision cannot invalidate or enter the packet.
   await db.query("update macro_series_refresh_state set status='failed' where source_series_id=$1",[sid]);assert.equal((await api.readMonetaryBoardFromClient(c,at)).status,'pending');
   await db.query("update macro_series_refresh_state set status='updated',checked_at='2026-10-17T13:00:00Z'");
   assert.equal((await api.readMonetaryBoardFromClient(c,at)).status,'pending','Future checks cannot establish historical freshness');
   const expired=await api.readMonetaryBoardFromClient(c,new Date('2026-10-17T13:00:00Z'));
-  assert.equal(expired.status,'calculated');assert.equal(expired.rows.length,9);assert.equal(expired.review.status,'expired');assert.equal(expired.publicationId,null);assert.deepEqual(expired.rows,p.rows);
+  assert.equal(expired.status,'calculated');assert.equal(expired.rows.length,8);assert.equal(expired.review.status,'expired');assert.equal(expired.publicationId,null);assert.deepEqual(expired.rows,p.rows);
   // Advancing the calendar can select new daily IDs with the same rate values.
   const series=(await db.query("select ss.id,e.slug from source_series ss join economy_source_series x on x.source_series_id=ss.id join economies e on e.id=x.economy_id where e.slug<>'euro-area' and ss.external_id<>'D.AU'")).rows;
   for(const row of series)for(const [oldDate,newDate] of [['2026-04-16','2026-04-17'],['2025-10-16','2025-10-17']])await db.query("insert into observations(source_series_id,period_start,period_end,value,as_of_date,ingested_at,raw_payload) select source_series_id,$2,$2,value,as_of_date,'2026-10-16',raw_payload from observations where source_series_id=$1 and period_start=$3",[row.id,newDate,oldDate]);
-  const rolled=await api.readMonetaryBoardFromClient(c,new Date('2026-10-17T13:00:00Z'));assert.equal(rolled.status,'calculated');assert.equal(rolled.review.status,'inputs-changed');assert.equal(rolled.rows.length,9);
+  const rolled=await api.readMonetaryBoardFromClient(c,new Date('2026-10-17T13:00:00Z'));assert.equal(rolled.status,'calculated');assert.equal(rolled.review.status,'inputs-changed');assert.equal(rolled.rows.length,8);
   assert.deepEqual(rolled.rows.map(r=>[r.currency,r.rate,r.change,r.score,r.scoreChange]),p.rows.map(r=>[r.currency,r.rate,r.change,r.score,r.scoreChange]));assert.notDeepEqual(rolled.rows.find(r=>r.currency==='USD').evidence,p.rows.find(r=>r.currency==='USD').evidence);
   // Real input changes update current arithmetic, without borrowing old approval.
   await db.query("insert into observations(source_series_id,period_start,period_end,value,as_of_date,ingested_at,raw_payload) select source_series_id,'2026-10-17','2026-10-17',2.5,'2026-10-17','2026-10-17T12:00:00Z',raw_payload from observations where source_series_id=$1 and period_start='2026-10-16' and value=1",[sid]);
@@ -95,74 +129,37 @@ try{
    await db.query("insert into macro_series_refresh_state(source_series_id,dataset_key,status,checked_at) values($1,'fixture-ois','updated','2026-10-16T11:00:00Z')",[sid]);
   }
   await db.query('commit');
-  const forwardBoard=await api.readMonetaryBoardFromClient(c,at);assert.equal(forwardBoard.status,'calculated');assert.equal(forwardBoard.method.version,'monetary-support-v4');assert.equal(forwardBoard.rows.length,9);assert.equal(forwardBoard.review.status,'inputs-changed');assert.deepEqual(forwardBoard.rows.map(r=>r.unroundedScore),p.rows.map(r=>r.unroundedScore));assert(forwardBoard.rows.every(r=>Number.isFinite(r.scoreChange)));assert.equal(forwardBoard.monthlyTrend.rows.length,9);
+  const forwardBoard=await api.readMonetaryBoardFromClient(c,at);assert.equal(forwardBoard.status,'calculated');assert.equal(forwardBoard.method.version,'monetary-support-v5');assert.equal(forwardBoard.rows.length,8);assert.equal(forwardBoard.review.status,'inputs-changed');assert.deepEqual(forwardBoard.rows.map(r=>r.unroundedScore),p.rows.map(r=>r.unroundedScore));assert(forwardBoard.rows.every(r=>Number.isFinite(r.scoreChange)));assert.equal(forwardBoard.monthlyTrend.rows.length,8);
   assert.equal(forwardBoard.rows.filter(r=>r.expectation).length,4);
   const forwardPair=currencyBias(resolveInstrument('eur-usd'),forwardBoard,'Bias - Long');assert.equal(forwardPair.status,'calculated');assert.equal(forwardPair.policy,null);for(const row of forwardBoard.rows.filter(r=>['EUR','USD'].includes(r.currency)))assert.ok(row.expectation.evidenceIds.every(id=>forwardPair.evidenceIds.includes(id)));
   for(const id of ['usd-chf','eur-chf','usd-pln']){const b=currencyBias(resolveInstrument(id),forwardBoard);assert.equal(b.status,'calculated');assert.notEqual(b.rawGap,null);assert(b.comparison.some(m=>m.metric==='rate'));assert(b.comparison.some(m=>m.metric==='change6m'));}
   await db.query("update macro_series_refresh_state set status='failed' where source_series_id in(select id from source_series where external_id='EUREX:USD.FEDFUNDS.1D:S:182D')");
   const noForward=await api.readMonetaryBoardFromClient(c,at);assert.equal(noForward.status,'calculated','An optional failed forward cannot hide valid common policy scores');assert.equal(noForward.rows.find(r=>r.currency==='USD').expectation,undefined);assert.deepEqual(noForward.rows.map(r=>r.unroundedScore),p.rows.map(r=>r.unroundedScore));
 
-  // NZD source selection uses complete, independently valid retained sets.
+  // The approved v5 fixed exclusion changes no source/history records.
   await db.query(await readFile('database/migrations/061_rbnz_daily_policy.sql','utf8'));
-  await db.query(await readFile('database/migrations/061_rbnz_daily_policy.sql','utf8'));
-  await db.query("update macro_series_refresh_state set status='updated',checked_at='2026-10-16T11:00:00Z'");
-  await db.query('begin');
   const nzNative=(await db.query("insert into source_series(source_id,indicator_id,country_id,external_id,unit,frequency) select s.id,i.id,c.id,'INM.DP1.N','percent per annum','daily' from sources s,indicators i,countries c where s.slug='reserve-bank-new-zealand-data' and i.slug='policy-benchmark-rate' and c.iso2='NZ' returning id")).rows[0].id;
   await db.query("insert into economy_source_series(source_series_id,economy_id) select $1,id from economies where slug='nz' on conflict do nothing",[nzNative]);
-  for(const [date,value] of [['2026-10-16',2.75],['2026-04-16',2.5],['2025-10-16',2.25]])await db.query("insert into observations(source_series_id,period_start,period_end,value,as_of_date,ingested_at,raw_payload) values($1,$2,$2,$3,'2026-10-16','2026-10-16T10:00:00Z',$4)",[nzNative,date,value,{snapshotIds:[randomUUID()],sourceMetadata:{method:'rbnz-daily-ocr-v1'}}]);
-  await db.query("insert into macro_series_refresh_state(source_series_id,dataset_key,status,checked_at) values($1,'rbnz:b2-daily-ocr','updated','2026-10-16T11:00:00Z')",[nzNative]);
-  await db.query('commit');
-  const nzBoard=await api.readMonetaryBoardFromClient(c,at);assert.equal(nzBoard.status,'calculated');const nzRow=nzBoard.rows.find(r=>r.currency==='NZD');assert.equal(nzRow.source,'reserve-bank-new-zealand-data');assert.deepEqual(nzRow.evidence.map(p=>p.value),[2.75,2.5,2.25]);
-  const beforeNative=await api.collectMonetaryPacket(c,new Date('2026-10-16T09:00:00Z'));assert.equal(beforeNative.rows.find(r=>r.currency==='NZD').source,'bis-policy-rates','Native source cannot enter a cutoff before acquisition');
-  const nzBis=(await db.query("select ss.id from source_series ss join sources s on s.id=ss.source_id where s.slug='bis-policy-rates' and ss.external_id='D.NZ'")).rows[0].id;
-  const nzEvidenceSource=async row=>(await c.query('select distinct source_series_id from observations where id=any($1::uuid[])',[row.evidence.map(p=>p.id)])).rows.map(r=>r.source_series_id);
-  // Native priority applies to all references, including display-only monthly history.
-  assert.deepEqual(await nzEvidenceSource(nzRow),[nzNative]);
-  assert.ok(nzBoard.monthlyTrend.issues.some(s=>s.startsWith('NZD:')),'Monthly history cannot silently switch to BIS while the core uses native');
-
+  for(const [date,value]of [['2026-10-16',2.75],['2026-04-16',2.5],['2025-10-16',2.25]])await db.query("insert into observations(source_series_id,period_start,period_end,value,ingested_at,raw_payload) values($1,$2,$2,$3,'2026-10-16T10:00Z',$4)",[nzNative,date,value,{snapshotIds:[randomUUID()]}]);
+  await db.query("insert into macro_series_refresh_state(source_series_id,dataset_key,status,checked_at,error_code) values($1,'rbnz:b2-daily-ocr','failed','2026-10-14','http-403')",[nzNative]);
+  const nzBefore=(await db.query("select o.* from observations o join source_series s on s.id=o.source_series_id where s.external_id in ('INM.DP1.N','D.NZ') order by o.id")).rows;
+  const packet=await api.collectMonetaryPacket(c,at);assert.deepEqual(packet.issues,[]);assert.equal(packet.rows.length,8);assert(!packet.policyChecks.some(r=>r.currency==='NZD'));assert(!packet.rows.some(r=>r.currency==='NZD'));assert.equal(packet.method.version,'monetary-support-v5');
   await c.query('begin');try{
-   // Equal numbers do not authorize reusing the native review for BIS evidence.
-   await c.query('update observations b set value=n.value from observations n where b.source_series_id=$1 and n.source_series_id=$2 and b.period_start=n.period_start',[nzBis,nzNative]);
-   const reviewAt=new Date('2026-10-16T12:05:00Z'),native=await api.collectMonetaryPacket(c,reviewAt);
-   const nativePayload={kind:'monetary-support',methodHash:native.methodHash,fingerprint:native.fingerprint,rows:native.rows};
-   await c.query("insert into fundamental_ranking_publications(run_id,content_hash,payload,published_at) values($1,$2,$3,'2026-10-16T12:04:00Z')",[run,api.monetaryHash(nativePayload),nativePayload]);
-   assert.equal((await api.readMonetaryBoardFromClient(c,reviewAt)).review.status,'current');
-   await c.query("update macro_series_refresh_state set status='failed' where source_series_id=$1",[nzNative]);
-   const fallback=await api.collectMonetaryPacket(c,reviewAt),row=fallback.rows.find(r=>r.currency==='NZD');
-   assert.deepEqual(fallback.issues,[]);assert.equal(row.source,'bis-policy-rates');assert.deepEqual(await nzEvidenceSource(row),[nzBis]);
-   assert.deepEqual(fallback.rows.map(r=>[r.rate,r.change,r.score]),native.rows.map(r=>[r.rate,r.change,r.score]));
-   assert.notEqual(fallback.fingerprint,native.fingerprint,'Source/evidence change must invalidate approval even for identical numbers');
-   const board=await api.readMonetaryBoardFromClient(c,reviewAt);assert.equal(board.status,'calculated');assert.equal(board.review.status,'inputs-changed');assert.equal(board.publicationId,null);
-   assert.equal(board.monthlyTrend.rows.length,9);assert.deepEqual(await nzEvidenceSource(board.monthlyTrend.rows.find(r=>r.currency==='NZD')),[nzBis]);
+   await c.query("update macro_series_refresh_state set status='failed',checked_at='2026-10-01' where source_series_id in(select id from source_series where external_id in ('INM.DP1.N','D.NZ'))");
+   assert.equal((await api.collectMonetaryPacket(c,at)).fingerprint,packet.fingerprint,'Unavailable NZD cannot alter fixed-eight scores or evidence');
   }finally{await c.query('rollback');}
-
-  for(const [label,change] of [
-   ['stale native check',()=>c.query("update macro_series_refresh_state set checked_at='2026-10-14' where source_series_id=$1",[nzNative])],
-   ['incomplete native evidence',()=>c.query("update observations set raw_payload='{}' where source_series_id=$1 and period_start='2026-04-16'",[nzNative])],
-   ['native historical gap',()=>c.query("update observations set period_start='2026-04-01' where source_series_id=$1 and period_start='2026-04-16'",[nzNative])]
-  ]){
-   await c.query('begin');try{
-    await change();const packet=await api.collectMonetaryPacket(c,at);assert.deepEqual(packet.issues,[],label);
-    const row=packet.rows.find(r=>r.currency==='NZD');assert.equal(row.source,'bis-policy-rates',label);assert.deepEqual(await nzEvidenceSource(row),[nzBis],label);
-   }finally{await c.query('rollback');}
-  }
-
-  await c.query('begin');try{
-   await c.query("update macro_series_refresh_state set status='failed' where source_series_id=any($1::uuid[])",[[nzNative,nzBis]]);
-   const blocked=await api.readMonetaryBoardFromClient(c,at);assert.equal(blocked.status,'pending');assert.equal(blocked.review.status,'source-blocked');assert.deepEqual(blocked.rows,[]);
-   assert.ok(blocked.issues.includes('NZD (RBNZ): source check due'));assert.ok(blocked.issues.includes('NZD (BIS): source check due'));
-  }finally{await c.query('rollback');}
-
-  await c.query('begin');try{
-   // Complementary partial sets must not be stitched into a seemingly valid set.
-   await c.query("update observations set raw_payload='{}' where source_series_id=$1 and period_start='2026-04-16'",[nzNative]);
-   await c.query("update observations set raw_payload='{}' where source_series_id=$1 and period_start='2026-10-16'",[nzBis]);
-   const blocked=await api.readMonetaryBoardFromClient(c,at);assert.equal(blocked.review.status,'source-blocked');assert.deepEqual(blocked.rows,[]);
-   assert.ok(blocked.issues.includes('NZD (RBNZ): policy evidence incomplete'));assert.ok(blocked.issues.includes('NZD (BIS): policy evidence incomplete'));
-  }finally{await c.query('rollback');}
-
+  for(const row of packet.rows){await c.query('begin');try{
+   await c.query("update macro_series_refresh_state set status='failed' where source_series_id=(select source_series_id from observations where id=$1)",[row.evidence[0].id]);
+   const blocked=await api.readMonetaryBoardFromClient(c,at);assert.equal(blocked.review.status,'source-blocked');assert(blocked.issues.includes(row.currency+': source check due'));assert.equal(blocked.rows.length,0,'No dynamic peer exclusion');
+  }finally{await c.query('rollback');}}
+  const oldMethod=JSON.parse(await readFile('data/monetary-support-v4.json','utf8'));
+  const historical={kind:'monetary-support',methodHash:api.monetaryHash(oldMethod),fingerprint:'old-nine-peer-fingerprint',rows:[...packet.rows,{currency:'NZD',rate:2.75}],rubricVersion:oldMethod.version};
+  const oldId=(await db.query("insert into fundamental_ranking_publications(run_id,content_hash,payload,published_at) values($1,$2,$3,'2026-10-16T12:05Z') returning id",[run,randomUUID().replaceAll('-','').repeat(2),historical])).rows[0].id;
+  const oldBoard=await api.readMonetaryBoardFromClient(c,new Date('2026-10-16T12:06Z'));assert.equal(oldBoard.status,'calculated');assert.equal(oldBoard.review.status,'method-changed');assert.equal(oldBoard.publicationId,null);
+  assert.deepEqual((await db.query('select payload from fundamental_ranking_publications where id=$1',[oldId])).rows[0].payload,JSON.parse(JSON.stringify(historical)));
+  assert.deepEqual((await db.query("select o.* from observations o join source_series s on s.id=o.source_series_id where s.external_id in ('INM.DP1.N','D.NZ') order by o.id")).rows,nzBefore);
   const id=randomUUID();await db.query("insert into fundamental_agent_responses(run_id,context_id,role,prompt_hash,payload,invocation) values($1,$2,'analyst',$3,'{\"invalid\":true}','{}')",[run,id,'a'.repeat(64)]);
   await assert.rejects(db.query("update fundamental_agent_responses set payload='{}' where context_id=$1",[id]),/immutable/);
-  console.log('PASS monetary SQL: NZD native priority, whole-source BIS fallback, stale/incomplete/gapped inputs, both-source blocking, pinned monthly evidence and review invalidation for equal numbers; existing monetary/history/publication contracts. Retained '+schema);
+  console.log('PASS monetary SQL: fixed eight currencies/common median; RBNZ403/stale BIS NZD excluded; all eight remaining checks mandatory; old nine-currency review invalidated; NZD history/publication evidence preserved. Retained '+schema);
  }finally{c.release();}
 }finally{await db.end();await base.end();await globalThis.macroPool?.end();}

@@ -27,6 +27,7 @@ try{
  await db.query("insert into instrument_context_versions(id,fingerprint,horizon,rule_version,as_of,manifest,payload) values($1,$2,'test','test',now(),'{}','{}')",[contextId,randomUUID().replaceAll('-','').repeat(2)]);
  const contract=await (await import(moduleUrl(new URL('../../lib/research/pair-research-contract.server.ts',import.meta.url)))).activeResearchContract();
  const packet={...pairFixture(),contextId,contractHash:contract.hash,methodologyHash:contract.methodologyHash,cutoff:new Date().toISOString()};
+ packet.facts.find(f=>f.kind==='coverage').data.news={status:'limited',coverage:'available',sources:[{source:'council',name:'Council RSS',status:'ATTENTION',httpStatus:403,checkedAt:packet.cutoff,reason:'http-error'}],absenceOfImportantEventsConfirmed:false};
  for(const f of packet.facts)f.knownAt=packet.cutoff;packet.facts.find(f=>f.kind==='price').data.acquiredAt=packet.cutoff;
  Object.assign(packet.facts.find(f=>f.kind==='price').data,{state:'partial',issues:['partial-history'],nativeH4BarStart:new Date(Math.floor(Date.parse(packet.cutoff)/14400000)*14400000).toISOString(),nativeH4BarEnd:new Date((Math.floor(Date.parse(packet.cutoff)/14400000)+1)*14400000).toISOString()});
  const readResearch=(id,unused,at=new Date().toISOString(),inputs=packet)=>readPairResearch(id,undefined,at,{...structuredClone(inputs),contextId:id,cutoff:at});
@@ -45,7 +46,7 @@ try{
  await db.query("update daily_pair_research_runs set status='reviewed',accepted=$2,finished_at=clock_timestamp(),updated_at=clock_timestamp() where id=$1",[runId,JSON.stringify(accepted)]);
  await assert.rejects(db.query("update daily_pair_research_runs set status='running' where id=$1",[runId]),/immutable/);
  await assert.rejects(db.query('delete from daily_pair_research_runs where id=$1',[runId]),/immutable/);
- const current=await readResearch(contextId);assert.equal(current['gbp-usd'].current,true);assert.equal(current['gbp-usd'].runId,runId);assert.deepEqual(current['gbp-usd'].missing,['full-fundamentals']);
+ const current=await readResearch(contextId);assert.equal(current['gbp-usd'].current,true);assert.equal(current['gbp-usd'].runId,runId);assert.deepEqual(current['gbp-usd'].missing,['full-fundamentals']);assert.deepEqual(current['gbp-usd'].analysis.limitations,accepted[0].limitations);assert.match(current['gbp-usd'].analysis.limitations[0].en,/Council RSS.*403/);
  const updatedQuote=structuredClone(packet);updatedQuote.facts.find(f=>f.id==='price:gbp-usd').data.price=1.31;
  assert.equal((await readResearch(contextId,undefined,new Date().toISOString(),updatedQuote))['gbp-usd'].current,true,'A fresh tick on the same MA side does not require another paid review');
  updatedQuote.facts.find(f=>f.id==='price:gbp-usd').data.price=1.27;
@@ -72,7 +73,7 @@ try{
 
  assert.equal((await latestPairResearchStatus()).status,'reviewed');
  const beforeWithdrawal=(await db.query('select clock_timestamp()::text t')).rows[0].t;
- await db.query("insert into daily_pair_research_withdrawals(run_id,pair_id,reason) values($1,'gbp-usd','fixture correction')",[runId]);assert.deepEqual(await readResearch(contextId),{});assert.equal((await latestPairResearchStatus()).status,'partial');assert.equal((await readResearch(contextId,undefined,beforeWithdrawal))['gbp-usd'].runId,runId);
+ await db.query("insert into daily_pair_research_withdrawals(run_id,pair_id,reason) values($1,'gbp-usd','fixture correction')",[runId]);assert.deepEqual(await readResearch(contextId,undefined,(await db.query('select clock_timestamp()::text t')).rows[0].t),{});assert.equal((await latestPairResearchStatus()).status,'partial');assert.equal((await readResearch(contextId,undefined,beforeWithdrawal))['gbp-usd'].runId,runId);
  await assert.rejects(db.query("update daily_pair_research_withdrawals set reason='changed'"),/Immutable/);
  const aud=pairFixture('aud-usd','AUD/USD'),audPacket={...aud,cutoff:packet.cutoff,contractHash:contract.hash,methodologyHash:contract.methodologyHash,contextId};
  for(const f of audPacket.facts)f.knownAt=audPacket.cutoff;audPacket.facts.find(f=>f.kind==='price').data.acquiredAt=audPacket.cutoff;
@@ -94,5 +95,10 @@ try{
  const policyCutoff=(await db.query('select clock_timestamp()::text t')).rows[0].t;
  const policy=await currencyPolicyContext(db,'EUR',policyCutoff);
  assert.equal(policy.status,'retained-excerpts');assert.equal(policy.items[0].headline,'Monetary policy decisions','Recent speeches cannot bury an older policy decision before filtering');
+ const oldRun=randomUUID(),oldPacket={...structuredClone(oldInputs),version:'pair-research-v3',monetaryMethod:'monetary-support-v4'};
+ await db.query("insert into fundamental_assessment_runs(id,cutoff,evidence_hash,rubric_version,packet) values($1,$2,$3,'historical-nine-currency',$4)",[oldRun,oldPacket.cutoff,oldRun.replaceAll('-','').repeat(2),oldPacket]);
+ await db.query("insert into daily_pair_research_runs(id,context_id,fingerprint,status,packet,prompts,model,accepted,finished_at) values($1,$2,$3,'reviewed',$4,'{}',$5,$6,clock_timestamp())",[oldRun,contextId,oldRun.replaceAll('-','').repeat(2),oldPacket,config.model,JSON.stringify(accepted)]);
+ const archivedBefore=(await db.query('select packet,accepted from daily_pair_research_runs where id=$1',[oldRun])).rows[0];
+ const oldReview=(await readResearch(contextId,undefined,(await db.query('select clock_timestamp()::text t')).rows[0].t))['gbp-usd'];assert.equal(oldReview.current,false);assert.equal(oldReview.runId,oldRun);assert.equal(oldReview.monetaryMethod,'monetary-support-v4');assert.deepEqual((await db.query('select packet,accepted from daily_pair_research_runs where id=$1',[oldRun])).rows[0],archivedBefore);
  console.log('Pair SQL: shared-budget race, unknown spend, immutable inputs/results, current/previous and known-at checks pass. Schema retained: '+schema);
 }finally{await db.end();await admin.end();await globalThis.macroPool?.end();}

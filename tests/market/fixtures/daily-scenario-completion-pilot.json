@@ -1,0 +1,49 @@
+{
+  "description": "Exact sanitized real output_text from authorized completion pilot; regression only, no acceptance or rewritten history.",
+  "cutoff": "2026-10-28T11:54:00.000Z",
+  "runId": "81a885de-cead-4dfb-aebb-30a340c3ce42",
+  "samples": [
+    {
+      "pair": "eur-usd",
+      "role": "verifier",
+      "status": "completed",
+      "incomplete": null,
+      "responseText": "{\"decision\":\"reject\",\"errors\":[{\"section\":\"scenario\",\"ru\":\"В тексте сказано, что дневное закрытие уже удержится ниже прежнего минимума 1.11657, хотя последнее указанное закрытие D1 — 1.11362, ниже 1.11657. Кроме того, 1\"\n,\"en\":\"The scenario asks whether a daily close remains below 1.11657, but the cited latest D1 close is already 1.11362, below that level. The proposed observation does\"\n,\"factIds\":[\"close:D1\",\"structure:D1\"],\"zoneIds\":[]}]}",
+      "sha256": "a88353c6496b0b0464549731748a6fbbcd6402396e01adfa3e6dd4a3ba140868",
+      "usage": {
+        "input_tokens": 8686,
+        "input_tokens_details": {
+          "cache_write_tokens": 8683,
+          "cached_tokens": 0
+        },
+        "output_tokens": 137,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 8823
+      },
+      "elapsedMs": 3705
+    },
+    {
+      "pair": "usd-jpy",
+      "role": "analyst",
+      "status": "completed",
+      "incomplete": null,
+      "responseText": "{\"pair\":\"usd-jpy\",\"base\":\"USD\",\"quote\":\"JPY\",\"cutoff\":\"2026-10-28T11:54:00.000Z\",\"D1\":\"down\",\"H4\":\"up\",\"outcome\":\"scenario\",\"skipBasis\":\"none\",\"scenario\":{\"ru\":\"D1 показывает более низкие максимумы и минимумы; H4 — более высокие, то есть краткосрочный подъём пока противостоит старшему снижению, но сам по себе не доказывает разворот. Полезно наблюдать, закрепится ли закрытие H4 выше H4:z0 или останется ниже; это различит продолжение подъё\" ,\"en\":\"D1 has lower highs and lows; H4 has higher ones, so the short-term rise opposes the broader decline but does not itself prove reversal. Observe whether an H4 close establishes above H4:z0 or remains below; that distinguishes persistence of the H4 upswing from failure to clear the\",\"factIds\":[\"structure:D1\",\"structure:H4\",\"close:H4\"]},\"zones\":[{\"id\":\"H4:z0\",\"ru\":\"Ближайшая верхняя граница для проверки подъёма H4\",\"en\":\"Nearby upper boundary to test the H4 upswing\"},{\"id\":\"D1:z1\",\"ru\":\"Нижняя зона D1; контекст возможной поддержки старшего снижения\",\"en\":\"Lower D1 zone; context for possible support to the broader decline\"}],\"location\":{\"ref\":\"close:H4\",\"zoneId\":\"H4:z0\",\"side\":\"below\"},\"factor\":{\"ru\":\"Сильный риск события: в календаре указан FOMC Statement на 28 октября, 18:00 UTC, но время непроверено; календарный риск неизвестен. Покрытие новостей по USD и JPY отсутствует.\",\"en\":\"Key event risk: the calendar lists an FOMC Statement for 28 October, 18:00 UTC, but timing is unverified; calendar risk is unknown. USD and JPY news coverage is missing.\",\"factIds\":[\"calendar:0\",\"coverage:calendar\",\"coverage:news\"]}}",
+      "sha256": "56de4367391bfe3522f10581643aeaaeeed7afa814add1fd4e1116def639d9c4",
+      "usage": {
+        "input_tokens": 8042,
+        "input_tokens_details": {
+          "cache_write_tokens": 8039,
+          "cached_tokens": 0
+        },
+        "output_tokens": 725,
+        "output_tokens_details": {
+          "reasoning_tokens": 277
+        },
+        "total_tokens": 8767
+      },
+      "elapsedMs": 8089
+    }
+  ]
+}

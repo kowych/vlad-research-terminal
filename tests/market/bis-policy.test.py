@@ -22,4 +22,17 @@ class Policy(unittest.TestCase):
   self.assertEqual(self.s.indicator,'policy-benchmark-rate')
   with patch.object(a,'request',return_value=self.text()):batch=a.fetch([self.s],'2024-01-01',date(2024,7,1))
   self.assertEqual(len(batch.snapshots),1);self.assertEqual(batch.releases,{});self.assertEqual(len(batch[self.s]),1)
+ def test_retained_live_nz_csv_ends_at_source_boundary_not_parser_cutoff(self):
+  # Official v1/v2 GETs on27 October returned identical CSV. No live test request.
+  text=(Path(__file__).parent/'fixtures/bis-policy/nz-daily-2026-10-27.csv').read_text()
+  with patch.object(a,'request',return_value=text) as request:
+   batch=a.fetch([self.s],'2026-07-29',date(2026,10,27))
+  self.assertIn('endPeriod=2026-10-27',request.call_args.args[0])
+  self.assertEqual(len(batch[self.s]),58)
+  self.assertEqual(sum(row['OBS_STATUS']=='M' for row in csv.DictReader(io.StringIO(text))),22)
+  self.assertEqual(max(p.period for p in batch[self.s]),'2026-10-16')
+  rows=list(csv.DictReader(io.StringIO(text)));extra=dict(rows[-1]);extra['TIME_PERIOD']='2026-10-23';rows.append(extra)
+  out=io.StringIO();writer=csv.DictWriter(out,fieldnames=rows[0]);writer.writeheader();writer.writerows(rows)
+  points=b.parse(out.getvalue(),self.s,'2026-07-29',date(2026,10,27),a.Point)
+  self.assertEqual(max(p.period for p in points),'2026-10-23','A newer valid row is never discarded')
 if __name__=='__main__':unittest.main()

@@ -115,6 +115,20 @@ class Database(unittest.TestCase):
    self.assertEqual(states[0]['last_http_status'],403);self.assertIsNone(states[0]['last_success_at'])
    self.assertEqual(states[1]['last_http_status'],304);self.assertIsNotNone(states[1]['last_success_at']);self.assertIsNone(states[1]['last_error'])
 
+ def test_z_rejected_item_stays_out_of_revisions_while_other_items_are_saved(self):
+  import psycopg
+  with psycopg.connect(self.url) as db:
+   db.execute("update news_feeds set next_check_at=clock_timestamp()-interval '1 second' where id=%s",(self.feed['id'],))
+  good={'guid':'safe-fixture','link':'https://example.com/accepted','title':'Accepted fixture','description':'Verified separately','pub_date':'2026-10-26T08:00:00+00:00'}
+  with contextlib.redirect_stdout(io.StringIO()):
+   result=rss.run(self.url,fetcher=lambda feed:([good,{'title':'REJECTED_ITEM'}],200,None,None))
+  self.assertEqual(result['failed'],0)
+  with psycopg.connect(self.url,row_factory=rss.dict_row) as db:
+   state=db.execute('select last_error,failure_count from news_feeds where id=%s',(self.feed['id'],)).fetchone()
+   self.assertEqual(state['last_error'],'1 invalid or conflicting items');self.assertEqual(state['failure_count'],0)
+   self.assertEqual(db.execute("select count(*) n from news_item_revisions where headline='REJECTED_ITEM'").fetchone()['n'],0)
+   self.assertEqual(db.execute("select count(*) n from raw_documents where title_raw='REJECTED_ITEM'").fetchone()['n'],0)
+
 class DublinDateContract(unittest.TestCase):
  def test_rss2_dublin_core_date_preserves_publisher_instant(self):
   from rss_news import parse_feed
