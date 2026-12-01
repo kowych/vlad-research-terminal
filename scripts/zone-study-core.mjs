@@ -80,7 +80,9 @@ export function labelZone(bars, t, dir, zone, k, periodEnd, m = METHOD) {
   const atr = atr14(bars, t);
   if (!atr) return {status: 'no-atr'};
   const entry = bars[t].close, stop = dir === 1 ? zone.low - m.stopBufferAtr * atr : zone.high + m.stopBufferAtr * atr;
-  if (!(dir * (entry - stop) > 0)) return {status: 'invalid', r: 0, rAlt: m.invalidAltR};
+  // Invalid at touch: the touch bar closed beyond the far boundary (the zone broke on the touch). This also keeps the risk
+  // at least the 0.1·ATR buffer; a close inside the buffer otherwise leaves a near-zero risk and an unbounded R.
+  if (dir === 1 ? entry < zone.low : entry > zone.high) return {status: 'invalid', r: 0, rAlt: m.invalidAltR};
   const out = barrier(bars, t, dir, entry, stop, entry + dir * k * atr, m);
   return {status: 'scored', ...out, rAlt: out.r};
 }
@@ -162,13 +164,14 @@ export function studyInstrument({id, bars, api, tolerant, m = METHOD}) {
 // placed at the source's confirmation, same lifetime; touches count only where the real window existed.
 export function shadowEvents(study, rep, m = METHOD) {
   const {bars, births, windowOk} = study, rand = rng(m.seed + rep * 7919 + hashCode(study.id));
-  const pools = {};
-  for (const b of births) (pools[b.role + b.timeframe] ??= []).push(b.dist);
+  // Distance pools per period of the birth (warm-up joins dev), so a period's shadows never depend on later data.
+  const pool = b => (periodOf(bars[b.conf].end) ?? 'dev') + b.role + b.timeframe, pools = {};
+  for (const b of births) (pools[pool(b)] ??= []).push(b.dist);
   for (const p of Object.values(pools)) p.sort((a, b) => a - b);
   const found = [];
   for (const b of births) {
-    const pool = pools[b.role + b.timeframe], rank = lowerBound(pool, b.dist), span = Math.max(1, Math.round(pool.length * m.decile));
-    const lo = Math.max(0, rank - span), hi = Math.min(pool.length - 1, rank + span), d = pool[lo + Math.floor(rand() * (hi - lo + 1))];
+    const list = pools[pool(b)], rank = lowerBound(list, b.dist), span = Math.max(1, Math.round(list.length * m.decile));
+    const lo = Math.max(0, rank - span), hi = Math.min(list.length - 1, rank + span), d = list[lo + Math.floor(rand() * (hi - lo + 1))];
     const c = bars[b.conf].close, z = b.role === 'support' ? {high: c - d * b.atr, low: c - d * b.atr - b.width} : {low: c + d * b.atr, high: c + d * b.atr + b.width};
     const end = Math.min(bars.length - 1, b.origin + (b.timeframe === 'H4' ? m.h4LifetimeBars : m.d1LifetimeBars));
     for (let k = b.conf + 1; k <= end; k++) {

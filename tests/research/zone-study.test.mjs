@@ -54,6 +54,9 @@ test('labelZone: invalid at touch, truncated at the period end, and momentum wit
   assert.deepEqual(labelZone(b, 20, 1, {low: 1.0905, high: 1.0995}, 1.5, END), {status: 'invalid', r: 0, rAlt: METHOD.invalidAltR});
   assert.equal(labelZone(b, 20, 1, {low: 1.0905, high: 1.0995}, 1.5, b[40].end).status, 'truncated');
   assert.equal(labelZone(b, 20, 1, {low: 1.08, high: 1.089}, 1.5, END).status, 'scored');
+  // Closed just below the zone but inside the stop buffer: still invalid, never a near-zero risk.
+  assert.equal(labelZone(b, 20, 1, {low: 1.0901, high: 1.0999}, 1.5, END).status, 'invalid');
+  assert.equal(labelZone(b, 20, -1, {low: 1.0801, high: 1.0899}, 1.5, END).status, 'invalid');
   assert.equal(labelMomentum(b, 20, 0, 0.01, 1.5, END).status, 'flat');
   assert.equal(labelMomentum(b, 20, 1, 0.01, 1.5, END).exit, 'time');
 });
@@ -109,4 +112,14 @@ test('week bootstrap is deterministic and brackets a constant difference', () =>
   const ci = weekBootstrap(rows, (a, b) => a - b);
   assert.deepEqual(ci, weekBootstrap(rows, (a, b) => a - b));
   assert.ok(Math.abs(ci[0] - 0.2) < 1e-9 && Math.abs(ci[1] - 0.2) < 1e-9);
+});
+
+test('shadow distances come only from births of the same period', () => {
+  const b = bars(Array.from({length: 400}, (_, k) => 1.05 - 0.0005 * k), Date.parse('2025-05-20T00:00:00Z'));
+  const births = (n, conf, dist) => Array.from({length: n}, (_, i) => ({id: conf + 'b' + i, kind: 'sr-support', timeframe: 'H4', role: 'support', width: 0.001, conf, origin: conf - 1, dist, atr: 0.01}));
+  const devOnly = {id: 'x', bars: b, windowOk: new Uint8Array(b.length).fill(1), births: births(5, 10, 0.5)};
+  const both = {...devOnly, births: [...devOnly.births, ...births(5, 300, 4)]};
+  const dist = s => shadowEvents(s, 0).all.filter(e => e.period === 'dev').map(e => e.zone.high);
+  assert.ok(dist(devOnly).length > 0);
+  assert.deepEqual(dist(both), dist(devOnly), 'later births do not move earlier shadows');
 });
