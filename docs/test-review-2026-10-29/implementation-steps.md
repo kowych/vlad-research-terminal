@@ -1,0 +1,27 @@
+# Test simplification — implementation steps
+
+The owner authorised this sequence after the audit and deletion cleanup. Change test infrastructure and tests, preserving product behaviour, operational data, historical evidence and unrelated WIP. No new framework, paid model/provider request, real upload, schedule, migration baselining, commit or push.
+
+1. **Current PostgreSQL fixture.** One helper builds a new empty test-only schema from the unchanged bootstrap through066 plus all subsequent migrations, seed and the actual catalog deployer. CLI test bootstrap uses the same helper. Existing schemas are never rebuilt or upgraded. Done when Journal FK/trigger/summary behaviour works on this fixture and an occupied schema is refused.
+2. **Journal API.** Move the copied Next app/HTML monolith's useful contracts into independent named tests calling the real route handlers and current PostgreSQL. Keep create/read, replay/race/conflict/rollback, exact image bytes/privacy, explicit continuation, immutable original risk and known-time Daily capture, manual translation/source revisions, summary versioning and read-only GET. Remove UI copy/DOM assertions. Retain the old module until its remaining unique HTTP/session/archive checks are accounted for. Done when all scenarios pass and a deliberately broken FK/privacy/concurrency contract is detected.
+3. **One clear test entrypoint.** Expose separate unit and current-DB runs; the normal gate executes both, and fast mode explicitly excludes DB. Include prototype/public units and all local Python parsers. Keep unmigrated integration suites available through an explicitly labelled legacy command, with their outstanding status visible; do not call them current backend acceptance. Fix the multi-invalid-input isolation test and avoid divergent hand-maintained DB safety coverage lists. Do not create a second test framework.
+4. **Migrate remaining contracts in bounded groups.** Reuse the current DB fixture and real existing entrypoints. Each group replaces its weak duplicates only after the canonical outcome check passes:
+   - Owner/Positions/session/files: access, revocation, version conflict, attachment privacy, pinned context; reuse Journal's auth pattern.
+   - Saved reads: country/coverage, calendar, news/case/world, prices/instrument/evidence. Query parameters, exact persisted revisions/units/cutoff, missing data and zero writes. Keep parser/arithmetic matrices as units.
+   - Manual Refresh: real owner POST, singleton, preflight denial, complete/partial/rejected/error, last-good and crash/restart. Replace external transports; retain real orchestrator/store. Remove obsolete partial scopes and fake SQL tests.
+   - Shared budgets: one real PostgreSQL concurrency/replay/unknown-usage contract via the existing worker/entrypoint; preserve durable provider quota units. No invented endpoint.
+   - Publication/translation: real Journal mutations → stored requests/claims/revisions → actual worker with fake external transports → saved status/artifact. Preserve private-source exclusion and last-good on failure; no real deployment.
+
+For each group: implement → verify on current test DB → remove its obsolete duplicate → update the audit status. No endpoint×currency×locale Cartesian matrix and no coverage-percentage target. Pure cheap units for dates/DST, price arithmetic/rounding, parsing, provenance and allowlists stay where they catch a distinct bug.
+
+## Current implementation checkpoint
+
+- **Steps1–3 complete for the bounded Journal slice.** Final `node scripts/test-db.mjs run node scripts/check-tests.mjs db` passed17/17 (14 actual API-handler scenarios +3 actual Next HTTP scenarios) and role/instance/HBA isolation. The earlier approval-review blocker is resolved. Occupied-schema refusal, image consent/hash and the guarded catalog deployer are verified on current fresh schemas.
+- The old Journal monolith is replaced with a small HTTP-only suite; unique contracts are mapped in [journal-completion.md](journal-completion.md). Canonical state/persistence checks live in the API suite. Two fragile JSX/AST cases are removed; browser select/native-form wiring is not claimed as covered by endpoint tests.
+- A temporary copy drops one real FK in its own fresh schema; the final Journal link test fails with Missing expected rejection. Production files/existing schemas are unchanged. The previously fixed hostname guard is also protected by the single-field negative case.
+- Final unit runner:648 Node cases across78 files,233 Python across31 files;37 Python DB cases explicitly skipped. Scoped ESLint and full TypeScript pass. Whole-repository ESLint has0 errors/3 existing warnings outside this slice; strict zero-warning mode fails on those warnings. No production build was run.
+- `check:db` includes both Journal modules;22 old Node integrations and optional Python DB suites remain explicitly `check:legacy-db`, outside current backend acceptance. Other newer workflow integrations also remain to migrate. Dynamic safety discovery replaces the old manual manifest. No whole-backend acceptance is claimed.
+
+Next: step4, first Owner/Positions/session/files using the same current-schema fixture. Complete one group before starting the next; do not rewrite all251 groups in one pass.
+
+Detailed final changes, ratings and verification limits: [Journal completion](journal-completion.md). [Earlier implementation checkpoint](implementation.md) is retained for history.
