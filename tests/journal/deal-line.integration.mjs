@@ -51,7 +51,9 @@ try {
   }
   assert.equal(line.total.resultR, sum, 'the line total equals the sum of the month boards');
   assert.equal(line.total.resultR, 1.25);
-  console.log('Deal line PASS: owner marks include private ideas; month totals match the board SQL; total = sum of boards.');
+  assert.equal(line.curve.at(-1).r, line.total.resultR, 'the R curve ends at the total');
+  assert.equal(line.open, 0);
+  console.log('Deal line PASS: owner marks include private ideas; month totals match the board SQL; total = sum of boards = end of the R curve.');
 } finally {
   await db.close();
 }

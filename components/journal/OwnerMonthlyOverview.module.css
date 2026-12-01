@@ -22,3 +22,15 @@
 .groupTitle{justify-content:space-between;align-items:baseline}.groupTitle span{margin-inline-start:auto;flex-shrink:0}.groupTitle{min-width:0}
 
 .header{display:block}.headerTop,.monthResultRow{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}.headerTop{align-items:center;margin-bottom:16px}.monthResultRow h1{margin:0}.monthResult{font-size:16px;line-height:1.5}.monthResult span{font-size:13px;color:var(--muted)}.meta .recordedResult{margin-inline-start:auto;white-space:nowrap;color:var(--foreground)}
+
+/* Owner actions share one button style: Notion drafts is the outlined twin of New idea. */
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-bottom:28px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-inline-start:auto}
+.actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.55rem 1.1rem;font-size:16px;text-decoration:none;border:1px solid var(--foreground);transition:background-color .15s,color .15s}
+.overview .secondary{background:transparent;color:var(--foreground)}
+.overview .secondary:hover{background:var(--foreground);color:var(--background)}
+.overview .primary:hover{background:transparent;color:var(--foreground)}
+.header{margin-bottom:4px}
+.period{margin-bottom:8px}
+@media(max-width:600px){.actions{width:100%}.actions a{flex:1 1 auto}}
+.overview .toolbar+*{margin-top:0}

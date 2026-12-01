@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {moduleUrl} from '../../scripts/server-module-loader.mjs';
 const load = f => import(moduleUrl(new URL('../../' + f, import.meta.url)));
-const {dealOutcome, dealRowFromIdea, dealMarks, monthCloses, dealMonths} = await load('lib/journal/deal-line.ts');
+const {dealOutcome, dealRowFromIdea, dealMarks, monthCloses, dealMonths, dealCurve, dealLineData, withMonth} = await load('lib/journal/deal-line.ts');
 const {publicJournalPage} = await load('lib/public-site/journal-overview.ts');
 
 const done = at => ({state: 'completed', at, reason: 'finished', completionId: 'c-' + at});
@@ -59,4 +59,19 @@ test('an idea R can differ from the month of its mark: that is why totals use cl
 test('months run from the first idea to the current month without gaps', () => {
   assert.deepEqual(dealMonths(dealMarks(rows), '2027-01'), ['2026-10', '2026-11', '2026-12', '2027-01']);
   assert.deepEqual(dealMonths([], '2026-11'), ['2026-11']);
+});
+
+test('the curve steps at each close with a result and ends at the line total', () => {
+  assert.deepEqual(dealCurve(ideas), [
+    {day: '2026-10-31', month: '2026-10', r: 1}, {day: '2026-11-03', month: '2026-11', r: 1.5},
+    {day: '2026-11-10', month: '2026-11', r: 1.25}, {day: '2026-11-21', month: '2026-11', r: 1.55}]);
+  const data = dealLineData(ideas.map(idea => ({idea, instrumentId: 'eur-usd'})), '2026-11');
+  assert.equal(data.curve.at(-1).r, data.total.resultR);
+  assert.equal(data.open, 1, 'only ideas with a position still open');
+});
+
+test('the line always covers the month on screen without gaps', () => {
+  assert.deepEqual(withMonth(['2026-10', '2026-11'], '2026-08'), ['2026-08', '2026-09', '2026-10', '2026-11']);
+  assert.deepEqual(withMonth(['2026-10', '2026-11'], '2026-11'), ['2026-10', '2026-11']);
+  assert.deepEqual(withMonth([], '2026-12'), ['2026-12']);
 });

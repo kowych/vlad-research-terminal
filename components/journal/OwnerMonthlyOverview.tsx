@@ -5,18 +5,20 @@ import {useRouter,useSearchParams} from 'next/navigation';
 import {useLanguage} from '@/components/LanguageProvider';
 import {monthlyOverviewHref,overviewState,newJournalIdeaHref} from '@/lib/journal/overview-navigation';
 import {recordedRLabel} from '@/lib/journal/results';
-import {monthLabel} from '@/lib/journal/model';
+import {monthLabel,shiftMonth,validMonth} from '@/lib/journal/model';
 import {journalInstrument} from '@/lib/journal/instruments';
 import {journalIdeaHref} from '@/lib/journal/idea-navigation';
-import type {DealLineData} from '@/lib/journal/deal-line';
+import {withMonth,type DealLineData} from '@/lib/journal/deal-line';
 import type {OwnerJournalPage} from '@/lib/journal/contracts';
 import JournalIdeaBoard from './JournalIdeaBoard';
+import JournalAccess from './JournalAccess';
 import DealLine from './DealLine';
 import DealStats from './DealStats';
 import useJournalText from './useJournalText';
 import s from './OwnerMonthlyOverview.module.css';
+import line_s from './DealLine.module.css';
 
-export default function OwnerMonthlyOverview({month,writable}:{month:string;writable:boolean}){
+export default function OwnerMonthlyOverview({month,writable,notion=false}:{month:string;writable:boolean;notion?:boolean}){
  const t=useJournalText(),router=useRouter(),params=useSearchParams(),{locale}=useLanguage();
  const {filter,after,href:returnTo}=overviewState(params,month);const q='',observation='';
  useEffect(()=>{if(params.has('filter')||params.has('q')||params.has('observation'))router.replace(returnTo,{scroll:false});},[params,returnTo,router]);
@@ -37,8 +39,16 @@ export default function OwnerMonthlyOverview({month,writable}:{month:string;writ
  },[attempt]);
  const error=state.query===query?state.error:'';
 
- return <section id="journal-board" className={s.overview} aria-label={t('Monthly idea overview')}>
-  <header className={s.header}><div className={s.headerTop}><p className={s.eyebrow}>{locale==='en'?'Trading journal':'Торговый журнал'}</p>{writable&&<Link className={s.primary} prefetch={false} href={newJournalIdeaHref(month,'',returnTo)}>{t('New idea')} ＋</Link>}</div><div className={s.monthResultRow}><h1>{t(monthLabel(month))}</h1>{!loading&&!error&&data?.monthResult&&data.monthResult.known>0&&typeof data.monthResult.resultR==='number'&&<p className={s.monthResult}>{t('Recorded P/L')} {recordedRLabel(data.monthResult.resultR!)}{data.monthResult.missing>0&&<span> · {t('Incomplete records')}</span>}</p>}</div></header>
+ return <section className={s.overview} aria-label={t('Monthly idea overview')}>
+  <div className={s.toolbar}><JournalAccess owner month={month}/>{(writable||notion)&&<div className={s.actions}>{notion&&<Link className={s.secondary} href="/journal/notion">{t('Notion drafts')}</Link>}{writable&&<Link className={s.primary} prefetch={false} href={newJournalIdeaHref(month,'',returnTo)}>{t('New idea')} ＋</Link>}</div>}</div>
+  {line&&<div className={line_s.hero}>
+   <DealStats ideas={line.marks.length} open={line.open} total={line.total} locale={locale}/>
+   <DealLine marks={line.marks} months={withMonth(line.months,month)} month={month} curve={line.curve} locale={locale}
+    href={m=>journalIdeaHref(m.instrumentId,m.month,m.id,returnTo)} onSelect={m=>router.push(monthlyOverviewHref(m,filter,q,'',observation),{scroll:false})}
+    labels={{instrument:id=>journalInstrument(id)?.label??id,month:m=>t(monthLabel(m))}}/>
+  </div>}
+  <header className={s.header}><div className={s.monthResultRow}><h1>{t(monthLabel(month))}</h1>{!loading&&!error&&data?.monthResult&&data.monthResult.known>0&&typeof data.monthResult.resultR==='number'&&<p className={s.monthResult}>{t('Recorded P/L')} {recordedRLabel(data.monthResult.resultR!)}{data.monthResult.missing>0&&<span> · {t('Incomplete records')}</span>}</p>}</div></header>
+  <nav className={s.period} aria-label={t('Journal months')}>{[-1,1].map(d=>{const next=shiftMonth(month,d);return validMonth(next)?<Link key={d} href={monthlyOverviewHref(next,filter,q,'',observation)} scroll={false}>{t(d<0?'Previous month':'Next month')} {d<0?'←':'→'}</Link>:null;})}</nav>
   <div className={s.list} aria-busy={loading}>
    {loading?<p role="status">{t('Loading saved journal…')}</p>:error?<p role="alert">{t(error)} <button type="button" onClick={()=>{setState({query:'',data:null,error:''});setAttempt(n=>n+1);}}>{t('Retry loading')}</button> {after&&<Link href={monthlyOverviewHref(month,filter,q,'',observation)}>{t('First page')}</Link>}</p>:data&&<>
     {!data.total&&<div className={s.empty}><h2>{t(filter||q||observation?'No ideas match these filters.':'No ideas this month.')}</h2>{(filter||q||observation)&&<Link href={monthlyOverviewHref(month)}>{t('Clear filters')}</Link>}</div>}
@@ -46,11 +56,5 @@ export default function OwnerMonthlyOverview({month,writable}:{month:string;writ
     <nav className={s.pagination} aria-label={t('Idea pages')}>{Object.entries(data.groupTotals).some(([g,n])=>n>0&&!data.ideas.some(i=>i.group===g))&&<p>{t('More ideas on other pages')}</p>}{after&&<Link href={monthlyOverviewHref(month,filter,q,'',observation)}>{t('First page')}</Link>}{data.next&&<Link href={monthlyOverviewHref(month,filter,q,data.next,observation)}>{t('Next page')} →</Link>}</nav>
    </>}
   </div>
-  {line&&<>
-   <DealLine boardId="journal-board" marks={line.marks} months={line.months.includes(month)?line.months:[...line.months,month].sort()} month={month} locale={locale}
-    href={m=>journalIdeaHref(m.instrumentId,m.month,m.id,returnTo)} onSelect={m=>router.push(monthlyOverviewHref(m,filter,q,'',observation),{scroll:false})}
-    labels={{instrument:id=>journalInstrument(id)?.label??id,month:m=>t(monthLabel(m))}}/>
-   <DealStats ideas={line.marks.length} months={line.months.length} withEntries={line.withEntries} total={line.total} locale={locale}/>
-  </>}
  </section>;
 }
