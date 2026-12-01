@@ -32,7 +32,7 @@ try{
  const records=sourceRecords('LEVELS_DATA',{generated_epoch:Date.now()/1000-1,pairs:fixture.pairs},'vault-json');
  for(const r of records)await db.query('insert into fx_tracker_cache(key,generated_at,provider,transport,payload) values($1,$2,$3,$4,$5)',[r.key,r.generatedAt,r.provider,r.transport,r.payload]);
  const fixtureRevisionIds=new Set((await db.query('select id::text from market_input_revisions')).rows.map(r=>r.id));assert.equal(fixtureRevisionIds.size,records.length);
- for(const entry of ['instrumentation.ts','app','components','lib','scripts','data','content','public','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])await cp(path.join(root,entry),path.join(app,entry),{recursive:true});
+ for(const entry of ['instrumentation.ts','app','components','lib','public-site/media-allowlist.json','scripts','data','content','public','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])await cp(path.join(root,entry),path.join(app,entry),{recursive:true});
  await symlink(path.join(root,'node_modules'),path.join(app,'node_modules'));
  const aiPath=path.join(app,'data/fundamental-ai-config.json'),ai=JSON.parse(await readFile(aiPath,'utf8'));await writeFile(aiPath,JSON.stringify({...ai,enabled:false,dailyUsd:0,runUsd:0}));
  const fontMock=path.join(work,'fonts.cjs');await writeFile(fontMock,"module.exports=new Proxy({}, {get:()=> '@font-face { font-family: fixture; src: url(https://fixture.invalid/font.woff2); }'});\n");

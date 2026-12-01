@@ -48,7 +48,7 @@ try{
  assert.equal((await db.query("select count(*)::int n from information_schema.tables where table_schema=$1 and table_name in ('journal_months','journal_memberships','journal_image_links','journal_entry_contexts')",[schema])).rows[0].n,4);
  const oldContext=key(),newerContext=key();
  for(const [id,published,asOf,reason] of [[oldContext,'2026-10-22T09:00:00Z','2026-10-22T08:59:00Z','Historical retained reason'],[newerContext,'2026-10-24T09:00:00Z','2026-10-23T08:00:00Z','Future knowledge must not leak']])await db.query("insert into instrument_context_versions(id,fingerprint,horizon,rule_version,as_of,published_at,manifest,payload) values($1::uuid,$1::uuid::text,'D1','fixture',$2,$3,'{}',$4)",[id,asOf,published,{dailyBias:{'eur-usd':{direction:'long',state:'ready',reason}}}]);
- for(const entry of ['instrumentation.ts','app','components','lib','scripts','data','content','public','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])await cp(path.join(root,entry),path.join(app,entry),{recursive:true});
+ for(const entry of ['instrumentation.ts','app','components','lib','public-site/media-allowlist.json','scripts','data','content','public','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])await cp(path.join(root,entry),path.join(app,entry),{recursive:true});
  await symlink(path.join(root,'node_modules'),path.join(app,'node_modules'));
  await cp(path.join(root,'docs/prompts'),path.join(app,'docs/prompts'),{recursive:true});
  const aiPath=path.join(app,'data/fundamental-ai-config.json'),ai=JSON.parse(await readFile(aiPath,'utf8'));await writeFile(aiPath,JSON.stringify({...ai,enabled:false,dailyUsd:0,runUsd:0}));
@@ -92,17 +92,18 @@ try{
  assert.equal((await db.query('select count(*)::int n from journal_memberships where dashboard_id=$1',[idea.id])).rows[0].n,2);
  checks.push('edit/reopen immutable original history; manual EN revisions and stale source refusal; continuation references one idea across months');
  // Atomic rollback: an invalid image must leave no idea, membership, bytes or partial text.
+ // One active idea per instrument is enforced, so these cases use instruments without an active idea.
  const bad=image(),badId=key();const nBefore=(await db.query('select count(*)::int n from position_dashboards')).rows[0].n;
- await command({action:'create',instrumentId:'eur-usd',month:'2026-10',requestKey:key(),input:ideaInput({id:badId,images:[bad]})},[{...bad,bytes:Buffer.from('not an image')}],400);
+ await command({action:'create',instrumentId:'usd-chf',month:'2026-10',requestKey:key(),input:ideaInput({id:badId,images:[bad]})},[{...bad,bytes:Buffer.from('not an image')}],400);
  assert.equal((await db.query('select count(*)::int n from position_dashboards')).rows[0].n,nBefore);
- await command({action:'create',instrumentId:'eur-usd',month:'2026-10',requestKey:key(),input:ideaInput()},[image()],400);
+ await command({action:'create',instrumentId:'usd-chf',month:'2026-10',requestKey:key(),input:ideaInput()},[image()],400);
  assert.equal((await db.query('select count(*)::int n from position_dashboards')).rows[0].n,nBefore);
  await update('entry',entryInput({risk:{unit:'percent',value:1}}),400);
  await update('edit',{...idea,isPublic:'false'},400);
  const conflict=await command({action:'pattern',ideaId:idea.id,version:1,requestKey:key(),input:{id:first.id,pattern:{kind:'custom',name:'changed'},sourceLanguage:'ru'}},[],409);assert.match(conflict.message,/draft/i);
  await assert.rejects(db.query("update journal_entry_contexts set payload='{}' where dashboard_id=$1",[idea.id]),/immutable/);
  // Private idea + file, missing Daily and cancellation without trade.
- const privateImage=image();const privateOut=await command({action:'create',instrumentId:'eur-usd',month:'2026-10',requestKey:key(),input:ideaInput({isPublic:false,title:'DO_NOT_PUBLISH',images:[privateImage]})},[privateImage]);
+ const privateImage=image();const privateOut=await command({action:'create',instrumentId:'usd-jpy',month:'2026-10',requestKey:key(),input:ideaInput({isPublic:false,title:'DO_NOT_PUBLISH',images:[privateImage]})},[privateImage]);
  const missingOut=await command({action:'entry',ideaId:privateOut.idea.id,version:privateOut.version,requestKey:key(),input:entryInput({at:'2026-10-20T12:00:00Z'})});assert.equal(missingOut.idea.entries[0].daily.state,'unavailable');
  const cancelled=await command({action:'create',instrumentId:'gbp-usd',month:'2026-11',requestKey:key(),input:ideaInput({at:'2026-11-01T09:00:00Z'})});
  const cancel=await command({action:'followup',ideaId:cancelled.idea.id,version:cancelled.version,requestKey:key(),input:{id:key(),at:'2026-11-01T10:00:00Z',entryId:null,sourceLanguage:'ru',note:'Отмена до входа',change:{kind:'cancel'},images:[]}});assert.equal(cancel.idea.entries.length,0);
@@ -123,6 +124,7 @@ try{
  const orphanId=key();await db.query("insert into position_attachments(id,dashboard_id,filename,mime_type,sha256,bytes) values($1,$2,'orphan.png','image/png','orphan',$3)",[orphanId,idea.id,png]);assert.equal((await request('/api/journal/files/'+orphanId,{auth:false})).status,404);
  const privateOptimized=await request('/_next/image?url='+encodeURIComponent('/api/journal/files/'+privateOut.idea.images[0].id)+'&w=640&q=75',{auth:false});assert(privateOptimized.status>=400,'Image optimizer cannot reveal a private screenshot');
  const ownerHTMLResponse=await request('/journal?instrument=eur-usd&month=2026-10');const ownerHTML=await ownerHTMLResponse.text();for(const secret of ['932.17','147.83','DO_NOT_PUBLISH','prop-USD-'])assert(!ownerHTML.includes(secret),'Private data must not enter even owner HTML/RSC');assert(ownerHTML.includes('Loading saved journal'));
+ const privateHTML=await (await request('/journal?instrument=usd-jpy&month=2026-10')).text();for(const secret of ['DO_NOT_PUBLISH','prop-USD-'])assert(!privateHTML.includes(secret),'Private idea must not enter owner HTML/RSC');
  const forgedRead=await json('/api/journal?instrument=eur-usd&month=2026-10&owner=1',{auth:false,headers:{cookie:'mr_owner='+('a'.repeat(43))}});noPrivate(forgedRead);assert.equal(forgedRead.owner,false);
  const guestHTML=await (await request('/journal?instrument=eur-usd&month=2026-10',{auth:false})).text();for(const canary of ['932.17','147.83','DO_NOT_PUBLISH','prop-USD-'])assert(!guestHTML.includes(canary),'Private value in guest HTML');
  const exports=await json('/api/journal?instrument=eur-usd&month=2026-10&export=1',{auth:false});noPrivate(exports);
@@ -204,11 +206,13 @@ try{
  await patchSummary(await summaryRow('xag-usd'),{kind:'original',text:'x'.repeat(1001),sourceLanguage:'en'},400);
  checks.push('migration068 test schema only; authored month summaries persist independently, exact RU/EN/stale/history, canonical conflict409, public allowlist and private-analysis gating; clearing and bounded input');
  const beforeRestart=await json('/api/journal?instrument=eur-usd&month=2026-10');await stop();await start(env);
- const afterRestart=await json('/api/journal?instrument=eur-usd&month=2026-10');assert.deepEqual(afterRestart,beforeRestart);assert.equal((await summaryRow('eur-usd')).summaryVersion,savedSummary.summaryVersion);
+ // translationPending reflects the background translation queue, which may settle across the restart; everything saved must match exactly.
+ const settled=value=>{const copy={...value};delete copy.translationPending;return copy;};
+ const afterRestart=await json('/api/journal?instrument=eur-usd&month=2026-10');assert.deepEqual(settled(afterRestart),settled(beforeRestart));assert.equal((await summaryRow('eur-usd')).summaryVersion,savedSummary.summaryVersion);
  for(const img of idea.images){const response=await request('/api/journal/files/'+img.id,{auth:false});assert.equal(response.status,200);assert.deepEqual(Buffer.from(await response.arrayBuffer()),png);}
  assert.equal((await db.query('select count(*)::int n from fx_tracker_refresh_jobs')).rows[0].n,0);assert.equal((await db.query('select count(*)::int n from instrument_context_versions')).rows[0].n,afterLegacyContextCount,'Journal reads/saves never materialize current Daily; legacy detail GET is measured separately');
  const identities=(await readFile(path.join(work,'server-database.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);assert(identities.length>0);assert(identities.every(i=>i.database==='research_test'&&i.role==='research_test_runner'&&i.schema===schema&&i.instance===process.env.TEST_INSTANCE_ID));
  checks.push('application restart retains all records, revisions and exact image bytes; all server SQL targets only verified test instance/schema');
- const summary={runnerPid:process.pid,serverPid:server.pid,scope:'journal production code, isolated PostgreSQL + HTTP only',origin,work,schema,checks,ideaId:idea.id,version,legacyUnchanged:true,migration:'067 + approved test-only068',workingDatabaseAccess:false,acquisition:false};await writeFile(path.join(work,'result.json'),JSON.stringify(summary,null,2));await writeFile(path.join(process.env.JOURNAL_RESULT_DIR??'/tmp/research-journal-production-2026-10-23','http-result.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));completed=true;
+ const summary={runnerPid:process.pid,serverPid:server.pid,scope:'journal production code, isolated PostgreSQL + HTTP only',origin,work,schema,checks,ideaId:idea.id,version,legacyUnchanged:true,migration:'067 + approved test-only068',workingDatabaseAccess:false,acquisition:false};await writeFile(path.join(work,'result.json'),JSON.stringify(summary,null,2));if(process.env.JOURNAL_RESULT_DIR)await writeFile(path.join(process.env.JOURNAL_RESULT_DIR,'http-result.json'),JSON.stringify(summary,null,2)); // optional copy for a verification run; result.json in the work folder is always writtenconsole.log(JSON.stringify(summary,null,2));completed=true;
  if(process.argv.includes('--serve')){console.log('Owned test preview retained for browser acceptance at '+origin+'/journal?instrument=eur-usd&month=2026-10');await new Promise(resolve=>{process.once('SIGTERM',resolve);process.once('SIGINT',resolve);});}
 }finally{await stop();await db.end();await base.end();if(!completed)console.error('Failure evidence retained at '+work);}

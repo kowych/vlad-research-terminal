@@ -4,8 +4,8 @@
     "summary": "Gavin Newsom called the remarks \"deranged\", but the White House said Trump was warning of the risk of a nuclear Iran.",
     "source_slug": "bbc-news-local",
     "published_at": "2026-10-06 20:15:31+00",
-    "expected": "background",
-    "reference": "2026-10-07 weekly metadata audit"
+    "expected": "watch",
+    "reference": "2026-10-07 weekly metadata audit; relabelled watch by the owner-approved world-context-v1 rule (attributed security statements), see docs/daily-xau-ecb-world-repair-verification-2026-11-10.md section 3"
   },
   {
     "headline": "EIA expects a mixed picture for winter fuel costs this year",

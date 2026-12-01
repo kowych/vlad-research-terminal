@@ -35,12 +35,12 @@ class Policy(unittest.TestCase):
   spec=r.specs(a.Spec,{'NZ':'NZL'})[0]
   with patch.object(a,'request',return_value=payload(RAW)) as request:batch=a.fetch([spec],'2025-01-01',date(2026,10,20))
   self.assertEqual(request.call_args.args,(r.URL,'binary'));self.assertEqual(len(batch.snapshots),1);self.assertEqual(batch.snapshots[0]['payload'],payload(RAW));self.assertEqual(batch[spec][-1].period,'2026-10-19');self.assertEqual(batch.releases,{})
- def test_public_file_retry_is_identical_and_bounded(self):
+ def test_denied_file_is_not_retried(self):
+  # Since the RBNZ 403 block (KNOWN_MACRO_LIMITS) the adapter must not retry or bypass a denied file.
   spec=r.specs(a.Spec,{'NZ':'NZL'})[0]
-  with patch.object(a,'request',side_effect=[a.AcquisitionError('http-403'),payload(RAW)]) as request:
-   batch=a.fetch([spec],'2025-01-01',date(2026,10,20));self.assertEqual(request.call_count,2);self.assertEqual(request.call_args_list[0],request.call_args_list[1]);self.assertEqual(len(batch.snapshots),1)
-  for code,count in [('http-403',2),('http-401',1)]:
-   with patch.object(a,'request',side_effect=a.AcquisitionError(code)) as request:
-    with self.assertRaises(a.AcquisitionError):a.fetch([spec],'2025-01-01',date(2026,10,20))
-    self.assertEqual(request.call_count,count)
+  for code in ('http-403','http-401'):
+   with patch.object(a,'request',side_effect=[a.AcquisitionError(code),payload(RAW)]) as request:
+    with self.assertRaises(a.AcquisitionError) as raised:a.fetch([spec],'2025-01-01',date(2026,10,20))
+    self.assertEqual(request.call_count,1);self.assertEqual(raised.exception.code,code)
+    self.assertEqual(raised.exception.diagnostic['endpoint'],r.URL);self.assertEqual(raised.exception.diagnostic['format'],'xlsx')
 if __name__=='__main__':unittest.main()
