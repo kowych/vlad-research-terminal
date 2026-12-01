@@ -1,0 +1,10 @@
+{
+  "provenance": "Synthetic prices and timestamps; wire fields follow the official GET /time_series example, checked 2026-11-02. Not a captured provider response.",
+  "source": "https://twelvedata.com/docs/market-data/time-series",
+  "single": {
+    "meta": {"symbol": "EUR/USD", "interval": "4h", "exchange_timezone": "Australia/Sydney", "type": "Physical Currency"},
+    "values": [{"datetime": "2026-11-02 00:00:00", "open": "1.1", "high": "1.2", "low": "1.0", "close": "1.15"}],
+    "status": "ok"
+  },
+  "memberError": {"status": "error", "code": 403, "message": "Synthetic entitlement failure; must never be persisted verbatim"}
+}

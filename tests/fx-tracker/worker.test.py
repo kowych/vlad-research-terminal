@@ -161,6 +161,18 @@ class WorkerTests(unittest.TestCase):
         self.assertFalse(any('set status=%s' in sql for sql,_ in conn.calls))
         self.country_refresh.assert_not_called()
 
+    def test_managed_failure_diagnostics_survive_without_exception_text(self):
+        source=fake_source(Path('/fixture'))
+        source.fetch_td=lambda *_: (_ for _ in ()).throw(ValueError('SECRET'))
+        source.failure_code=lambda _: 'td-account-budget-unconfirmed'
+        result={'completed':30,'total':30,'success':0,'failed':['EUR/USD H4'],'errors':[{'input':'Twelve Data H4','code':'td-account-budget-unconfirmed'}]}
+        with patch.dict(sys.modules,{'price_location':SimpleNamespace(refresh=lambda *a,**kw:result)}):
+            outcome=worker.run(Connection(),'job',source,daily_data=True,managed=True)
+        self.assertEqual(outcome['status'],'partial')
+        self.assertEqual(outcome['tdReservedCredits'],0)
+        self.assertTrue(any(e['input']=='Twelve Data H4' for e in outcome['errors']))
+        self.assertNotIn('SECRET',json.dumps(outcome))
+
     def test_country_failure_does_not_erase_successful_prices(self):
         self.country_refresh.return_value={'updated':3,'unchanged':4,'failed':2,'completed':9,'total':9}
         conn=Connection()

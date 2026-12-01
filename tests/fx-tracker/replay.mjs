@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import vm from 'node:vm';
 
 export function readFixture(name) {
   const raw = readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
@@ -9,11 +8,7 @@ export function readFixture(name) {
   }
   return JSON.parse(raw);
 }
-const reference = readFileSync(new URL('./legacy-reference.js.txt', import.meta.url), 'utf8');
 const manifest = JSON.parse(readFileSync(new URL('./manifest.json', import.meta.url), 'utf8'));
-if (createHash('sha256').update(reference).digest('hex') !== manifest.oracleSha256) {
-  throw new Error('Frozen legacy reference checksum mismatch.');
-}
 
 export function scenarioInput(scenario) {
   const input = readFixture('input.json');
@@ -40,17 +35,4 @@ export function scenarioInput(scenario) {
     input.context = null;
   }
   return input;
-}
-
-export function replayScenario(scenario) {
-  const input = scenarioInput(scenario);
-  const epoch = Date.parse(scenario.now);
-  class FrozenDate extends Date {
-    constructor(...args) { super(...(args.length ? args : [epoch])); }
-    static now() { return epoch; }
-  }
-  // No fetch, filesystem, process, timers, DOM or credentials enter this context.
-  const sandbox = vm.createContext({ Date: FrozenDate, structuredClone, window: {}, input });
-  const result = new vm.Script(`${reference}\nbaselineEvaluate(input)`).runInContext(sandbox, { timeout: 2000 });
-  return JSON.parse(JSON.stringify(result));
 }

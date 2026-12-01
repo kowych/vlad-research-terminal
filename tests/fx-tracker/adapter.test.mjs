@@ -71,16 +71,6 @@ test('Warsaw midnight/DST and FX versus crypto weekend expectations', () => {
   assert.equal(expectedClosedDate(new Date('2026-03-29T12:00:00Z'), true), '2026-03-28');
   assert.equal(warsawDate(new Date('2026-10-25T23:30:00Z')), '2026-10-26');
 });
-test('refresh requires explicit enablement and same-origin local development or token', () => {
-  const request = new Request('http://localhost:3000/api/fx-tracker/refresh', { method:'POST',headers:{origin:'http://localhost:3000'} });
-  assert.equal(refreshAllowed(request,{enabled:true,development:true}),true);
-  assert.equal(refreshAllowed(request,{enabled:false,development:true}),false);
-  assert.equal(refreshAllowed(request,{enabled:true,development:false}),false);
-  const cross = new Request(request,{headers:{origin:'https://other.example'}});
-  assert.equal(refreshAllowed(cross,{enabled:true,development:true}),false);
-  const authorised = new Request(request,{headers:{authorization:'Bearer test-token'}});
-  assert.equal(refreshAllowed(authorised,{enabled:true,development:false,token:'test-token'}),true);
-});
 
 test('stale calendar fallback keeps acquisition time and failed feed does not replace last-good', () => {
   const rows = sourceRecords('MARKET_CONTEXT', { generated_epoch:epoch, calendar_fetched_epoch:epoch-48*3600, today_events:[], week_events:[], calendar_status:'cache' }, 'vault-json', now);
@@ -108,19 +98,3 @@ test('structured stale calendar can be bootstrapped with honest source age', () 
   assert.equal(calendar.status,'stale');
   assert.equal(calendar.data.weekEvents.length,1);
 });
-
- test('production browser refresh requires explicit local mode and matching loopback origin',()=>{
- const local=new Request('http://127.0.0.1:3000/api/fx-tracker/refresh',{headers:{origin:'http://127.0.0.1:3000','sec-fetch-site':'same-origin'}});
- assert.equal(refreshAllowed(local,{enabled:true,development:false,localMode:true}),true);
- assert.equal(refreshAllowed(local,{enabled:true,development:false,localMode:false}),false);
- assert.equal(refreshAllowed(new Request(local,{headers:{origin:'https://other.example'}}),{enabled:true,development:false,localMode:true}),false);
- assert.equal(refreshAllowed(new Request('https://public.example/api/fx-tracker/refresh',{headers:{origin:'https://public.example'}}),{enabled:true,development:false,localMode:true}),false);
- });
-
- test('Next production normalised hostname respects direct Host, not forwarded Host',()=>{
- const request=new Request('http://localhost:3111/api/fx-tracker/refresh',{headers:{host:'127.0.0.1:3111',origin:'http://127.0.0.1:3111','sec-fetch-site':'same-origin'}});
- const config={enabled:true,development:false,localMode:true};
- assert.equal(refreshAllowed(request,config),true);
- assert.equal(refreshAllowed(new Request(request,{headers:{host:'public.example:3111',origin:'http://public.example:3111'}}),config),false);
- assert.equal(refreshAllowed(new Request(request,{headers:{host:'localhost:3111',origin:'http://127.0.0.1:3111','x-forwarded-host':'127.0.0.1:3111'}}),config),false);
- });

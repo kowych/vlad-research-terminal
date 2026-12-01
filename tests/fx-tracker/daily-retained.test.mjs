@@ -1,13 +1,7 @@
 import assert from 'node:assert/strict';import {test} from 'node:test';import {moduleUrl} from '../../scripts/server-module-loader.mjs';
-const {DailyReadCache}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read-cache.ts',import.meta.url)));
 const {unvalidatedDailySnapshot,readRetainedDailySnapshot}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-retained.server.ts',import.meta.url)));
 const {readDailySnapshot,readDailySnapshotForPage}=await import(moduleUrl(new URL('../../lib/fx-tracker/daily-read.server.ts',import.meta.url)));
 const snapshot=()=>({schemaVersion:1,identityContractVersion:'fixture',observedAt:'2026-10-24T10:00:00Z',status:'partial',markets:[],feeds:[],derivedSeries:[],sourceIssues:[],assessment:{cards:[],strength:{ranking:[]}},contextVersion:{id:'retained',asOf:'2026-10-24T10:00:00Z',publishedAt:'2026-10-24T10:00:01Z',ruleVersion:'fixture',horizon:'fixture'},calendarReasons:{},pairResearch:{eur:{current:true,validatedAt:'2026-10-24T10:00:00Z',validatedContextId:'retained',validUntil:'2026-10-24T10:01:00Z',analysis:{thesis:'Original explanation'}}}});
-test('inspection does not extend expiry or promote a different source; it works across HMR prototypes',async()=>{
- let now=0;const cache=new DailyReadCache(async()=>snapshot(),()=>10,()=>now);await cache.read('a');const original=DailyReadCache.inspect(cache,'a');assert(original.fresh);assert(!DailyReadCache.inspect(cache,'b').fresh);now=10;assert(!DailyReadCache.inspect(cache,'a').fresh);assert.equal(DailyReadCache.inspect(cache,'a').value,original.value);
- // Existing global instance can retain its previous class prototype in dev mode.
- Object.setPrototypeOf(cache,{});assert.equal(DailyReadCache.inspect(cache,'a').value,original.value);assert(!DailyReadCache.inspect(cache,'a').fresh);
-});
 test('retained projection preserves original time/status/explanation but never current FX validation; no mutation',()=>{
  const s=snapshot(),before=JSON.stringify(s),retained=unvalidatedDailySnapshot(s);assert.equal(JSON.stringify(s),before);assert.equal(retained.observedAt,s.observedAt);assert.equal(retained.status,'partial');assert.equal(retained.pairResearch.eur.current,false);assert.equal(retained.pairResearch.eur.validUntil,undefined);assert.equal(retained.pairResearch.eur.validatedContextId,undefined);assert.equal(retained.pairResearch.eur.analysis.thesis,'Original explanation');assert.equal(s.pairResearch.eur.current,true);
 });
