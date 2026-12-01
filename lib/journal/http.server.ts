@@ -20,4 +20,4 @@ export async function commandBody(request:Request){
  if(bytes.length>262144)throw new PositionError(413,'Journal command is too large.');
  try{return {input:object(JSON.parse(bytes.toString('utf8'))),uploads:[]};}catch{throw new PositionError(400,'Invalid journal command.');}
 }
-export function journalFailure(error:unknown){return positionFailure(error);}
+export function journalFailure(error:unknown){if((error as {code?:string})?.code==='23505')return Response.json({message:'An active idea already exists for this instrument. Your draft is retained.'},{status:409,headers:journalHeaders});return positionFailure(error);}
