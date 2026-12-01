@@ -20,7 +20,7 @@ const schema=`fx_accept_${Date.now()}`;
 const work=await fs.mkdtemp(path.join(tmpdir(),'fx-lifecycle-'));
 const app=path.join(work,'app'), vault=path.join(work,'vault'), source=path.join(vault,'morning-digest');
 await fs.mkdir(app,{recursive:true}); await fs.mkdir(source,{recursive:true});
-for(const entry of ['app','components','lib','data','content','scripts','docs','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts']){
+for(const entry of ['app','components','lib','public-site/media-allowlist.json','data','content','scripts','docs','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts']){
  try{await fs.cp(path.join(root,entry),path.join(app,entry),{recursive:true});}catch(e){if(e.code!=='ENOENT')throw e;}
 }
 const ai=JSON.parse(await fs.readFile(path.join(app,'data/fundamental-ai-config.json'),'utf8'));await fs.writeFile(path.join(app,'data/fundamental-ai-config.json'),JSON.stringify({...ai,enabled:false,dailyUsd:0,runUsd:0}));

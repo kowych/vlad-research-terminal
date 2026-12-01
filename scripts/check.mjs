@@ -28,7 +28,7 @@ try{
  if(!fast){
   await run('Current-schema database contracts',process.execPath,['scripts/check-tests.mjs','db']);
   const build=await mkdtemp(path.join(tmpdir(),'research-check-build-'));
-  for(const entry of ['instrumentation.ts','scripts','app','components','lib','data','content','docs','public','ingestion','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])try{await cp(path.join(root,entry),path.join(build,entry),{recursive:true,filter:src=>!src.includes('__pycache__')&&(!path.basename(src).startsWith('.env')||path.basename(src).endsWith('.example'))});}catch(e){if(e.code!=='ENOENT')throw e;}
+  for(const entry of ['instrumentation.ts','scripts','app','components','lib','public-site/media-allowlist.json','data','content','docs','public','ingestion','package.json','tsconfig.json','next.config.ts','postcss.config.mjs','next-env.d.ts'])try{await cp(path.join(root,entry),path.join(build,entry),{recursive:true,filter:src=>!src.includes('__pycache__')&&(!path.basename(src).startsWith('.env')||path.basename(src).endsWith('.example'))});}catch(e){if(e.code!=='ENOENT')throw e;}
   await symlink(path.join(root,'node_modules'),path.join(build,'node_modules'));
   await run('Production build (separate directory)',process.execPath,[path.join(root,'node_modules/next/dist/bin/next'),'build','--webpack'],build);
   console.log('Retained build: '+build);
