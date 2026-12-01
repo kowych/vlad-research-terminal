@@ -15,7 +15,7 @@ export const PERIODS = {
 };
 export const HOLDOUT = {from: '2025-12-01T00:00:00.000Z', to: '2026-11-01T00:00:00.000Z'};
 export const VARIANTS = {
-  all: z => true,
+  all: () => true,
   ob: z => z.kind.endsWith('-ob'),
   d1: z => z.timeframe === 'D1',
   'd1+ob': z => z.timeframe === 'D1' || z.kind.endsWith('-ob'),

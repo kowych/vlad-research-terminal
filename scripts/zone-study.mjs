@@ -87,7 +87,7 @@ for (const p of periods) {
     const real = studies.flatMap(s => labelled(s.events[v], s, p, METHOD.targetAtr)), shadow = studies.flatMap(s => s.shadows.flatMap(sh => labelled(sh[v], s, p, METHOD.targetAtr)));
     const a = usable(real), scored = real.filter(x => x.l.status === 'scored');
     const by = f => Object.fromEntries([...new Set(a.map(f))].sort().map(g => { const ra = a.filter(x => f(x) === g), rb = usable(shadow).filter(x => f(x) === g); return [g, {n: ra.length, real: round(mean(ra.map(x => x.l.r)), 3), shadows: round(mean(rb.map(x => x.l.r)), 3)}]; }));
-    const sens = Object.fromEntries(METHOD.sensitivityK.map(k => [k, compare(studies.flatMap(s => labelled(s.events[v], s, p, k)), studies.flatMap(s => s.shadows.flatMap(sh => labelled(sh[v], s, p, k)))), 'r')]));
+    const sens = Object.fromEntries(METHOD.sensitivityK.map(k => [k, compare(studies.flatMap(s => labelled(s.events[v], s, p, k)), studies.flatMap(s => s.shadows.flatMap(sh => labelled(sh[v], s, p, k))), 'r')]));
     // H3: the rule and momentum on the same bars, same stop distance, paired by week.
     const pairs = [];
     for (const s of studies) for (const e of s.h3[v].filter(x => x.period === p)) {
