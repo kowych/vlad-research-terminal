@@ -26,16 +26,24 @@ test('fast mode removes all inherited database targets without mutating the call
   assert.equal(source.DATABASE_URL,working);
   assert.equal(env.FX_TRACKER_PYTHON,source.FX_TRACKER_PYTHON);
 });
-for (const target of [working, 'postgresql://user:secret@remote.example/research_test',
-  'postgresql://user:secret@localhost/postgres', 'postgresql://user:secret@localhost/research_test_backup-prod',
-  'postgresql://user:secret@localhost/research_test?host=remote.example',
-  'postgresql://user:secret@localhost/research_test?database=muklanovich_research',
-  'postgresql://user:secret@localhost/research_test?options=-c%20search_path%3Dpublic',
-  'https://localhost/research_test', 'not-a-url']) {
-  test('rejects unsafe test target: '+target.replace(/:[^:@/]+@/g,':***@'), () => {
-    assert.throws(() => checkEnvironment({TEST_DATABASE_URL:target}), error => !error.message.includes('secret') && !error.message.includes('private'));
-  });
-}
+const safeTarget='postgresql://research_test_runner:secret@127.0.0.1:55432/research_test';
+const safeEnvironment={TEST_INSTANCE_ID:marker,TEST_DATABASE_URL:safeTarget};
+for(const [field,patch] of [
+ ['host',{TEST_DATABASE_URL:safeTarget.replace('127.0.0.1','remote.example')}],
+ ['port',{TEST_DATABASE_URL:safeTarget.replace(':55432',':5432')}],
+ ['role',{TEST_DATABASE_URL:safeTarget.replace('research_test_runner','owner')}],
+ ['database',{TEST_DATABASE_URL:safeTarget.replace('/research_test','/muklanovich_research')}],
+ ['protocol',{TEST_DATABASE_URL:safeTarget.replace('postgresql:','https:')}],
+ ['query host override',{TEST_DATABASE_URL:safeTarget+'?host=remote.example'}],
+ ['query options override',{TEST_DATABASE_URL:safeTarget+'?options=-c%20search_path%3Dpublic'}],
+ ['query database override',{TEST_DATABASE_URL:safeTarget+'?database=muklanovich_research'}],
+ ['fragment',{TEST_DATABASE_URL:safeTarget+'#redirect'}],
+ ['instance marker',{TEST_INSTANCE_ID:'invalid'}],
+ ['missing marker',{TEST_INSTANCE_ID:undefined}],
+ ['invalid URL',{TEST_DATABASE_URL:'not-a-url'}],
+])test('rejects one unsafe database field: '+field,()=>{
+ assert.throws(()=>checkEnvironment({...safeEnvironment,...patch}),error=>!error.message.includes('secret'));
+});
 test('accepts the isolated role/port/marker and IPv6 loopback', () => {
   for (const host of ['localhost','127.0.0.1','[::1]']) assert.ok(checkEnvironment({TEST_INSTANCE_ID:marker,TEST_DATABASE_URL:`postgresql://research_test_runner@${host}:55432/research_test`}).DATABASE_URL);
 });

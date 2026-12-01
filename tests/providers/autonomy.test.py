@@ -29,9 +29,7 @@ class AutonomyTests(unittest.TestCase):
             (root / 'package.json').write_text('{"type":"module"}')
             quota = Quota(root / 'quota'); quota.initialize()
             state = quota.read(); state['notBefore'] = 0; quota.write(state)
-            if scope == '--td-acceptance':
-                quota.authorize_acceptance('11111111-1111-4111-8111-111111111111', quota.clock()+120, 1, quota.clock(), live_authorized=True)
-            elif confirmed: quota.confirm_budget(1000, quota.clock() + 3600)
+            if confirmed: quota.confirm_budget(1000, quota.clock() + 3600)
             trace = root / 'trace.jsonl'; fixture = Path(__file__).with_name('worker-fixture')
             env = {**os.environ, 'FX_TRACKER_PYTHON': sys.executable, 'DATABASE_URL': 'postgresql://fixture@127.0.0.1:1/research_test',
                    'FX_TRACKER_VAULT_PATH': '/__brain_unavailable__', 'TWELVEDATA_API_KEY': 'fixture-not-a-key',
@@ -45,7 +43,7 @@ class AutonomyTests(unittest.TestCase):
                 policy = f'(version 1)(allow default)(deny file-read* file-write* (subpath "{vault}"))(deny network*)'
                 command = ['/usr/bin/sandbox-exec', '-p', policy, *command]
             completed = subprocess.run(command, cwd=root, env=env, capture_output=True, text=True, timeout=20)
-            self.assertEqual(completed.returncode, 1 if scope == '--td-acceptance' and mode == 'failure' else 0, completed.stderr[-1000:])
+            self.assertEqual(completed.returncode, 0, completed.stderr[-1000:])
             events = [json.loads(line) for line in trace.read_text().splitlines()]
             self.assertFalse(any(e['kind'] == 'forbidden-brain-access' for e in events))
             self.assertNotIn('fixture-not-a-key', completed.stdout + completed.stderr)
@@ -65,28 +63,6 @@ class AutonomyTests(unittest.TestCase):
         self.assertIn({'kind': 'final-status', 'status': 'failed'}, events)
         self.assertFalse(any(e['kind'] == 'cache-write' for e in events))
         self.assertLess(state['accountBudget']['remaining'], 1000)  # Failed calls still cost a reservation.
-
-    def test_bounded_worker_calls_only_one_provider_and_saves_only_eur_usd(self):
-        events, state = self.run_worker('--td-acceptance')
-        requests = [e for e in events if e['kind']=='http-fixture']
-        self.assertEqual(len(requests),1)
-        self.assertEqual(requests[0]['provider'],'api.twelvedata.com')
-        writes = [e for e in events if e['kind']=='cache-write']
-        self.assertEqual(len(writes),1)
-        self.assertEqual(writes[0]['key'],'market:EUR/USD')
-        self.assertEqual(writes[0]['rows'],60)
-        self.assertEqual(writes[0]['provider'],'Twelve Data daily OHLC')
-        self.assertTrue(writes[0]['instrument']); self.assertTrue(writes[0]['series'])
-        self.assertIsNone(state['accountBudget'])
-        self.assertEqual(len(state['reservations']),1)
-
-    def test_bounded_worker_transport_failure_saves_nothing_and_does_not_retry(self):
-        events, state = self.run_worker('--td-acceptance',mode='failure')
-        self.assertEqual(len([e for e in events if e['kind']=='http-fixture']),1)
-        self.assertFalse(any(e['kind']=='cache-write' for e in events))
-        self.assertIn({'kind':'final-status','status':'failed'},events)
-        self.assertEqual(len(state['reservations']),1)
-
     def test_unknown_account_budget_sends_no_td_request(self):
         events, state = self.run_worker('--prices-only', confirmed=False)
         self.assertIsNone(state['accountBudget'])

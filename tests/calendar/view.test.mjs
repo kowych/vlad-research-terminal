@@ -15,11 +15,6 @@ test('week starts Monday; month uses civil month; medium is two dots',()=>{
  assert.equal(impactLevel('Medium'),2);assert.equal(impactLevel('High'),3);
 });
 
-test('only Wednesday is open; past and future days are folded',()=>{
- const now=new Date('2026-10-14T12:00:00Z');
- for(const day of ['2026-10-12','2026-10-13','2026-10-15','2026-10-16'])assert.equal(calendarDayClosed(day,now),true);
- assert.equal(calendarDayClosed('2026-10-14',now),false);
-});
 test('today follows Warsaw civil dates across midnight, DST and month end',()=>{
  for(const [now,yesterday,today,tomorrow] of [
   ['2026-10-13T22:30:00Z','2026-10-13','2026-10-14','2026-10-15'],

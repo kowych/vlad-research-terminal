@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import unittest
+from uuid import uuid4
 from unittest.mock import patch
 import urllib.error
 import urllib.parse
@@ -41,7 +42,26 @@ def credit_child(directory, gate, result):
         result.put('blocked')
 
 
+def standing_credit_child(directory, job, now, gate, result):
+    os.environ.update(RESEARCH_DAILY_MANUAL='1',RESEARCH_DAILY_JOB_ID=job)
+    gate.wait()
+    try:
+        Quota(directory,clock=lambda:now).reserve(8)
+        result.put('reserved')
+    except ProviderUnavailable:
+        result.put('blocked')
+
+
 class ProviderTests(unittest.TestCase):
+    def test_failure_codes_distinguish_budget_without_exposing_transport_secrets(self):
+        self.assertEqual(provider.failure_code(ProviderUnavailable('Twelve Data account remainder unknown or expired; collection blocked')),'td-account-budget-unconfirmed')
+        self.assertEqual(provider.failure_code(urllib.error.HTTPError('https://private.invalid?apikey=SECRET',403,'SECRET',{},None)),'provider-http-403')
+        self.assertEqual(provider.failure_code(ValueError('SECRET')),'price-request-or-processing-failed')
+        with patch('urllib.request.urlopen',side_effect=urllib.error.HTTPError('https://private.invalid?apikey=SECRET',429,'SECRET',{},None)):
+            with self.assertRaises(ProviderUnavailable) as caught:provider.fetch_yahoo('BTC-USD')
+        self.assertEqual(provider.failure_code(caught.exception),'yahoo-http-429')
+        self.assertNotIn('SECRET',str(caught.exception))
+
     def setUp(self):
         self.network = patch.object(socket.socket, 'connect', side_effect=AssertionError('External network forbidden'))
         self.network.start(); self.addCleanup(self.network.stop)
@@ -161,6 +181,101 @@ class QuotaTests(unittest.TestCase):
     def ready(self, credits=100):
         self.quota.initialize(); self.now += 61
         self.quota.confirm_budget(credits, self.now + 10000)
+
+    def standing(self, spent=0):
+        self.quota.initialize();self.now+=61
+        self.quota.enable_standing(800,41,spent)
+        job=str(uuid4());self.assertTrue(self.quota.claim_manual(job))
+        return job
+
+    def charge(self, job, credits):
+        with patch.dict(os.environ,{'RESEARCH_DAILY_MANUAL':'1','RESEARCH_DAILY_JOB_ID':job}):
+            self.quota.reserve(credits)
+
+    def test_standing_job_scope_restart_replay_and_shared_subprocess_cap(self):
+        job=self.standing()
+        with self.assertRaises(ProviderUnavailable):self.quota.reserve(1)
+        with self.assertRaises(ProviderUnavailable):self.charge(str(uuid4()),1)
+        for credits in [8,8,8,8,8,1]:self.charge(job,credits)
+        restarted=Quota(self.quota.directory,clock=lambda:self.now)
+        self.assertEqual(restarted.manual_budget(restarted.read())['remaining'],0)
+        with self.assertRaises(ProviderUnavailable):self.charge(job,1)
+        self.assertTrue(restarted.close_manual(job))
+        self.assertEqual(restarted.manual_budget(restarted.read())['dailyRemaining'],759)
+        self.assertFalse(restarted.claim_manual(job),'Closed job cannot acquire a fresh 41-credit allocation')
+        self.assertTrue(restarted.claim_manual(str(uuid4())))
+        with self.assertRaises(ProviderUnavailable):restarted.enable_standing(800,41,0)
+        with self.assertRaises(ProviderUnavailable):restarted.confirm_budget(800,self.now+1000)
+
+    def test_standing_day_exhaustion_and_utc_rollover_never_rearm_a_job(self):
+        job=self.standing(759)
+        for credits in [8,8,8,8,8,1]:self.charge(job,credits)
+        self.quota.close_manual(job)
+        self.assertEqual(self.quota.manual_budget(self.quota.read())['dailyRemaining'],0)
+        self.assertFalse(self.quota.claim_manual(str(uuid4())))
+        self.now=86401
+        before=self.quota.path.read_bytes()
+        self.assertEqual(self.quota.manual_budget(self.quota.read())['dailyRemaining'],800)
+        self.assertEqual(self.quota.path.read_bytes(),before,'Read-time rollover view must not reset/write state')
+        self.assertFalse(self.quota.claim_manual(job))
+        next_job=str(uuid4());self.assertTrue(self.quota.claim_manual(next_job));self.charge(next_job,1)
+        self.assertEqual(sorted(self.quota.read()['standingManual']['days'].values()),[1,800])
+        self.now=1000
+        with self.assertRaises(ProviderUnavailable):self.quota.manual_budget(self.quota.read())
+
+    def test_standing_active_job_crosses_midnight_with_one_total_cap(self):
+        self.now=86000;job=self.standing()
+        for _ in range(5):self.charge(job,8)
+        self.now=86401;self.charge(job,1)
+        with self.assertRaises(ProviderUnavailable):self.charge(job,1)
+        state=self.quota.read()['standingManual']
+        self.assertEqual(state['jobs'][job]['used'],41)
+        self.assertEqual(sorted(state['days'].values()),[1,40])
+
+    def test_standing_parallel_processes_cannot_exceed_one_job_limit(self):
+        job=self.standing()
+        for credits in [8,8,8,8,1]:self.charge(job,credits)
+        self.now+=61
+        ctx=multiprocessing.get_context('fork');gate=ctx.Event();result=ctx.Queue()
+        processes=[ctx.Process(target=standing_credit_child,args=(self.quota.directory,job,self.now,gate,result)) for _ in range(2)]
+        for process in processes:process.start()
+        gate.set()
+        for process in processes:process.join(5);self.assertEqual(process.exitcode,0)
+        self.assertEqual(sorted(result.get(timeout=2) for _ in processes),['blocked','reserved'])
+        self.assertEqual(self.quota.read()['standingManual']['jobs'][job]['used'],41)
+
+    def test_standing_invalid_caps_and_corrupt_ledger_fail_closed(self):
+        self.quota.initialize();self.now+=61
+        for daily,job,spent in [(801,41,0),(800,42,0),(800,41,801),(True,41,0)]:
+            with self.assertRaises(ProviderUnavailable):self.quota.enable_standing(daily,job,spent)
+        self.quota.enable_standing(800,41,0)
+        state=self.quota.read();state['standingManual']['days']['1970-01-01']=801;self.quota.write(state)
+        with self.assertRaises(ProviderUnavailable):self.quota.read()
+
+    def test_manual_allowance_is_one_job_and_closes_unused_credits(self):
+        self.quota.initialize();self.now+=61
+        job='11111111-1111-4111-8111-111111111111';other='22222222-2222-4222-8222-222222222222'
+        with self.assertRaises(ProviderUnavailable):self.quota.confirm_budget(42,self.now+100,manual_refresh=True)
+        self.quota.confirm_budget(41,self.now+100,manual_refresh=True)
+        with self.assertRaises(ProviderUnavailable):self.quota.reserve(1)
+        self.assertTrue(self.quota.claim_manual(job))
+        with self.assertRaises(ProviderUnavailable):self.quota.claim_manual(other)
+        with patch.dict(os.environ,{'RESEARCH_DAILY_MANUAL':'1','RESEARCH_DAILY_JOB_ID':other}):
+            with self.assertRaises(ProviderUnavailable):self.quota.reserve(1)
+        with patch.dict(os.environ,{'RESEARCH_DAILY_MANUAL':'1','RESEARCH_DAILY_JOB_ID':job}):
+            self.quota.reserve(8);self.quota.reserve(1)
+        self.assertGreaterEqual(self.waits[-1],60)
+        self.assertEqual(self.quota.read()['accountBudget']['remaining'],32)
+        self.assertFalse(self.quota.close_manual(other))
+        self.assertTrue(self.quota.close_manual(job));self.assertIsNone(self.quota.read()['accountBudget'])
+        self.assertEqual(self.quota.read()['lastManualClose']['unusedCredits'],32)
+        self.assertFalse(self.quota.close_manual(job))
+        with self.assertRaises(ProviderUnavailable):self.quota.reserve(1)
+
+    def test_manual_deadline_does_not_renew_or_claim_after_expiry(self):
+        self.quota.initialize();self.now+=61;job='11111111-1111-4111-8111-111111111111'
+        self.quota.confirm_budget(41,self.now+1,manual_refresh=True);self.now+=2
+        self.assertFalse(self.quota.claim_manual(job));self.assertIsNone(self.quota.read()['accountBudget'])
 
     def test_transfer_keeps_timestamps_unknown_account_and_cannot_repeat(self):
         source = Path(self.tmp.name) / 'legacy.json'; source.write_text('[999, 999, 900]')

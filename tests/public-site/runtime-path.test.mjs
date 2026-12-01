@@ -1,0 +1,8 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtemp,mkdir,writeFile,stat,realpath} from 'node:fs/promises';import {tmpdir} from 'node:os';import path from 'node:path';import {publicBuildRuntime} from '../../lib/public-site/build-runtime.mjs';
+test('permanent runtime without node_modules resolves installed CLI in parent without reading root WIP site',async()=>{
+ const parent=await mkdtemp(path.join(tmpdir(),'research-public-runtime-')),runtime=path.join(parent,'runtime');
+ for(const dir of [runtime,path.join(runtime,'public-site/app'),path.join(parent,'node_modules/next/dist/bin')])await mkdir(dir,{recursive:true});await writeFile(path.join(runtime,'package.json'),'{}');
+ for(const file of ['package.json','next.config.mjs','tsconfig.json','app/layout.tsx'])await writeFile(path.join(runtime,'public-site',file),'{}');const cli=path.join(parent,'node_modules/next/dist/bin/next');await writeFile(cli,'// verified installed dependency');
+ await assert.rejects(stat(path.join(runtime,'node_modules')));const plan=await publicBuildRuntime(runtime,'/tmp/public-snapshot.json',{PATH:'/bin',HOME:'/tmp',DATABASE_URL:'SECRET',OPENAI_API_KEY:'SECRET',NEXT_FONT_GOOGLE_MOCKED_RESPONSES:'untrusted'});assert.equal(plan.cli,await realpath(cli));assert.equal(plan.site,path.join(runtime,'public-site'));assert.equal(plan.env.RESEARCH_PUBLIC_INPUT,'/tmp/public-snapshot.json');assert(!JSON.stringify(plan.env).includes('SECRET'));assert(!plan.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES);
+ const isolated=await publicBuildRuntime(runtime,'/tmp/input',{RESEARCH_TEST_ISOLATED:'1',NEXT_FONT_GOOGLE_MOCKED_RESPONSES:'/tmp/fonts.cjs'});assert.equal(isolated.env.NEXT_FONT_GOOGLE_MOCKED_RESPONSES,'/tmp/fonts.cjs');
+});
