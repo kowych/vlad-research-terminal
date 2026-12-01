@@ -62,3 +62,12 @@ next-env.d.ts
 
 # Private independent test-instance credentials and identity
 /var/test-db/
+
+# Public static build outputs only; source and configuration remain tracked.
+/public-site/.next/
+/public-site/out/
+/public-site/next-env.d.ts
+/var/public-site/
+
+# Private native MT5 acceptance captures; never fixtures or public preview.
+/var/mt5-native-acceptance/
