@@ -91,10 +91,16 @@ export default function MacroGlobe({labelTypeFace}:{labelTypeFace?:object}={}) {
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => observer.disconnect();
   }, []);
+  // Neutral colours follow the site's --z-<hex> overrides (the public site's palette); without one they stay as before.
+  const zc = (hex: string, alpha = 1) => {
+    const v = (typeof window === "undefined" ? "" : getComputedStyle(document.documentElement).getPropertyValue(`--z-${hex}`).trim()) || `#${hex}`;
+    const n = parseInt(v.slice(1), 16);
+    return /^#[0-9a-f]{6}$/i.test(v) ? `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})` : v;
+  };
   const colorFor = (iso2?: string) => {
-    if (!iso2 || !countryByIso2.has(iso2)) return theme === "light" ? "rgba(212, 212, 216, 0.72)" : "rgba(39, 39, 42, 0.68)";
-    if (hoveredIso2 === iso2) return theme === "light" ? "rgba(24, 24, 27, 0.72)" : "rgba(244, 244, 245, 0.82)";
-    return theme === "light" ? "rgba(82, 82, 91, 0.32)" : "rgba(161, 161, 170, 0.30)";
+    if (!iso2 || !countryByIso2.has(iso2)) return theme === "light" ? zc("d4d4d8", .72) : zc("27272a", .68);
+    if (hoveredIso2 === iso2) return theme === "light" ? zc("18181b", .72) : zc("f4f4f5", .82);
+    return theme === "light" ? zc("52525b", .32) : zc("a1a1aa", .3);
   };
   const openCountry = (iso2?: string) => { if (iso2 && countryByIso2.has(iso2)) router.push(`/macro/${iso2.toLowerCase()}`); };
   const setInitialView = useCallback(() => {
@@ -114,17 +120,17 @@ export default function MacroGlobe({labelTypeFace}:{labelTypeFace?:object}={}) {
         height={frameSize.height}
         globeOffset={[0, Math.round(frameSize.height * GLOBE_VERTICAL_OFFSET_RATIO)]}
         backgroundColor="rgba(0,0,0,0)"
-        materialColor={theme === "light" ? "#e4e4e7" : "#101014"}
+        materialColor={theme === "light" ? zc("e4e4e7") : zc("101014")}
         animateIn
         onGlobeReady={setInitialView}
         showAtmosphere
-        atmosphereColor={theme === "light" ? "#71717a" : "#a1a1aa"}
+        atmosphereColor={theme === "light" ? zc("71717a") : zc("a1a1aa")}
         atmosphereAltitude={0.11}
         showGraticules
         polygonsData={polygons}
         polygonCapColor={(polygon) => colorFor((polygon as GlobePolygon).properties?.iso2)}
-        polygonSideColor={() => theme === "light" ? "rgba(161, 161, 170, 0.18)" : "rgba(24, 24, 27, 0.22)"}
-        polygonStrokeColor={() => theme === "light" ? "rgba(82, 82, 91, 0.30)" : "rgba(161, 161, 170, 0.26)"}
+        polygonSideColor={() => theme === "light" ? zc("a1a1aa", .18) : zc("18181b", .22)}
+        polygonStrokeColor={() => theme === "light" ? zc("52525b", .3) : zc("a1a1aa", .26)}
         polygonAltitude={(polygon) => (countryByIso2.has((polygon as GlobePolygon).properties?.iso2 ?? "") ? 0.014 : 0.003)}
         polygonLabel={(polygon) => { const p=polygon as GlobePolygon;const country=countryByIso2.get(p.properties?.iso2??'');return t(country?.name??p.properties?.name??'')??''; }}
         onPolygonHover={(polygon) => setHoveredIso2((polygon as GlobePolygon | null)?.properties?.iso2 ?? null)}
@@ -134,7 +140,7 @@ export default function MacroGlobe({labelTypeFace}:{labelTypeFace?:object}={}) {
         labelLat="lat"
         labelLng="lng"
         labelText={(label) => t((label as {name:string}).name)??''}
-        labelColor={() => theme === "light" ? "#18181b" : "#f4f4f5"}
+        labelColor={() => theme === "light" ? zc("18181b") : zc("f4f4f5")}
         labelSize={0.52}
         labelDotRadius={0.12}
         labelAltitude={0.018}
