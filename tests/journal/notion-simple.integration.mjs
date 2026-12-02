@@ -12,7 +12,7 @@ globalThis.fetch=async()=>{throw Error('External network forbidden');};
 const load=f=>import(moduleUrl(sourceUrl(f)));
 const {NOTION_JOURNAL_PAIRS,NOTION_QUEUE_FLAG:flag}=await load('lib/journal/notion-pairs.ts');
 const {importNotionQueue,resendNotionSource,readNotionImports,readNotionImport,readNotionSource,captureNotionImport,captureNotionSource,chooseNotionInstrument,readUnmatchedNotionSources,readNotionIdeaLinks,notionItemResult}=await load('lib/journal/notion-import.server.ts');
-const {journalInstrument,searchJournalInstruments}=await load('lib/journal/instruments.ts');
+const {journalInstrument,searchJournalInstruments,JOURNAL_INSTRUMENTS}=await load('lib/journal/instruments.ts');
 const {notionDrafts}=await load('lib/journal/notion-import.ts');
 const {applyNotionDraft,clearNotionDrafts}=await load('lib/journal/notion-apply.server.ts');
 const {journalCommand,activeJournalIdeas,readJournal,readJournalFile,lockJournalInstrument}=await load('lib/journal/repository.server.ts');
@@ -48,7 +48,8 @@ try {
  assert((await readNotionImports()).some(r=>r.draft.id===legacy.id));
  assert(!(await readNotionImports()).some(r=>r.draft.id===old.id));
 
- assert.deepEqual(NOTION_JOURNAL_PAIRS.map(p=>p.label),['EUR/USD','GBP/USD','XAU/USD','NAS100','BTC/USD','XAG/USD','USD/JPY','USD/CHF','USD/CAD','AUD/USD','NZD/USD','EUR/AUD']);
+ assert.deepEqual(NOTION_JOURNAL_PAIRS.map(p=>p.id),JOURNAL_INSTRUMENTS.map(i=>i.id));assert.equal(NOTION_JOURNAL_PAIRS.length,24);
+ assert(['aud-jpy','eur-aud','eur-gbp','eth-usd','wti-crude'].every(id=>NOTION_JOURNAL_PAIRS.some(p=>p.id===id)));
  for(const label of ['NAS100','Nasdaq','Nasdaq 100','Насдак','US100']){
   assert.equal(journalInstrument(label)?.id,'nas100');
   assert(searchJournalInstruments(label).some(i=>i.id==='nas100'));
@@ -58,7 +59,7 @@ try {
  assert(!(await readFile(sourceUrl('data/daily-scope.json'),'utf8')).includes('nas100'));
 
  const page=randomUUID(),mixed=randomUUID(),unknown=randomUUID();
- const full='Opening paragraph.\n### EUR/USD\nLONG. Wait for a fresh retest. Entry 1.096, SL 1.094, TP 1.100.\n### Nasdaq 100\nLONG. Wait for a close. Entry 20000, SL 19950, TP 20100.\n### ETH/USD\nKeep this outside the short list.';
+ const full='Opening paragraph.\n### EUR/USD\nLONG. Wait for a fresh retest. Entry 1.096, SL 1.094, TP 1.100.\n### Nasdaq 100\nLONG. Wait for a close. Entry 20000, SL 19950, TP 20100.\n### DXY\nKeep this outside the Journal list.';
  let md=full,reads=0,failAck=true,pending=true,deliveries=0;const answers=[];
  const config={source:randomUUID(),token:'fixture',appOrigin:'http://127.0.0.1:3223'};
  const transport=async(url,init)=>{
@@ -80,7 +81,7 @@ try {
  assert.deepEqual((await readUnmatchedNotionSources()).map(s=>s.page_id).sort(),[mixed,unknown].sort());
  const manual=(await chooseNotionInstrument(mixed,'nas100'));assert.equal(manual.thought,'');assert.equal(manual.at,null);
  assert.deepEqual(await chooseNotionInstrument(mixed,'nas100'),manual);
- assert.equal(await chooseNotionInstrument(mixed,'eth-usd'),null);
+ assert.equal(await chooseNotionInstrument(mixed,'dxy'),null);
  assert.deepEqual(await applyNotionDraft(manual,{action:'skip',instrumentId:'nas100'},[]),{skipped:true});
  assert(!(await readNotionImports()).some(r=>r.draft.id===manual.id));
  await failure(applyNotionDraft(manual,create('nas100'),[]),409);
