@@ -17,6 +17,18 @@ const sign = x => x > 0 ? 1 : x < 0 ? -1 : 0;
 const day = t => new Date(t).toLocaleDateString('sv-SE', {timeZone: 'Europe/Warsaw'});
 const dir = d => d === 'up' ? 1 : d === 'down' ? -1 : 0;
 
+// One bar per start: the latest revision collected after the bar closed. A bar seen only while forming is dropped.
+// Rows: {start, end, generated, open, high, low, close} with times in ms.
+export function finalBars(rows) {
+  const best = new Map();
+  for (const r of rows) {
+    if (r.generated < r.end) continue;
+    const prev = best.get(r.start);
+    if (!prev || r.generated > prev.generated) best.set(r.start, r);
+  }
+  return [...best.values()].sort((a, b) => a.end - b.end).map(({generated, ...bar}) => bar);
+}
+
 // Index of the last bar whose end is at or before t, or -1.
 export function lastClosed(bars, t) {
   let lo = 0, hi = bars.length - 1, found = -1;
@@ -87,7 +99,9 @@ export function zoneTrade(bars, published, d, zone, m = METHOD) {
     if (k >= bars.length) return {status: 'open'};
     const b = bars[k];
     const stopHit = d === 1 ? b.low <= stop : b.high >= stop, targetHit = d === 1 ? b.high >= target : b.low <= target;
-    if (stopHit) return {status: 'scored', exit: 'stop', r: -1 - m.costR};
+    // A bar that opens beyond the stop fills at its open (a weekend gap loses more than 1R).
+    const gapped = Number.isFinite(b.open) && (d === 1 ? b.open < stop : b.open > stop);
+    if (stopHit) return {status: 'scored', exit: 'stop', r: (gapped ? d * (b.open - entry) / risk : -1) - m.costR};
     if (targetHit) return {status: 'scored', exit: 'target', r: m.targetAtr * atr / risk - m.costR};
   }
   return {status: 'scored', exit: 'time', r: d * (bars[t + m.tradeLimit].close - entry) / risk - m.costR};

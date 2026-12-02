@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {lastClosed, atr14, dailyCalls, analogSignal, directionOutcome, zoneTrade, bootstrapByDay, scorecard, METHOD} from '../../scripts/daily-scorecard-core.mjs';
+import {finalBars, lastClosed, atr14, dailyCalls, analogSignal, directionOutcome, zoneTrade, bootstrapByDay, scorecard, METHOD} from '../../scripts/daily-scorecard-core.mjs';
 
 const H = 4 * 3600000, T0 = Date.parse('2026-11-16T00:00:00Z');
 // Bars with a fixed 0.002 range around each close.
@@ -78,4 +78,25 @@ test('bootstrap by day is deterministic and the scorecard runs end to end', () =
   assert.equal(s.direction.D1.sma20.n, 1);
   assert.equal(s.zones.daily.n, 1);
   assert.equal(s.zones.analog.n, 1);
+});
+
+test('final bars: the revision collected after the close wins; forming-only bars are dropped', () => {
+  const rows = [
+    {start: T0, end: T0 + H, generated: T0 + H + 5, close: 1.2},
+    {start: T0, end: T0 + H, generated: T0 + H - 5, close: 1.1},
+    {start: T0 + H, end: T0 + 2 * H, generated: T0 + 2 * H - 1, close: 1.3},
+    {start: T0, end: T0 + H, generated: T0 + H + 9, close: 1.25},
+  ];
+  assert.deepEqual(finalBars(rows), [{start: T0, end: T0 + H, close: 1.25}]);
+});
+
+test('a bar that opens beyond the stop fills at its open', () => {
+  const zone = {low: 1.0975, high: 1.0995};
+  const b = bars([...flat(20, 1.10), 1.099, 1.099, ...flat(40, 1.099)]).map(x => ({...x, open: x.close}));
+  b[22] = {...b[22], open: 1.090, high: 1.091, low: 1.089, close: 1.090};
+  const atr = atr14(b, 20), risk = 1.099 - (zone.low - METHOD.stopBufferAtr * atr);
+  const r = zoneTrade(b, b[19].end, 1, zone);
+  assert.equal(r.exit, 'stop');
+  assert.ok(r.r < -1 - METHOD.costR);
+  assert.ok(Math.abs(r.r - ((1.090 - 1.099) / risk - METHOD.costR)) < 1e-9);
 });

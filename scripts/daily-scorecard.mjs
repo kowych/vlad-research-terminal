@@ -4,7 +4,7 @@ import pg from 'pg';
 import {createRequire} from 'node:module';
 import {mkdir, writeFile} from 'node:fs/promises';
 import path from 'node:path';
-import {scorecard, METHOD} from './daily-scorecard-core.mjs';
+import {scorecard, finalBars, METHOD} from './daily-scorecard-core.mjs';
 
 createRequire(import.meta.url)('@next/env').loadEnvConfig(process.cwd(), false, {info() {}, error() {}});
 if (!process.env.DATABASE_URL) throw Error('DATABASE_URL required');
@@ -25,11 +25,11 @@ from fundamental_assessment_runs r
 where r.packet->>'kind'='terminal' and r.packet#>>'{state,status}' in ('completed','partial') and r.packet#>'{state,result,instruments}' is not null
 order by r.created_at`;
 
-// Same source as the audit: the UTC provider H4 series, one row per bar.
+// Every revision of the provider H4 series; finalBars keeps the one collected after each bar closed.
 const BARS_SQL = `
-select distinct on (series_slug, bar_start) split_part(series_slug,'.',1) instrument, bar_start, bar_end, high, low, close
-from market_interval_bar_revisions where series_slug like '%.h4.v1' and bar_start > $1::timestamptz
-order by series_slug, bar_start, input_revision_id`;
+select split_part(v.series_slug,'.',1) instrument, v.bar_start, v.bar_end, r.generated_at, v.open, v.high, v.low, v.close
+from market_interval_bar_revisions v join market_input_revisions r on r.id = v.input_revision_id
+where v.series_slug like '%.h4.v1' and v.bar_start > $1::timestamptz`;
 
 await db.connect();
 try {
@@ -37,9 +37,9 @@ try {
   const runs = (await db.query(RUNS_SQL)).rows.map(r => ({...r, published: Date.parse(r.published)}));
   if (!runs.length) throw Error('No saved Daily runs');
   const from = new Date(Math.min(...runs.map(r => r.published)) - 20 * 86400000).toISOString();
-  const bars = {};
-  for (const b of (await db.query(BARS_SQL, [from])).rows) (bars[b.instrument] ??= []).push({start: Date.parse(b.bar_start), end: Date.parse(b.bar_end), high: b.high, low: b.low, close: b.close});
-  for (const list of Object.values(bars)) list.sort((a, b) => a.end - b.end);
+  const raw = {};
+  for (const b of (await db.query(BARS_SQL, [from])).rows) (raw[b.instrument] ??= []).push({start: Date.parse(b.bar_start), end: Date.parse(b.bar_end), generated: Date.parse(b.generated_at), open: b.open, high: b.high, low: b.low, close: b.close});
+  const bars = Object.fromEntries(Object.entries(raw).map(([k, rows]) => [k, finalBars(rows)]));
   await db.query('commit');
   const lastBar = new Date(Math.max(...Object.values(bars).map(l => l.at(-1).end))).toISOString();
   const result = {generatedAt: new Date().toISOString(), dataThrough: lastBar, ...scorecard(runs, bars)};
