@@ -5,7 +5,7 @@ import {reviewInput} from './contracts';
 import 'server-only';
 import {createHash} from 'node:crypto';
 import type {PoolClient} from 'pg';
-import {query,databaseTransaction} from '@/lib/database';
+import {query,databaseTransaction,withDatabaseConnection} from '@/lib/database';
 import {journalInstrument} from './instruments';
 import {PositionError} from '@/lib/positions/contracts';
 import {JOURNAL_KIND,checked,visibility,object,id,text,monthInput,ideaInput,entryInput,followupInput,imageInputs,pattern,language,type JournalView,type JournalOverview} from './contracts';
@@ -75,6 +75,12 @@ async function dailyAt(c:PoolClient,instrument:string,at:string,ideaDirection:st
    order by r.created_at desc,r.id desc limit 1`,[at,instrument,DAILY_AI_VERSION]);
  if(run)return dailyAiEvidence({id:run.id,publishedAt:run.published_at.toISOString(),asOf:run.as_of},run.card,at,ideaDirection,new Date().toISOString());
  return legacyEvidence(await legacyDailyAt(c,instrument,at),at);
+}
+// Read-only preview for the entry form: the same retained Daily that a save at this time records. Nothing is written or acquired.
+export async function previewEntryDaily(instrument:unknown,at:unknown,direction:unknown){
+ const i=instrumentInput(instrument);
+ if(typeof at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(at)||!Number.isFinite(Date.parse(at)))throw new PositionError(400,'Choose a valid entry time.');
+ return withDatabaseConnection(c=>dailyAt(c,i.id,new Date(at).toISOString(),direction==='LONG'||direction==='SHORT'?direction:null));
 }
 async function legacyDailyAt(c:PoolClient,instrument:string,at:string):Promise<DailyEvidence>{
  const capturedAt=new Date().toISOString();

@@ -10,7 +10,7 @@ const {createCurrentTestDatabase} = await import('../_support/current-schema.mjs
 const db = await createCurrentTestDatabase(); globalThis.macroPool = db.pool;
 globalThis.fetch = async () => { throw Error('External network forbidden'); };
 const load = f => import(moduleUrl(new URL('../../' + f, import.meta.url)));
-const {journalCommand} = await load('lib/journal/repository.server.ts');
+const {journalCommand, previewEntryDaily} = await load('lib/journal/repository.server.ts');
 
 const T = '2026-11-25T12:00:00.000Z', h = n => new Date(Date.parse(T) + n * 3600000).toISOString();
 async function run(createdAt, cards) {
@@ -54,6 +54,14 @@ try {
   const c = await enter(chf);
   assert.deepEqual([c.daily.state, c.daily.source, c.row.context_id], ['unavailable', 'legacy', null]);
 
+  // The entry form preview (owner request 2026-12-02) shows exactly what a save at that time records; it writes nothing.
+  const same = ({capturedAt, ...rest}) => rest, contexts = async () => (await db.pool.query('select count(*)::int n from journal_entry_contexts')).rows[0].n, before = await contexts();
+  assert.deepEqual(same(await previewEntryDaily('eur-usd', T, 'LONG')), same(a.daily));
+  assert.deepEqual(same(await previewEntryDaily('gbp-usd', T, 'LONG')), same(b.daily));
+  assert.deepEqual(same(await previewEntryDaily('usd-chf', T, 'SHORT')), same(c.daily));
+  assert.equal(await contexts(), before);
+  await assert.rejects(previewEntryDaily('not-a-pair', T, 'LONG'), /supported instrument/);
+  await assert.rejects(previewEntryDaily('eur-usd', 'yesterday', 'LONG'), /valid entry time/);
   const kept = (await db.pool.query('select payload from journal_entry_contexts where dashboard_id=$1 and entry_id=$2', [eur.idea.id, oldEntry])).rows[0].payload;
   assert.deepEqual(kept, oldPayload);
   await assert.rejects(db.pool.query("update journal_entry_contexts set payload='{}' where entry_id=$1", [oldEntry]), /immutable/);

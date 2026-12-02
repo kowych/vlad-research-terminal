@@ -302,8 +302,9 @@ export function JournalIdeaEditor({month,instrumentId='',returnTo,writable,sourc
   <MemoryLeaveDialog kind={guard.pending?.kind??null} onDecision={guard.decide}/>
  </section></Runtime.Provider>;
 }
-function EntryForm({ idea, month, mode, onSave, onClose, draft, onDraft, onPending, english }: {
+function EntryForm({ idea, instrumentId, month, mode, onSave, onClose, draft, onDraft, onPending, english }: {
     idea: Idea;
+    instrumentId: string;
     month: string;
     mode: DailyMode;
     onSave: Save;
@@ -320,11 +321,22 @@ function EntryForm({ idea, month, mode, onSave, onClose, draft, onDraft, onPendi
     catch {
         return idea.at;
     } })()) : null);
-    let daily: DailyEvidence | null = null;
+    let daily: DailyEvidence | null = null, when: string | null = null;
     try {
-        daily = captureDaily(instant(at, offset || undefined), mode);
+        when = instant(at, offset || undefined);
+        daily = captureDaily(when, mode);
     }
     catch { }
+    // Saved journal: show the Daily the server will record for this entry time (read-only; the save still resolves it again).
+    const [retained, setRetained] = useState<{ at: string; evidence: DailyEvidence } | null>(null);
+    useEffect(() => {
+        if (runtime.demo || !when) return;
+        const abort = new AbortController(), at = when;
+        void fetch('/api/journal?' + new URLSearchParams({ view: 'entry-daily', instrument: instrumentId, at, direction: idea.direction }), { cache: 'no-store', signal: abort.signal })
+            .then(async r => { const value = await r.json(); if (r.ok && value.daily && !abort.signal.aborted) setRetained({ at, evidence: value.daily }); }).catch(() => { });
+        return () => abort.abort();
+    }, [when, instrumentId, idea.direction, runtime.demo]);
+    if (retained && retained.at === when) daily = retained.evidence;
     return <FormFrame recordKey={recordId} author={{ record: { sourceLanguage: 'ru', revision: 1 }, values: {}, fields: patternFields, editing: false }} onPending={onPending} english={english} title={`Entry ${idea.entries.length + 1}.`} subtitle="Initial parameters remain in history." draft={draft} onDraft={onDraft} onClose={onClose} submit="Save entry" onSubmit={(data, images) => onSave(addEntry(idea, { at: formInstant(data), pattern: readPattern(data), accountId: field(data, 'accountId'), risk: field(data, 'riskValue') ? { unit: account.riskUnit, value: numberPrice(field(data, 'riskValue')) } : null, price: numberPrice(field(data, 'price')), initialStop: numberPrice(field(data, 'stop')), initialTargets: targets(field(data, 'targets')),confidence:field(data,'confidence')===''?null:Number(field(data,'confidence')),expectedRR:field(data,'expectedRR')?Number(field(data,'expectedRR')):null, images, sourceLanguage: originalLanguage(data) }, mode, recordId))}>
   <p className={s.linkedIdea}>{idea.direction} · <AuthorCopy record={idea} text={idea.title} name="title" english={english} heading/></p>
   <div className={s.twoFields}><PatternPicker initial={draft?.fields.patternKind === 'custom' ? customPattern(draft.fields.patternName) : standardPattern((draft?.fields.patternCode ?? 'Flag') as 'Flag' | 'BnR' | 'TPF')}/><WarsawTime label="Entry time" value={at} onChange={value => { setAt(value); setOffset(''); }} offsetValue={draft?.fields.atOffset} onOffsetChange={setOffset}/></div>
@@ -768,7 +780,7 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
    {(editor?.kind==='entry-delete'||editor?.kind==='entry-restore')&&selected&&<EntryRemovalForm key={editor.kind+editor.recordId} idea={selected} entryId={editor.recordId!} restore={editor.kind==='entry-restore'} draft={draft} onDraft={onDraft} onPending={setUploadsBusy} english={english} onSave={persist} onClose={()=>setEditor(null)}/>}
    {editor?.kind === 'pattern' && selected && selected.entries.find(e => e.id === editor.recordId) && <PatternForm key={'pattern-' + editor.recordId} idea={selected} entry={selected.entries.find(e => e.id === editor.recordId)!} draft={draft} onDraft={onDraft} onPending={setUploadsBusy} english={english} onSave={persist} onClose={() => setEditor(null)}/>}
    {editor?.kind === 'followup-edit' && selected && selected.followUps.find(e => e.id === editor.recordId) && <FollowUpEditForm key={'followup-edit-' + editor.recordId} idea={selected} event={selected.followUps.find(e => e.id === editor.recordId)!} draft={draft} onDraft={onDraft} onPending={setUploadsBusy} english={english} onSave={persist} onClose={() => setEditor(null)}/>}
-   {editor?.kind === 'entry' && selected && <EntryForm draft={draft} onDraft={onDraft} onPending={setUploadsBusy} english={english} key={'entry-' + selected.id} idea={selected} month={month} mode={mode} onSave={persist} onClose={() => setEditor(null)}/>}
+   {editor?.kind === 'entry' && selected && <EntryForm draft={draft} onDraft={onDraft} onPending={setUploadsBusy} english={english} key={'entry-' + selected.id} idea={selected} instrumentId={instrumentId} month={month} mode={mode} onSave={persist} onClose={() => setEditor(null)}/>}
    {editor?.kind==='idea-cancel'&&selected&&<FollowUpForm key={'cancel-'+selected.id} idea={selected} month={month} cancelIdea draft={draft} onDraft={onDraft} onPending={setUploadsBusy} english={english} onSave={persist} onClose={()=>setEditor(null)}/>}
    {editor?.kind === 'followup' && selected && <FollowUpForm draft={draft} onDraft={onDraft} onPending={setUploadsBusy} english={english} key={'followup-' + selected.id} idea={selected} month={month} onSave={persist} onClose={() => setEditor(null)}/>}
    {editor?.kind === 'translation' && selected && <TranslationForm key={'translation-' + editor.recordId} targetId={editor.recordId!} idea={selected} draft={draft} onDraft={onDraft} onPending={setUploadsBusy} english={english} onSave={persist} onClose={() => setEditor(null)}/>}
