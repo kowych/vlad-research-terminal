@@ -39,9 +39,9 @@ type NotionPage = {
 type Config = {token:string; source:string; appOrigin:string};
 
 export async function readNotionImports() {
- return (await query<{page_id:string;source_title:string;captured_at:Date;draft:Draft;idea:null}>(`
-  select n.page_id,n.source_title,n.captured_at,n.drafts->0 draft,null idea
-  from journal_notion_imports n
+ return (await query<{page_id:string;source_title:string;captured_at:Date;draft:Draft;idea:null;markdown:string|null}>(`
+  select n.page_id,n.source_title,n.captured_at,n.drafts->0 draft,null idea,v.markdown
+  from journal_notion_imports n left join journal_notion_source_versions v on v.page_id=n.page_id and v.submission=n.submission
   where not exists(select 1 from journal_notion_item_results r where r.draft_id=(n.drafts->0->>'id')::uuid)
   order by n.captured_at desc,n.page_id,n.instrument`)).rows;
 }
@@ -70,6 +70,13 @@ export async function readNotionImport(page:string) {
   const rows=(await query<Import>('select * from journal_notion_imports where page_id=$1 order by captured_at,instrument',[page])).rows;
   const first=rows[0];
   return first?{...first,draftSources:Object.fromEntries(rows.flatMap(row=>row.drafts.map(d=>[d.id,{excerpt:row.source_markdown,capturedAt:row.captured_at.toISOString()}]))),source_markdown:rows.map(row=>row.source_markdown).filter(Boolean).join('\n\n'),drafts:rows.flatMap(row=>row.drafts)}:null;
+}
+
+// The card text each draft was made from, by draft id (legacy status-flow drafts have none).
+export async function readNotionDraftVersions(page:string):Promise<Record<string,string>> {
+ if(!uuid(page))return {};
+ return Object.fromEntries((await query<{draft:string;markdown:string}>(`select n.drafts->0->>'id' draft,v.markdown from journal_notion_imports n
+   join journal_notion_source_versions v on v.page_id=n.page_id and v.submission=n.submission where n.page_id=$1`,[page])).rows.map(r=>[r.draft,r.markdown]));
 }
 
 export async function notionItemResult(draft:string) {

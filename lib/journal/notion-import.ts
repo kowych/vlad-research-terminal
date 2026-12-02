@@ -15,15 +15,19 @@ const MONEY = /(?:[$€£]\s?\d|\d\s?(?:USDT|USD|EUR|GBP|[$€£]|долл\p{L}*
 
 export type NotionBlock = {id:string; instrument:string; label:string; kind:'row'|'section'; heading:string; text:string};
 
-// shortcut: Recognize explicitly labelled blocks and the existing market table. Free dictation needs a separately approved extractor.
-// Table rows first, then sections in page order; a resend compares these blocks with the previous version.
-export function notionBlocks(markdown:string):NotionBlock[] {
-  const text = markdown.replace(/<\/?(?:b|span)\b[^>]*>/gi,'').replace(/\*\*/g,'').replace(/\\([_.*])/g,'$1')
+function plainText(markdown:string) {
+  return markdown.replace(/<\/?(?:b|span)\b[^>]*>/gi,'').replace(/\*\*/g,'').replace(/\\([_.*])/g,'$1')
     .replace(/<(?:mention-date|date)\b([^>]*)>/gi,(_tag,attributes:string)=>
       [attributes.match(/\bstart="([^"]+)"/)?.[1],attributes.match(/\b(?:startTime|start-time)="([^"]+)"/)?.[1]].filter(Boolean).join(' '))
     .replace(/<\/(?:mention-date|date)>/gi,'')
     .replace(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi,(_row,cells:string)=>
       '\n| '+[...cells.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(m=>m[1].trim().replace(/\s+/g,' ')).join(' | ')+' |\n');
+}
+
+// shortcut: Recognize explicitly labelled blocks and the existing market table. Free dictation needs a separately approved extractor.
+// Table rows first, then sections in page order; a resend compares these blocks with the previous version.
+export function notionBlocks(markdown:string):NotionBlock[] {
+  const text = plainText(markdown);
   const blocks:NotionBlock[] = [];
   for (const line of text.split('\n')) {
     const cells = line.trim().split('|').slice(1,-1).map(v=>v.trim());
@@ -196,8 +200,18 @@ function cleanThought({instrument,direction,thought}:Pick<NotionDraft,'instrumen
 }
 
 export const NOTION_EDITOR_LIMIT = 10000;
+// The pair's cell in the card's summary table (the column after the instrument, e.g. «Bias / статус»).
+// A row may qualify the market («Nasdaq · лимитный LONG», «Золото · XAU/USD»); several rows of one pair are all shown.
+export function notionStatus(markdown:string|null|undefined, instrument:string):string|null {
+  if (!markdown) return null;
+  const found = plainText(markdown).split('\n').map(line=>line.trim().split('|').slice(1,-1).map(v=>v.trim()))
+    .filter(cells=>cells.length>=3 && cells[1] && (marketHeading(cells[0]) ?? marketHeading(cells[0].split(/\s+[·—–]\s+/)[0]))?.instrument===instrument)
+    .map(cells=>cells[1].replace(/\\\$/g,'$'));
+  return found.length ? found.join(' / ') : null;
+}
+
 // Editor defaults from the cleaned author text, so service markup does not decide the language; notices are shown, not stored.
-export function notionEditorText(draft:Pick<NotionDraft,'instrument'|'direction'|'thought'>) {
+export function notionEditorText(draft:Pick<NotionDraft,'instrument'|'direction'|'thought'>, status:string|null=null) {
   const {text:full,name,reviews} = cleanThought(draft);
   // Upper-case tickers (DXY, FVG, LONG, EUR/USD) are not English prose; a word with lower-case Latin letters is.
   const cyrillic = /\p{Script=Cyrillic}/u.test(full), latin = /\p{Script=Latin}\p{Ll}{2,}/u.test(full);
@@ -207,7 +221,8 @@ export function notionEditorText(draft:Pick<NotionDraft,'instrument'|'direction'
     ...(cyrillic && latin ? ['The text mixes Russian and English. Check the language in Additional.'] : []),
   ];
   const label = journalInstrument(draft.instrument)?.label;
-  return {thought:full.slice(0,NOTION_EDITOR_LIMIT), sourceLanguage:cyrillic?'ru' as const:'en' as const, notices, title:name&&label?label+' · '+name:null};
+  return {thought:full.slice(0,NOTION_EDITOR_LIMIT), sourceLanguage:cyrillic?'ru' as const:'en' as const, notices, name:name as string|null,
+    title:label&&(status||name)?[label,status,name].filter(Boolean).join(' · '):null};
 }
 
 export function notionThoughtTime(markdown:string, property:string|undefined):string|null {

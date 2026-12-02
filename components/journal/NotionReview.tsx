@@ -91,10 +91,10 @@ export function NotionContext({source}:{source:NotionIdeaSource}){
  </div>;
 }
 
-export function NotionDraftList({rows}:{rows:{page:string;sourceTitle:string;capturedAt:string;draft:NotionDraftRecord;idea:{id:string;instrument_slug:string;month:string}|null}[]}){
+export function NotionDraftList({rows}:{rows:{page:string;sourceTitle:string;capturedAt:string;draft:NotionDraftRecord;idea:{id:string;instrument_slug:string;month:string}|null;ideaName?:string|null;status?:string|null}[]}){
  const t=useJournalText(),{locale}=useLanguage();
  return <ul className={s.importList}>{rows.map(row=><li key={row.draft.id}><Link href={row.idea?journalIdeaHref(row.idea.instrument_slug,row.idea.month,row.idea.id,''):'/journal/notion?'+new URLSearchParams({page:row.page,draft:row.draft.id})}>
-  <strong>{journalInstrument(row.draft.instrument)?.label??row.draft.instrument}</strong><span>{row.sourceTitle}</span><span className={s.importListState}>{t(row.idea?'Saved':row.draft.issues.length||!row.draft.at||!row.draft.direction?'Needs review':'Draft')}</span>
+  <strong>{journalInstrument(row.draft.instrument)?.label??row.draft.instrument}</strong><span>{row.ideaName??row.sourceTitle}{row.status&&<><br/><small>{row.status}</small></>}</span><span className={s.importListState}>{t(row.idea?'Saved':row.draft.issues.length||!row.draft.at||!row.draft.direction?'Needs review':'Draft')}</span>
   <small>{t('Received')}: <time dateTime={row.capturedAt}>{journalDate(row.capturedAt,locale)}</time><br/>{t('Original thought time')}: {row.draft.at?<time dateTime={row.draft.at}>{journalDate(row.draft.at,locale)}</time>:t('Not specified')}</small>
  </Link></li>)}</ul>;
 }

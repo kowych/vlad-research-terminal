@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {sourceUrl,moduleUrl} from '../research/runtime.mjs';
 
-const {notionDrafts,notionThoughtText,notionEditorText}=await import(moduleUrl(sourceUrl('lib/journal/notion-import.ts')));
+const {notionDrafts,notionThoughtText,notionEditorText,notionStatus}=await import(moduleUrl(sourceUrl('lib/journal/notion-import.ts')));
 const {journalInstrument}=await import(moduleUrl(sourceUrl('lib/journal/instruments.ts')));
 const clean=(thought,instrument='eur-usd',direction='LONG')=>notionThoughtText({instrument,direction,thought});
 const block=lines=>'\n<details>\n<summary>Для Journal · EUR/USD</summary>\n'+lines.join('\n')+'\n</details>';
@@ -89,6 +89,14 @@ test('T9 agent card: <br> becomes lines; table row, form fields, unset fields an
  assert.equal(notionThoughtText(item),'Цена под зоной, отскока нет.\nУсловие входа: пробой вниз 1.2000.\nНаправление: не путать с HTF.\nОтмена / SL: не заданы. Ловушку допускаю.');
  const editor=notionEditorText(item);
  assert.equal(editor.title,'GBP/USD · Продолжение после пробоя');
+ // Owner request 2026-12-02: the pair's «Bias / статус» cell from the card table goes into Idea title and the list.
+ const card='<table header-row="true">\n<tr>\n<td>Инструмент</td>\n<td>Bias / статус</td>\n<td>Зона</td>\n</tr>\n<tr>\n<td>GBP/USD</td>\n<td>SHORT на пробой</td>\n<td>Пробой вниз 1.2000 · без SL</td>\n</tr>\n</table>\n### EUR/USD\nLONG.';
+ assert.equal(notionStatus(card,'gbp-usd'),'SHORT на пробой');assert.equal(notionStatus(card,'eur-usd'),null);assert.equal(notionStatus(null,'gbp-usd'),null);
+ const more=card.replace('</table>','<tr>\n<td>GBP/USD · лимитный SHORT</td>\n<td>Исполнен → закрыт по SL · −\\$100</td>\n<td>—</td>\n</tr>\n<tr>\n<td>Nikkei · идея</td>\n<td>LONG</td>\n<td>—</td>\n</tr>\n</table>');
+ assert.equal(notionStatus(more,'gbp-usd'),'SHORT на пробой / Исполнен → закрыт по SL · −$100');
+ assert.equal(notionEditorText(item,'SHORT на пробой').title,'GBP/USD · SHORT на пробой · Продолжение после пробоя');
+ assert.equal(notionEditorText({...item,thought:'Рост против ожидания.'},'Отменено').title,'GBP/USD · Отменено');
+ assert.equal(notionEditorText({...item,thought:'Рост против ожидания.'}).title,null);
  assert.deepEqual(editor.notices,['На разбор. Цель и SL не определены.']);
  // A table row alone is the whole thought and stays.
  assert.equal(clean('Рост против ожидания · Новый вход не описан.','usd-jpy',null),'Рост против ожидания · Новый вход не описан.');

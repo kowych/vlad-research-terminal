@@ -7,13 +7,17 @@ import s from '@/components/journal/MonthlyJournal.module.css';
 import {journalIdeaHref} from '@/lib/journal/idea-navigation';
 import {journalInstrument} from '@/lib/journal/instruments';
 import {journalMonth,possibleInstants,warsawInput} from '@/lib/journal/model';
-import {readNotionImport,readNotionImports,readNotionSource,readUnmatchedNotionSources,notionItemResult} from '@/lib/journal/notion-import.server';
-import {notionEditorText} from '@/lib/journal/notion-import';
+import {readNotionDraftVersions,readNotionImport,readNotionImports,readNotionSource,readUnmatchedNotionSources,notionItemResult} from '@/lib/journal/notion-import.server';
+import {notionEditorText,notionStatus} from '@/lib/journal/notion-import';
 import {activeJournalIdeas} from '@/lib/journal/repository.server';
 import {isOwner} from '@/lib/positions/owner.server';
 export const dynamic='force-dynamic';
 export const metadata={title:'Notion drafts',robots:{index:false,follow:false}};
 const home='/journal/notion';
+// Each list row names its idea and the pair's status from the card table instead of repeating the card title.
+const listRow=(markdown:string|null|undefined,draft:{instrument:string;direction:'LONG'|'SHORT'|null;thought:string})=>{
+ const status=notionStatus(markdown,draft.instrument);return {ideaName:notionEditorText(draft).name,status};
+};
 export default async function NotionDraftsPage({searchParams}:{searchParams:Promise<{page?:string;draft?:string;source?:string}>}) {
  if(process.env.NOTION_JOURNAL_IMPORT_ENABLED!=='1')notFound();
  const {page,draft,source}=await searchParams,params=new URLSearchParams();if(page)params.set('page',page);if(draft)params.set('draft',draft);if(source==='1')params.set('source','1');
@@ -21,10 +25,10 @@ export default async function NotionDraftsPage({searchParams}:{searchParams:Prom
  if(!page){const [rows,unmatched]=await Promise.all([readNotionImports(),readUnmatchedNotionSources()]);return <section className={`page-shell ${s.journalShell}`}><div className={`${s.journal} ${s.editorial} ${s.createPage}`}>
   <Link className={s.backLink} href="/journal">← <I18nText>Trading journal</I18nText></Link><h1 className={s.instrumentTitle}><I18nText>Notion drafts</I18nText></h1>
   {(rows.length>0||unmatched.length>0)&&process.env.POSITIONS_WRITES_ENABLED!=='0'&&<ClearNotionDrafts draftIds={rows.map(r=>r.draft.id)} sourceIds={unmatched.map(n=>n.page_id)}/>}
-  {rows.length?<NotionDraftList rows={rows.slice(0,50).map(r=>({page:r.page_id,sourceTitle:r.source_title,capturedAt:r.captured_at.toISOString(),draft:r.draft,idea:r.idea}))}/>:!unmatched.length&&<p><I18nText>No selected notes have been received.</I18nText></p>}
+  {rows.length?<NotionDraftList rows={rows.slice(0,50).map(r=>({page:r.page_id,sourceTitle:r.source_title,capturedAt:r.captured_at.toISOString(),draft:r.draft,idea:r.idea,...listRow(r.markdown,r.draft)}))}/>:!unmatched.length&&<p><I18nText>No selected notes have been received.</I18nText></p>}
   {unmatched.length>0&&<ul className={s.importList}>{unmatched.slice(0,50).map(n=><li key={n.page_id}><Link href={home+'?'+new URLSearchParams({page:n.page_id})}><strong><I18nText>Choose an instrument</I18nText></strong><span>{n.source_title}</span></Link></li>)}</ul>}
  </div></section>;}
- const [note,full]=await Promise.all([readNotionImport(page),readNotionSource(page)]);if(!note&&!full)notFound();
+ const [note,full,versions]=await Promise.all([readNotionImport(page),readNotionSource(page),readNotionDraftVersions(page)]);if(!note&&!full)notFound();
  if(!draft){
   const drafts=note?.drafts??[];
   if(!full&&drafts.length===1){
@@ -35,7 +39,7 @@ export default async function NotionDraftsPage({searchParams}:{searchParams:Prom
    const saved=await notionItemResult(d.id);
    if(saved&&!saved.id)return null;
    if(saved&&full)return null;
-   return {page,sourceTitle:full?.source_title??note!.source_title,capturedAt:note!.draftSources[d.id].capturedAt,draft:d,
+   return {page,sourceTitle:full?.source_title??note!.source_title,capturedAt:note!.draftSources[d.id].capturedAt,draft:d,...listRow(versions[d.id],d),
     idea:saved?.id&&saved.month?{id:saved.id,month:saved.month,instrument_slug:saved.instrument_slug}:null};
   }))).filter(row=>row!==null);
   return <section className={`page-shell ${s.journalShell}`}><div className={`${s.journal} ${s.editorial} ${s.createPage}`}>
@@ -47,7 +51,7 @@ export default async function NotionDraftsPage({searchParams}:{searchParams:Prom
  const item=note?.drafts.find(d=>d.id===draft);if(!item||!note)notFound();
  const idea=await notionItemResult(item.id);
  if(idea?.id&&idea.month&&source!=='1')redirect(journalIdeaHref(idea.instrument_slug,idea.month,idea.id,''));
- const editor=notionEditorText(item),at=item.at?warsawInput(item.at):'',month=journalMonth(item.at??note.captured_at.toISOString()),instants=at?possibleInstants(at):[];
+ const editor=notionEditorText(item,notionStatus(versions[item.id],item.instrument)),at=item.at?warsawInput(item.at):'',month=journalMonth(item.at??note.captured_at.toISOString()),instants=at?possibleInstants(at):[];
  const fields={_recordId:item.id,title:(editor.title??item.title).slice(0,160),direction:item.direction??'',at,atOffset:instants.length===2?(Math.floor(Date.parse(instants[0])/60000)===Math.floor(Date.parse(item.at!)/60000)?'+02:00':'+01:00'):'',thought:editor.thought,instrumentId:item.instrument,sourceLanguage:editor.sourceLanguage,conditions:item.trigger?.evidence??''};
  const importSource={page,id:item.id,fields,title:note.source_title,...note.draftSources[item.id],draft:editor.notices.length?{...item,issues:[...item.issues,...editor.notices]}:item,fullNote:full?.markdown,active:idea?[]:await activeJournalIdeas(item.instrument)};
  return <section className={`page-shell ${s.journalShell}`}>{idea?<div className={`${s.journal} ${s.editorial} ${s.createPage}`}>
