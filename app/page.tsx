@@ -1,11 +1,30 @@
-import I18nText from "@/components/I18nText";
-import Link from "next/link";
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import type {PublicSnapshot} from '@/lib/public-site/snapshot';
+import {recentIdeas} from '@/lib/public-site/recent-ideas';
+import FlowLines from '@/public-site/components/home/FlowLines';
+import GlobeHero from '@/public-site/components/home/GlobeHero';
+import {HeroCopy, Proofs} from '@/public-site/components/home/HomeView';
+import RecentIdeas from '@/public-site/components/RecentIdeas';
+import styles from '@/public-site/components/home/landing.module.css';
 
-export default function Home() {
-  return <section className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-32">
-      <p className="font-mono text-xs tracking-[0.2em] text-zinc-400"><I18nText>{"DATA · MARKETS · TRADING · RESEARCH"}</I18nText></p>
-      <h1 className="mt-6 max-w-4xl text-5xl font-medium leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl"><I18nText>{"Muklanovich Research"}</I18nText></h1>
-      <p className="mt-6 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg"><I18nText>{"Independent research on macroeconomics, market regimes and quantitative frameworks."}</I18nText></p>
-      <div className="mt-10 flex flex-wrap gap-3"><Link href="/macro" className="terminal-link"><I18nText>{"EXPLORE MACRO →"}</I18nText></Link><Link href="/journal" className="terminal-link"><I18nText>{"OPEN TRADING JOURNAL →"}</I18nText></Link></div>
-    </section>;
+export const dynamic = 'force-dynamic';
+
+// Same home as the public site, fed by the last prepared public snapshot: no DB work on a visit. Without one, the hero shows without globe and ideas.
+async function lastSnapshot(): Promise<PublicSnapshot | null> {
+  try {
+    const dir = path.join(process.cwd(), 'var/public-site');
+    const {version} = JSON.parse(await readFile(path.join(dir, 'current.json'), 'utf8'));
+    if (!/^[\w-]+$/.test(version)) return null;
+    return JSON.parse(await readFile(path.join(dir, 'versions', version, 'snapshot.json'), 'utf8'));
+  } catch { return null; }
+}
+
+export default async function Home() {
+  const data = await lastSnapshot();
+  return <section className={styles.page}>
+    <div className={styles.top}><FlowLines/><HeroCopy/>{data && <GlobeHero data={data}/>}</div>
+    <Proofs/>
+    {data && <RecentIdeas ideas={recentIdeas(data)} title="From the trading journal"/>}
+  </section>;
 }
