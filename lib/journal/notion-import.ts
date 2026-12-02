@@ -13,35 +13,51 @@ const STOP = '(?:стоп(?:-лосс)?|stop(?:[ -]loss)?|SL)';
 const TARGET = '(?:тейк(?:-профит)?|take[ -]profit|target|TP|ориентир|цель)';
 const MONEY = /(?:[$€£]\s?\d|\d\s?(?:USDT|USD|EUR|GBP|[$€£]|долл\p{L}*|евро)(?![\p{L}/]))/iu;
 
+export type NotionBlock = {id:string; instrument:string; label:string; kind:'row'|'section'; heading:string; text:string};
+
 // shortcut: Recognize explicitly labelled blocks and the existing market table. Free dictation needs a separately approved extractor.
-export function notionDrafts(title:string, markdown:string):NotionDraft[] {
+// Table rows first, then sections in page order; a resend compares these blocks with the previous version.
+export function notionBlocks(markdown:string):NotionBlock[] {
   const text = markdown.replace(/<\/?(?:b|span)\b[^>]*>/gi,'').replace(/\*\*/g,'').replace(/\\([_.*])/g,'$1')
     .replace(/<(?:mention-date|date)\b([^>]*)>/gi,(_tag,attributes:string)=>
       [attributes.match(/\bstart="([^"]+)"/)?.[1],attributes.match(/\b(?:startTime|start-time)="([^"]+)"/)?.[1]].filter(Boolean).join(' '))
     .replace(/<\/(?:mention-date|date)>/gi,'')
     .replace(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi,(_row,cells:string)=>
       '\n| '+[...cells.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(m=>m[1].trim().replace(/\s+/g,' ')).join(' | ')+' |\n');
-  const groups = new Map<string,{instrument:string; label:string; row:string; section:string}>();
+  const blocks:NotionBlock[] = [];
   for (const line of text.split('\n')) {
     const cells = line.trim().split('|').slice(1,-1).map(v=>v.trim());
     const market = cells[0] && marketHeading(cells[0]);
-    if (market && cells.length >= 3) groups.set(market.id,{...market,row:cells.slice(1).join(' · '),section:''});
+    if (market && cells.length >= 3) blocks.push({...market,kind:'row',heading:cells[0],text:cells.slice(1).join(' · ')});
   }
   // A section starts at a #–###### heading or at a line that is only a market name (bold markers are already removed).
-  const sections = new Map<string,string[][]>();
-  let current:string[]|null = null;
+  let current:{block:NotionBlock; lines:string[]}|null = null;
+  const sections:{block:NotionBlock; lines:string[]}[] = [];
   for (const line of text.split('\n')) {
     const heading = line.match(/^#{1,6}\s+(.+)$/)?.[1].trim() ?? (marketHeading(line.trim()) ? line.trim() : null);
-    if (heading===null) { current?.push(line); continue; }
+    if (heading===null) { current?.lines.push(line); continue; }
     const name = heading.split(/\s+[·—–]\s+|:\s+/)[0].trim();
     const first = marketHeading(name.split(/\s+/)[0]);
     const market = marketHeading(name) ?? (first?.id==='nas100'?null:first);
     if (!market) { current = null; continue; }
-    if (!groups.has(market.id)) groups.set(market.id,{...market,row:'',section:''});
-    current = [];
-    sections.set(market.id,[...(sections.get(market.id)??[]),current]);
+    current = {block:{...market,kind:'section',heading,text:''},lines:[]};
+    sections.push(current);
   }
-  for (const [id,chunks] of sections) groups.get(id)!.section = chunks.map(chunk=>chunk.join('\n').trim()).filter(Boolean).join('\n\n');
+  return [...blocks,...sections.map(({block,lines})=>({...block,text:lines.join('\n').trim()}))];
+}
+
+export function notionDrafts(title:string, markdown:string, keep:(block:NotionBlock)=>boolean=()=>true):NotionDraft[] {
+  const groups = new Map<string,{instrument:string; label:string; row:string; section:string}>();
+  const sections = new Map<string,string[]>();
+  for (const block of notionBlocks(markdown).filter(keep)) {
+    const {id,instrument,label} = block;
+    if (block.kind==='row') groups.set(id,{instrument,label,row:block.text,section:''});
+    else {
+      if (!groups.has(id)) groups.set(id,{instrument,label,row:'',section:''});
+      sections.set(id,[...(sections.get(id)??[]),block.text]);
+    }
+  }
+  for (const [id,chunks] of sections) groups.get(id)!.section = chunks.filter(Boolean).join('\n\n');
   return [...groups.values()].map(({instrument,label,row,section})=>{
     const issues:string[]=[];
     const first = row || section;
@@ -86,7 +102,7 @@ export function notionDrafts(title:string, markdown:string):NotionDraft[] {
 
 function marketHeading(label:string) {
   const key=label.toLowerCase();
-  const aliases:Record<string,string>={'золото':'xau-usd','gold':'xau-usd','серебро':'xag-usd','silver':'xag-usd'};
+  const aliases:Record<string,string>={'золото':'xau-usd','gold':'xau-usd','серебро':'xag-usd','silver':'xag-usd','bitcoin':'btc-usd','биткоин':'btc-usd','биткойн':'btc-usd'};
   const pair=/^[a-z]{6}$/i.test(label)?label.slice(0,3)+'/'+label.slice(3):label;
   const instrument=journalInstrument(aliases[key]??label)??journalInstrument(pair);
   if (instrument) return {id:instrument.id,instrument:instrument.id,label:instrument.label};
@@ -118,13 +134,42 @@ export function notionWholeNoteDraft(title:string, markdown:string, label:string
 const NUMBER = '\\d+(?:[   ]\\d{3})*(?:[.,]\\d+)?';
 const numberValue = (raw:string)=>Number(raw.replace(/[   ]/g,'').replace(',','.'));
 
+// Agent-written cards: "Label: value" fields joined by <br>, the market-table row in front and a "На разбор" note at the end.
+// The form already has direction and title, unset fields carry nothing, the review is the agent's, not the author's thought.
+const FIELD = /^([^:\n]{1,40}):[ \t]*(.*)$/u;
+const UNSET = /^(?:не\s+(?:задан|заявлен|указан|назван|определ[её]н)\p{L}*|нет)\.?$/iu;
+function agentCard(text:string) {
+  let name:string|null = null;
+  const reviews:string[] = [];
+  const paragraphs = text.replace(/<br\s*\/?>/gi,'\n').replace(/^[ \t]+/gm,'').split(/\n{2,}/);
+  const fields = (block:string)=>block.split('\n').some(line=>FIELD.test(line));
+  if (paragraphs.length>1 && !paragraphs[0].includes('\n') && paragraphs[0].includes(' · ') && paragraphs.slice(1).some(fields)) paragraphs.shift();
+  const kept = paragraphs.map(block=>block.split('\n').flatMap(line=>{
+    if (/^на\s+разбор(?!\p{L})/iu.test(line)) { reviews.push(line); return []; }
+    const [, key='', value=''] = line.match(FIELD) ?? [];
+    const label = key.trim();
+    if (!label) return [line];
+    if (/^(?:название|title)$/iu.test(label)) { name = value.replace(/\.$/,'').trim() || null; return []; }
+    if (/^(?:направление|direction)$/iu.test(label) && /^(?:LONG|SHORT)\.?$/i.test(value.trim())) return [];
+    if (UNSET.test(value.trim())) return [];
+    if (/^(?:мысль(?:\s*\/\s*обоснование)?|обоснование|reasoning)$/iu.test(label)) return value ? [value] : [];
+    return [line];
+  }).join('\n').trim()).filter(Boolean);
+  return {text:kept.join('\n\n'), name:name as string|null, reviews};
+}
+
 // Text for the editor only; the stored source excerpt stays verbatim as provenance.
-export function notionThoughtText({instrument,direction,thought}:Pick<NotionDraft,'instrument'|'direction'|'thought'>):string {
+export function notionThoughtText(draft:Pick<NotionDraft,'instrument'|'direction'|'thought'>):string {
+  return cleanThought(draft).text;
+}
+
+function cleanThought({instrument,direction,thought}:Pick<NotionDraft,'instrument'|'direction'|'thought'>) {
   const blocks:string[] = [];
   // A Notion page mention keeps its visible title; the tag and URL are service markup.
-  const prose = thought.replace(/<(mention-[a-z-]+)\b[^>]*>([\s\S]*?)<\/\1>/gi,'$2')
+  const card = agentCard(thought.replace(/<(mention-[a-z-]+)\b[^>]*>([\s\S]*?)<\/\1>/gi,'$2')
     .replace(/<details\b[^>]*>([\s\S]*?)<\/details>/gi,(_block,body:string)=>{blocks.push(body);return '';})
-    .replace(/^[ \t]*```.*$/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+    .replace(/^[ \t]*```.*$/gm,''));
+  const prose = card.text.replace(/\n{3,}/g,'\n\n').trim();
   // Only certain repeats are removed: a whole identical line, a price with the same role and value, the draft's own pair.
   // Similar wording, negations, other levels and summaries stay for the author to judge.
   const normal = (line:string)=>line.replace(/\s+/g,' ').trim().toLowerCase();
@@ -147,20 +192,22 @@ export function notionThoughtText({instrument,direction,thought}:Pick<NotionDraf
   const extra = blocks.flatMap(body=>body
     .replace(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi,(_s,label:string)=>/^\s*(?:для|for)\s+journal\b/iu.test(label)?'':label)
     .split('\n')).map(line=>line.trim()).filter(line=>line && !line.startsWith('```') && !repeated(line));
-  return [prose,extra.join('\n')].filter(Boolean).join('\n\n');
+  return {text:[prose,extra.join('\n')].filter(Boolean).join('\n\n'), name:card.name, reviews:card.reviews};
 }
 
 export const NOTION_EDITOR_LIMIT = 10000;
 // Editor defaults from the cleaned author text, so service markup does not decide the language; notices are shown, not stored.
 export function notionEditorText(draft:Pick<NotionDraft,'instrument'|'direction'|'thought'>) {
-  const full = notionThoughtText(draft);
+  const {text:full,name,reviews} = cleanThought(draft);
   // Upper-case tickers (DXY, FVG, LONG, EUR/USD) are not English prose; a word with lower-case Latin letters is.
   const cyrillic = /\p{Script=Cyrillic}/u.test(full), latin = /\p{Script=Latin}\p{Ll}{2,}/u.test(full);
   const notices = [
+    ...reviews,
     ...(full.length>NOTION_EDITOR_LIMIT ? ['The editor shows the first 10,000 characters. The full text stays in the source note.'] : []),
     ...(cyrillic && latin ? ['The text mixes Russian and English. Check the language in Additional.'] : []),
   ];
-  return {thought:full.slice(0,NOTION_EDITOR_LIMIT), sourceLanguage:cyrillic?'ru' as const:'en' as const, notices};
+  const label = journalInstrument(draft.instrument)?.label;
+  return {thought:full.slice(0,NOTION_EDITOR_LIMIT), sourceLanguage:cyrillic?'ru' as const:'en' as const, notices, title:name&&label?label+' · '+name:null};
 }
 
 export function notionThoughtTime(markdown:string, property:string|undefined):string|null {

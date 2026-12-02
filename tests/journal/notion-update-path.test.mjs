@@ -82,3 +82,14 @@ test('T8 prices are removed only for the same role and value; the draft pair lin
  const kept=clean(prose+block(['Цена входа: 0.8353','Первоначальный стоп: 0.8300','Первоначальная цель: 0.8550','Инструмент: EUR/USD · SHORT','Инструмент: EUR/USD · LONG']));
  assert.equal(kept,prose+'\n\nПервоначальный стоп: 0.8300\nИнструмент: EUR/USD · SHORT');
 });
+
+test('T9 agent card: <br> becomes lines; table row, form fields, unset fields and the review leave the thought',()=>{
+ const thought='SHORT на пробой · Пробой вниз 1.2000.\n\n\t**Направление:** SHORT.<br>**Название:** Продолжение после пробоя.<br>**Мысль / обоснование:** Цена под зоной, отскока нет.<br>**Условие входа:** пробой вниз 1.2000.<br>**Направление:** не путать с HTF.<br>**Отмена / SL:** не заданы. Ловушку допускаю.<br>**Исполнение:** не заявлено.\n\tНа разбор. Цель и SL не определены.';
+ const item={instrument:'gbp-usd',direction:'SHORT',thought:thought.replace(/\*\*/g,'')};
+ assert.equal(notionThoughtText(item),'Цена под зоной, отскока нет.\nУсловие входа: пробой вниз 1.2000.\nНаправление: не путать с HTF.\nОтмена / SL: не заданы. Ловушку допускаю.');
+ const editor=notionEditorText(item);
+ assert.equal(editor.title,'GBP/USD · Продолжение после пробоя');
+ assert.deepEqual(editor.notices,['На разбор. Цель и SL не определены.']);
+ // A table row alone is the whole thought and stays.
+ assert.equal(clean('Рост против ожидания · Новый вход не описан.','usd-jpy',null),'Рост против ожидания · Новый вход не описан.');
+});

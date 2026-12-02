@@ -5,7 +5,7 @@ import {query,databaseTransaction} from '../database';
 import {uuid} from '../positions/contracts';
 import {DAILY_AI_VERSION,type DailyAiState} from '../research/daily-ai';
 import {JOURNAL_INSTRUMENTS,journalInstrument} from './instruments';
-import {notionDrafts,notionThoughtTime,notionWholeNoteDraft,type NotionDraft} from './notion-import';
+import {notionBlocks,notionDrafts,notionThoughtTime,notionWholeNoteDraft,type NotionBlock,type NotionDraft} from './notion-import';
 
 const status = 'Очередь Journal';
 const link = 'Черновики Journal';
@@ -14,6 +14,7 @@ const acknowledged = 'Обработанные пары';
 const queued = 'К отправке';
 const limit = 65536;
 const home = '/journal/notion';
+const reply = 'Ответ Research';
 
 type Daily = {
   runId:string; asOf:string; publishedAt:string;
@@ -38,7 +39,7 @@ export async function readNotionImports() {
   order by n.captured_at desc,n.page_id,n.instrument`)).rows;
 }
 
-type Source={page_id:string;source_title:string;markdown:string;thought_at:Date|null;captured_at:Date;skipped_at:Date|null};
+type Source={page_id:string;source_title:string;markdown:string;thought_at:Date|null;captured_at:Date;skipped_at:Date|null;submission:number};
 export async function readNotionSource(page:string,run:typeof query=query) {
  if(!uuid(page))return null;
  return (await run<Source>('select * from journal_notion_sources where page_id=$1',[page])).rows[0]??null;
@@ -84,23 +85,23 @@ export async function captureNotionImport(page:string,title:string,markdown:stri
       trigger:null,entry:null,stop:null,target:null,rr:null,issues:['No section for this pair. Check the original Notion note.'],
     };
     const draft={...(part??fallback),id:randomUUID(),at,daily:at?await savedDaily(instrument.id,at):null};
-    await query('insert into journal_notion_imports(page_id,instrument,source_title,source_markdown,drafts) values($1,$2,$3,$4,$5) on conflict(page_id,instrument) do nothing',
+    await query('insert into journal_notion_imports(page_id,instrument,source_title,source_markdown,drafts) values($1,$2,$3,$4,$5) on conflict(page_id,instrument,submission) do nothing',
       [page,instrument.id,title,part?.thought??'',JSON.stringify([draft])]);
   }
   return readNotionImport(page);
 }
 
-async function saveSourceItem(run:typeof query,source:Source,instrument:string,part?:NotionDraft) {
+async function saveSourceItem(run:typeof query,source:Source,instrument:string,part?:NotionDraft,received?:string) {
  const choice=NOTION_JOURNAL_PAIRS.find(p=>p.id===instrument);
  if(!choice)throw Error('Unsupported Journal instrument');
- const at=source.thought_at?.toISOString()??null;
+ const at=received??source.thought_at?.toISOString()??null;
  const draft:Draft={...(part??{instrument,title:choice.label+' · '+source.source_title,thought:'',direction:null,execution:null,orderType:null,
   trigger:null,entry:null,stop:null,target:null,rr:null,issues:['Choose the direction and check the full source.']}),
-  id:randomUUID(),at,daily:at?await savedDaily(instrument,at,run,source.captured_at.toISOString()):null};
- const inserted=await run<{draft:Draft}>(`insert into journal_notion_imports(page_id,instrument,source_title,source_markdown,drafts)
-  values($1,$2,$3,$4,$5) on conflict(page_id,instrument) do nothing returning drafts->0 draft`,
-  [source.page_id,instrument,source.source_title,part?.thought??'',JSON.stringify([draft])]);
- return inserted.rows[0]?.draft??(await run<{draft:Draft}>('select drafts->0 draft from journal_notion_imports where page_id=$1 and instrument=$2',[source.page_id,instrument])).rows[0].draft;
+  id:randomUUID(),at,daily:at?await savedDaily(instrument,at,run,received??source.captured_at.toISOString()):null};
+ const inserted=await run<{draft:Draft}>(`insert into journal_notion_imports(page_id,instrument,submission,source_title,source_markdown,drafts)
+  values($1,$2,$3,$4,$5,$6) on conflict(page_id,instrument,submission) do nothing returning drafts->0 draft`,
+  [source.page_id,instrument,source.submission,source.source_title,part?.thought??'',JSON.stringify([draft])]);
+ return inserted.rows[0]?.draft??(await run<{draft:Draft}>('select drafts->0 draft from journal_notion_imports where page_id=$1 and instrument=$2 and submission=$3',[source.page_id,instrument,source.submission])).rows[0].draft;
 }
 
 export async function captureNotionSource(page:string,title:string,markdown:string,at:string|null) {
@@ -109,9 +110,43 @@ export async function captureNotionSource(page:string,title:string,markdown:stri
   const {rows:[source]}=await c.query<Source>(`insert into journal_notion_sources(page_id,source_title,markdown,thought_at)
     values($1,$2,$3,$4) on conflict do nothing returning *`,[page,title,markdown,at]);
   if(!source)return;
+  await c.query(`insert into journal_notion_source_versions(page_id,submission,markdown,captured_at) values($1,$2,$3,$4)`,
+   [page,source.submission,markdown,source.captured_at]);
   for(const part of notionDrafts(title,markdown)){
    if(NOTION_JOURNAL_PAIRS.some(p=>p.id===part.instrument))await saveSourceItem((...args)=>c.query(...args),source,part.instrument,part);
   }
+ });
+}
+
+// A card sent again after the agent appended to it: keep every version, draft only what is new.
+// A pair that already has drafts on this page gets one for a new or rewritten section (a changed table row rides along, but alone is not a new thought);
+// a supported pair without drafts here gets all its blocks. Returns null for an unknown page, 'unchanged', or the number of new drafts.
+export async function resendNotionSource(page:string,title:string,markdown:string):Promise<number|'unchanged'|null> {
+ if(!uuid(page)||!markdown.trim()||Buffer.byteLength(markdown)>limit)throw Error('Invalid Notion source page');
+ return databaseTransaction(async c=>{
+  const run:typeof query=(...args)=>c.query(...args);
+  const {rows:[old]}=await c.query<Source>('select * from journal_notion_sources where page_id=$1 for update',[page]);
+  if(!old)return null;
+  if(old.markdown===markdown)return 'unchanged';
+  const {rows:[source]}=await c.query<Source>(`update journal_notion_sources set source_title=$2,markdown=$3,submission=submission+1,skipped_at=null
+    where page_id=$1 returning *`,[page,title,markdown]);
+  const {rows:[{at}]}=await c.query<{at:Date}>(`insert into journal_notion_source_versions(page_id,submission,markdown,captured_at)
+    values($1,$2,$3,clock_timestamp()) returning captured_at at`,[page,source.submission,markdown]);
+  const flat=(text:string)=>text.replace(/\s+/g,' ').trim(), key=(b:NotionBlock)=>[b.kind,b.id,flat(b.heading),flat(b.text)].join('|');
+  const before=notionBlocks(old.markdown),seen=new Set(before.map(key)),headings=new Set(before.filter(b=>b.kind==='section').map(b=>b.id+'|'+flat(b.heading)));
+  const known=new Set((await c.query<{instrument:string}>('select distinct instrument from journal_notion_imports where page_id=$1',[page])).rows.map(r=>r.instrument));
+  const now=notionBlocks(markdown),changed=(b:NotionBlock)=>!seen.has(key(b));
+  const pairs=new Set(now.filter(b=>!known.has(b.id)||b.kind==='section'&&changed(b)).map(b=>b.id));
+  let saved=0;
+  for(const part of notionDrafts(title,markdown,b=>pairs.has(b.id)&&(!known.has(b.id)||changed(b)))){
+   if(!NOTION_JOURNAL_PAIRS.some(p=>p.id===part.instrument))continue;
+   const rewritten=now.some(b=>b.id===part.instrument&&b.kind==='section'&&changed(b)&&headings.has(b.id+'|'+flat(b.heading)));
+   const issues=[...part.issues,'Time is when Research received this send. Set the time of the thought if it differs.',
+    ...(rewritten?['This section changed after an earlier send. Compare it with the earlier draft.']:[])];
+   await saveSourceItem(run,source,part.instrument,{...part,issues},at.toISOString());
+   saved++;
+  }
+  return saved;
  });
 }
 
@@ -193,13 +228,16 @@ export async function importNotionQueue(config:Config, transport=fetch) {
   for(const page of incoming){
    if(!uuid(page.id)||page.properties[NOTION_QUEUE_FLAG]?.checkbox!==true)continue;
    try{
-    if(!await readNotionSource(page.id)){
-     const content=await api<{markdown:string;truncated?:boolean;unknown_block_ids?:string[]}>('/pages/'+page.id+'/markdown');
-     if(content.truncated||content.unknown_block_ids?.length)throw Error('Notion text is incomplete');
-     const title=Object.values(page.properties).find(p=>p.type==='title')?.title?.map(p=>p.plain_text).join('')??'Notion';
-     await captureNotionSource(page.id,title,content.markdown,notionThoughtTime(content.markdown,page.properties['Время мысли']?.date?.start));
-    }
-    await api('/pages/'+page.id,'PATCH',{properties:{[NOTION_QUEUE_FLAG]:{checkbox:false},[link]:{url:base.origin+home+'?'+new URLSearchParams({page:page.id})}}});
+    // Every send reads the page again: the agent appends new blocks to the same daily card.
+    const content=await api<{markdown:string;truncated?:boolean;unknown_block_ids?:string[]}>('/pages/'+page.id+'/markdown');
+    if(content.truncated||content.unknown_block_ids?.length)throw Error('Notion text is incomplete');
+    const title=Object.values(page.properties).find(p=>p.type==='title')?.title?.map(p=>p.plain_text).join('')??'Notion';
+    const resent=await readNotionSource(page.id)?await resendNotionSource(page.id,title,content.markdown):null;
+    if(resent===null)await captureNotionSource(page.id,title,content.markdown,notionThoughtTime(content.markdown,page.properties['Время мысли']?.date?.start));
+    const answer=resent===null?'Получено':resent==='unchanged'?'Без изменений с прошлой отправки':resent?'Новых черновиков: '+resent:'Получено, новых блоков по парам нет';
+    await api('/pages/'+page.id,'PATCH',{properties:{[NOTION_QUEUE_FLAG]:{checkbox:false},[link]:{url:base.origin+home+'?'+new URLSearchParams({page:page.id})},
+     // Shown only when the owner adds this text property to the Notion database.
+     ...(schema.properties?.[reply]?.type==='rich_text'?{[reply]:{rich_text:[{text:{content:answer}}]}}:{})}});
    }catch(error){failures++;report(page.id,error instanceof Error?error.message:'unknown error');}
   }
   for (const page of pages) {

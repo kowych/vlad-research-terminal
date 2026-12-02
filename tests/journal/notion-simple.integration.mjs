@@ -11,7 +11,7 @@ const realFetch=globalThis.fetch;
 globalThis.fetch=async()=>{throw Error('External network forbidden');};
 const load=f=>import(moduleUrl(sourceUrl(f)));
 const {NOTION_JOURNAL_PAIRS,NOTION_QUEUE_FLAG:flag}=await load('lib/journal/notion-pairs.ts');
-const {importNotionQueue,readNotionImports,readNotionImport,readNotionSource,captureNotionImport,captureNotionSource,chooseNotionInstrument,readUnmatchedNotionSources,readNotionIdeaLinks,notionItemResult}=await load('lib/journal/notion-import.server.ts');
+const {importNotionQueue,resendNotionSource,readNotionImports,readNotionImport,readNotionSource,captureNotionImport,captureNotionSource,chooseNotionInstrument,readUnmatchedNotionSources,readNotionIdeaLinks,notionItemResult}=await load('lib/journal/notion-import.server.ts');
 const {journalInstrument,searchJournalInstruments}=await load('lib/journal/instruments.ts');
 const {notionDrafts}=await load('lib/journal/notion-import.ts');
 const {applyNotionDraft,clearNotionDrafts}=await load('lib/journal/notion-apply.server.ts');
@@ -30,7 +30,7 @@ const pad=(title,instrument,noteAt=at)=>captureNotionSource(randomUUID(),title,`
 let child;
 try {
  // The working schema lacks the isolated-only MT5 index. Exercise the application guard.
- await db.pool.query('drop index journal_one_active_instrument');
+ await db.pool.query('drop index if exists journal_one_active_instrument');
  // Recreate the pre-075 state in this fresh fixture schema to exercise the actual backfill.
  await db.pool.query('drop table journal_notion_item_results,journal_notion_sources');
  const past='2026-11-28T11:00:00.000Z',thought='2026-11-28T12:00:00.000Z',runId=randomUUID(),fact='synthetic-price';
@@ -43,11 +43,12 @@ try {
  const legacyIdea=await journalCommand(legacySaved);
  await db.pool.query(await readFile(sourceUrl('database/migrations/075_notion_journal_sources.sql'),'utf8'));
  await db.pool.query(await readFile(sourceUrl('database/migrations/076_notion_source_skip.sql'),'utf8'));
+ await db.pool.query(await readFile(sourceUrl('database/migrations/077_notion_resend_submissions.sql'),'utf8'));
  assert.equal((await notionItemResult(old.id)).id,legacyIdea.idea.id);
  assert((await readNotionImports()).some(r=>r.draft.id===legacy.id));
  assert(!(await readNotionImports()).some(r=>r.draft.id===old.id));
 
- assert.deepEqual(NOTION_JOURNAL_PAIRS.map(p=>p.label),['EUR/USD','GBP/USD','XAU/USD','NAS100','BTC/USD','XAG/USD','USD/JPY','USD/CHF','USD/CAD','AUD/USD','NZD/USD']);
+ assert.deepEqual(NOTION_JOURNAL_PAIRS.map(p=>p.label),['EUR/USD','GBP/USD','XAU/USD','NAS100','BTC/USD','XAG/USD','USD/JPY','USD/CHF','USD/CAD','AUD/USD','NZD/USD','EUR/AUD']);
  for(const label of ['NAS100','Nasdaq','Nasdaq 100','Насдак','US100']){
   assert.equal(journalInstrument(label)?.id,'nas100');
   assert(searchJournalInstruments(label).some(i=>i.id==='nas100'));
@@ -58,18 +59,19 @@ try {
 
  const page=randomUUID(),mixed=randomUUID(),unknown=randomUUID();
  const full='Opening paragraph.\n### EUR/USD\nLONG. Wait for a fresh retest. Entry 1.096, SL 1.094, TP 1.100.\n### Nasdaq 100\nLONG. Wait for a close. Entry 20000, SL 19950, TP 20100.\n### ETH/USD\nKeep this outside the short list.';
- let md=full,reads=0,failAck=true,pending=true,deliveries=0;
+ let md=full,reads=0,failAck=true,pending=true,deliveries=0;const answers=[];
  const config={source:randomUUID(),token:'fixture',appOrigin:'http://127.0.0.1:3223'};
  const transport=async(url,init)=>{
   if(url.endsWith('/query'))return Response.json({results:pending&&JSON.parse(init.body).filter.property===flag?[{id:page,properties:{[flag]:{checkbox:true},Name:{type:'title',title:[{plain_text:'Synthetic multi-pair note'}]},'Время мысли':{date:{start:thought}}}}]:[]});
-  if(init.method==='PATCH'){deliveries++;assert.equal(JSON.parse(init.body).properties[flag].checkbox,false);if(failAck)return new Response(null,{status:503});pending=false;return Response.json({});}
+  if(init.method==='PATCH'){deliveries++;const body=JSON.parse(init.body);assert.equal(body.properties[flag].checkbox,false);answers.push(body.properties['Ответ Research'].rich_text[0].text.content);if(failAck)return new Response(null,{status:503});pending=false;return Response.json({});}
   if(url.endsWith('/markdown')){reads++;return Response.json({markdown:md});}
-  return Response.json({properties:{[flag]:{type:'checkbox'}}});
+  return Response.json({properties:{[flag]:{type:'checkbox'},'Ответ Research':{type:'rich_text'}}});
  };
  assert.equal((await importNotionQueue(config,transport)).failures,1);
  const captured=await readNotionImport(page),source=await readNotionSource(page);
  assert.equal(source.markdown,full);assert.deepEqual(captured.drafts.map(d=>d.instrument).sort(),['eur-usd','nas100']);
- md='page edited after capture';failAck=false;await importNotionQueue(config,transport);assert.equal(reads,1);assert.equal(deliveries,2);
+ failAck=false;await importNotionQueue(config,transport);assert.equal(reads,2);assert.equal(deliveries,2);
+ assert.deepEqual(answers,['Получено','Без изменений с прошлой отправки']);
  assert.deepEqual(await readNotionSource(page),source);
  const eur=captured.drafts.find(d=>d.instrument==='eur-usd'),nas=captured.drafts.find(d=>d.instrument==='nas100');
  assert.equal(eur.daily.runId,runId);assert.equal(nas.daily,null);
@@ -114,7 +116,7 @@ try {
  await db.pool.query('alter table journal_notion_imports drop constraint fixture_reject_new_xau');
  assert.deepEqual(await importNotionQueue(config,legacyTransport),{attempted:2,failures:0});
  assert.deepEqual(patches,[legacyPage,legacyPage,oldPage]);
- assert.deepEqual(contents,[legacyPage,oldPage,oldPage]);
+ assert.deepEqual(contents,[legacyPage,oldPage,legacyPage,oldPage]);
  const sources=await Promise.all([...incoming.keys()].map(id=>readNotionSource(id)));
  assert.deepEqual(sources.map(s=>s.markdown),[...incoming.values()]);
  const pendingItems=await imports(legacyPage),appliedItems=await imports(oldPage);
@@ -127,10 +129,36 @@ try {
  assert(queue.includes(legacy.id));assert(!queue.includes(old.id));assert(!queue.includes(skipped.id));
  incoming.set(legacyPage,'Edited after capture');incoming.set(oldPage,'Also edited after capture');
  assert.deepEqual(await importNotionQueue(config,legacyTransport),{attempted:2,failures:0});
- assert.deepEqual(contents,[legacyPage,oldPage,oldPage]);
- assert.deepEqual(await Promise.all([...incoming.keys()].map(id=>readNotionSource(id))),sources);
+ // Text without pair sections: both pages are re-read, a new version is kept, no draft is added.
+ assert.deepEqual(contents,[legacyPage,oldPage,legacyPage,oldPage,legacyPage,oldPage]);
+ assert.deepEqual((await Promise.all([...incoming.keys()].map(id=>readNotionSource(id)))).map(s=>[s.markdown,s.submission]),[...incoming.values()].map(m=>[m,2]));
  assert.deepEqual(await imports(legacyPage),pendingItems);assert.deepEqual(await imports(oldPage),appliedItems);
  assert.deepEqual(await receipts(),priorReceipts);
+
+ // Owner decision 2026-12-02: the agent appends to one daily card, so a resend drafts only new or rewritten sections.
+ const daily=randomUUID(),first='### EUR/USD\nSHORT. Entry 1.10, SL 1.11, TP 1.08.\n### NAS100\nLONG. Morning plan.\n### EUR/AUD\nLONG. Morning view.';
+ await captureNotionSource(daily,'Daily card',first,thought);
+ const morning=(await readNotionImport(daily)).drafts;
+ assert.deepEqual(morning.map(d=>d.instrument).sort(),['eur-aud','eur-usd','nas100']);
+ assert.equal(await resendNotionSource(daily,'Daily card',first),'unchanged');
+ const second=first+'\n### NAS100 · Update 15:40\nLONG. Buy limit on continuation.\n### GBP/USD\nSHORT. New pair.';
+ assert.equal(await resendNotionSource(daily,'Daily card',second),2);
+ const afterSecond=(await readNotionImport(daily)).drafts,added=afterSecond.filter(d=>!morning.some(m=>m.id===d.id));
+ assert.deepEqual(afterSecond.filter(d=>morning.some(m=>m.id===d.id)),morning);
+ assert.deepEqual(added.map(d=>d.instrument).sort(),['gbp-usd','nas100']);
+ const nasLater=added.find(d=>d.instrument==='nas100');
+ assert.equal(nasLater.thought,'LONG. Buy limit on continuation.');
+ assert(nasLater.issues.some(i=>i.startsWith('Time is when Research'))&&!nasLater.issues.some(i=>i.startsWith('This section changed')));
+ assert.notEqual(nasLater.at,null);
+ const dailySource=await readNotionSource(daily);assert.equal(dailySource.markdown,second);assert.equal(dailySource.submission,2);
+ assert.deepEqual((await db.pool.query('select submission,markdown from journal_notion_source_versions where page_id=$1 order by submission',[daily])).rows.map(v=>[v.submission,v.markdown]),[[1,first],[2,second]]);
+ const third=second.replace('Entry 1.10, SL 1.11, TP 1.08.','Entry 1.09, SL 1.10, TP 1.07.');
+ assert.equal(await resendNotionSource(daily,'Daily card',third),1);
+ const eurLater=(await readNotionImport(daily)).drafts.find(d=>d.instrument==='eur-usd'&&!morning.some(m=>m.id===d.id));
+ assert(eurLater.issues.some(i=>i.startsWith('This section changed')));assert.equal(eurLater.entry.value,1.09);
+ assert.equal(await resendNotionSource(daily,'Daily card','| Pair | Bias | Plan |\n|---|---|---|\n| GBP/USD | SHORT | Only the row changed |\n'+third),0);
+ assert.equal((await readNotionImport(daily)).drafts.length,6);
+ assert.equal(await resendNotionSource(randomUUID(),'Unknown','### EUR/USD\nLONG.'),null);
 
  const nasCmd=create('nas100'),saved=await applyNotionDraft(nas,nasCmd,[]);
  assert.deepEqual(await applyNotionDraft(nas,nasCmd,[]),asJson(saved));
