@@ -44,6 +44,7 @@ try {
  await db.pool.query(await readFile(sourceUrl('database/migrations/075_notion_journal_sources.sql'),'utf8'));
  await db.pool.query(await readFile(sourceUrl('database/migrations/076_notion_source_skip.sql'),'utf8'));
  await db.pool.query(await readFile(sourceUrl('database/migrations/077_notion_resend_submissions.sql'),'utf8'));
+ await db.pool.query(await readFile(sourceUrl('database/migrations/078_notion_card_size.sql'),'utf8'));
  assert.equal((await notionItemResult(old.id)).id,legacyIdea.idea.id);
  assert((await readNotionImports()).some(r=>r.draft.id===legacy.id));
  assert(!(await readNotionImports()).some(r=>r.draft.id===old.id));
@@ -160,6 +161,13 @@ try {
  assert.equal(await resendNotionSource(daily,'Daily card','| Pair | Bias | Plan |\n|---|---|---|\n| GBP/USD | SHORT | Only the row changed |\n'+third),0);
  assert.equal((await readNotionImport(daily)).drafts.length,6);
  assert.equal(await resendNotionSource(randomUUID(),'Unknown','### EUR/USD\nLONG.'),null);
+ // A real daily card outgrew 64 KB (2 Dec 2026): a long Cyrillic resend is kept, an oversized or empty one names its reason.
+ const long=third+'\n### AUD/JPY\nLONG. '+'Синтетический длинный текст. '.repeat(2600);
+ assert(Buffer.byteLength(long)>65536&&Buffer.byteLength(long)<262144);
+ assert.equal(await resendNotionSource(daily,'Daily card',long),1);
+ assert.equal((await readNotionSource(daily)).submission,5);
+ await assert.rejects(resendNotionSource(daily,'Daily card','x'.repeat(262145)),/Notion text is 257 KB, over the 256 KB limit/);
+ await assert.rejects(resendNotionSource(daily,'Daily card',' \n'),/Notion text is empty/);
 
  const nasCmd=create('nas100'),saved=await applyNotionDraft(nas,nasCmd,[]);
  assert.deepEqual(await applyNotionDraft(nas,nasCmd,[]),asJson(saved));

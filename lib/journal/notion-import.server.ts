@@ -12,7 +12,14 @@ const link = 'Черновики Journal';
 const requested = 'Запрошенные пары';
 const acknowledged = 'Обработанные пары';
 const queued = 'К отправке';
-const limit = 65536;
+// A daily card grows with every dictation the agent appends; Cyrillic text takes 2 bytes a character. Migration 078 matches this limit.
+const limit = 262144;
+function checkSource(page:string,markdown:string) {
+  if (!uuid(page)) throw Error('Invalid Notion page id');
+  if (!markdown.trim()) throw Error('Notion text is empty');
+  const size = Buffer.byteLength(markdown);
+  if (size>limit) throw Error('Notion text is '+Math.ceil(size/1024)+' KB, over the '+limit/1024+' KB limit');
+}
 const home = '/journal/notion';
 const reply = 'Ответ Research';
 
@@ -72,7 +79,7 @@ export async function notionItemResult(draft:string) {
 }
 
 export async function captureNotionImport(page:string,title:string,markdown:string,at:string|null,pairs:readonly string[]) {
-  if (!uuid(page) || !markdown.trim() || Buffer.byteLength(markdown)>limit) throw Error('Invalid Notion source page');
+  checkSource(page,markdown);
   const existing = await readNotionImport(page);
   const parsed = notionDrafts(title,markdown);
   for (const pair of pairs) {
@@ -105,7 +112,7 @@ async function saveSourceItem(run:typeof query,source:Source,instrument:string,p
 }
 
 export async function captureNotionSource(page:string,title:string,markdown:string,at:string|null) {
- if(!uuid(page)||!markdown.trim()||Buffer.byteLength(markdown)>limit)throw Error('Invalid Notion source page');
+ checkSource(page,markdown);
  return databaseTransaction(async c=>{
   const {rows:[source]}=await c.query<Source>(`insert into journal_notion_sources(page_id,source_title,markdown,thought_at)
     values($1,$2,$3,$4) on conflict do nothing returning *`,[page,title,markdown,at]);
@@ -122,7 +129,7 @@ export async function captureNotionSource(page:string,title:string,markdown:stri
 // A pair that already has drafts on this page gets one for a new or rewritten section (a changed table row rides along, but alone is not a new thought);
 // a supported pair without drafts here gets all its blocks. Returns null for an unknown page, 'unchanged', or the number of new drafts.
 export async function resendNotionSource(page:string,title:string,markdown:string):Promise<number|'unchanged'|null> {
- if(!uuid(page)||!markdown.trim()||Buffer.byteLength(markdown)>limit)throw Error('Invalid Notion source page');
+ checkSource(page,markdown);
  return databaseTransaction(async c=>{
   const run:typeof query=(...args)=>c.query(...args);
   const {rows:[old]}=await c.query<Source>('select * from journal_notion_sources where page_id=$1 for update',[page]);
