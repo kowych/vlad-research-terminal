@@ -1,4 +1,6 @@
-import {execution,observation,type Idea,type IdeaReview,type Observation} from './model';
+import {authorText,execution,observation,type Entry,type FollowUp,type Idea,type IdeaReview,type Observation} from './model';
+
+export const price=(v:number)=>v.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:8});
 
 // A read projection of existing immutable revisions, never a new storage lifecycle.
 export type JournalActivity={id:string;at:string;published?:boolean}&({kind:'observation';observation:Observation}|{kind:'review';review:IdeaReview});
@@ -50,4 +52,30 @@ export function journalTimelineGroups(idea:Idea){
   groups.push({id:item.id,framed:!!completionId||item.kind==='activity',items:items.slice(i,end<0?i+1:end+1)});if(end>=0)i=end;
  }
  return groups;
+}
+
+export function eventLabel(event:FollowUp){const change=event.change;switch(change.kind){
+ case 'stop':return 'Stop moved to '+price(change.value);
+ case 'targets':return 'Targets revised to '+change.values.map(price).join(' / ');
+ case 'close':return `${change.percent}% closed at ${price(change.price)} · ${change.reason==='stop-loss'?'SL':change.reason==='target'?'TP':'manual'}`;
+ case 'cancel':return 'Cancelled before entry · no trade result';
+ case 'idea-level':return 'Idea cancellation level recorded: '+price(change.value);
+ default:return 'Follow-up / reflection';
+}}
+export function entryStatus(entry:Entry,idea:Idea,t:(value:string)=>string){
+ const c=execution(entry,idea.followUps);
+ return c.closed===0?t('No close recorded'):c.remaining===0?t('Fully closed'):t('Partially closed')+' · '+c.closed+'%';
+}
+// The one line a collapsed timeline record keeps: enough to follow the trade without opening it.
+export function journalRecordPreview(item:JournalTimelineItem,idea:Idea,english:boolean,t:(value:string)=>string):string{
+ if(item.kind==='entry'){
+  const e=item.entry,c=execution(e,idea.followUps);
+  return [t('ENTRY ').trim()+' '+(idea.entries.findIndex(x=>x.id===e.id)+1)+' / '+(e.pattern.kind==='standard'?e.pattern.code:t('Custom pattern')),
+   idea.direction+' '+price(e.price),'SL '+price(e.initialStop),'TP '+e.initialTargets.map(price).join(' / '),entryStatus(e,idea,t),c.resultR===null?'':c.resultR.toFixed(3)+'R'].filter(Boolean).join(' · ');
+ }
+ if(item.kind==='followup'){
+  const event=item.event,note=(authorText(event,event.note,'note',english).text??event.note).trim().split('\n')[0];
+  return [event.change.kind==='note'?'':t(eventLabel(event)),note].filter(Boolean).join(' · ');
+ }
+ return t(item.activity.kind==='review'?'Idea review':item.activity.observation.state==='completed'?'Observation ended':'Observation resumed');
 }

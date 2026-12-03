@@ -21,7 +21,7 @@ import useMemoryGuard,{confirmUnsavedNavigation} from './useMemoryGuard';
 import JournalImages, { ImageGallery, type PendingImage } from './JournalImages';
 import { completeObservation, resumeObservation, correctCloseEvent, saveReview, observation, currentReview, monthLabel, validMonth, shiftMonth, editTranslation, DEMO_ACCOUNTS, standardPattern, customPattern, editPattern, correctEntry, removeEntry, restoreEntry, editFollowUp, addEntry, addFollowUp, captureDaily, continueIn, createIdea, editIdea, editorCancel, dateLabel, warsawInput, possibleInstants, execution, ideaLevel, instant, isCancelled, numberPrice, targets, type Change, type DailyEvidence, type DailyMode, type DemoImage, type Entry, type FollowUp, type Idea, type Pattern } from '@/lib/journal/model';
 
-import {journalActivity,journalTimelineGroups,journalStatus,journalDate,type JournalActivity} from '@/lib/journal/presentation';
+import {journalActivity,journalTimelineGroups,journalStatus,journalDate,journalRecordPreview,entryStatus,eventLabel,price,type JournalActivity} from '@/lib/journal/presentation';
 import { journalDelta, saveJournalCommand, JournalConflict, latestRequest, reconcileDraftImages, journalHistoryChange } from '@/lib/journal/client';
 import type { JournalView } from '@/lib/journal/contracts';
 import { MARKET_CATALOG } from '@/lib/market/catalog';
@@ -87,7 +87,6 @@ function WarsawTime({ label, value, onChange, offsetValue, onOffsetChange, showZ
 }
 const subscribeIdeaHash=(callback:()=>void)=>{window.addEventListener('hashchange',callback);window.addEventListener('popstate',callback);return()=>{window.removeEventListener('hashchange',callback);window.removeEventListener('popstate',callback);};};
 const currentIdeaHash=()=>location.hash;
-const price = (v: number) => v.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:8});
 const field = (data: FormData, name: string) => String(data.get(name) ?? '');
 export function DailyPanel({ evidence }: {
     evidence: DailyEvidence;
@@ -481,19 +480,17 @@ function earlierImages(images:DemoImage[],current:DemoImage[]){return images.fil
 function EntryRecord({entry,idea,english,onEditPattern,onTranslate,onEdit,onClose,onRemove}:{entry:Entry;idea:Idea;english:boolean;onEditPattern:()=>void;onTranslate:()=>void;onEdit:()=>void;onClose:()=>void;onRemove:()=>void}){
  const t=useJournalText(),runtime=useContext(Runtime),index=idea.entries.findIndex(e=>e.id===entry.id),current=execution(entry,idea.followUps),account=DEMO_ACCOUNTS.find(a=>a.id===entry.accountId);
  const confidence=runtime.owner?confidenceDetails(entry.confidence,runtime.confidenceRules??[],english?'en':'ru'):null;
- const closes=idea.followUps.filter(f=>f.entryId===entry.id&&f.change.kind==='close');
  return <div className={s.entryRecord} data-entry-id={entry.id}>
-  <header><span className={s.miniLabel}>{t('ENTRY ')}{index+1} / {entry.pattern.kind==='standard'?entry.pattern.code:t('Custom pattern')}</span><div className={s.entryHeadingRight}>{confidence&&<strong className={s.confidenceBadge} aria-label={t('Confidence')+': '+confidence.score+'/10 · '+confidence.grade}>{confidence.score}/10 · {confidence.grade}</strong>}<span className={s.status}>{current.closed===0?t('No close recorded'):current.remaining===0?t('Fully closed'):t('Partially closed')}</span></div></header>
+  <header><span className={s.miniLabel}>{t('ENTRY ')}{index+1} / {entry.pattern.kind==='standard'?entry.pattern.code:t('Custom pattern')}</span><div className={s.entryHeadingRight}>{confidence&&<strong className={s.confidenceBadge} aria-label={t('Confidence')+': '+confidence.score+'/10 · '+confidence.grade}>{confidence.score}/10 · {confidence.grade}</strong>}<span className={s.status}>{entryStatus(entry,idea,t)}</span></div></header>
   <h4 tabIndex={-1}>{idea.direction}{t(' at ')}{price(entry.price)}</h4>{entry.pattern.kind==='custom'&&<AuthorRecordNotice record={entry} fields={{pattern:entry.pattern.name}} english={english}/>}
   {entry.pattern.kind==='custom'&&<p className={s.entryLabel}><AuthorCopy record={entry} text={entry.pattern.name} name="pattern" english={english} quiet/></p>}
   {runtime.owner&&runtime.writable&&<div className={s.ideaActions}><button type="button" className={s.outlineButton} onClick={onEdit}>{t('Edit entry')}</button><button type="button" className={s.outlineButton} onClick={onClose} disabled={current.remaining<=0}>{t('Record close')}</button><button type="button" className={s.textButton} onClick={onRemove}>{t('Delete entry')}</button></div>}
-  {closes.length>0&&<p className={s.recordedCloses}>{t('Recorded closed')}: {current.closed}% · {t('Remaining to record')}: {current.remaining}%</p>}
-  <p className={s.helper}>{t('Recorded closes describe this entry only. SL and TP do not calculate money or R.')}</p>
   <dl className={s.facts}>{runtime.owner&&<><div><dt>{t('Account · private')}</dt><dd>{t(account?.label??'Not recorded')}</dd></div><div><dt>{t('Planned risk · private')}</dt><dd>{entry.risk?entry.risk.value+' USD':t('Not recorded')}</dd></div></>}
-   {entry.expectedRR!=null&&<div><dt>{t('Expected RR')}</dt><dd>1:{entry.expectedRR}</dd></div>}<div><dt>{t('Initial risk')}</dt><dd>{t('1R · fixed initial base')}</dd></div><div><dt>{t('Realized result')}</dt><dd>{current.resultR===null?t('Not recorded / insufficient data'):t(current.resultR.toFixed(3)+'R · manually recorded')}</dd></div><div><dt>{t('Initial stop')}</dt><dd>{price(entry.initialStop)}</dd></div><div><dt>{t('Initial targets')}</dt><dd>{entry.initialTargets.map(price).join(' / ')}</dd></div>
+   {entry.expectedRR!=null&&<div><dt>{t('Expected RR')}</dt><dd>1:{entry.expectedRR}</dd></div>}<div><dt>{t('Realized result')}</dt><dd>{current.resultR===null?t('Not recorded / insufficient data'):t(current.resultR.toFixed(3)+'R · manually recorded')}</dd></div><div><dt>{t('Initial stop')}</dt><dd>{price(entry.initialStop)}</dd></div><div><dt>{t('Initial targets')}</dt><dd>{entry.initialTargets.map(price).join(' / ')}</dd></div>
   </dl>
   {(current.stop!==entry.initialStop||current.targets.join()!==entry.initialTargets.join())&&<p className={s.currentLevels}>{t('Current stop ')}{price(current.stop)}{t(' · current targets ')}{current.targets.map(price).join(' / ')} <small>{t('from dated follow-ups below')}</small></p>}
   <ImageGallery images={entry.images}/><details className={s.revisionHistory}><summary>{t('More')}</summary>
+  <p>{t('Initial risk')}: {t('1R · fixed initial base')}. {t('Recorded closes describe this entry only. SL and TP do not calculate money or R.')}</p>
   {confidence&&<p className={s.confidenceComment}><strong>{t('Confidence')}: {confidence.score}/10 · {confidence.grade}</strong><br/>{confidence.comment}</p>}
   <p>{t('Original')} {(entry.sourceLanguage??'ru').toUpperCase()}</p>
   <DailyPanel evidence={entry.daily}/>
@@ -503,14 +500,6 @@ function EntryRecord({entry,idea,english,onEditPattern,onTranslate,onEdit,onClos
   </details>
  </div>;
 }
-function eventLabel(event: FollowUp) { const change = event.change; switch (change.kind) {
-    case 'stop': return 'Stop moved to ' + price(change.value);
-    case 'targets': return 'Targets revised to ' + change.values.map(price).join(' / ');
-    case 'close': return `${change.percent}% closed at ${price(change.price)} · ${change.reason==='stop-loss'?'SL':change.reason==='target'?'TP':'manual'}`;
-    case 'cancel': return 'Cancelled before entry · no trade result';
-    case 'idea-level': return 'Idea cancellation level recorded: ' + price(change.value);
-    default: return 'Follow-up / reflection';
-} }
 function TranslationForm({ idea, targetId, onSave, onClose, draft, onDraft, onPending, english }: {
     idea: Idea;
     targetId: string;
@@ -587,7 +576,7 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
     }
     else {
         modal.current?.close();
-        if(completedFocus.current){const done=completedFocus.current;completedFocus.current=null;const article=document.getElementById('idea-'+done.ideaId);const target=done.entryId?article?.querySelector<HTMLElement>('[data-entry-id="'+done.entryId+'"] h4'):ideaHeading(article);target?.focus();target?.scrollIntoView({block:'nearest'});}
+        if(completedFocus.current){const done=completedFocus.current;completedFocus.current=null;const article=document.getElementById('idea-'+done.ideaId);const target=done.entryId?article?.querySelector<HTMLElement>('[data-entry-id="'+done.entryId+'"] h4'):ideaHeading(article);const record=target?.closest<HTMLDetailsElement>('details[data-record]');if(record)record.open=true;target?.focus();target?.scrollIntoView({block:'nearest'});}
         else if(lastOpener.current?.isConnected&&!lastOpener.current.matches(':disabled'))lastOpener.current.focus();else if(lastOpener.current?.isConnected)lastOpener.current.closest('[data-entry-id]')?.querySelector<HTMLElement>('button:not(:disabled)')?.focus();else ideaHeading(document.getElementById(lastIdea.current))?.focus();
     } }, [editor]);
     useEffect(()=>{const id=ideaSelection.id??journalIdeaSelection(null,ideaHash).id;if(!id)return;const article=document.getElementById('idea-'+id);ideaHeading(article)?.focus({preventScroll:true});article?.scrollIntoView({block:'start',behavior:'auto'});},[ideaSelection.id,ideaHash,ideas.length]);
@@ -744,9 +733,9 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
       </div>}<ImageGallery images={idea.images}/>
 
 
-      {!!timeline.length&&<h3 className={s.sectionHeading}>{t('Entries and updates')}</h3>}
-      <div className={s.timeline}>{timeline.map(group=><div key={group.id} className={group.framed?s.timelineItem+' '+s.followup+' '+s.completionReview:undefined} data-completion-group={group.framed?group.id:undefined}>{group.items.map(item=><div className={group.framed?s.groupedEvent:s.timelineItem} key={item.id} data-event-kind={item.kind==='activity'?item.activity.kind:item.kind}>
-       <time className={s.timestamp} dateTime={item.at}>{journalDate(item.at,english?'en':'ru')}</time>
+      {!!timeline.length&&<><h3 className={s.sectionHeading}>{t('Entries and updates')}</h3><div className={s.recordToggles}>{([['Collapse all',false],['Expand all',true]] as const).map(([label,open])=><button key={label} type="button" className={s.textButton} onClick={e=>e.currentTarget.closest('article')?.querySelectorAll<HTMLDetailsElement>('details[data-record]').forEach(d=>{d.open=open;})}>{t(label)}</button>)}</div></>}
+      <div className={s.timeline}>{timeline.map(group=><div key={group.id} className={group.framed?s.timelineItem+' '+s.followup+' '+s.completionReview:undefined} data-completion-group={group.framed?group.id:undefined}>{group.items.map(item=><div className={group.framed?s.groupedEvent:s.timelineItem} key={item.id} data-event-kind={item.kind==='activity'?item.activity.kind:item.kind}><details open data-record className={s.record}>
+       <summary><time className={s.timestamp} dateTime={item.at}>{journalDate(item.at,english?'en':'ru')}</time><span className={s.recordPreview}>{journalRecordPreview(item,idea,english,t)}</span></summary>
        {item.kind==='entry'?<EntryRecord entry={item.entry} idea={idea} english={english} onEdit={()=>setEditor({kind:'entry-edit',id:idea.id,recordId:item.entry.id})} onClose={()=>setEditor({kind:'entry-close',id:idea.id,recordId:item.entry.id})} onRemove={()=>setEditor({kind:'entry-delete',id:idea.id,recordId:item.entry.id})} onEditPattern={()=>setEditor({kind:'pattern',id:idea.id,recordId:item.entry.id})} onTranslate={()=>setEditor({kind:'translation',id:idea.id,recordId:item.entry.id})}/>:
        item.kind==='activity'?<ActivityRecord activity={item.activity} idea={idea} english={english} editable={canEdit} onReview={()=>setEditor({kind:'review',id:idea.id,recordId:state?.completionId})}/>:
        <div className={s.followup}>{owner&&notionImports[item.event.id]&&<Link className={s.importProvenance} href={notionImports[item.event.id]}>{t('Source and Daily')} ↗</Link>}<AuthorRecordNotice record={item.event} fields={{note:item.event.note}} english={english}/>{item.event.change.kind!=='note'&&<h3>{t(eventLabel(item.event))}</h3>}<p><AuthorCopy record={item.event} text={item.event.note} name="note" english={english} quiet/></p><ImageGallery images={item.event.images}/>
@@ -754,7 +743,7 @@ export default function MonthlyJournal({ initialMonth, instrumentId: initialInst
         {canEdit&&<div className={s.ideaActions}><button type="button" className={s.outlineButton} onClick={()=>setEditor({kind:'followup-edit',id:idea.id,recordId:item.event.id})}>{t('Edit update')}</button></div>}
         <details className={s.revisionHistory}><summary>{t('More')}</summary><p>{t('Original')} {(item.event.sourceLanguage??'ru').toUpperCase()}</p>{item.event.entryId&&<p>{t('ENTRY ')}{idea.entries.findIndex(e=>e.id===item.event.entryId)+1}</p>}<TranslationHistory record={item.event}/>{canEdit&&<div className={s.ideaActions}>{item.event.change.kind==='close'&&<button className={s.textButton} onClick={()=>setEditor({kind:'close-edit',id:idea.id,recordId:item.event.id})}>{t('Correct close record')}</button>}<button className={s.textButton} onClick={()=>setEditor({kind:'translation',id:idea.id,recordId:item.event.id})}>{t('Edit translation')}</button></div>}{item.event.closeHistory?.map((h,n)=><p key={'close-'+n}>{t('Before correction')}: {journalDate(h.at,english?'en':'ru')} · {h.change.resultR==null?t('Not recorded'):h.change.resultR+'R'}</p>)}{item.event.history?.map((rev,n)=><p key={n}><AuthorCopy record={rev} text={rev.fields.note} name="note" english={english}/></p>)}</details>
        </div>}
-      </div>)}</div>)}</div>
+      </details></div>)}</div>)}</div>
       <details className={s.revisionHistory}><summary>{t('History and details')}</summary>
       {idea.originMonth !== month && <div className={s.continuation}><span>{t("Continued from ")}{t(monthLabel(idea.originMonth))}</span><button type="button" onClick={() => chooseMonth(idea.originMonth, idea.id)}>{t("Original \u00B7 ")}{t(monthLabel(idea.originMonth))} ↗</button></div>}
        <p>{t('Original')} {(idea.sourceLanguage??'ru').toUpperCase()} · {idea.direction}</p>
