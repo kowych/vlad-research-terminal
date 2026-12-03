@@ -143,3 +143,6 @@
 .recordToggles{display:flex;justify-content:flex-end;gap:1.25rem;margin-top:-.75rem;font-size:12px}
 .recordToggles button{min-height:44px}
 @media(max-width:580px){.record>summary{flex-wrap:wrap;row-gap:.15rem;padding-bottom:.35rem}.record>summary::after{order:2}.recordPreview{order:3;flex-basis:100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+/* Closes and updates of an entry hang under it as a branch. */
+.entryChildren{margin:.75rem 0 0 .5rem;padding-left:1rem;border-left:1px solid var(--line)}
+.entryChildren>.timelineItem:before{left:-1.2rem}

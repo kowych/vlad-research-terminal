@@ -42,10 +42,11 @@ export function journalDate(at:string,locale:'ru'|'en'){
  return new Intl.DateTimeFormat(locale==='ru'?'ru-RU':'en-GB',{timeZone:'Europe/Warsaw',year:'numeric',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(at));
 }
 
+// Records tied to an entry are shown under that entry (journalEntryRecords), not at the top level.
 // One visual frame per completion and its review. Intervening dated records stay
 // in order inside that frame; no event dates or stored relationships are moved.
 export function journalTimelineGroups(idea:Idea){
- const items=journalTimeline(idea),groups:{id:string;framed:boolean;items:JournalTimelineItem[]}[]=[];
+ const items=journalTimeline(idea).filter(item=>!(item.kind==='followup'&&item.event.entryId&&idea.entries.some(e=>e.id===item.event.entryId))),groups:{id:string;framed:boolean;items:JournalTimelineItem[]}[]=[];
  for(let i=0;i<items.length;i++){
   const item=items[i],completionId=item.kind==='activity'&&item.activity.kind==='observation'&&item.activity.observation.state==='completed'?item.activity.observation.completionId:item.kind==='followup'&&item.event.change.kind==='cancel'?item.event.id:null;
   const end=completionId?items.findIndex((next,n)=>n>i&&next.kind==='activity'&&next.activity.kind==='review'&&next.activity.review.completionId===completionId):-1;
@@ -54,6 +55,9 @@ export function journalTimelineGroups(idea:Idea){
  return groups;
 }
 
+export function journalEntryRecords(idea:Idea,entryId:string){return journalTimeline(idea).filter(item=>item.kind==='followup'&&item.event.entryId===entryId);}
+// The manually recorded contribution of one close to the entry's fixed initial 1R; null when not recorded.
+export function closeR(event:FollowUp){return event.change.kind==='close'&&typeof event.change.resultR==='number'?event.change.resultR.toFixed(3)+'R':null;}
 export function eventLabel(event:FollowUp){const change=event.change;switch(change.kind){
  case 'stop':return 'Stop moved to '+price(change.value);
  case 'targets':return 'Targets revised to '+change.values.map(price).join(' / ');
@@ -75,7 +79,7 @@ export function journalRecordPreview(item:JournalTimelineItem,idea:Idea,english:
  }
  if(item.kind==='followup'){
   const event=item.event,note=(authorText(event,event.note,'note',english).text??event.note).trim().split('\n')[0];
-  return [event.change.kind==='note'?'':t(eventLabel(event)),note].filter(Boolean).join(' · ');
+  return [event.change.kind==='note'?'':t(eventLabel(event)),closeR(event)??'',note].filter(Boolean).join(' · ');
  }
  return t(item.activity.kind==='review'?'Idea review':item.activity.observation.state==='completed'?'Observation ended':'Observation resumed');
 }
