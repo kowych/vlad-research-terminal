@@ -2,7 +2,6 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import type {PublicSnapshot} from '@/lib/public-site/snapshot';
 import {recentIdeas} from '@/lib/public-site/recent-ideas';
-import FlowLines from '@/public-site/components/home/FlowLines';
 import GlobeHero from '@/public-site/components/home/GlobeHero';
 import {HeroCopy, Proofs} from '@/public-site/components/home/HomeView';
 import RecentIdeas from '@/public-site/components/RecentIdeas';
@@ -23,7 +22,7 @@ async function lastSnapshot(): Promise<PublicSnapshot | null> {
 export default async function Home() {
   const data = await lastSnapshot();
   return <section className={styles.page}>
-    <div className={styles.top}><FlowLines/><HeroCopy/>{data && <GlobeHero data={data}/>}</div>
+    <div className={styles.top}><HeroCopy/>{data && <GlobeHero data={data}/>}</div>
     <Proofs/>
     {data && <RecentIdeas ideas={recentIdeas(data)} title="From the trading journal"/>}
   </section>;
