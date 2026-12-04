@@ -6,7 +6,7 @@ import RevealOnView from './RevealOnView';
 
 const STEPS: [string, string, string][] = [
  ['Collect', '21 markets · 9 central banks', 'Prices, economic releases and policy rates, each with its source and date.'],
- ['Check', 'No look-ahead', 'Every value keeps the moment it became known, so a past review never sees later data.'],
+ ['Check', 'No hindsight', 'Every number keeps the moment it appeared. A review from 3 Nov sees only what was published by 3 Nov, nothing that came out later.'],
  ['Think', 'My reasoning in Notion', 'Each market note reaches the journal with the context known at that moment.'],
  ['Scenarios', 'AI vs simple rules', 'AI builds scenarios from that context and my notes, including the case against, and is scored against simple rules.'],
  ['Chart', 'Trading journal', 'I test the scenarios on the chart and record the decision and its outcome.'],
