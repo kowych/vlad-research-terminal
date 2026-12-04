@@ -29,7 +29,7 @@ import styles from "./FxTracker.module.css";
 import {dailyRiskLabel,visibleDailyRisk} from '@/lib/market/daily-risk';
 import {FRESHNESS_POLICY} from '@/lib/market/freshness';
 const riskTime=(date:string,locale:string)=>new Intl.DateTimeFormat(locale==='ru'?'ru-RU':'en-GB',{timeZone:'Europe/Warsaw',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(date));
-import {availableMarketFilters, matchesMarketFilter, ASSET_FILTERS, matchesAssetFilter, type AssetFilter, type MarketFilter} from "@/lib/fx-tracker/presentation";
+import {availableMarketFilters, matchesMarketFilter, type MarketFilter} from "@/lib/fx-tracker/presentation";
 const active=(job:TrackerJob|null)=>!!job && ['queued','running'].includes(job.status);
 // Owner presentation only; consumes existing reads without changing their timing.
 export function ownerDailyNotice({value,review,now,starting,job,update,publication,error,ru}:{value:ReturnType<typeof useDailyAi>;review:DailyAiState|null;now:string;starting:boolean;job:TrackerJob|null;update:DailyUpdateState;publication:PublicationState|null;error:string;ru:boolean}){
@@ -108,7 +108,6 @@ export default function FxTracker({initialSnapshot,initialNow,refreshEnabled,ini
  const [error,setError]=useState('');
  const [starting,setStarting]=useState(false);
  const [filter,setFilter]=useState<MarketFilter>('all');
- const [asset,setAsset]=useState<AssetFilter>('all');
  const [expanded,setExpanded]=useState<Set<string>>(new Set());
  const [search,setSearch]=useState('');
  const inFlight=useRef(false);
@@ -162,13 +161,10 @@ export default function FxTracker({initialSnapshot,initialNow,refreshEnabled,ini
   finally{inFlight.current=false;setStarting(false);}
  },[job,locale]);
  const rows=useMemo(()=>dailyScopeMarkets(maMode?[]:dailyMarkets(analysis?.cards??[],snapshot?.priceLocation,now).filter(row=>!publicSnapshot||analysis?.cards.some(c=>c.instrumentId===row.instrumentId))),[analysis,snapshot,now,publicSnapshot,maMode]);
- const assetFilters=ASSET_FILTERS.filter(item=>item.value==='all'||rows.some(row=>matchesAssetFilter(row.instrumentId,item.value)));
- const effectiveAsset=assetFilters.some(item=>item.value===asset)?asset:'all';
- const assetRows=rows.filter(row=>matchesAssetFilter(row.instrumentId,effectiveAsset));
- const availableFilters=availableMarketFilters(assetRows);
+ const availableFilters=availableMarketFilters(rows);
  const effectiveFilter=maMode?'all':availableFilters.some(item=>item.value===filter)?filter:'all';
  const allCollapsed=!rows.some(c=>expanded.has(c.symbol));
- const cards=assetRows.filter(c=>matchesMarketFilter(c.state,effectiveFilter,c.screening) && c.symbol.toLowerCase().includes(search.trim().toLowerCase()));
+ const cards=rows.filter(c=>matchesMarketFilter(c.state,effectiveFilter,c.screening) && c.symbol.toLowerCase().includes(search.trim().toLowerCase()));
  const reminders=useMemo(()=>Object.fromEntries(rows.map(row=>[row.instrumentId,dailyReminders(calendar.data?.events??[],row.instrumentId,now)])),[rows,calendar.data,now]);
  const calendarNotice=calendar.error?(calendar.data?'Calendar update unavailable. Showing the last loaded data.':'Calendar is temporarily unavailable.'):calendar.data?.hasMore?'Some archived events exceed the read limit.':calendar.data&&!hasCurrentSchedule(calendar.data.coverage.scheduleWeeks,now)?'Current week is not loaded.':null;
  const selected=dailyAi.view?.selected;
@@ -203,11 +199,10 @@ export default function FxTracker({initialSnapshot,initialNow,refreshEnabled,ini
   {!compact&&error&&<p className={styles.error} role="alert"><I18nText>Refresh needs attention. See Details.</I18nText></p>}
   {calendarNotice&&!publicSnapshot&&<p className={styles.notice} role="status" data-daily-calendar-notice><I18nText>{calendarNotice}</I18nText></p>}
   <div className={styles.filters}>
-   <div className={styles.assetToolbar}>
-    <div className={styles.stateFilters} role="group" aria-label={t('Asset class')}>{assetFilters.map(item=><button key={item.value} type="button" aria-pressed={effectiveAsset===item.value} onClick={()=>setAsset(item.value)}><I18nText>{item.label}</I18nText></button>)}</div>
+   {((!publicSnapshot&&refreshEnabled)||(compact&&aiNotice.message))&&<div className={styles.assetToolbar}>
     {!publicSnapshot&&refreshEnabled&&<button className={styles.refreshButton} onClick={()=>void refresh()} disabled={starting||active(job)}><I18nText>{starting?'Starting…':active(job)?'Refreshing…':'Refresh'}</I18nText></button>}
     {compact&&aiNotice.message&&<p className={styles.compactNotice} role={aiNotice.alert?'alert':'status'} aria-live={aiNotice.alert?'assertive':'polite'}>{aiNotice.message}{' '}{dailyAi.view?.unknownAttempts?.find(u=>u.canContinue)&&!starting&&!active(job)&&dailyAi.view.latest?.status!=='running'&&<button type="button" className={styles.refreshButton} disabled={dailyAi.confirming} onClick={()=>{const u=dailyAi.view?.unknownAttempts.find(u=>u.canContinue);if(u)void dailyAi.confirmUnknown(u.invocationId);}}>{locale==='ru'?(dailyAi.confirming?'Подтверждение…':'Разрешить новый ручной обзор при неизвестной стоимости'):(dailyAi.confirming?'Confirming…':'Allow a new manual review with this cost still unknown')}</button>}</p>}
-   </div>
+   </div>}
    {!maMode&&analysis&&analysis.strength.ranking.length>0&&<section className={styles.strength} aria-label={t("Currency strength")}><h2><I18nText>{"Currency strength · 5D"}</I18nText></h2>{analysis.strength.ranking.map((row)=><span className={`${styles.currencyChip} ${row.avg>0.15?styles.positive:row.avg< -0.15?styles.negative:styles.neutralChip}`} key={row.ccy}><I18nText>{row.ccy}</I18nText> <strong><I18nText>{row.avg>=0?'+':''}</I18nText><I18nText>{row.avg.toFixed(1)}</I18nText><I18nText>{"%"}</I18nText></strong></span>)}</section>}
    {!maMode&&<div className={styles.stateFilters} role="group" aria-label={t("Market state")}>{availableFilters.map(item=><button key={item.value} type="button" aria-label={t(item.label)} aria-pressed={effectiveFilter===item.value} onClick={()=>setFilter(item.value)}><I18nText>{item.label}</I18nText><span className={styles.filterCount}><I18nText>{item.count}</I18nText></span></button>)}</div>}
    <div className={styles.searchRow}>
