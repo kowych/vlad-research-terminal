@@ -8,12 +8,12 @@ const line=(i,id,t=en)=>p.journalRecordPreview(p.journalTimeline(i).find(x=>x.id
 test('collapsed entry line carries pattern, price, SL/TP, close share and manual R',()=>{
  assert.equal(line(idea,'first'),'ENTRY 1 / BnR · SHORT 1.64778 · SL 1.6518 · TP 1.62 · No close recorded');
  idea=close(idea,50,0.775,'half','Strong support from the zone.\nSecond line stays inside.');
- assert.equal(line(idea,'first'),'ENTRY 1 / BnR · SHORT 1.64778 · SL 1.6518 · TP 1.62 · Partially closed · 50% · 0.775R');
- assert.equal(line(idea,'half'),'50% closed at 1.6384 · manual · 0.775R · Strong support from the zone.');
+ assert.equal(line(idea,'first'),'ENTRY 1 / BnR · SHORT 1.64778 · SL 1.6518 · TP 1.62 · Partially closed · 50% · +0.775R');
+ assert.equal(line(idea,'half'),'50% closed at 1.6384 · manual · +0.775R · Strong support from the zone.');
  idea=close(idea,50,0.775,'rest','Closed the rest.');
- assert.equal(line(idea,'first'),'ENTRY 1 / BnR · SHORT 1.64778 · SL 1.6518 · TP 1.62 · Fully closed · 1.550R');
- assert.equal(line(idea,'rest'),'50% closed at 1.6384 · manual · 0.775R · Closed the rest.');
- assert.match(line(idea,'first',ru),/^ВХОД 1 \/ BnR · SHORT 1\.64778 · SL 1\.6518 · TP 1\.62 · Полностью закрыт · 1\.550R$/);
+ assert.equal(line(idea,'first'),'ENTRY 1 / BnR · SHORT 1.64778 · SL 1.6518 · TP 1.62 · Fully closed · +1.55R');
+ assert.equal(line(idea,'rest'),'50% closed at 1.6384 · manual · +0.775R · Closed the rest.');
+ assert.match(line(idea,'first',ru),/^ВХОД 1 \/ BnR · SHORT 1\.64778 · SL 1\.6518 · TP 1\.62 · Полностью закрыт · \+1\.55R$/);
 });
 test('a plain note shows its first line only',()=>{
  const i=m.addFollowUp(idea,{entryId:null,at:'2026-11-03T10:00:00Z',sourceLanguage:'en',note:'  Price is waiting.\nMore detail.',images:[],change:{kind:'note'}},'note');

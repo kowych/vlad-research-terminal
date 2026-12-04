@@ -7,8 +7,10 @@ import s from './DealLine.module.css';
 
 const OUTCOME: Record<DealOutcome, {en: string; ru: string}> = {
   win: {en: 'Win', ru: 'Прибыль'}, loss: {en: 'Loss', ru: 'Убыток'}, flat: {en: 'Breakeven', ru: 'Безубыток'},
-  closed: {en: 'Closed, no result', ru: 'Закрыта без итога'}, open: {en: 'Open', ru: 'Открыта'}, observing: {en: 'Observing', ru: 'Наблюдение'},
+  closed: {en: 'Closed · R not recorded', ru: 'Закрыта · R не записан'}, open: {en: 'Open', ru: 'Открыта'}, observing: {en: 'Observing', ru: 'Наблюдение'},
 };
+// A closed idea without entries is an observation that ended, not a trade with a missing result.
+const NO_TRADE = {en: 'Observation finished · no trade', ru: 'Наблюдение завершено · без сделки'};
 const daysIn = (month: string) => new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0)).getUTCDate();
 const warsawToday = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
 
@@ -20,7 +22,7 @@ export default function DealLine({marks, months, month, curve, locale, href, onS
 }) {
   const ru = locale === 'ru', viewport = useRef<HTMLDivElement>(null), index = months.indexOf(month);
   const fmt = new Intl.DateTimeFormat(ru ? 'ru-RU' : 'en-GB', {day: 'numeric', month: 'short', timeZone: 'Europe/Warsaw'});
-  const describe = (m: DealMark) => `${labels.instrument(m.instrumentId)} ${m.direction} · ${fmt.format(new Date(m.at))} · ${OUTCOME[m.outcome][locale]}${m.resultR !== null && m.outcome !== 'open' ? ' ' + recordedRLabel(m.resultR) : ''}${m.isPublic === false ? (ru ? ' · приватная' : ' · private') : ''}`;
+  const describe = (m: DealMark) => `${labels.instrument(m.instrumentId)} ${m.direction} · ${fmt.format(new Date(m.at))} · ${(m.outcome === 'closed' && !m.entryCount ? NO_TRADE : OUTCOME[m.outcome])[locale]}${m.resultR !== null && m.outcome !== 'open' ? ' ' + recordedRLabel(m.resultR) : ''}${m.isPublic === false ? (ru ? ' · приватная' : ' · private') : ''}`;
 
   // Keep the selected month in view; reduced motion jumps instead of gliding.
   useEffect(() => {

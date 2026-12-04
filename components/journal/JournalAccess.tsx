@@ -9,5 +9,5 @@ export default function JournalAccess({owner,instrumentId,month}:{owner:boolean;
  const params=useSearchParams(),target=new URLSearchParams(params.toString());
  if(!target.has('month'))target.set('month',month);if(instrumentId&&!target.has('instrument'))target.set('instrument',instrumentId);
  const returnTo=ownerReturnTo('/journal?'+target);
- return <div className={s.accessLinks}>{owner&&<Link href={"/journal/archive?returnTo="+encodeURIComponent(returnTo)}><I18nText>Archive</I18nText></Link>}{owner?<Link href={'/owner?next='+encodeURIComponent(returnTo)}><I18nText>Owner access</I18nText></Link>:<OwnerAccess returnTo={returnTo}/>}</div>;
+ return <div className={s.accessLinks}>{owner?<Link href={'/owner?next='+encodeURIComponent(returnTo)}><I18nText>Owner access</I18nText></Link>:<OwnerAccess returnTo={returnTo}/>}</div>;
 }

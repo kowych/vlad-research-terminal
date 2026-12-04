@@ -49,7 +49,7 @@ export default function OwnerMonthlyOverview({month,writable,notion=false}:{mont
     href={m=>journalIdeaHref(m.instrumentId,m.month,m.id,returnTo)} onSelect={m=>router.push(monthlyOverviewHref(m,filter,q,'',observation),{scroll:false})}
     labels={{instrument:id=>journalInstrument(id)?.label??id,month:m=>t(monthLabel(m))}}/>
   </div>}
-  <header className={s.header}><div className={s.monthResultRow}><h1>{t(monthLabel(month))}</h1>{!loading&&!error&&data?.monthResult&&data.monthResult.known>0&&typeof data.monthResult.resultR==='number'&&<p className={s.monthResult}>{t('Recorded P/L')} {recordedRLabel(data.monthResult.resultR!)}{data.monthResult.missing>0&&<span> · {t('Incomplete records')}</span>}</p>}</div></header>
+  <header className={s.header}><div className={s.monthResultRow}><h1>{t(monthLabel(month))}</h1>{!loading&&!error&&data?.monthResult&&data.monthResult.known>0&&typeof data.monthResult.resultR==='number'&&<p className={s.monthResult}>{t('Recorded P/L')} {recordedRLabel(data.monthResult.resultR!)}<span> · {t('by close date, Warsaw time')}</span>{data.monthResult.missing>0&&<span> · {t('Incomplete records')}</span>}</p>}</div></header>
   <nav className={s.period} aria-label={t('Journal months')}>{[-1,1].map(d=>{const next=shiftMonth(month,d);return validMonth(next)?<Link key={d} href={monthlyOverviewHref(next,filter,q,'',observation)} scroll={false}>{t(d<0?'Previous month':'Next month')} {d<0?'←':'→'}</Link>:null;})}</nav>
   <div className={s.list} aria-busy={loading}>
    {loading?<p role="status">{t('Loading saved journal…')}</p>:error?<p role="alert">{t(error)} <button type="button" onClick={()=>{setState({query:'',data:null,error:''});setAttempt(n=>n+1);}}>{t('Retry loading')}</button> {after&&<Link href={monthlyOverviewHref(month,filter,q,'',observation)}>{t('First page')}</Link>}</p>:data&&<>
@@ -58,5 +58,7 @@ export default function OwnerMonthlyOverview({month,writable,notion=false}:{mont
     <nav className={s.pagination} aria-label={t('Idea pages')}>{Object.entries(data.groupTotals).some(([g,n])=>n>0&&!data.ideas.some(i=>i.group===g))&&<p>{t('More ideas on other pages')}</p>}{after&&<Link href={monthlyOverviewHref(month,filter,q,'',observation)}>{t('First page')}</Link>}{data.next&&<Link href={monthlyOverviewHref(month,filter,q,data.next,observation)}>{t('Next page')} →</Link>}</nav>
    </>}
   </div>
+  {/* I-20: the old dashboard archive stays reachable, below the month, out of the panel's first row. */}
+  <p className={s.archive}><Link href={'/journal/archive?returnTo='+encodeURIComponent(returnTo)}>{t('Archive')}</Link></p>
  </section>;
 }

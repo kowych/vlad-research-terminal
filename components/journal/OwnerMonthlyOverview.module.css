@@ -36,3 +36,4 @@
 .period{margin-bottom:8px}
 @media(max-width:600px){.actions{width:100%}.actions a{flex:1 1 auto}}
 .overview .toolbar+*{margin-top:0}
+.archive{margin-top:3rem;font-size:12px;color:var(--muted)}.archive a{color:inherit;text-decoration:underline;text-underline-offset:3px}
