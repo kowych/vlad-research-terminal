@@ -84,11 +84,12 @@ export function DailyInstrumentCard({row,snapshot,expanded,onExpanded,now,public
    {!ownerPanel&&point&&<span className={styles.poiTag} data-poi-tag={point.timeframe}><I18nText>{poiTag(point)}</I18nText></span>}
    {!ownerPanel&&firstRelease&&<span className={styles.riskSummary}><span className={styles.releaseTitle} title={t(firstRelease.title)}><I18nText>{firstRelease.currency+' · '+firstRelease.title}</I18nText></span><time dateTime={firstRelease.scheduledAt}>~{riskTime(firstRelease.scheduledAt,locale)}</time></span>}
    {maMode&&!compact&&<DailySmaCross state={smaState} now={now}/>}
-   <DailyCalendarReminder reminders={reminders}/>
-  </summary><div className={styles.cardBody}>
+  </summary>
+  <DailyCalendarReminder reminders={reminders}/><div className={styles.cardBody}>
   {compact?<DailyAiCard state={dailyAi} instrumentId={instrumentId} retained={retainedAi}/>:maMode?<DailySma state={smaState} legacy={savedAnalysis}/>:savedAnalysis}
   {actions}
   </div></details>
+  <DailyCalendarReminder reminders={reminders}/>
  </article>;
 }
 export default function FxTracker({initialSnapshot,initialNow,refreshEnabled,initialRevalidating=false,initialUpdate={lastSuccessfulAt:null,attempt:null},publicSnapshot=false,ownerScenarioPairs,scenarioPreviewMode=false,initialSma={},maMode=false}:{initialSma?:DailySmaBoard;maMode?:boolean;scenarioPreviewMode?:boolean;ownerScenarioPairs?:string[];initialSnapshot:AssessedTrackerSnapshot|null;initialNow:string;refreshEnabled:boolean;initialRevalidating?:boolean;initialUpdate?:DailyUpdateState;publicSnapshot?:boolean}) {

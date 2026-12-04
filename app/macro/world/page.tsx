@@ -19,6 +19,7 @@ export default async function WorldPage({searchParams}:{searchParams:Promise<{co
   <p className={styles.meta}><I18nText>{`${data.topics.length} TOPICS`}</I18nText><I18nText>{" · Saved evidence as of "}</I18nText><I18nText>{new Date(data.asOf).toLocaleString('en-GB',{timeZone:'Europe/Warsaw'})}</I18nText><I18nText>{" Warsaw"}</I18nText></p>
   <p className={styles.notice}><I18nText>{"Country labels identify places mentioned in reporting, not financial exposure. Grouped reports share a topic, not necessarily one event. No AI briefing has been generated."}</I18nText></p>
   {data.truncated&&<p className={styles.notice}><I18nText>{"Showing the latest 300 reports. Narrow the country or search to inspect more."}</I18nText></p>}
+  <h2 className="sr-only"><I18nText>{"Topics"}</I18nText></h2>
   <WorldNewsTopics topics={data.topics}/>
   {!data.topics.length&&<p className={styles.empty}><I18nText>{"No retained reports match these filters. This does not establish that nothing happened."}</I18nText></p>}
  </section>;

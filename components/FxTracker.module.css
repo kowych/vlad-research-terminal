@@ -43,7 +43,9 @@
 .legacyAnalysis{margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}.legacyAnalysis>summary{cursor:pointer;color:var(--muted);font-size:11px}.legacyAnalysis[open]>summary{margin-bottom:12px}
 
 /* Saved high-impact events are informational; the SMA output stays independent. */
-.calendarReminder{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;margin-top:8px;font-size:11px;line-height:1.5;min-width:0;overflow-wrap:anywhere;color:var(--muted)}.calendarReminder a{text-decoration:none;text-underline-offset:3px}.calendarReminder a:hover{text-decoration:underline}.calendarReminder a:focus-visible{outline:1px solid var(--foreground);outline-offset:3px}.calendarReminder .calendarMore{white-space:nowrap;text-decoration:underline}
+.calendarReminder{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;margin-top:8px;font-size:11px;line-height:1.5;min-width:0;overflow-wrap:anywhere;color:var(--muted)}/* Reminder links live outside <summary> (no nested controls): one copy after the summary while open, one after the closed card. */
+.card>details[open]+.calendarReminder{display:none}
+.calendarReminder a{text-decoration:none;text-underline-offset:3px}.calendarReminder a:hover{text-decoration:underline}.calendarReminder a:focus-visible{outline:1px solid var(--foreground);outline-offset:3px}.calendarReminder .calendarMore{white-space:nowrap;text-decoration:underline}
 
 /* Owner compact display; guest/public card layout stays unchanged. */
 .compactOwner .assetToolbar{flex-wrap:wrap}.compactOwner .cardHeadline h2{min-width:0}

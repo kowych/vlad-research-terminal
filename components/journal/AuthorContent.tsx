@@ -17,10 +17,11 @@ export function AuthorCopy({record,text,name,english,heading=false,compact=false
  const partial=heading&&['title','thought','entryConditions','invalidation','summary','thesis'].some(k=>typeof values[k]==='string'&&(values[k] as string).trim()&&authorText(record,values[k] as string,k,english).text===null);
  return <><span lang={view.text===null?source:view.lang} data-author-field={name} data-translation-state={view.status}>{view.text??text}</span>{!quiet&&(partial||view.text===null&&(heading||compact||name==='note'||name==='pattern'))&&<small className={s.translationState}>{english?'Russian original · English translation pending or unavailable':'Оригинал на английском · перевод недоступен'}</small>}</>;
 }
-export function IdeaAssessment({record,english}:{record:AuthorVersion&{marketIntent?:string;marketProgress?:string};english:boolean}){
+export function IdeaAssessment({record,english,level=4}:{record:AuthorVersion&{marketIntent?:string;marketProgress?:string};english:boolean;level?:3|4}){
  const t=useJournalText();const fields=assessmentFields.filter(f=>record[f.key]?.trim());
  if(!fields.length)return null;
- return <div className={s.initialAssessment}>{fields.map(f=><section key={f.key}><h4>{t(f.label)}</h4><p className={s.reviewText+' '+s.followupCopy}><AuthorCopy record={record} text={record[f.key]!} name={f.key} english={english} quiet/></p></section>)}</div>;
+ const Heading=level===3?'h3':'h4';
+ return <div className={s.initialAssessment}>{fields.map(f=><section key={f.key}><Heading>{t(f.label)}</Heading><p className={s.reviewText+' '+s.followupCopy}><AuthorCopy record={record} text={record[f.key]!} name={f.key} english={english} quiet/></p></section>)}</div>;
 }
 export function AuthorNavTitle({record,text,english}:{record:AuthorVersion;text:string;english:boolean}){
  const view=authorText(record,text,'title',english);return <span lang={view.text===null?(record.sourceLanguage??'ru'):view.lang}>{view.text??text}</span>;

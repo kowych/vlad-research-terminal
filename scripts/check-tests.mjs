@@ -1,5 +1,5 @@
 import {spawn} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import path from 'node:path';
 import {checkEnvironment} from './check-environment.mjs';
 import {testFiles} from '../tests/_support/test-files.mjs';
@@ -16,7 +16,8 @@ async function run(command,args){
  });
 }
 // Only suites already converted to the real current schema belong in this list.
-const currentDatabase=['tests/journal/deal-line.integration.mjs','tests/fx-tracker/daily-scope.integration.mjs','tests/fx-tracker/sma-market-sessions.integration.mjs','tests/fx-tracker/daily-sma.integration.mjs','tests/fx-tracker/daily-sma-refresh.integration.mjs','tests/journal/api.integration.mjs','tests/journal/persistence-http.mjs','tests/market/daily-scenario-verifier-storage.integration.mjs'];
+// The six other suites from the 2026-11-30 build snapshot were never committed to this branch.
+const currentDatabase=['tests/journal/deal-line.integration.mjs','tests/journal/persistence-http.mjs','tests/research/daily-ai-read.integration.mjs'];
 // Preserved during migration; these are NOT current-backend acceptance.
 const legacyDatabase=[
  'tests/providers/acceptance.integration.mjs',
@@ -43,6 +44,9 @@ const legacyDatabase=[
  'tests/fx-tracker/lifecycle.integration.mjs',
 ];
 const legacyPython=testFiles().filter(file=>file.endsWith('.py')&&readFileSync(file,'utf8').includes('from test_database import'));
+// node --test skips a missing path without failing, so a listed suite that is absent must fail here.
+const missing=(mode==='db'?currentDatabase:mode==='legacy-db'?legacyDatabase:[]).filter(file=>!existsSync(file));
+if(missing.length)throw Error('Listed DB suites are missing: '+missing.join(', '));
 try{
  if(mode==='unit'){
   const files=testFiles();

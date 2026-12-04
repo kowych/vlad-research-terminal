@@ -119,6 +119,7 @@ export default function CountryMacroDesk({ country }: { country: string }) {
     };
   }, [country]);
   if (error&&!desk) return <p className="empty-line"><I18nText>{error.toUpperCase()}</I18nText></p>;
-  if (!desk) return <p className="empty-line"><I18nText>{"LOADING MACRO DATA…"}</I18nText></p>;
+  // The grid always has one card per top metric, so the loading state reserves the same cards (no layout shift).
+  if (!desk) return <div className="live-series-grid" aria-busy="true">{topMetrics.map((definition, i) => <div key={definition.key} className="live-series-card">{i === 0 && <p role="status"><I18nText>{"LOADING MACRO DATA…"}</I18nText></p>}</div>)}</div>;
   return <>{error&&<p className="empty-line"><I18nText>{"Update unavailable. Showing saved macro data."}</I18nText></p>}<div className="live-series-grid">{topMetrics.map((definition) => <SeriesCard key={definition.key} definition={definition} country={country} series={desk.series.find((series) => definition.seriesSlugs.includes(series.slug))} />)}</div></>;
 }

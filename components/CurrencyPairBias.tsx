@@ -11,7 +11,7 @@ export default function CurrencyPairBias({bias,detailed=false}:{bias?:CurrencyBi
   <Link className={styles.heading} href="/macro#currency-rankings">{t('Currency strength')} ↗</Link>
   <p className={styles.scores}><span>{bias.base.currency} <strong>{number.format(bias.base.score)}</strong></span><span>{bias.quote.currency} <strong>{number.format(bias.quote.score)}</strong></span></p>
  </section>;
- return <p data-currency-bias={bias.alignment}>
+ return <p className={styles.inline} data-currency-bias={bias.alignment}>
   <Link href="/macro#currency-rankings">{t(bias.policy===null?'Rate scores':'Policy bias')}</Link>{': '}
   {bias.policy!==null&&<><strong>{t(bias.policy==='long'?'Long':bias.policy==='short'?'Short':'Neutral')}</strong>{' · '}</>}{bias.base.currency} {number.format(bias.base.score)}{' / '}{bias.quote.currency} {number.format(bias.quote.score)}
   {bias.alignment==='conflict'&&<> · {t('Conflict')}</>}

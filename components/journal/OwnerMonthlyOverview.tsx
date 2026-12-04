@@ -32,15 +32,17 @@ export default function OwnerMonthlyOverview({month,writable,notion=false}:{mont
  const data=state.data?.month===month&&state.data.filter===filter&&state.data.q===q&&(state.data.observation??'')===observation?state.data:null;
  const loading=state.query!==query||!data&&!state.error;
  // The deal line covers every month, so it loads once and independently: a failure hides only the line, never the board.
- const [line,setLine]=useState<DealLineData|null>(null);
+ const [line,setLine]=useState<DealLineData|null>(null),[lineSettled,setLineSettled]=useState(false);
  useEffect(()=>{const controller=new AbortController();
-  void fetch('/api/journal?view=owner-deal-line',{cache:'no-store',credentials:'same-origin',signal:controller.signal}).then(async r=>{const value=await r.json();if(r.ok&&value.owner===true&&!controller.signal.aborted)setLine(value);}).catch(()=>{});
+  void fetch('/api/journal?view=owner-deal-line',{cache:'no-store',credentials:'same-origin',signal:controller.signal}).then(async r=>{const value=await r.json();if(r.ok&&value.owner===true&&!controller.signal.aborted)setLine(value);}).catch(()=>{}).finally(()=>{if(!controller.signal.aborted)setLineSettled(true);});
   return()=>controller.abort();
  },[attempt]);
  const error=state.query===query?state.error:'';
 
  return <section className={s.overview} aria-label={t('Monthly idea overview')}>
   <div className={s.toolbar}><JournalAccess owner month={month}/>{(writable||notion)&&<div className={s.actions}>{notion&&<Link className={s.secondary} href="/journal/notion">{t('Notion drafts')}</Link>}{writable&&<Link className={s.primary} prefetch={false} href={newJournalIdeaHref(month,'',returnTo)}>{t('New idea')} ＋</Link>}</div>}</div>
+  {/* Until the line arrives, an invisible empty copy holds its height so the month header does not jump; it never shows numbers. */}
+  {!line&&!lineSettled&&<div className={line_s.hero} aria-hidden="true" style={{visibility:'hidden'}}><DealStats ideas={0} open={0} total={{resultR:null,known:0,missing:0}} locale={locale}/><DealLine marks={[]} months={[month]} month={month} curve={[]} locale={locale} href={()=>''} onSelect={()=>{}} labels={{instrument:id=>id,month:m=>m}}/></div>}
   {line&&<div className={line_s.hero}>
    <DealStats ideas={line.marks.length} open={line.open} total={line.total} locale={locale}/>
    <DealLine marks={line.marks} months={withMonth(line.months,month)} month={month} curve={line.curve} locale={locale}

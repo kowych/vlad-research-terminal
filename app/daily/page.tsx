@@ -13,5 +13,5 @@ async function Markets(){
  return <FxTracker maMode={owner} initialSma={sma} initialSnapshot={result?.snapshot??null} initialNow={new Date().toISOString()} initialRevalidating={result?.revalidating??false} initialUpdate={update} refreshEnabled={owner&&process.env.FX_TRACKER_REFRESH_ENABLED==='1'&&(process.env.NODE_ENV==='development'||process.env.FX_TRACKER_LOCAL_MODE==='1')}/>;
 }
 export default function DailyPage(){
- return <section className="page-shell"><header className="fx-page-heading"><h1><I18nText>{'FX Tracker'}</I18nText></h1></header><Suspense fallback={<p role="status"><I18nText>{'Loading…'}</I18nText></p>}><Markets/></Suspense></section>;
+ return <section className="page-shell"><header className="fx-page-heading"><h1><I18nText>{'FX Tracker'}</I18nText></h1></header><Suspense fallback={<p role="status" className="loading-reserve"><I18nText>{'Loading…'}</I18nText></p>}><Markets/></Suspense></section>;
 }

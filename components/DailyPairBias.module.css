@@ -4,6 +4,9 @@
 .result { font-size:.95rem; }
 .result [data-direction="long"] { color:var(--success,#568870); }
 .result [data-direction="short"] { color:var(--danger,#b36b65); }
+/* Light background needs darker direction colours for 4.5:1 text contrast (#568870 and #b36b65 are 3.9:1 on #fafaf9). */
+:global(html[data-theme="light"]) .result [data-direction="long"] { color:var(--success,#3f6d56); }
+:global(html[data-theme="light"]) .result [data-direction="short"] { color:var(--danger,#9a524c); }
 .layers,.reason { font-size:.78rem; color:var(--muted,#71717a); }
 .layers { gap:1rem; }
 

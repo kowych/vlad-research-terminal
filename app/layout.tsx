@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import SkipLink from "@/components/SkipLink";
 import LanguageProvider from '@/components/LanguageProvider';
 import {cookies} from 'next/headers';
 import {LANGUAGE_COOKIE,language} from '@/lib/i18n';
@@ -26,7 +27,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale=language((await cookies()).get(LANGUAGE_COOKIE)?.value);
   return (
     <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full bg-[#0a0a0a] text-zinc-100"><LanguageProvider initial={locale}><Navbar /><main>{children}</main><Footer /></LanguageProvider></body>
+      <body className="min-h-full bg-[#0a0a0a] text-zinc-100"><LanguageProvider initial={locale}><SkipLink /><Navbar /><main id="main">{children}</main><Footer /></LanguageProvider></body>
     </html>
   );
 }

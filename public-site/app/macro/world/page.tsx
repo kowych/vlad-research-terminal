@@ -1,2 +1,2 @@
-import PageHeader from '@/components/PageHeader';import News from '../../../components/News';import {DemoNotice} from '../../../components/Notices';
-export const metadata={title:'World context'};export default function World(){return <section className="page-shell"><PageHeader title="World context"/><DemoNotice/><News/></section>;}
+import PageHeader from '@/components/PageHeader';import I18nText from '@/components/I18nText';import News from '../../../components/News';import {DemoNotice} from '../../../components/Notices';
+export const metadata={title:'World context'};export default function World(){return <section className="page-shell"><PageHeader title="World context"/><DemoNotice/><h2 className="sr-only"><I18nText>{'Development timeline'}</I18nText></h2><News/></section>;}

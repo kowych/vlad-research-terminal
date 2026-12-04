@@ -13,7 +13,7 @@ export async function withDailyAiLease<T>(id:string,work:(signal:AbortSignal)=>P
  const stop=new AbortController(),abort=()=>stop.abort(Error('daily-worker-interrupted'));const lost=()=>abort();c.on('error',lost);process.once('SIGTERM',abort);process.once('SIGINT',abort);
  try{return await work(stop.signal);}finally{process.removeListener('SIGTERM',abort);process.removeListener('SIGINT',abort);c.removeListener('error',lost);try{await c.query("select pg_advisory_unlock(hashtextextended('daily-ai-execution:'||$1,0))",[id]);}catch{/* Lost connection already released its lease. */}}
 });}
-export async function dailyInterruptionView(state:DailyAiState){
+export async function dailyInterruptionView<T extends Pick<DailyAiState,'id'|'status'>>(state:T){
  if(state.status!=='running')return state;const owner=await savedOwner(state.id);if(!owner||dailyOwnerAlive(owner))return state;
  const {rows:[r]}=await query<{unknown:number;cost:string}>(`select count(*) filter(where ${assistantActualSql()} is null)::int unknown,coalesce(sum(${assistantActualSql()}),0)::text cost from fundamental_ai_budget_events r left join fundamental_ai_budget_events t on t.invocation_id=r.invocation_id and t.phase in ('completed','failed') where r.phase='reserved' and r.run_id=$1`,[state.id]);
  return {...state,status:'failed' as const,error:'daily-ai-interrupted',unknownCalls:r.unknown,costMicrousd:Number(r.cost)};
