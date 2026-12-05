@@ -271,8 +271,10 @@ export function correctCloseEvent(idea:Idea,eventId:string,input:{at:string;resu
  const at=instant(input.at);if(at<entry.at)throw Error('A close cannot predate its entry.');
  if(input.resultR!==null&&(!Number.isFinite(input.resultR)||Math.abs(input.resultR)>10000))throw Error('R must be a finite explicitly recorded contribution to the fixed initial 1R.');
  if(at===old.at&&(old.change.resultR??null)===input.resultR)return idea;
- const next={...old,at,change:{...old.change,resultR:input.resultR},closeHistory:[...(old.closeHistory??[]),{correctedAt:instant(correctedAt),at:old.at,change:structuredClone(old.change)}]};
+ // Read copies carry the derived resultPct (percent.ts); it is never part of the stored record.
+ const plain=(c:Change):Change=>{const copy=structuredClone(c);if(copy.kind==='close')delete copy.resultPct;return copy;};
+ const next={...old,at,change:{...plain(old.change),resultR:input.resultR},closeHistory:[...(old.closeHistory??[]).map(h=>({...h,change:plain(h.change)})),{correctedAt:instant(correctedAt),at:old.at,change:plain(old.change)}]} as FollowUp;
  let check={...idea,followUps:[] as FollowUp[]};
- for(const event of idea.followUps.filter(f=>f.entryId===entry.id).map(f=>f.id===eventId?next:f).sort((a,b)=>a.at.localeCompare(b.at)))check=addFollowUp(check,event,event.id);
+ for(const event of idea.followUps.filter(f=>f.entryId===entry.id).map(f=>f.id===eventId?next:{...f,change:plain(f.change)}).sort((a,b)=>a.at.localeCompare(b.at)))check=addFollowUp(check,event,event.id);
  return {...idea,followUps:idea.followUps.map(f=>f.id===eventId?next:f)};
 }
