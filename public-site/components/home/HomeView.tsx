@@ -34,7 +34,7 @@ export function Proofs() {
 export function HomeFooter({data}: {data: PublicSnapshot}) {
   return <>
     <RecentIdeas ideas={recentIdeas(data)} title="From the trading journal"/>
-    <div className={styles.foot}><SnapshotNotice asOf={data.asOf}/><Link href="/sources"><I18nText>Sources and snapshot scope</I18nText></Link></div>
+    <div className={styles.foot}><SnapshotNotice asOf={data.asOf}/><Link href="/sources"><I18nText>Data sources</I18nText></Link></div>
   </>;
 }
 

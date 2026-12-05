@@ -3,7 +3,8 @@
 .hero{--win:#4ade80;--loss:#f87171;--soft:color-mix(in srgb,var(--foreground) 72%,var(--background));margin:-48px 0 56px}
 :global(html[data-theme="light"]) .hero{--win:#15803d;--loss:#b91c1c}
 
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 28px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 12px}
+.statsNote{margin:0 0 28px;font-size:12px;line-height:1.5;color:var(--soft)}
 .stats>div{min-width:0;display:grid;grid-template-rows:1fr auto}
 .stats dt{font-family:var(--font-geist-mono),monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .stats dt small{font-size:inherit;letter-spacing:.06em;text-transform:none}
