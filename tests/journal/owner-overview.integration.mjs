@@ -108,7 +108,7 @@ test('Open/Observing/Closed match manual execution, filtered totals and stable 5
   const group=i.entries.some(e=>execution(e,i.followUps).remaining>0)?'open':observation(i)?.state==='completed'?'closed':'observing';expected.set(id,group);fixtures.push({id,instrument,group});
  }
  const before=await fingerprint();let sqlCalls=0;
- const a=await read({month:'2026-08'},(...args)=>{sqlCalls++;return db.pool.query(...args);}),b=await read({month:'2026-08',after:a.next});assert.equal(sqlCalls,1);assert.equal(a.total,64);assert.equal(a.ideas.length,50);assert.equal(b.ideas.length,14);assert.equal(b.next,null);
+ const a=await read({month:'2026-08'},(...args)=>{if(String(args[0]).includes('position_dashboards'))sqlCalls++;return db.pool.query(...args);}) /* ideas and closes in one statement; account sizes are a separate small read */,b=await read({month:'2026-08',after:a.next});assert.equal(sqlCalls,1);assert.equal(a.total,64);assert.equal(a.ideas.length,50);assert.equal(b.ideas.length,14);assert.equal(b.next,null);
  assert.equal(new Set([...a.ideas,...b.ideas].map(i=>i.id)).size,64);assert.deepEqual(a.groupTotals,b.groupTotals);assert.equal(Object.values(a.groupTotals).reduce((n,v)=>n+v,0),64);
  for(const item of [...a.ideas,...b.ideas])assert.equal(item.group,expected.get(item.id),item.id);
  for(const group of ['open','observing','closed'])assert.equal(a.groupTotals[group],fixtures.filter(f=>f.group===group).length);

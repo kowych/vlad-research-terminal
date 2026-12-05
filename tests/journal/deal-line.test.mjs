@@ -7,7 +7,7 @@ const {publicJournalPage} = await load('lib/public-site/journal-overview.ts');
 
 const done = at => ({state: 'completed', at, reason: 'finished', completionId: 'c-' + at});
 const entry = (id, at) => ({id, ideaId: 'x', at, recordedAt: at, pattern: {kind: 'standard', code: 'Flag'}, price: 1, initialStop: 0.9, initialTargets: [1.2], daily: {state: 'unavailable'}, images: []});
-const close = (id, entryId, at, percent, resultR) => ({id, ideaId: 'x', entryId, at, note: '', images: [], change: {kind: 'close', percent, ...(resultR === undefined ? {} : {resultR})}});
+const close = (id, entryId, at, percent, resultR) => ({id, ideaId: 'x', entryId, at, note: '', images: [], change: {kind: 'close', percent, ...(resultR === undefined ? {} : {resultR, resultPct: resultR})}}); // results are read as % (resultPct); 1R = 1% here
 function idea(id, at, {entries = [], followUps = [], observation, direction = 'LONG', months = [at.slice(0, 7)]} = {}) {
   return {id, at, title: id, direction, thought: '', originMonth: months[0], months, entries, followUps, images: [], isPublic: true, ...(observation ? {observation} : {})};
 }

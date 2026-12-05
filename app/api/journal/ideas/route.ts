@@ -1,4 +1,5 @@
-import {journalCommand} from '@/lib/journal/repository.server';
+import {journalCommand,readAccountSizes} from '@/lib/journal/repository.server';
+import {withPercent} from '@/lib/journal/percent';
 import {requireJournalWrite,commandBody,journalFailure,journalHeaders} from '@/lib/journal/http.server';
 import {startPublicationWorker} from '@/lib/public-site/publication.server';
 import {queueJournalTranslation} from '@/lib/translation/author.server';
@@ -12,5 +13,6 @@ export async function POST(request:Request){try{
   try{await queueJournalTranslation(saved.idea,recordId);}catch{console.error('Author translation could not be queued; original remains saved.');}
  }
  if(saved.publicationRequested)await startPublicationWorker();
- return Response.json(saved,{headers:journalHeaders});
+ // The percentage is added for the response only; the saved idea and Notion receipts keep the recorded R alone.
+ return Response.json({...saved,idea:withPercent(saved.idea,await readAccountSizes())},{headers:journalHeaders});
 }catch(e){return journalFailure(e);}}

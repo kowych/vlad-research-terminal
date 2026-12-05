@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type {NowItem} from '@/lib/journal/deal-line';
 import {journalInstrument} from '@/lib/journal/instruments';
 import {price} from '@/lib/journal/presentation';
-import {recordedRLabel} from '@/lib/journal/results';
+import {percentLabel} from '@/lib/journal/percent';
 import {AuthorCopy} from './AuthorContent';
 import useJournalText from './useJournalText';
 import s from './JournalNow.module.css';
@@ -37,7 +37,7 @@ export default function JournalNow({items,href,locale}:{items:NowItem[];href:(it
   <ul className={s.cards}>{items.map(item=>{const days=now===null?null:Math.floor((now-Date.parse(item.lastAt))/864e5);return <li key={item.id}>
    <Link prefetch={false} className={s.card} href={href(item)}>
     <span className={s.top}><span className={s.symbol}>{journalInstrument(item.instrumentId)?.label??item.instrumentId} <small>{item.direction}</small></span>
-     <span className={s.badge} data-group={item.group}><i aria-hidden="true"/>{t(item.group==='open'?'Position open':'Watching')}{item.resultR!==null&&<> · <b data-sign={item.resultR>0?'up':item.resultR<0?'down':undefined}>{recordedRLabel(item.resultR)}</b></>}</span></span>
+     <span className={s.badge} data-group={item.group}><i aria-hidden="true"/>{t(item.group==='open'?'Position open':'Watching')}{item.resultR!==null&&<> · <b data-sign={item.resultR>0?'up':item.resultR<0?'down':undefined}>{percentLabel(item.resultR)}</b></>}</span></span>
     <span className={s.title}><AuthorCopy record={item} text={item.title} name="title" english={locale==="en"} quiet/></span>
     {item.position?<Levels p={item.position}/>:item.cancelLevel!==null&&<span className={s.meta}>{t('Cancellation level')}: {price(item.cancelLevel)}</span>}
     <span className={s.meta} data-stale={days!==null&&days>STALE_DAYS?'':undefined}>{t('Last update')}: <time dateTime={item.lastAt}>{day(item.lastAt)}</time>{days!==null&&<> · {days===0?t('today'):days===1?t('yesterday'):`${days} ${t('days ago')}`}</>}</span>

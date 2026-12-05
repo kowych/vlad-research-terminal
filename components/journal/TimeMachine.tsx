@@ -4,7 +4,7 @@ import Image from 'next/image';
 import {useEffect,useMemo,useRef,useState,type KeyboardEvent,type PointerEvent,type ReactNode} from 'react';
 import type {Idea} from '@/lib/journal/model';
 import {journalDate,price,type JournalTimelineItem} from '@/lib/journal/presentation';
-import {recordedRLabel} from '@/lib/journal/results';
+import {percentLabel} from '@/lib/journal/percent';
 import {ideaAtStep,knownMap,stageStep,startStep,timeMachineSteps,timeScale,tradeMap,type MachineStep,type MapEntry} from '@/lib/journal/time-machine';
 import {AuthorCopy} from './AuthorContent';
 import useJournalText from './useJournalText';
@@ -16,7 +16,7 @@ type T=(v:string)=>string;
 const sign=(r:number|null|undefined)=>r==null?undefined:r>0?'up':r<0?'down':undefined;
 function kind(step:MachineStep){const it=step.item;if(!it)return 'idea';if(it.kind==='entry')return 'entry';if(it.kind==='followup')return it.event.change.kind;return it.activity.kind==='review'?'review':'observation';}
 const LEGEND:Record<string,string>={idea:'idea',entry:'entry',note:'update',stop:'level change',targets:'level change','idea-level':'level change',close:'close',cancel:'cancel',observation:'end of observation',review:'review'};
-function closeSign(step:MachineStep){const it=step.item;return it?.kind==='followup'&&it.event.change.kind==='close'?sign(it.event.change.resultR):undefined;}
+function closeSign(step:MachineStep){const it=step.item;return it?.kind==='followup'&&it.event.change.kind==='close'?sign(it.event.change.resultPct):undefined;}
 
 // One glyph per record type, drawn around (0,0).
 function Mark({step,direction}:{step:MachineStep;direction:Idea['direction']}){switch(kind(step)){
@@ -57,7 +57,7 @@ function MapView({entries,i,focus,direction,t}:{entries:MapEntry[];i:number;focu
  if(target!==undefined)labels.push([y(target),'TP '+price(target)]);if(stop!==undefined)labels.push([y(stop),'SL → '+price(stop)]);
  labels.sort((a,b)=>a[0]-b[0]);let last=-1e9;
  const axisText=labels.map(([v,l],n)=>{const yy=Math.max(v+3,last+12);last=yy;return <text key={n} className={s.level} x={W-axis+8} y={yy}>{l}</text>;});
- const described=k.map(v=>`E${v.n} ${direction} ${price(v.price)}, SL ${price(v.stops.at(-1)?.value??v.stop)}${v.targets.length?', TP '+price(v.targets[0]):''}${v.closes.map(c=>', '+c.percent+'%'+(c.resultR!==null?' '+recordedRLabel(c.resultR):'')).join('')}`).join('; ');
+ const described=k.map(v=>`E${v.n} ${direction} ${price(v.price)}, SL ${price(v.stops.at(-1)?.value??v.stop)}${v.targets.length?', TP '+price(v.targets[0]):''}${v.closes.map(c=>', '+c.percent+'%'+(c.resultR!==null?' '+percentLabel(c.resultR):'')).join('')}`).join('; ');
  return <svg className={s.map} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t('Trade map')+': '+described}>
   <rect className={s.risk} x={x} width={w} y={Math.min(y(e.price),y(e.stop))} height={Math.abs(y(e.stop)-y(e.price))}/>
   {target!==undefined&&<rect className={s.reward} x={x} width={w} y={Math.min(y(e.price),y(target))} height={Math.abs(y(target)-y(e.price))}/>}
@@ -124,7 +124,7 @@ export default function TimeMachine({idea,english,owner,body,list}:{idea:Idea;en
     <div onPointerDown={down} onPointerUp={up} className={s.swipe}><Stage key={step.id} steps={steps} i={i} t={t}/></div>
     <div className={s.side}>
      <dl className={s.state}><div><dt>{t('Open at this moment')}</dt><dd>{step.open.length?step.open.map(o=>`E${o.entry} · ${o.remaining}%`).join(', '):'—'}</dd></div>
-      <div><dt>{t('R recorded so far')}</dt><dd data-sign={sign(step.resultR)}>{step.resultR===null?'—':recordedRLabel(step.resultR)}</dd></div></dl>
+      <div><dt>{t('Result so far')}</dt><dd data-sign={sign(step.resultR)}>{step.resultR===null?'—':percentLabel(step.resultR)}</dd></div></dl>
      {entries.length>0&&<figure className={s.mapFigure}><figcaption>{t('Trade map')} · {t('recorded prices only')}</figcaption><MapView entries={entries} i={i} focus={focus} direction={idea.direction} t={t}/></figure>}
      <div className={s.texts}>{texts.map((x,k)=><div key={steps[k].id} className={s.record} data-current={k===i||undefined} aria-hidden={k!==i||undefined} inert={k!==i}>{x}</div>)}</div>
     </div>

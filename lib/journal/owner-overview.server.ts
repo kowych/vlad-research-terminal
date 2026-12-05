@@ -6,6 +6,9 @@ import {monthInput,JOURNAL_KIND,type OwnerJournalPage} from './contracts';
 import {journalInstrument} from './instruments';
 import {journalMonth,type Idea} from './model';
 import {dealLineData} from './deal-line';
+import {closePct,withPercent} from './percent';
+import {ideaRecordedResult,sumRecordedR} from './results';
+import {readAccountSizes} from './repository.server';
 
 type Cursor={scope:string;asOf:string;at:string;id:string};
 function stamp(v:unknown):v is string{
@@ -46,14 +49,8 @@ export async function readOwnerJournalPage(input:{month:string;filter?:string;q?
  filtered as(select * from classified where ($8='' or ($8='ongoing' and obs in ('watching','unmarked')) or ($8='completed' and obs in ('finished','cancelled-before-entry')) or ($8='unreviewed' and obs in ('finished','cancelled-before-entry') and (idea->'review'->>'completionId' is distinct from completion))) and ($3='' or instrument_slug=$3) and ($4='' or position(lower($4) in lower(concat(idea->>'title',' ',idea->>'thought',' ',instrument_label,' ',instrument_slug)))>0)),
  page as(select * from filtered where ($6::timestamptz is null or (updated_at,id)<($6::timestamptz,$7::uuid)) order by updated_at desc,id desc limit 51),
  limited as(select * from page order by updated_at desc,id desc limit 50),
- visible as(select limited.*,case when board_group='closed' and jsonb_array_length(coalesce(idea->'entries','[]'))>0 and not exists(
- select 1 from jsonb_array_elements(idea->'entries') e left join lateral(
- select count(*) n,sum((f->'change'->>'percent')::double precision order by f->>'at',n) closed,
- bool_and(coalesce(jsonb_typeof(f->'change'->'resultR')='number',false)) known
- from jsonb_array_elements(coalesce(idea->'followUps','[]')) with ordinality events(f,n) where f->>'entryId'=e->>'id' and f->'change'->>'kind'='close'
- ) c on true where c.n=0 or floor((100-coalesce(c.closed,0))*1e6+0.5)<>0 or not coalesce(c.known,false)
- ) then (select sum((f->'change'->>'resultR')::numeric) from jsonb_array_elements(coalesce(idea->'followUps','[]')) f where f->'change'->>'kind'='close' and exists(select 1 from jsonb_array_elements(idea->'entries') e where e->>'id'=f->>'entryId')) end result_r from limited),
- month_closes as(select distinct on(d.id,f->>'id') d.id,f from position_dashboards d,clock,
+ visible as(select * from limited),
+ month_closes as(select distinct on(d.id,f->>'id') d.id,f,d.content->'idea' idea from position_dashboards d,clock,
  lateral jsonb_array_elements(coalesce(d.content->'idea'->'followUps','[]')) f
  where d.owner_key='local-owner' and d.content->>'kind'=$2 and d.updated_at<=clock.at and f->'change'->>'kind'='close'
  and exists(select 1 from jsonb_array_elements(coalesce(d.content->'idea'->'entries','[]')) e where e->>'id'=f->>'entryId')
@@ -61,7 +58,7 @@ export async function readOwnerJournalPage(input:{month:string;filter?:string;q?
  and (f->>'at')::timestamptz<((($1||'-01')::date+interval '1 month')::timestamp at time zone 'Europe/Warsaw') order by d.id,f->>'id')
  select jsonb_build_object('month',$1::text,'filter',$3::text,'q',$4::text,'observation',$8::text,
  'asOf',(select to_char(at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') from clock),
- 'monthResult',(select jsonb_build_object('resultR',sum(case when jsonb_typeof(f->'change'->'resultR')='number' then (f->'change'->>'resultR')::numeric end),'known',count(*) filter(where jsonb_typeof(f->'change'->'resultR')='number'),'missing',count(*) filter(where coalesce(jsonb_typeof(f->'change'->'resultR')<>'number',true))) from month_closes),
+ 'monthCloses',coalesce((select jsonb_agg(jsonb_build_object('resultR',f->'change'->'resultR','entry',(select e from jsonb_array_elements(coalesce(c.idea->'entries','[]')) e where e->>'id'=f->>'entryId' limit 1))) from month_closes c),'[]'::jsonb),
  'total',(select count(*) from filtered),'groupTotals',(select jsonb_build_object('open',count(*) filter(where board_group='open'),'observing',count(*) filter(where board_group='observing'),'closed',count(*) filter(where board_group='closed')) from filtered),'hasMore',(select count(*)>50 from page),
  'instruments',coalesce((select jsonb_agg(distinct instrument_slug order by instrument_slug) from eligible),'[]'::jsonb),
  'last',(select jsonb_build_object('at',to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),'id',id) from visible order by updated_at,id limit 1),
@@ -69,9 +66,12 @@ export async function readOwnerJournalPage(input:{month:string;filter?:string;q?
  'translation',case when jsonb_typeof(idea->'translation')='object' then jsonb_build_object(
  'sourceRevision',idea->'translation'->'sourceRevision','targetLanguage',idea->'translation'->'targetLanguage','demo',idea->'translation'->'demo',
  'fields',jsonb_strip_nulls(jsonb_build_object('title',left(idea->'translation'->'fields'->>'title',10000),'thought',left(idea->'translation'->'fields'->>'thought',320)))) end,
- 'resultR',result_r,'group',board_group,'observationState',obs,'reviewed',coalesce(obs in ('finished','cancelled-before-entry') and idea->'review'->>'completionId'=completion,false),'direction',idea->>'direction','at',idea->>'at','savedAt',to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),'entryCount',jsonb_array_length(coalesce(idea->'entries','[]'::jsonb)),'updateCount',jsonb_array_length(coalesce(idea->'followUps','[]'::jsonb)))) order by updated_at desc,id desc) from visible),'[]'::jsonb)) result`,
+ 'idea',idea,'group',board_group,'observationState',obs,'reviewed',coalesce(obs in ('finished','cancelled-before-entry') and idea->'review'->>'completionId'=completion,false),'direction',idea->>'direction','at',idea->>'at','savedAt',to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),'entryCount',jsonb_array_length(coalesce(idea->'entries','[]'::jsonb)),'updateCount',jsonb_array_length(coalesce(idea->'followUps','[]'::jsonb)))) order by updated_at desc,id desc) from visible),'[]'::jsonb)) result`,
  [month,JOURNAL_KIND,filter,q,cursor?.asOf??null,cursor?.at??null,cursor?.id??null,observation]);
- const {last,hasMore,...result}=page.result;
+ const {last,hasMore,monthCloses,...rest}=page.result as typeof page.result&{monthCloses:{resultR:unknown;entry:Idea['entries'][number]|null}[]};
+ const sizes=monthCloses.length||rest.ideas.some(i=>i.group==='closed')?await readAccountSizes(run):[],known=monthCloses.map(c=>closePct(c.resultR,c.entry??undefined,sizes)).filter((v):v is number=>v!==null);
+ const ideas=rest.ideas.map(row=>{const {idea,...item}=row as typeof row&{idea:Idea};const value=item.group==='closed'?ideaRecordedResult(withPercent(idea,sizes)):null;return value===null?item:{...item,resultR:value};});
+ const result={...rest,ideas,monthResult:{resultR:known.length?sumRecordedR(known):null,known:known.length,missing:monthCloses.length-known.length}};
  return {...result,next:hasMore&&last?Buffer.from(JSON.stringify({scope,asOf:result.asOf,at:last.at,id:last.id})).toString('base64url'):null};
 }
 
@@ -79,6 +79,7 @@ export async function readOwnerJournalPage(input:{month:string;filter?:string;q?
 export async function readOwnerDealLine(run:typeof query=query){
  const {rows}=await run<{instrument_slug:string;idea:Idea}>(`select instrument_slug,content->'idea' idea from position_dashboards
  where owner_key='local-owner' and content->>'kind'=$1`,[JOURNAL_KIND]);
- const ideas=rows.filter(r=>journalInstrument(r.instrument_slug)&&r.idea&&typeof r.idea.at==='string').map(r=>({idea:r.idea,instrumentId:r.instrument_slug}));
+ const sizes=await readAccountSizes(run);
+ const ideas=rows.filter(r=>journalInstrument(r.instrument_slug)&&r.idea&&typeof r.idea.at==='string').map(r=>({idea:withPercent(r.idea,sizes),instrumentId:r.instrument_slug}));
  return dealLineData(ideas,journalMonth(new Date().toISOString()));
 }

@@ -18,9 +18,9 @@
 .hollow{fill:var(--background);stroke:var(--foreground);stroke-width:1.5}
 .stroke{stroke:var(--foreground);stroke-width:1.5}
 .closeMark{fill:var(--muted)}.closeMark[data-sign="up"]{fill:var(--win)}.closeMark[data-sign="down"]{fill:var(--loss)}
-/* Wider than the text column when the screen allows: the screenshot gets the space, height fits the viewport. */
-.replay{--side:300px;--gap:28px;--stageMax:max(560px,calc((100svh - var(--site-header-height,64px) - 170px) * 1.55));--w:max(100%,min(calc(100vw - 48px),calc(var(--stageMax) + var(--side) + var(--gap))));width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
-.stageRow{display:grid;grid-template-columns:minmax(0,1fr) var(--side);gap:var(--gap);align-items:start;margin-top:12px}
+/* Same width on every screen: the idea column plus 80px a side; the records column keeps 2/5 so notes stay prominent. */
+.replay{--gap:28px;--stageMax:max(480px,calc((100svh - var(--site-header-height,64px) - 170px) * 1.55));--w:min(calc(100vw - 48px),calc(100% + 160px));width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
+.stageRow{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);gap:var(--gap);align-items:start;margin-top:12px}
 .swipe{touch-action:pan-y;min-width:0}
 /* Fixed proportion (median of published screenshots), no frame; the chart carries its own edge. */
 .stage{margin:0}
@@ -45,7 +45,7 @@
 .record>div{margin:0;padding:0;border:0;background:none}
 /* The stage already shows the step's screenshot. */
 .record [data-gallery]{display:none}
-.mapFigure{margin:0 0 20px}
+.mapFigure{max-width:360px;margin:0 0 20px}
 .mapFigure figcaption{margin-bottom:8px;font:11px var(--font-geist-mono),monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .map{display:block;width:100%;aspect-ratio:300/180;overflow:visible}
 .map text{font:10px var(--font-geist-mono),monospace;fill:var(--foreground)}

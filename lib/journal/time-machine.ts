@@ -3,6 +3,7 @@ import {execution, type DemoImage, type FollowUp, type Idea} from './model';
 import {journalTimeline, type JournalTimelineItem} from './presentation';
 import {sumRecordedR} from './results';
 
+// resultR fields hold % of the account (each close's resultPct) since 5 Dec 2026.
 export type MachineStep = {id: string; at: string; item: JournalTimelineItem | null; images: DemoImage[];
   open: {entry: number; remaining: number}[]; resultR: number | null; missingR: number};
 
@@ -11,7 +12,7 @@ export function timeMachineSteps(idea: Idea): MachineStep[] {
   for (const item of [null, ...journalTimeline(idea)]) {
     if (item?.kind === 'entry') entries.push(item.entry);
     if (item?.kind === 'followup') events.push(item.event);
-    const closes = events.filter(f => f.change.kind === 'close' && entries.some(e => e.id === f.entryId)).map(f => f.change.kind === 'close' ? f.change.resultR : null);
+    const closes = events.filter(f => f.change.kind === 'close' && entries.some(e => e.id === f.entryId)).map(f => f.change.kind === 'close' ? f.change.resultPct : null);
     const known = closes.filter((r): r is number => typeof r === 'number' && Number.isFinite(r));
     steps.push({id: item?.id ?? idea.id, at: item?.at ?? idea.at, item,
       images: item === null ? idea.images : item.kind === 'entry' ? item.entry.images : item.kind === 'followup' ? item.event.images : [],
@@ -30,7 +31,7 @@ export function tradeMap(idea: Idea, steps: MachineStep[]): MapEntry[] {
     const own = idea.followUps.filter(f => f.entryId === e.id);
     return {n: i + 1, step: at(e.id), price: e.price, stop: e.initialStop, targets: e.initialTargets,
       stops: own.flatMap(f => f.change.kind === 'stop' ? [{step: at(f.id), value: f.change.value}] : []),
-      closes: own.flatMap(f => f.change.kind === 'close' ? [{step: at(f.id), price: f.change.price, percent: f.change.percent, resultR: typeof f.change.resultR === 'number' ? f.change.resultR : null}] : [])};
+      closes: own.flatMap(f => f.change.kind === 'close' ? [{step: at(f.id), price: f.change.price, percent: f.change.percent, resultR: typeof f.change.resultPct === 'number' ? f.change.resultPct : null}] : [])};
   });
 }
 

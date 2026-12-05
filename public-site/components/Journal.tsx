@@ -13,7 +13,7 @@ import {validMonth,monthLabel,shiftMonth} from '@/lib/journal/model';
 import {journalInstrument} from '@/lib/journal/instruments';
 import {publicJournalPage,publicJournalMonthHref,publicJournalIdeas} from '@/lib/public-site/journal-overview';
 import {dealLineData,withMonth} from '@/lib/journal/deal-line';
-import {recordedRLabel} from '@/lib/journal/results';
+import {percentLabel} from '@/lib/journal/percent';
 import type {PublicSnapshot} from '@/lib/public-site/snapshot';
 import s from '@/components/journal/OwnerMonthlyOverview.module.css';
 import hero from '@/components/journal/DealLine.module.css';
@@ -33,7 +33,7 @@ export default function PublicJournal({data}:{data:Pick<PublicSnapshot,'asOf'|'m
     labels={{instrument:id=>journalInstrument(id)?.label??id,month:m=>t(monthLabel(m))}}/>
   </div>
   <JournalNow items={line.now} locale={locale} href={i=>ideaHref(i)}/>
-  <header className={s.header}><div className={s.monthResultRow}><h1>{t(monthLabel(month))}</h1>{page.monthResult!.known>0&&<p className={s.monthResult}>{t('Recorded P/L')} {recordedRLabel(page.monthResult!.resultR!)}<span> · {t('by close date, Warsaw time')}</span>{page.monthResult!.missing>0&&<span> · {t('Incomplete records')}</span>}</p>}</div></header>
+  <header className={s.header}><div className={s.monthResultRow}><h1>{t(monthLabel(month))}</h1>{page.monthResult!.known>0&&<p className={s.monthResult}>{t('Recorded P/L')} {percentLabel(page.monthResult!.resultR!)}<span> · {t('by close date, Warsaw time')}</span>{page.monthResult!.missing>0&&<span> · {t('Incomplete records')}</span>}</p>}</div></header>
   <nav className={s.period} aria-label={t('Journal months')}>{[-1,1].map(d=>{const next=shiftMonth(month,d);return validMonth(next)?<Link key={d} href={publicJournalMonthHref(next)} scroll={false}>{t(d<0?'Previous month':'Next month')} {d<0?'←':'→'}</Link>:null;})}</nav>
   <JournalIdeaBoard data={page} month={month} returnTo={returnTo} locale={locale} t={t}/>
   <nav className={s.pagination} aria-label={t('Idea pages')}>{Object.entries(page.groupTotals).some(([g,n])=>n>0&&!page.ideas.some(i=>i.group===g))&&<p>{t('More ideas on other pages')}</p>}{offset>0&&<Link href={publicJournalMonthHref(month)}>{t('First page')}</Link>}{page.next&&<Link href={publicJournalMonthHref(month,Number(page.next))}>{t('Next page')} →</Link>}</nav>

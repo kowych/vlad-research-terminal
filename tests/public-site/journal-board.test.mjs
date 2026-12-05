@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 Error.stackTraceLimit=0;
 const {publicJournalPage,publicJournalMonthHref}=await import(moduleUrl(new URL('../../lib/public-site/journal-overview.ts',import.meta.url))),{journalBoardGroup,journalStatus}=await import(moduleUrl(new URL('../../lib/journal/presentation.ts',import.meta.url))),{authorText}=await import(moduleUrl(new URL('../../lib/journal/model.ts',import.meta.url))),{journalIdeaHref}=await import(moduleUrl(new URL('../../lib/journal/idea-navigation.ts',import.meta.url)));
 const idea=(extra={})=>({id:randomUUID(),originMonth:'2026-10',months:['2026-10','2026-11'],title:'English observation',thought:'Do not include this excerpt',sourceLanguage:'en',revision:2,direction:'LONG',at:'2026-10-01T12:00:00Z',entryConditions:'',invalidation:'',invalidationLevel:null,images:[],entries:[],followUps:[],...extra});
-const entry=()=>({id:randomUUID(),initialStop:1.07,initialTargets:[1.1],risk:{unit:'USD',value:998877},accountId:'PRIVATE_ACCOUNT'}),close=(e,percent,resultR,extra={})=>({id:randomUUID(),entryId:e.id,at:'2026-10-31T23:30:00Z',change:{kind:'close',percent,resultR},...extra});
+const entry=()=>({id:randomUUID(),initialStop:1.07,initialTargets:[1.1],risk:{unit:'USD',value:998877},accountId:'PRIVATE_ACCOUNT'}),close=(e,percent,resultR,extra={})=>({id:randomUUID(),entryId:e.id,at:'2026-10-31T23:30:00Z',change:{kind:'close',percent,resultPct:resultR},...extra}); // public snapshots carry % only
 const snapshot=(items,extra={})=>({asOf:'2026-11-09T09:47:37Z',journal:{views:{'eur-usd|2026-11':{ideas:items}},overviews:{},...extra}});
 test('shared recorded-execution grouping: completed position stays Open, full close stays Observing, cancelled/resumed/removed entries',()=>{
  const e=entry(),watch=idea(),open=idea({entries:[e],followUps:[close(e,40,0.4)]}),endedOpen=idea({...open,observation:{state:'completed',at:'2026-11-02T12:00:00Z',completionId:randomUUID()}});
@@ -27,9 +27,9 @@ test('50+ static pagination is stable with tied dates; group counts are full-mon
  assert.equal(p1.ideas.length,50);assert.equal(p2.ideas.length,14);assert.equal(new Set([...p1.ideas,...p2.ideas].map(i=>i.id)).size,64);assert.deepEqual(p1.groupTotals,{observing:32,open:0,closed:32});assert.deepEqual(p2.groupTotals,p1.groupTotals);assert.equal(p2.next,null);
  for(const v of ['NaN','-50','1','500000000','foreign-owner-cursor'])assert.deepEqual(publicJournalPage(s,'2026-11',v).ideas,p1.ideas);
 });
-test('public R uses only saved public contributions, null/zero retained and Warsaw close month deduped',()=>{
+test('public % uses only saved public contributions, null/zero retained and Warsaw close month deduped',()=>{
  const e=entry(),c=close(e,100,0),a=idea({entries:[e],followUps:[c],observation:{state:'completed'}}),s=snapshot([a]);s.journal.views['eur-usd|2026-10']={ideas:[a]};const p=publicJournalPage(s,'2026-11');assert.deepEqual(p.monthResult,{known:1,missing:0,resultR:0});assert.equal(p.ideas[0].resultR,0);assert.equal(publicJournalPage(s,'2026-10').monthResult.resultR,null);
- a.followUps[0].change.resultR=null;assert.deepEqual(publicJournalPage(s,'2026-11').monthResult,{known:0,missing:1,resultR:null});assert.equal(publicJournalPage(s,'2026-11').ideas[0].resultR,null);
+ a.followUps[0].change.resultPct=null;assert.deepEqual(publicJournalPage(s,'2026-11').monthResult,{known:0,missing:1,resultR:null});assert.equal(publicJournalPage(s,'2026-11').ideas[0].resultR,null);
  a.followUps=[close(e,40,0.4),close(e,60,-1)];assert.equal(publicJournalPage(s,'2026-11').monthResult.resultR,-0.6);assert.equal(publicJournalPage(s,'2026-11').ideas[0].resultR,-0.6);
  const source=readFileSync(new URL('../../public-site/components/Journal.tsx',import.meta.url),'utf8');assert(!/fetch\(|owner-overview|New idea|JournalOverview/.test(source));assert(source.includes('owner={false} writable={false}'));assert(source.includes('JournalIdeaBoard'));
 });

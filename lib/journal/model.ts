@@ -47,7 +47,7 @@ export type EntryCorrection={at:string;previous:Omit<Entry,'corrections'>};
 export type RemovedEntry={entryIndex:number;followUpIndices:number[];direction:Idea['direction'];entry:Entry;followUps:FollowUp[];removedAt:string};
 export function manualExpectedRR(value:number){if(!Number.isFinite(value)||value<=0||value>1e12)throw Error('Expected RR must be a positive finite number.');return value;}
 export type Entry=AuthorVersion&{confidence?:number|null;expectedRR?:number|null;corrections?:EntryCorrection[];history?:TextRevision[];accountId?:string;risk?:Risk|null;riskR?:number|null;id:string;ideaId:string;at:string;recordedAt:string;pattern:Pattern;price:number;initialStop:number;initialTargets:number[];daily:DailyEvidence;images:DemoImage[]};
-export type Change={kind:'note'}|{kind:'stop';value:number}|{kind:'targets';values:number[]}|{kind:'close';percent:number;price:number;reason:'manual'|'target'|'stop-loss';resultR?:number|null}|{kind:'cancel'}|{kind:'idea-level';value:number};
+export type Change={kind:'note'}|{kind:'stop';value:number}|{kind:'targets';values:number[]}|{kind:'close';percent:number;price:number;reason:'manual'|'target'|'stop-loss';resultR?:number|null;resultPct?:number|null}|{kind:'cancel'}|{kind:'idea-level';value:number};
 export type TextRevision=AuthorVersion&{images?:DemoImage[];fields:Record<string,string>};
 export type FollowUp=AuthorVersion&{closeHistory?:{correctedAt:string;at:string;change:Extract<Change,{kind:'close'}>}[];history?:TextRevision[];id:string;ideaId:string;entryId:string|null;at:string;note:string;images:DemoImage[];change:Change};
 export type Observation={state:'watching'|'completed';at:string;completionId?:string;reason?:'finished'|'cancelled-before-entry';entryNotBefore?:string};
@@ -139,7 +139,9 @@ export function execution(entry:Entry,followUps:FollowUp[]){
   if(event.change.kind==='close')closed+=event.change.percent;
  }
  const closes=followUps.filter(e=>e.entryId===entry.id&&e.change.kind==='close');const resultR=closes.length&&closes.every(e=>e.change.kind==='close'&&typeof e.change.resultR==='number'&&Number.isFinite(e.change.resultR))?closes.reduce((n,e)=>n+(e.change.kind==='close'?e.change.resultR??0:0),0):null;
- return {resultR,stop,targets:goals,closed:Math.round(closed*1e6)/1e6,remaining:Math.round((100-closed)*1e6)/1e6};
+ // % of the account: present only after withPercent (read side), null while any close lacks it.
+ const resultPct=closes.length&&closes.every(e=>e.change.kind==='close'&&typeof e.change.resultPct==='number'&&Number.isFinite(e.change.resultPct))?Math.round(closes.reduce((n,e)=>n+(e.change.kind==='close'?e.change.resultPct??0:0),0)*1e6)/1e6:null;
+ return {resultR,resultPct,stop,targets:goals,closed:Math.round(closed*1e6)/1e6,remaining:Math.round((100-closed)*1e6)/1e6};
 }
 export function addEntry(idea:Idea,input:Omit<Entry,'id'|'ideaId'|'daily'|'recordedAt'>,mode:DailyMode,id:string):Idea{
  if(isCancelled(idea))throw Error('This idea was cancelled before entry. No trade was created.');
@@ -173,6 +175,7 @@ export function addFollowUp(idea:Idea,input:Omit<FollowUp,'id'|'ideaId'>,id:stri
  if(entry&&['stop','targets','close'].includes(change.kind)&&execution(entry,idea.followUps.filter(e=>e.at<=at)).remaining<=0)throw Error('This entry was already fully closed at this time.');
  if(change.kind==='close'){
   if(change.resultR!=null&&(!Number.isFinite(change.resultR)||Math.abs(change.resultR)>10000))throw Error('R must be a finite explicitly recorded contribution to the fixed initial 1R.');
+  if('resultPct' in change)throw Error('The percentage is computed on read and cannot be recorded.');
   numberPrice(change.price);if(!Number.isFinite(change.percent)||change.percent<=0||change.percent>execution(entry!,idea.followUps).remaining)throw Error('Closing percentage exceeds the remaining original size.');
  }
  const event:FollowUp={...structuredClone(input),id,ideaId:idea.id,revision:1,sourceLanguage:input.sourceLanguage??'ru',translation:input.translation,at,note:text(input.note,'Follow-up text')};

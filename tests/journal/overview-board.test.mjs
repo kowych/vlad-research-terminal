@@ -28,5 +28,5 @@ test('save-date presentation has exact compact form and Warsaw DST without chang
 test('Closed P/L is absent for no-entry/missing and visible for known zero or signed R only',()=>{
  const closed=row('closed',1);let html=render({ideas:[{...closed,entryCount:0,resultR:0}],groupTotals:{open:0,observing:0,closed:1}});assert(!html.includes('P/L'));
  for(const resultR of [undefined,null])assert(!render({ideas:[{...closed,resultR}],groupTotals:{open:0,observing:0,closed:1}}).includes('P/L'));
- assert(render({ideas:[{...closed,resultR:0}],groupTotals:{open:0,observing:0,closed:1}}).includes('P/L 0R'));assert(render({ideas:[{...closed,resultR:3.2}],groupTotals:{open:0,observing:0,closed:1}}).includes('P/L +3.2R'));
+ assert(render({ideas:[{...closed,resultR:0}],groupTotals:{open:0,observing:0,closed:1}}).includes('P/L 0%'));assert(render({ideas:[{...closed,resultR:3.2}],groupTotals:{open:0,observing:0,closed:1}}).includes('P/L +3.2%'));
 });

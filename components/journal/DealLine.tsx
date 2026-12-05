@@ -1,20 +1,20 @@
 'use client';
 import {useEffect, useRef, type CSSProperties, type KeyboardEvent} from 'react';
 import Link from 'next/link';
-import {recordedRLabel} from '@/lib/journal/results';
+import {percentLabel} from '@/lib/journal/percent';
 import type {DealLineData, DealMark, DealOutcome} from '@/lib/journal/deal-line';
 import s from './DealLine.module.css';
 
 const OUTCOME: Record<DealOutcome, {en: string; ru: string}> = {
   win: {en: 'Win', ru: 'Прибыль'}, loss: {en: 'Loss', ru: 'Убыток'}, flat: {en: 'Breakeven', ru: 'Безубыток'},
-  closed: {en: 'Closed · R not recorded', ru: 'Закрыта · R не записан'}, open: {en: 'Open', ru: 'Открыта'}, observing: {en: 'Observing', ru: 'Наблюдение'},
+  closed: {en: 'Closed · result unknown', ru: 'Закрыта · результат неизвестен'}, open: {en: 'Open', ru: 'Открыта'}, observing: {en: 'Observing', ru: 'Наблюдение'},
 };
 // A closed idea without entries is an observation that ended, not a trade with a missing result.
 const NO_TRADE = {en: 'Observation finished · no trade', ru: 'Наблюдение завершено · без сделки'};
 const daysIn = (month: string) => new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0)).getUTCDate();
 const warsawToday = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
 
-// One shared line for the owner and public journals: marks at the time of writing over the running R curve;
+// One shared line for the owner and public journals: marks at the time of writing over the running result curve (% of the account);
 // the selected month drives the board below.
 export default function DealLine({marks, months, month, curve, locale, href, onSelect, labels}: {
   marks: DealMark[]; months: string[]; month: string; curve: DealLineData['curve']; locale: 'en' | 'ru';
@@ -22,7 +22,7 @@ export default function DealLine({marks, months, month, curve, locale, href, onS
 }) {
   const ru = locale === 'ru', viewport = useRef<HTMLDivElement>(null), index = months.indexOf(month);
   const fmt = new Intl.DateTimeFormat(ru ? 'ru-RU' : 'en-GB', {day: 'numeric', month: 'short', timeZone: 'Europe/Warsaw'});
-  const describe = (m: DealMark) => `${labels.instrument(m.instrumentId)} ${m.direction} · ${fmt.format(new Date(m.at))} · ${(m.outcome === 'closed' && !m.entryCount ? NO_TRADE : OUTCOME[m.outcome])[locale]}${m.resultR !== null && m.outcome !== 'open' ? ' ' + recordedRLabel(m.resultR) : ''}${m.isPublic === false ? (ru ? ' · приватная' : ' · private') : ''}`;
+  const describe = (m: DealMark) => `${labels.instrument(m.instrumentId)} ${m.direction} · ${fmt.format(new Date(m.at))} · ${(m.outcome === 'closed' && !m.entryCount ? NO_TRADE : OUTCOME[m.outcome])[locale]}${m.resultR !== null && m.outcome !== 'open' ? ' ' + percentLabel(m.resultR) : ''}${m.isPublic === false ? (ru ? ' · приватная' : ' · private') : ''}`;
 
   // Keep the selected month in view; reduced motion jumps instead of gliding.
   useEffect(() => {
@@ -64,9 +64,9 @@ export default function DealLine({marks, months, month, curve, locale, href, onS
           <path className={s.zero} d={`M0 ${zero}H${W}`} vectorEffect="non-scaling-stroke"/>
           <path className={s.stroke} d={d} vectorEffect="non-scaling-stroke"/>
         </svg>
-        <span className={s.zeroLabel} style={{top: zero + '%'}}>0R</span>
+        <span className={s.zeroLabel} style={{top: zero + '%'}}>0%</span>
         {/* The total sits at the last close, so it stays on screen with the month that produced it; near the end it flips left. */}
-        {curve.length > 0 && (() => { const x = xOf(curve.at(-1)!.day); return <span className={s.endLabel} data-sign={last > 0 ? 'up' : last < 0 ? 'down' : undefined} data-flip={x > W - 25 || undefined} style={{left: x / W * 100 + '%', top: yOf(last) + '%'}}>{recordedRLabel(last)}</span>; })()}
+        {curve.length > 0 && (() => { const x = xOf(curve.at(-1)!.day); return <span className={s.endLabel} data-sign={last > 0 ? 'up' : last < 0 ? 'down' : undefined} data-flip={x > W - 25 || undefined} style={{left: x / W * 100 + '%', top: yOf(last) + '%'}}>{percentLabel(last)}</span>; })()}
       </div>
       {months.map(m => {
         const days = daysIn(m), inMonth = marks.filter(x => x.month === m);

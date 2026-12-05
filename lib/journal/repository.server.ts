@@ -11,8 +11,9 @@ import {PositionError} from '@/lib/positions/contracts';
 import {JOURNAL_KIND,checked,visibility,object,id,text,monthInput,ideaInput,entryInput,followupInput,imageInputs,pattern,language,type JournalView,type JournalOverview} from './contracts';
 import {dailyAiEvidence,legacyEvidence,type DailyAiCard} from './daily-context';
 import {DAILY_AI_VERSION} from '../research/daily-ai';
-import {createIdea,editIdea,correctCloseEvent,addEntry,correctEntry,removeEntry,restoreEntry,addFollowUp,editPattern,editFollowUp,continueIn,editTranslation,editJournalSummary,type JournalSummary,type Idea,type DemoImage,type DailyEvidence,journalMonth} from './model';
+import {createIdea,editIdea,correctCloseEvent,addEntry,correctEntry,removeEntry,restoreEntry,addFollowUp,editPattern,editFollowUp,continueIn,editTranslation,editJournalSummary,type JournalSummary,type Idea,type DemoImage,type DailyEvidence,journalMonth,DEMO_ACCOUNTS} from './model';
 import {publicIdea,publicJournalSummary} from './public';
+import {withPercent,type AccountSize} from './percent';
 import {imagePublicationAllowed} from './media';
 import {requestPublication} from '../public-site/coordination.mjs';
 type Row={id:string;slug:string;instrument_slug:string;version:number;content:{kind:string;idea:Idea}};
@@ -55,8 +56,27 @@ export async function readJournal(instrumentValue:string,monthValue:string,owner
  const rows=(await run<Row>(`select d.id::text,d.content,d.version from position_dashboards d where d.instrument_slug=$1 and d.owner_key='local-owner' and d.content->>'kind'=$2 and ($3 or (d.content->'idea'->>'isPublic'='true' and exists(select 1 from journal_memberships j join journal_months m on m.id=j.month_id where j.dashboard_id=d.id and m.is_public))) and ($3 or not exists(select 1 from journal_months hidden where hidden.owner_key=d.owner_key and hidden.instrument_slug=d.instrument_slug and hidden.month=$4::date and not hidden.is_public)) and exists(select 1 from journal_memberships j join journal_months m on m.id=j.month_id where j.dashboard_id=d.id and m.month=$4::date and ($3 or m.is_public)) order by d.content->'idea'->>'at',d.id`,[instrument.id,JOURNAL_KIND,owner,value+'-01'])).rows;
  const visible=rows.filter(r=>r.content.idea.months.includes(value));
  const histories=visible.length?(await run<ActivityRevision&{dashboard_id:string}>(`select dashboard_id::text,version,action,(content->'idea'->>'isPublic'='true') "isPublic",content->'idea'->'observation' observation,content->'idea'->'review' review from position_revisions where dashboard_id=any($1::uuid[]) and action in ('journal:observation-complete','journal:observation-resume','journal:review-save','journal:auto-translation') order by dashboard_id,version`,[visible.map(r=>r.id)])).rows:[];
+ const sizes=await readAccountSizes(run);
  for(const row of visible){const history=histories.filter(r=>r.dashboard_id===row.id);row.content.idea.activity=journalActivity(row.content.idea,history);if(owner)row.content.idea.recordHistory=history.filter(r=>r.action==='journal:observation-complete'||r.action==='journal:observation-resume').map(({version,action,observation})=>({version,action,observation}));}
- return {...(owner?{confidenceRules:CONFIDENCE_RULES}:{}),journal:m?{id:m.id,instrumentId:instrument.id,month:value,isPublic:m.is_public}:null,ideas:await Promise.all(visible.map(r=>owner?ownerImages(r.content.idea,run):publicIdea(r.content.idea))),versions:owner?Object.fromEntries(visible.map(r=>[r.id,r.version])):{},instruments:visible.length?[instrument.id]:[],continuingIds:[]};
+ return {...(owner?{confidenceRules:CONFIDENCE_RULES}:{}),journal:m?{id:m.id,instrumentId:instrument.id,month:value,isPublic:m.is_public}:null,ideas:await Promise.all(visible.map(r=>owner?ownerImages(withPercent(r.content.idea,sizes),run):publicIdea(withPercent(r.content.idea,sizes)))),versions:owner?Object.fromEntries(visible.map(r=>[r.id,r.version])):{},instruments:visible.length?[instrument.id]:[],continuingIds:[]};
+}
+// Private account sizes (migration 079). Before 079 is applied the journal still reads; results show as unknown.
+export async function readAccountSizes(run:typeof query=query):Promise<AccountSize[]>{
+ if(!(await run<{ok:boolean}>("select to_regclass('journal_account_sizes') is not null ok")).rows[0].ok)return [];
+ return (await run<AccountSize>(`select account_id "accountId",effective_from::text "from",size_usd::float8 usd from journal_account_sizes where owner_key='local-owner' order by account_id,effective_from`)).rows;
+}
+// Owner edits of account sizes. A change alters public % results, so it requests publication like a journal save.
+export async function saveAccountSize(input:Record<string,unknown>){
+ const accountId=String(input.accountId),from=String(input.from),remove=input.remove===true,usd=Number(input.usd);
+ if(!DEMO_ACCOUNTS.some(a=>a.id===accountId))throw new PositionError(400,'Choose an account.');
+ if(!/^\d{4}-\d\d-\d\d$/.test(from)||new Date(from+'T00:00:00Z').toISOString().slice(0,10)!==from)throw new PositionError(400,'Enter a valid date.');
+ if(!remove&&!(Number.isFinite(usd)&&usd>0&&usd<1e12))throw new PositionError(400,'Enter a positive account size in USD.');
+ return databaseTransaction(async c=>{
+  if(remove)await c.query("delete from journal_account_sizes where owner_key='local-owner' and account_id=$1 and effective_from=$2::date",[accountId,from]);
+  else await c.query("insert into journal_account_sizes(account_id,effective_from,size_usd) values($1,$2::date,$3) on conflict(owner_key,account_id,effective_from) do update set size_usd=excluded.size_usd,updated_at=clock_timestamp()",[accountId,from,usd]);
+  await requestPublication(c,'journal-update');
+  return {sizes:await readAccountSizes((...args)=>c.query(...args))};
+ });
 }
 async function ownerImages(idea:Idea,run:typeof query):Promise<Idea>{
  const copy=structuredClone(idea),records=[copy,...copy.entries,...copy.followUps];

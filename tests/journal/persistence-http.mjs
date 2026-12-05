@@ -150,7 +150,8 @@ try{
  const wrongVersion=await command({...concurrent,requestKey:key()},[],409);assert.match(wrongVersion.message,/draft/i);
  checks.push('nested financial canaries stripped; immutable journal revisions; parallel replay has one effect; stale concurrent command409');
  idea=duplicates[0].idea;version=duplicates[0].version;await update('followup',{id:key(),sourceLanguage:'en',at:'2026-10-23T14:30:00Z',entryId:first.id,note:'Fixture: manually recorded close of 40% of the original entry; contribution 0.8R.',images:[],change:{kind:'close',percent:40,price:1.09,reason:'manual',resultR:0.8}});
- const afterR=await json('/api/journal?instrument=eur-usd&month=2026-10',{auth:false});noPrivate(afterR);assert.equal(afterR.ideas[0].followUps.at(-1).change.resultR,0.8);
+ const afterR=await json('/api/journal?instrument=eur-usd&month=2026-10',{auth:false});noPrivate(afterR);assert.equal(afterR.ideas[0].followUps.at(-1).change.resultR,undefined,'R stays private');assert.equal(afterR.ideas[0].followUps.at(-1).change.resultPct,null,'before migration079 the journal still reads; no size: no %');
+ await db.query(await readFile('database/migrations/079_journal_account_sizes.sql','utf8')); await db.query("insert into journal_account_sizes(account_id,effective_from,size_usd) values('prop','2026-01-01',100000)");const sized=await json('/api/journal?instrument=eur-usd&month=2026-10',{auth:false});noPrivate(sized);assert.equal(sized.ideas[0].followUps.at(-1).change.resultPct,0.745736,'0.8R × 932.17 USD ÷ 100 000 USD');assert(!JSON.stringify(sized).includes('100000'),'the account size never leaves the server');
  // Catalog/strip is derived from authorized Journal records, never Daily data.
  await json('/api/journal',{method:'POST',body:{instrumentId:'eth-usd',month:'2026-10',requestKey:key()}},201);
  const emptyOwner=await json('/api/journal?instrument=eth-usd&month=2026-10'),emptyGuest=await json('/api/journal?instrument=eth-usd&month=2026-10',{auth:false});

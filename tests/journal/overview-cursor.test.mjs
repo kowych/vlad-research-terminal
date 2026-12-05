@@ -13,7 +13,7 @@ test('valid leap day and microseconds reach SQL unchanged',async()=>{
  for(const stamps of [{asOf:'2026-11-04T17:00:00.123456Z',at:'2024-02-29T12:34:56.654321Z'},{asOf:'2024-02-29T12:34:56.654322Z',at:'2024-02-29T12:34:56.654321Z'}]){
   let calls=0;await read({month:'2026-11',after:cursor(stamps)},async(_sql,args)=>{
    calls++;assert.equal(args[4],stamps.asOf);assert.equal(args[5],stamps.at);
-   return {rows:[{result:{month:'2026-11',filter:'',q:'',asOf:stamps.asOf,total:0,instruments:[],ideas:[],last:null,hasMore:false}}]};
+   return {rows:[{result:{month:'2026-11',filter:'',q:'',asOf:stamps.asOf,total:0,instruments:[],ideas:[],monthCloses:[],last:null,hasMore:false}}]};
   });assert.equal(calls,1);
  }
 });

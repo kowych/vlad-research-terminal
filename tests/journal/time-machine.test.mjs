@@ -9,6 +9,8 @@ idea=fu(idea,'half','2026-12-01T15:17:00Z','e1',{kind:'close',percent:50,price:1
 idea=fu(idea,'sl','2026-12-02T08:54:00Z','e1',{kind:'close',percent:50,price:1.644,reason:'stop-loss',resultR:0.5});
 idea=m.addEntry(idea,{...entry,at:'2026-12-02T16:35:00Z',price:1.6345,initialStop:1.6377,initialTargets:[1.618]},'unavailable','e2');
 idea=fu(idea,'full','2026-12-03T12:04:00Z','e2',{kind:'close',percent:100,price:1.6335,reason:'manual',resultR:null});
+// Results are shown as % of the account: 100 USD risk on a 10 000 USD account, so 1R reads as 1%.
+idea=(await import(moduleUrl(new URL('../../lib/journal/percent.ts',import.meta.url)))).withPercent(idea,[{accountId:'personal',from:'2026-01-01',usd:10000}]);
 
 test('each step shows only what was recorded up to that moment',()=>{
  const steps=tm.timeMachineSteps(idea);
@@ -70,7 +72,7 @@ test('no step of any idea shows a later record, level, screenshot or R',()=>{
    for(const r of [...view.entries,...view.followUps,...(view.activity??[])])assert.ok(order.get(r.id)<=i,i0.id+' '+r.id);
    for(const e of tm.knownMap(map,i))assert.ok(e.step<=i&&e.stops.every(s=>s.step<=i)&&e.closes.every(c=>c.step<=i));
    assert.ok(tm.stageStep(steps,i)<=i);
-   const closes=view.followUps.filter(f=>f.change.kind==='close'&&typeof f.change.resultR==='number').map(f=>f.change.resultR);
+   const closes=view.followUps.filter(f=>f.change.kind==='close'&&typeof f.change.resultPct==='number').map(f=>f.change.resultPct);
    assert.equal(steps[i].resultR,closes.length?Math.round(closes.reduce((a,b)=>a+b,0)*1e9)/1e9:null);checked++;}}
  assert.ok(checked>=ideas.length*2);
 });

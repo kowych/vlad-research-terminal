@@ -1,4 +1,5 @@
 // The deal line: every idea is a mark at the time it was written; month totals follow the board's close-date rule.
+// Results (resultR fields below) are % of the account since 5 Dec 2026: read from each close's resultPct.
 import {execution, ideaLevel, journalMonth, observation, shiftMonth, type Idea} from './model';
 import {journalBoardGroup} from './presentation';
 import {ideaRecordedResult, sumRecordedR} from './results';
@@ -43,7 +44,7 @@ function dealCloses(ideas: Idea[]): {id: string; at: string; resultR: number | n
     for (const f of idea.followUps) {
       if (f.change.kind !== 'close' || !f.entryId || !entries.has(f.entryId) || seen.has(f.id)) continue;
       seen.add(f.id);
-      out.push({id: f.id, at: f.at, resultR: typeof f.change.resultR === 'number' && Number.isFinite(f.change.resultR) ? f.change.resultR : null});
+      out.push({id: f.id, at: f.at, resultR: typeof f.change.resultPct === 'number' && Number.isFinite(f.change.resultPct) ? f.change.resultPct : null});
     }
   }
   return out;

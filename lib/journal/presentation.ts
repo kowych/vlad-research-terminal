@@ -1,5 +1,5 @@
 import {authorText,execution,observation,type Entry,type FollowUp,type Idea,type IdeaReview,type Observation} from './model';
-import {recordedRLabel} from './results';
+import {percentLabel} from './percent';
 
 export const price=(v:number)=>v.toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:8});
 
@@ -57,8 +57,8 @@ export function journalTimelineGroups(idea:Idea){
 }
 
 export function journalEntryRecords(idea:Idea,entryId:string){return journalTimeline(idea).filter(item=>item.kind==='followup'&&item.event.entryId===entryId);}
-// The manually recorded contribution of one close to the entry's fixed initial 1R; null when not recorded.
-export function closeR(event:FollowUp){return event.change.kind==='close'&&typeof event.change.resultR==='number'?recordedRLabel(event.change.resultR):null;}
+// One close's result as % of the account (resultPct, computed on read); null when unknown.
+export function closeR(event:FollowUp){return event.change.kind==='close'&&typeof event.change.resultPct==='number'?percentLabel(event.change.resultPct):null;}
 export function eventLabel(event:FollowUp){const change=event.change;switch(change.kind){
  case 'stop':return 'Stop moved to '+price(change.value);
  case 'targets':return 'Targets revised to '+change.values.map(price).join(' / ');
@@ -76,7 +76,7 @@ export function journalRecordPreview(item:JournalTimelineItem,idea:Idea,english:
  if(item.kind==='entry'){
   const e=item.entry,c=execution(e,idea.followUps);
   return [t('ENTRY ').trim()+' '+(idea.entries.findIndex(x=>x.id===e.id)+1)+' / '+(e.pattern.kind==='standard'?e.pattern.code:t('Custom pattern')),
-   idea.direction+' '+price(e.price),'SL '+price(e.initialStop),'TP '+e.initialTargets.map(price).join(' / '),entryStatus(e,idea,t),c.resultR===null?'':recordedRLabel(c.resultR)].filter(Boolean).join(' · ');
+   idea.direction+' '+price(e.price),'SL '+price(e.initialStop),'TP '+e.initialTargets.map(price).join(' / '),entryStatus(e,idea,t),c.resultPct===null?'':percentLabel(c.resultPct)].filter(Boolean).join(' · ');
  }
  if(item.kind==='followup'){
   const event=item.event,note=(authorText(event,event.note,'note',english).text??event.note).trim().split('\n')[0];

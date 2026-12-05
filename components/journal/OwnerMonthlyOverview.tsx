@@ -4,7 +4,7 @@ import Link from 'next/link';
 import {useRouter,useSearchParams} from 'next/navigation';
 import {useLanguage} from '@/components/LanguageProvider';
 import {monthlyOverviewHref,overviewState,newJournalIdeaHref} from '@/lib/journal/overview-navigation';
-import {recordedRLabel} from '@/lib/journal/results';
+import {percentLabel} from '@/lib/journal/percent';
 import {monthLabel,shiftMonth,validMonth} from '@/lib/journal/model';
 import {journalInstrument} from '@/lib/journal/instruments';
 import {journalIdeaHref} from '@/lib/journal/idea-navigation';
@@ -15,6 +15,7 @@ import JournalAccess from './JournalAccess';
 import DealLine from './DealLine';
 import DealStats from './DealStats';
 import JournalNow from './JournalNow';
+import AccountSizes from './AccountSizes';
 import useJournalText from './useJournalText';
 import s from './OwnerMonthlyOverview.module.css';
 import line_s from './DealLine.module.css';
@@ -51,7 +52,7 @@ export default function OwnerMonthlyOverview({month,writable,notion=false}:{mont
     labels={{instrument:id=>journalInstrument(id)?.label??id,month:m=>t(monthLabel(m))}}/>
   </div>}
   {line?.now&&<JournalNow items={line.now} locale={locale} href={i=>journalIdeaHref(i.instrumentId,i.month,i.id,returnTo)}/>}
-  <header className={s.header}><div className={s.monthResultRow}><h1>{t(monthLabel(month))}</h1>{!loading&&!error&&data?.monthResult&&data.monthResult.known>0&&typeof data.monthResult.resultR==='number'&&<p className={s.monthResult}>{t('Recorded P/L')} {recordedRLabel(data.monthResult.resultR!)}<span> · {t('by close date, Warsaw time')}</span>{data.monthResult.missing>0&&<span> · {t('Incomplete records')}</span>}</p>}</div></header>
+  <header className={s.header}><div className={s.monthResultRow}><h1>{t(monthLabel(month))}</h1>{!loading&&!error&&data?.monthResult&&data.monthResult.known>0&&typeof data.monthResult.resultR==='number'&&<p className={s.monthResult}>{t('Recorded P/L')} {percentLabel(data.monthResult.resultR!)}<span> · {t('by close date, Warsaw time')}</span>{data.monthResult.missing>0&&<span> · {t('Incomplete records')}</span>}</p>}</div></header>
   <nav className={s.period} aria-label={t('Journal months')}>{[-1,1].map(d=>{const next=shiftMonth(month,d);return validMonth(next)?<Link key={d} href={monthlyOverviewHref(next,filter,q,'',observation)} scroll={false}>{t(d<0?'Previous month':'Next month')} {d<0?'←':'→'}</Link>:null;})}</nav>
   <div className={s.list} aria-busy={loading}>
    {loading?<p role="status">{t('Loading saved journal…')}</p>:error?<p role="alert">{t(error)} <button type="button" onClick={()=>{setState({query:'',data:null,error:''});setAttempt(n=>n+1);}}>{t('Retry loading')}</button> {after&&<Link href={monthlyOverviewHref(month,filter,q,'',observation)}>{t('First page')}</Link>}</p>:data&&<>
@@ -61,6 +62,7 @@ export default function OwnerMonthlyOverview({month,writable,notion=false}:{mont
    </>}
   </div>
   {/* I-20: the old dashboard archive stays reachable, below the month, out of the panel's first row. */}
+  {writable&&<AccountSizes t={t} onSaved={()=>setAttempt(n=>n+1)}/>}
   <p className={s.archive}><Link href={'/journal/archive?returnTo='+encodeURIComponent(returnTo)}>{t('Archive')}</Link></p>
  </section>;
 }

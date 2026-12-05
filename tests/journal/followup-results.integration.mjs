@@ -25,6 +25,8 @@ const pageFor=month=>page({month},(...args)=>db.pool.query(...args));
 const completeNow=s=>command(s,'observation-complete',{completionId:randomUUID()});
 const corrected=(s,eventId,at,resultR)=>command(s,'close-edit',{id:eventId,at,resultR});
 test('expected RR persists independently; lifetime card and Warsaw month contributions handle correction/remove/restore/purge',async()=>{
+ // Results are % of the account: 932.17 USD risk on a 93 217 USD account, so 1R reads as 1%.
+ await db.pool.query("insert into journal_account_sizes(account_id,effective_from,size_usd) values('personal','2000-01-01',93217) on conflict do nothing");
  let s=await create();s=await command(s,'entry',entry({expectedRR:3.2}));const first=s.idea.entries[0],entryId=first.id;assert.equal((await stored(s)).entries[0].expectedRR,3.2);
  s=await command(s,'entry-edit',{...first,expectedRR:5});assert.equal(s.idea.entries[0].corrections[0].previous.expectedRR,3.2);assert.equal(s.idea.entries[0].expectedRR,5);
  await command(s,'entry-edit',{...first,expectedRR:-1},400);
@@ -35,7 +37,7 @@ test('expected RR persists independently; lifetime card and Warsaw month contrib
  s=await corrected(s,c2,'2026-10-31T22:45:00Z',3);assert.equal(s.idea.followUps.find(f=>f.id===c2).closeHistory[0].change.resultR,2.8);assert.equal((await pageFor('2026-10')).monthResult.resultR,3.4);assert.equal((await pageFor('2026-11')).monthResult.resultR,-1);assert.equal(ideaRecordedResult(s.idea),2.4);
  const beforeEntries=structuredClone(s.idea.entries);await command(s,'close-edit',{id:c2,at:'2026-09-01T00:00:00Z',resultR:3},400);assert.deepEqual((await stored(s)).entries,beforeEntries);
  s=await command(s,'entry-delete',{id:entryId});assert.equal((await pageFor('2026-10')).monthResult.resultR,null);assert.equal(ideaRecordedResult(s.idea),-1);s=await command(s,'entry-restore',{id:entryId});assert.equal((await pageFor('2026-10')).monthResult.resultR,3.4);
- const guest=await read(false);noPrivate(guest);assert.equal(guest.ideas.find(i=>i.id===s.idea.id).entries.find(e=>e.id===entryId).expectedRR,5);assert.equal(exportIdea(await stored(s),s.idea.months).followUps.find(f=>f.id===c2).closeHistory[0].change.resultR,2.8);
+ const guest=await read(false);noPrivate(guest);assert.equal(guest.ideas.find(i=>i.id===s.idea.id).entries.find(e=>e.id===entryId).expectedRR,5);const {withPercent}=await import(moduleUrl(new URL('../../lib/journal/percent.ts',import.meta.url))),pub=exportIdea(withPercent(await stored(s),[{accountId:'personal',from:'2000-01-01',usd:93217}]),s.idea.months).followUps.find(f=>f.id===c2).closeHistory[0].change;assert.equal(pub.resultPct,2.8);assert.equal(pub.resultR,undefined);
  const {purgeObservation}=await import(moduleUrl(new URL('../../lib/journal/purge.server.ts',import.meta.url)));await purgeObservation(s.idea.id,s.version,s.idea.title);assert.equal((await pageFor('2026-10')).monthResult.resultR,null);assert.equal((await pageFor('2026-11')).monthResult.resultR,null);
 });
 test('no entries/missing/partial/multiple/zero and 50+ share exact monthly totals across pages',async()=>{

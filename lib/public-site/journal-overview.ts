@@ -27,7 +27,7 @@ export function publicJournalPage(data:Pick<PublicSnapshot,'asOf'|'journal'>,mon
   for(const f of idea.followUps){
    if(f.change.kind!=='close'||!f.entryId||!entries.has(f.entryId)||seen.has(f.id))continue;
    seen.add(f.id);if(journalMonth(f.at)!==month)continue;
-   if(typeof f.change.resultR==='number'&&Number.isFinite(f.change.resultR))values.push(f.change.resultR);else missing++;
+   if(typeof f.change.resultPct==='number'&&Number.isFinite(f.change.resultPct))values.push(f.change.resultPct);else missing++;
   }
   if(!months.has(month))continue;
   const stamp=data.journal.savedAt?.[idea.id],savedAt=stamp&&Number.isFinite(Date.parse(stamp))?stamp:null;
