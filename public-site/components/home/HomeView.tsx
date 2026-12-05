@@ -22,9 +22,9 @@ export function HeroCopy() {
 }
 
 export const PROOFS: [string, string][] = [
-  ['0 of 3,205', 'labels checked for look-ahead'],
-  ['21 markets · 9 central banks', 'saved with source dates'],
-  ['AI vs simple rules', 'Daily AI is scored against momentum and SMA baselines'],
+  ['21 markets · 9 central banks', 'each value with its source and date'],
+  ['No hindsight', 'each number keeps the moment it appeared'],
+  ['AI vs simple rules', 'AI scenarios are scored against simple trend rules'],
 ];
 
 export function Proofs() {
