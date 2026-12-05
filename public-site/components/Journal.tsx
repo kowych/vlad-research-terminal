@@ -6,6 +6,7 @@ import MonthlyJournal from '@/components/journal/MonthlyJournal';
 import JournalIdeaBoard from '@/components/journal/JournalIdeaBoard';
 import DealLine from '@/components/journal/DealLine';
 import DealStats from '@/components/journal/DealStats';
+import JournalNow from '@/components/journal/JournalNow';
 import useJournalText from '@/components/journal/useJournalText';
 import {useLanguage} from '@/components/LanguageProvider';
 import {validMonth,monthLabel,shiftMonth} from '@/lib/journal/model';
@@ -27,10 +28,11 @@ export default function PublicJournal({data}:{data:Pick<PublicSnapshot,'asOf'|'m
  const ideaHref=(m:{instrumentId:string;month:string;id:string})=>'/journal?'+new URLSearchParams({instrument:m.instrumentId,month:m.month,idea:m.id})+'#idea-'+m.id;
  return <section className="page-shell"><section className={s.overview} aria-label={t('Monthly idea overview')}>
   <div className={hero.hero}>
-   <DealStats ideas={line.marks.length} open={line.open} total={line.total} locale={locale}/>
+   <DealStats ideas={line.marks.length} open={line.open} total={line.total} locale={locale} openHref="#journal-now"/>
    <DealLine marks={line.marks} months={withMonth(line.months,month)} month={month} curve={line.curve} locale={locale} href={ideaHref} onSelect={m=>router.push(publicJournalMonthHref(m),{scroll:false})}
     labels={{instrument:id=>journalInstrument(id)?.label??id,month:m=>t(monthLabel(m))}}/>
   </div>
+  <JournalNow items={line.now} locale={locale} href={i=>ideaHref(i)}/>
   <header className={s.header}><div className={s.monthResultRow}><h1>{t(monthLabel(month))}</h1>{page.monthResult!.known>0&&<p className={s.monthResult}>{t('Recorded P/L')} {recordedRLabel(page.monthResult!.resultR!)}<span> · {t('by close date, Warsaw time')}</span>{page.monthResult!.missing>0&&<span> · {t('Incomplete records')}</span>}</p>}</div></header>
   <nav className={s.period} aria-label={t('Journal months')}>{[-1,1].map(d=>{const next=shiftMonth(month,d);return validMonth(next)?<Link key={d} href={publicJournalMonthHref(next)} scroll={false}>{t(d<0?'Previous month':'Next month')} {d<0?'←':'→'}</Link>:null;})}</nav>
   <JournalIdeaBoard data={page} month={month} returnTo={returnTo} locale={locale} t={t}/>

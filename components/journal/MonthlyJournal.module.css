@@ -146,3 +146,5 @@
 /* Closes and updates of an entry hang under it as a branch. */
 .entryChildren{margin:.75rem 0 0 .5rem;padding-left:1rem;border-left:1px solid var(--line)}
 .entryChildren>.timelineItem:before{left:-1.2rem}
+/* Time machine viewer: the inline stage is already large, so the popup takes nearly the whole screen. */
+.lightbox.wideLightbox{width:calc(100vw - 2rem);max-height:96dvh}.wideLightbox .viewerStage{height:calc(96dvh - 120px)}

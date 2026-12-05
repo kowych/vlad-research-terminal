@@ -6,6 +6,8 @@ export type DailyMode = 'signal'|'no-signal'|'missing-explanation'|'unavailable'
 export type DailyEvidence = {fixture?:true;publishedAt?:string|null;capturedAt?:string;state:'available'|'unavailable'|'stale';signal:string|null;explanation:string|null;asOf:string|null;sourceId:string|null;reason:string|null;source?:'daily-ai'|'legacy';runId?:string|null;disposition?:string|null;explanationRu?:string|null;ageHours?:number|null;agreement?:'yes'|'no'|'none'};
 export const PATTERNS=['Flag','BnR','TPF'] as const;
 export type StandardPattern=typeof PATTERNS[number];
+// The author's own expansions (5 Dec 2026). TPF stays in English in Russian: no approved Russian wording yet.
+export const PATTERN_EXPANSIONS:Record<StandardPattern,string>={Flag:'Bearish/bullish flag',BnR:'Break and retest',TPF:'Trend pullback failure'};
 export type Pattern={kind:'standard';code:StandardPattern}|{kind:'custom';name:string};
 export const DEMO_ACCOUNTS=[{id:'prop',label:'Prop',type:'prop',riskUnit:'USD'},{id:'personal',label:'Personal',type:'personal',riskUnit:'USD'}] as const;
 export type Risk={unit:'USD';value:number};

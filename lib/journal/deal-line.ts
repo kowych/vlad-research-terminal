@@ -1,5 +1,5 @@
 // The deal line: every idea is a mark at the time it was written; month totals follow the board's close-date rule.
-import {journalMonth, shiftMonth, type Idea} from './model';
+import {execution, ideaLevel, journalMonth, observation, shiftMonth, type Idea} from './model';
 import {journalBoardGroup} from './presentation';
 import {ideaRecordedResult, sumRecordedR} from './results';
 
@@ -75,11 +75,25 @@ export function withMonth(months: string[], month: string): string[] {
   return out;
 }
 
+// "Now": open positions first, then ideas still being watched, from any month. Each carries the time of its latest record.
+export type NowItem = {id: string; instrumentId: string; month: string; title: string; sourceLanguage?: Idea['sourceLanguage']; revision?: number; translation?: Idea['translation'];
+  direction: 'LONG' | 'SHORT'; group: 'open' | 'observing'; resultR: number | null; lastAt: string; position: {price: number; stop: number; targets: number[]} | null; cancelLevel: number | null};
+export function journalNow(ideas: {idea: Idea; instrumentId: string}[]): NowItem[] {
+  return ideas.flatMap(({idea, instrumentId}) => {
+    const group = journalBoardGroup(idea);
+    if (group === 'closed') return [];
+    const open = idea.entries.find(e => execution(e, idea.followUps).remaining > 0), run = open ? execution(open, idea.followUps) : null;
+    const lastAt = [idea.at, ...idea.entries.map(e => e.at), ...idea.followUps.map(f => f.at), observation(idea)?.at ?? idea.at].reduce((a, b) => Date.parse(b) > Date.parse(a) ? b : a);
+    return [{id: idea.id, instrumentId, month: [...idea.months].sort().at(-1) ?? idea.originMonth, title: idea.title, sourceLanguage: idea.sourceLanguage, revision: idea.revision, translation: idea.translation,
+      direction: idea.direction, group, resultR: ideaRecordedResult(idea), lastAt, position: open && run ? {price: open.price, stop: run.stop, targets: run.targets} : null, cancelLevel: ideaLevel(idea)}];
+  }).sort((a, b) => (a.group === 'open' ? 0 : 1) - (b.group === 'open' ? 0 : 1) || Date.parse(b.lastAt) - Date.parse(a.lastAt));
+}
+
 // Everything the line and the totals need, from one list of ideas (public snapshot or owner database).
 export function dealLineData(ideas: {idea: Idea; instrumentId: string}[], current: string) {
   const marks = dealMarks(ideas.map(({idea, instrumentId}) => dealRowFromIdea(idea, instrumentId))), months = dealMonths(marks, current);
   const closes = months.map(m => monthCloses(ideas.map(i => i.idea), m)), known = closes.flatMap(c => c.resultR === null ? [] : [c.resultR]);
   const total: MonthCloses = {resultR: known.length ? sumRecordedR(known) : null, known: closes.reduce((n, c) => n + c.known, 0), missing: closes.reduce((n, c) => n + c.missing, 0)};
-  return {marks, months, open: marks.filter(m => m.outcome === 'open').length, total, curve: dealCurve(ideas.map(i => i.idea))};
+  return {marks, months, open: marks.filter(m => m.outcome === 'open').length, total, curve: dealCurve(ideas.map(i => i.idea)), now: journalNow(ideas)};
 }
 export type DealLineData = ReturnType<typeof dealLineData>;

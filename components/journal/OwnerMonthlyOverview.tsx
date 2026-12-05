@@ -14,6 +14,7 @@ import JournalIdeaBoard from './JournalIdeaBoard';
 import JournalAccess from './JournalAccess';
 import DealLine from './DealLine';
 import DealStats from './DealStats';
+import JournalNow from './JournalNow';
 import useJournalText from './useJournalText';
 import s from './OwnerMonthlyOverview.module.css';
 import line_s from './DealLine.module.css';
@@ -44,11 +45,12 @@ export default function OwnerMonthlyOverview({month,writable,notion=false}:{mont
   {/* Until the line arrives, an invisible empty copy holds its height so the month header does not jump; it never shows numbers. */}
   {!line&&!lineSettled&&<div className={line_s.hero} aria-hidden="true" style={{visibility:'hidden'}}><DealStats ideas={0} open={0} total={{resultR:null,known:0,missing:0}} locale={locale}/><DealLine marks={[]} months={[month]} month={month} curve={[]} locale={locale} href={()=>''} onSelect={()=>{}} labels={{instrument:id=>id,month:m=>m}}/></div>}
   {line&&<div className={line_s.hero}>
-   <DealStats ideas={line.marks.length} open={line.open} total={line.total} locale={locale}/>
+   <DealStats ideas={line.marks.length} open={line.open} total={line.total} locale={locale} openHref="#journal-now"/>
    <DealLine marks={line.marks} months={withMonth(line.months,month)} month={month} curve={line.curve} locale={locale}
     href={m=>journalIdeaHref(m.instrumentId,m.month,m.id,returnTo)} onSelect={m=>router.push(monthlyOverviewHref(m,filter,q,'',observation),{scroll:false})}
     labels={{instrument:id=>journalInstrument(id)?.label??id,month:m=>t(monthLabel(m))}}/>
   </div>}
+  {line?.now&&<JournalNow items={line.now} locale={locale} href={i=>journalIdeaHref(i.instrumentId,i.month,i.id,returnTo)}/>}
   <header className={s.header}><div className={s.monthResultRow}><h1>{t(monthLabel(month))}</h1>{!loading&&!error&&data?.monthResult&&data.monthResult.known>0&&typeof data.monthResult.resultR==='number'&&<p className={s.monthResult}>{t('Recorded P/L')} {recordedRLabel(data.monthResult.resultR!)}<span> · {t('by close date, Warsaw time')}</span>{data.monthResult.missing>0&&<span> · {t('Incomplete records')}</span>}</p>}</div></header>
   <nav className={s.period} aria-label={t('Journal months')}>{[-1,1].map(d=>{const next=shiftMonth(month,d);return validMonth(next)?<Link key={d} href={monthlyOverviewHref(next,filter,q,'',observation)} scroll={false}>{t(d<0?'Previous month':'Next month')} {d<0?'←':'→'}</Link>:null;})}</nav>
   <div className={s.list} aria-busy={loading}>
