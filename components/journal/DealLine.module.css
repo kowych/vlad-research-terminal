@@ -1,6 +1,6 @@
 /* Journal hero: three totals, then the deal line over the running R curve.
    Marks: position = time of writing, shape = direction, colour AND fill = outcome (readable without colour). */
-.hero{--win:#4ade80;--loss:#f87171;--soft:color-mix(in srgb,var(--foreground) 72%,var(--background));margin:-48px 0 56px}
+.hero{--win:#7CC4B3;--loss:#DE93B0;--soft:color-mix(in srgb,var(--foreground) 72%,var(--background));margin:-48px 0 56px}
 :global(html[data-theme="light"]) .hero{--win:#15803d;--loss:#b91c1c}
 
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 12px}
