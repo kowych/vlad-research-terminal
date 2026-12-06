@@ -3,8 +3,8 @@ import I18nText from "@/components/I18nText";
 import {useLanguage} from "@/components/LanguageProvider";
 
 import { useEffect, useSyncExternalStore } from "react";
+import { THEME_KEY as key } from "@/lib/theme";
 type Theme = "light" | "dark";
-const key = "muklanovich-theme";
 let memoryTheme:Theme|null=null;
 function readTheme():Theme {
  if(memoryTheme)return memoryTheme;
