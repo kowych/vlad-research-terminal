@@ -33,22 +33,25 @@ import {availableMarketFilters, matchesMarketFilter, type MarketFilter} from "@/
 const active=(job:TrackerJob|null)=>!!job && ['queued','running'].includes(job.status);
 // Owner presentation only; consumes existing reads without changing their timing.
 export function ownerDailyNotice({value,review,now,starting,job,update,publication,error,ru}:{value:ReturnType<typeof useDailyAi>;review:DailyAiState|null;now:string;starting:boolean;job:TrackerJob|null;update:DailyUpdateState;publication:PublicationState|null;error:string;ru:boolean}){
- const say=(r:string,e:string)=>ru?r:e,latest=value.view?.latest,attempt=update.attempt,cutoff=review?dailyAiCutoff(review,ru):null;
+ const say=(r:string,e:string)=>ru?r:e,latest=value.view?.latest,attempt=update.attempt;
+ // Time and completeness of the review on screen, both from that saved run: its own availability, else its own snapshot.
+ const counts=review?.result?{accepted:review.availability?.accepted??review.result.instruments.length,total:review.availability?.total??Object.keys(review.snapshot?.instruments??{}).length}:null;
+ const cutoff=review?riskTime(review.snapshot!.asOf.localFacts,ru?'ru':'en')+' Warsaw'+(counts?' · '+counts.accepted+say(' из ',' of ')+counts.total:''):null;
  const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Warsaw',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(now));
  const newData=!!review&&!!attempt&&attempt.jobId!==review.jobId&&Date.parse(attempt.finishedAt??attempt.startedAt)>Date.parse(review.snapshot!.asOf.localFacts);
  const running=starting||active(job)||latest?.status==='running',failed=latest?.status==='failed'||latest?.status==='data-blocked';
- const retained=!!review&&(running||failed||value.error||!!error||review.day!==day||newData),messages:string[]=[];let alert=false;
+ const retained=!!review&&(running||failed||value.error||!!error||latest?.status==='unavailable'||review.day!==day||newData),messages:string[]=[];let alert=false;
  const unknown=value.view?.unknownAttempts?.find(u=>u.canContinue)??value.view?.unknownAttempts?.find(u=>u.runId===latest?.id||latest?.error==='assistant-unknown-usage-needs-review');
  if(unknown?.canContinue||latest?.unknownCalls&&latest.status!=='running'&&!unknown?.acknowledgementId){messages.push(say('Запрос прерван, стоимость неизвестна. Автоповтора нет.','Request interrupted; cost unknown. No automatic retry.')+(review?' '+say('Показан обзор от ','Showing review from ')+cutoff+'.':''));alert=true;}
- else if(unknown?.acknowledgementId&&latest?.status!=='running'){messages.push(say('Запрос прерван, стоимость неизвестна. Продолжение подтверждено; новый обзор запускается обычным Refresh.','Request interrupted; cost unknown. Continuation confirmed; use the normal Refresh for a new review.'));}
+ else if(unknown?.acknowledgementId&&latest?.status!=='running'){messages.push(say('Запрос прерван, стоимость неизвестна. Продолжение подтверждено; новый обзор запускается обычным Refresh.','Request interrupted; cost unknown. Continuation confirmed; use the normal Refresh for a new review.')+(review?' '+say('Показан обзор от ','Showing review from ')+cutoff+'.':''));}
  else if(value.error){messages.push(review?say('Не удалось проверить обновление AI; показан обзор от ','AI update could not be checked; showing review from ')+cutoff+'.':say('Сохранённый AI временно недоступен.','Saved AI temporarily unavailable.'));alert=true;}
  else if(running)messages.push(review?say('Обновление выполняется; показан AI от ','Updating; showing AI from ')+cutoff+'.':latest?.status==='running'?say('Данные сохранены; AI-вывод готовится.','Data saved; AI conclusions are being prepared.'):say('Обновление выполняется.','Updating.'));
  else if(failed){messages.push(review?say('Новый AI-вывод не получен; показан обзор от ','New AI conclusions unavailable; showing review from ')+cutoff+'. '+say('Автоповтора нет.','No automatic retry.'):latest?.status==='data-blocked'?say('Для нового AI недостаточно данных.','Not enough data for new AI conclusions.'):say('AI-вывод не получен. Автоповтора нет.','AI conclusions unavailable. No automatic retry.'));alert=true;}
- else if(latest?.status==='unavailable'){messages.push(say('Текущие AI-выводы недоступны; данные сохранены.','Current AI conclusions unavailable; data saved.'));alert=true;}
- else if(review?.status==='partial')messages.push(say('AI-выводы доступны для ','AI conclusions available for ')+review.result!.instruments.length+'/17.');
+ else if(latest?.status==='unavailable'){messages.push(say('Текущие AI-выводы недоступны; данные сохранены.','Current AI conclusions unavailable; data saved.')+(review?' '+say('Показан обзор от ','Showing review from ')+cutoff+'.':''));alert=true;}
  else if(!value.view)messages.push(say('Загрузка сохранённого AI…','Loading saved AI…'));
  else if(!review)messages.push(say('AI-вывод ещё не сохранён.','No saved AI conclusion yet.'));
  else if(retained)messages.push(say('Показан сохранённый AI от ','Showing saved AI from ')+cutoff+say('; нового вывода нет.','; no newer conclusion.'));
+ else messages.push(say('Сохранённый AI · ','Saved AI · ')+cutoff+'.');
  if(value.confirmationError){messages.push(say('Продолжение не подтверждено. Повторите явное подтверждение; AI-запрос не запускался.','Continuation was not confirmed. Try the explicit confirmation again; no AI request was started.'));alert=true;}
  if(error){messages.push(say('Не удалось проверить обновление данных; сохранённые данные доступны.','Data update could not be checked; saved data retained.'));alert=true;}
  else if(attempt&&!['running','succeeded'].includes(attempt.status)){

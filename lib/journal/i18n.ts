@@ -12,6 +12,17 @@ export const journalRussian:Record<string,string>={
  "Step":"Шаг",
  "Idea recorded":"Идея записана",
  "Trade map":"Карта сделки",
+ "Closed {share} · {result} of account":"Закрыто {share} · {result} счёта",
+ "Closed {share} · result unknown":"Закрыто {share} · итог неизвестен",
+ "Partly closed":"Частично закрыта",
+ "open":"открыто",
+ "stop at breakeven":"стоп в безубытке",
+ "profit locked":"прибыль зафиксирована стопом",
+ "Target hit":"Тейк-профит",
+ "Stopped out":"Закрыта по стопу",
+ "Closed at breakeven":"Закрыта в безубыток",
+ "Closed manually":"Закрыта вручную",
+ "manual":"вручную",
  "No entry yet":"Входа ещё нет",
  "recorded prices only":"только записанные цены",
  "Open at this moment":"Открыто в этот момент",
@@ -102,6 +113,16 @@ export const journalRussian:Record<string,string>={
  "Source and Daily":"Источник и Daily",
  "Save private idea":"Сохранить приватную идею",
  "Idea from Notion · Private":"Идея из Notion · Приватная",
+ "Private Notion source":"Приватный источник Notion",
+ "Skip {count}?":"Пропустить {count}?",
+ "Skip drafts":"Пропустить черновики",
+ "The original notes will be kept.":"Исходные заметки сохранятся.",
+ "Skipped:":"Пропущено:",
+ "The original notes are kept.":"Исходные заметки сохранены.",
+ "new private idea":"новая приватная идея",
+ "new public idea":"новая публичная идея",
+ "update to a private idea":"обновление приватной идеи",
+ "update to a public idea":"обновление публичной идеи",
  "Open in Notion":"Открыть в Notion",
  'Notion drafts':'Черновики из Notion','Choose direction':'Выбрать направление',
  'Confidence':'Уверенность','Not rated':'Без оценки','Optional manual rating.':'Необязательная ручная оценка.','Clear confidence':'Убрать оценку','Arrow keys select a rating; Delete clears it.':'Стрелки выбирают оценку; Delete убирает её.',
@@ -679,3 +700,7 @@ export function journalTranslation(value:string):string|undefined{
  const contract=key.match(/^(.+) is required \(up to (\d+) characters\)\.$/);if(contract)return (journalRussian[contract[1]]??contract[1])+': обязательное поле (до '+contract[2]+' символов).';
  const required=key.match(/^(.+) is required \(maximum 10,000 characters\)\.$/);if(required)return (journalRussian[required[1]]??required[1])+': обязательное поле (до 10 000 символов).';
 }
+
+// The Notion source is always private; the label names what the save creates or updates and that idea's visibility.
+// Saving changes Journal only; the public site changes after a separate successful publication.
+export const notionTargetLabel=(update:boolean,isPublic:boolean)=>'Private Notion source · '+(update?isPublic?'update to a public idea':'update to a private idea':'new private idea');

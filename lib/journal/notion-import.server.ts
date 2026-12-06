@@ -80,8 +80,10 @@ export async function readNotionDraftVersions(page:string):Promise<Record<string
 }
 
 export async function notionItemResult(draft:string) {
- return (await query<{id:string|null;instrument_slug:string;month:string|null;followup_id:string|null}>(
-   'select idea_id::text id,instrument instrument_slug,month,followup_id::text from journal_notion_item_results where draft_id=$1',[draft],
+ // is_public: the target idea's current visibility, for the saved source label only.
+ return (await query<{id:string|null;instrument_slug:string;month:string|null;followup_id:string|null;is_public:boolean|null}>(
+   `select r.idea_id::text id,r.instrument instrument_slug,r.month,r.followup_id::text,(d.content->'idea'->>'isPublic')='true' is_public
+    from journal_notion_item_results r left join position_dashboards d on d.id=r.idea_id where r.draft_id=$1`,[draft],
  )).rows[0]??null;
 }
 

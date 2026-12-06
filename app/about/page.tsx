@@ -8,7 +8,7 @@ const STEPS: [string, string, string][] = [
  ['Collect', '21 markets · 9 central banks', 'Prices, economic releases and policy rates, each with its source and date.'],
  ['Check', 'No hindsight', 'Every number keeps the moment it appeared. A review from 3 Nov sees only what was published by 3 Nov, nothing that came out later.'],
  ['Think', 'My reasoning in Notion', 'Each market note reaches the journal with the context known at that moment.'],
- ['Scenarios', 'AI vs simple rules', 'AI builds scenarios from that context and my notes, including the case against, and is scored against simple rules.'],
+ ['Scenarios', 'AI vs simple rules', 'AI builds scenarios from saved market context. I record my own reasoning and trade updates in Journal.'],
  ['Chart', 'Trading journal', 'I test the scenarios on the chart and record the decision and its outcome.'],
 ];
 export const metadata={title:'About',description:'Uladzislau Muklanovich — data analytics, automation and Applied AI projects. Explore Research, my personal market research workspace.'};

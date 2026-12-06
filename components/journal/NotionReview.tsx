@@ -10,24 +10,31 @@ import {journalIdeaHref} from '@/lib/journal/idea-navigation';
 import {journalInstrument} from '@/lib/journal/instruments';
 import {useLanguage} from '@/components/LanguageProvider';
 import useJournalText from './useJournalText';
+import MemoryLeaveDialog from './MemoryLeaveDialog';
 import s from './MonthlyJournal.module.css';
 export type NotionIdeaSource={page:string;id:string;fields:Record<string,string>;title:string;excerpt:string;capturedAt:string;draft:NotionDraftRecord;fullNote?:string;active:Awaited<ReturnType<typeof activeJournalIdeas>>};
 export type NotionMode='create'|'update'|'replace';
+// Clear asks first (Cancel is the default); only the confirmed set is skipped, and the page then reports how many.
 export function ClearNotionDrafts({draftIds,sourceIds}:{draftIds:string[];sourceIds:string[]}){
  const t=useJournalText(),router=useRouter();
  const [busy,startTransition]=useTransition(),[failed,setFailed]=useState(false);
+ const [selection,setSelection]=useState<{draftIds:string[];sourceIds:string[]}|null>(null);
+ const count=selection?selection.draftIds.length+selection.sourceIds.length:0;
+ const clear=()=>{
+  if(busy||!selection)return;
+  setFailed(false);
+  startTransition(async()=>{
+   try{
+    const response=await fetch('/api/journal/notion',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'clear',...selection})});
+    if(!response.ok)throw Error('Clear drafts failed');
+    const {skipped}=await response.json() as {skipped:number};
+    router.replace('/journal/notion?'+new URLSearchParams({cleared:String(skipped)}));
+   }catch{setFailed(true);}
+  });
+ };
  return <div className={s.importQueueActions}>
-  <button className={s.outlineButton} type="button" disabled={busy} aria-busy={busy} onClick={()=>{
-   if(busy)return;
-   setFailed(false);
-   startTransition(async()=>{
-    try{
-     const response=await fetch('/api/journal/notion',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'clear',draftIds,sourceIds})});
-     if(!response.ok)throw Error('Clear drafts failed');
-     router.refresh();
-    }catch{setFailed(true);}
-   });
-  }}>{t(busy?'Clearing drafts…':'Clear drafts')}</button>
+  <MemoryLeaveDialog kind={selection?'skip-drafts':null} count={count} onDecision={ok=>{if(ok)clear();setSelection(null);}}/>
+  <button className={s.outlineButton} type="button" disabled={busy} aria-busy={busy} onClick={()=>{if(!busy)setSelection({draftIds,sourceIds});}}>{t(busy?'Clearing drafts…':'Clear drafts')}</button>
   {failed&&<p role="alert">{t('Could not clear drafts. Try again.')}</p>}
  </div>;
 }

@@ -14,24 +14,26 @@ function notionFingerprint(action:unknown,target:unknown,version:unknown,publicU
 }
 
 async function recordNotionSkips(c:PoolClient,drafts:{id:string;instrument:string}[],fingerprint:string){
- await c.query(`insert into journal_notion_item_results(draft_id,instrument,fingerprint,result)
+ return (await c.query(`insert into journal_notion_item_results(draft_id,instrument,fingerprint,result)
   select draft_id,instrument,$3,$4 from unnest($1::uuid[],$2::text[]) as skipped(draft_id,instrument)
-  on conflict(draft_id) do nothing`,[drafts.map(d=>d.id),drafts.map(d=>d.instrument),fingerprint,{skipped:true}]);
+  on conflict(draft_id) do nothing`,[drafts.map(d=>d.id),drafts.map(d=>d.instrument),fingerprint,{skipped:true}])).rowCount??0;
 }
 
+// Returns how many drafts and unmatched sources were actually skipped.
 export async function clearNotionDrafts(draftIds:string[],sourceIds:string[]){
- await databaseTransaction(async c=>{
+ return databaseTransaction(async c=>{
   const {rows:drafts}=await c.query<{id:string;instrument:string}>(`select n.drafts->0->>'id' id,n.instrument
    from journal_notion_imports n where (n.drafts->0->>'id')::uuid=any($1::uuid[])
    and not exists(select 1 from journal_notion_item_results r where r.draft_id=(n.drafts->0->>'id')::uuid)`,[draftIds]);
   // Match individual saves' locks, in a stable order across multiple instruments.
   for(const instrument of [...new Set(drafts.map(d=>d.instrument))].sort())await lockJournalInstrument(c,instrument);
-  await recordNotionSkips(c,drafts,notionFingerprint('skip',null,null,null,{},[]));
+  const skipped=await recordNotionSkips(c,drafts,notionFingerprint('skip',null,null,null,{},[]));
   // A parallel instrument choice must finish before checking which sources are still unmatched.
   await c.query('select page_id from journal_notion_sources where page_id=any($1::uuid[]) order by page_id for update',[sourceIds]);
-  await c.query(`update journal_notion_sources s set skipped_at=clock_timestamp()
+  const sources=await c.query(`update journal_notion_sources s set skipped_at=clock_timestamp()
    where s.page_id=any($1::uuid[]) and s.skipped_at is null
    and not exists(select 1 from journal_notion_imports n where n.page_id=s.page_id)`,[sourceIds]);
+  return skipped+(sources.rowCount??0);
  });
 }
 

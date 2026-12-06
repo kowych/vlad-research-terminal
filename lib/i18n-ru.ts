@@ -866,7 +866,7 @@ export const russian:Record<string,string>={
  "AI scenarios are scored against simple trend rules":"AI-сценарии сравниваются с простыми трендовыми правилами",
  "Every number keeps the moment it appeared. A review from 3 Nov sees only what was published by 3 Nov, nothing that came out later.":"Каждая цифра хранит момент своего появления. Обзор за 3 ноября видит только то, что было опубликовано к 3 ноября, и ничего из того, что вышло позже.",
  "Each market note reaches the journal with the context known at that moment.":"Каждая заметка о рынке попадает в журнал с контекстом, известным в тот момент.",
- "AI builds scenarios from that context and my notes, including the case against, and is scored against simple rules.":"AI строит сценарии по этому контексту и моим заметкам, включая аргументы против, и сравнивается с простыми правилами.",
+ "AI builds scenarios from saved market context. I record my own reasoning and trade updates in Journal.":"AI строит сценарии по сохранённому рыночному контексту. Собственные мысли и сопровождение сделок я сохраняю в Journal.",
  "I test the scenarios on the chart and record the decision and its outcome.":"Я проверяю сценарии на графике и записываю решение и его итог.",
  "Prices, releases and news live in different places. By the time a decision is reviewed, the context behind it is gone.":"Цены, релизы и новости живут в разных местах. Когда решение пересматривают, контекста за ним уже нет.",
  "One workspace that keeps data, calculations, AI review and the journal together, as they stood at the moment of each decision.":"Одно рабочее место, где данные, расчёты, AI-обзор и журнал хранятся вместе — такими, какими они были в момент каждого решения.",

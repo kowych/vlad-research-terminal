@@ -16,8 +16,8 @@ export async function POST(request:Request) {
    const {draftIds,sourceIds}=input;
    if(uploads.length||!Array.isArray(draftIds)||!draftIds.every(uuid)||!Array.isArray(sourceIds)||!sourceIds.every(uuid))
     throw new PositionError(400,'Invalid draft selection.');
-   await clearNotionDrafts(draftIds,sourceIds);
-   return Response.json({ok:true},{headers:journalHeaders});
+   const skipped=await clearNotionDrafts(draftIds,sourceIds);
+   return Response.json({ok:true,skipped},{headers:journalHeaders});
   }
   if(input.action==='choose'){
    if(uploads.length)throw new PositionError(400,'Choosing an instrument does not upload files.');

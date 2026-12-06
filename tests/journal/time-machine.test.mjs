@@ -83,3 +83,36 @@ test('the time machine holds exactly the records of the old feed, and the same R
   const last=tm.timeMachineSteps(i0).at(-1),entryR=i0.entries.map(e=>m.execution(e,i0.followUps).resultR);
   if(i0.entries.length&&entryR.every(r=>r!==null))assert.equal(Math.round(entryR.reduce((a,b)=>a+b,0)*1e9),Math.round(last.resultR*1e9),i0.id);}
 });
+
+test('trade map plots dated executions linearly and freezes its time at the last close',()=>{
+ const completed=m.completeObservation(idea,'complete','2026-12-06T10:00:00Z');
+ const steps=tm.timeMachineSteps(completed), all=tm.tradeMap(completed,steps);
+ const plot=i=>tm.tradeMapTime(steps,tm.knownMap(all,i),i);
+ assert.equal(plot(1).width,.32);
+ assert.equal(plot(1).at(1),0);
+ assert.ok(plot(4).width>plot(3).width && plot(3).width>plot(1).width);
+ const full=plot(6);
+ const start=Date.parse(steps[1].at), end=Date.parse(steps[6].at);
+ assert.equal(full.at(3),(Date.parse(steps[3].at)-start)/(end-start));
+ assert.ok(full.at(3)<full.at(4) && full.at(4)<full.at(5));
+ assert.equal(full.at(6),1);
+ assert.equal(plot(7).last,6);
+ assert.equal(plot(7).width,full.width);
+ const longHold=steps.map((s,i)=>i===3?{...s,at:'2026-12-30T12:00:00Z'}:s);
+ assert.equal(tm.tradeMapTime(longHold,tm.knownMap(all,3),3).width,1);
+});
+
+test('trade map status: open, partial, breakeven, stopped, target and manual closes',()=>{
+ const e={n:1,step:1,price:1.085,stop:1.08,targets:[1.095],firstTargets:[1.095],stops:[],targetMoves:[],closes:[]};
+ const close=(percent,price,reason)=>({step:2,percent,price,reason,resultR:null});
+ const st=(x,dir='LONG')=>{const r=tm.mapStatus({...e,...x},dir);return [r.outcome,r.remaining,r.guard];};
+ assert.deepEqual(st({}),['open',100,-1]);
+ assert.deepEqual(st({stops:[{step:2,value:1.085}],closes:[close(50,1.095,'target')]}),['partial',50,0]);
+ assert.deepEqual(st({stops:[{step:2,value:1.09}]}),['open',100,1]);
+ assert.deepEqual(st({closes:[close(100,1.095,'target')]}),['target',0,-1]);
+ assert.deepEqual(st({closes:[close(100,1.08,'stop-loss')]}),['stopped',0,-1]);
+ assert.deepEqual(st({closes:[close(50,1.095,'target'),close(50,1.085,'stop-loss')]}),['breakeven',0,-1]);
+ assert.deepEqual(st({closes:[close(100,1.09,'manual')]}),['closed',0,-1]);
+ assert.equal(tm.mapStatus({...e,stops:[{step:2,value:1.08}]},'SHORT').guard,1);
+ assert.deepEqual(tm.mapStatus({...e,targetMoves:[{step:2,values:[1.1,1.11]}]},'LONG').targets,[1.1,1.11]);
+});

@@ -20,7 +20,7 @@
 /* Same width on every screen: the idea column plus 80px a side; the records column keeps 2/5 so notes stay prominent. */
 .replay{--gap:28px;--stageMax:max(480px,calc((100svh - var(--site-header-height,64px) - 170px) * 1.55));--w:min(calc(100vw - 48px),calc(100% + 160px));width:var(--w);margin-left:calc((100% - var(--w)) / 2)}
 .stageRow{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr);gap:var(--gap);align-items:start;margin-top:12px}
-.swipe{touch-action:pan-y;min-width:0}
+.swipe{grid-column:1;grid-row:1;touch-action:pan-y;min-width:0}
 /* Fixed proportion (median of published screenshots), no frame; the chart carries its own edge. */
 .stage{margin:0}
 .shot{position:relative;display:grid;place-items:center;width:min(100%,var(--stageMax));aspect-ratio:1.55;margin:0 auto}
@@ -31,10 +31,10 @@
 .stage figcaption button{min-height:32px;padding:0;border:0;background:none;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .stage figcaption button[aria-pressed="true"]{color:var(--foreground);text-decoration:none}
 @keyframes appear{from{opacity:.35}}
-.side{min-width:0}
-.state{display:grid;gap:8px;margin:0 0 18px}
+.side{grid-column:2;grid-row:1;min-width:0}
+.state{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:16px 0}
 .state dt{font:11px var(--font-geist-mono),monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.state dd{margin:2px 0 0;font-size:17px;line-height:24px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.state dd{margin:2px 0 0;font-size:17px;line-height:24px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .state dd[data-sign="up"]{color:var(--win)}.state dd[data-sign="down"]{color:var(--loss)}
 .of{margin:0 0 4px;font:11px var(--font-geist-mono),monospace;letter-spacing:.06em;color:var(--muted)}
 .record h3{margin:0 0 8px;font-size:17px;font-weight:500}
@@ -44,25 +44,42 @@
 .record>div{margin:0;padding:0;border:0;background:none}
 /* The stage already shows the step's screenshot. */
 .record [data-gallery]{display:none}
-.mapFigure{max-width:360px;margin:0 0 20px}
+.mapFigure{--close-labels-height:4.05rem;max-width:380px;margin:0 0 20px}
 .mapFigure figcaption{margin-bottom:8px;font:11px var(--font-geist-mono),monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.map{display:block;width:100%;aspect-ratio:300/180;overflow:visible}
-.map text{font:10px var(--font-geist-mono),monospace;fill:var(--foreground)}
-.map .level{fill:var(--muted)}
-.mapEmpty{fill:var(--muted);font-size:12px}
-.risk{fill:color-mix(in srgb,var(--loss) 28%,transparent)}
-.reward{fill:color-mix(in srgb,var(--win) 15%,transparent)}
+.map,.mapPlaceholder{display:block;width:100%;height:auto;aspect-ratio:340/172}
+.mapPlaceholder{display:grid;place-items:center;aspect-ratio:auto;height:calc(var(--map-h,172px) + var(--close-labels-height));color:var(--muted);font:12px var(--font-geist-mono),monospace}
+.mapStatus{margin:0 0 6px;font-size:14px;line-height:20px;color:var(--foreground);font-variant-numeric:tabular-nums}
+.mapStatus[data-sign="up"]{color:var(--win)}.mapStatus[data-sign="down"]{color:var(--loss)}
+.map text{font:10px var(--font-geist-mono),monospace;fill:var(--muted);font-variant-numeric:tabular-nums}
+.map .tpText{fill:var(--win)}.map .slText{fill:var(--loss)}.map .entryText{fill:var(--foreground)}
+.axisLine{stroke:var(--line);stroke-width:1}
+.risk{fill:color-mix(in srgb,var(--loss) 26%,transparent)}
+.reward{fill:color-mix(in srgb,var(--win) 13%,transparent)}
+.locked{fill:color-mix(in srgb,var(--win) 30%,transparent)}
 .entryLine{stroke:var(--foreground);stroke-width:1.5}
-.stopMove{stroke:var(--warn);stroke-width:1.25;stroke-dasharray:4 3}
-/* All step texts share one cell; only the current one shows, so the cell height never changes. */
-.texts{display:grid}.texts>.record{grid-area:1/1;visibility:hidden}.texts>[data-current]{visibility:visible}
+.stopLine{fill:none;stroke:var(--loss);stroke-width:1.25}
+.targetLine{fill:none;stroke:var(--win);stroke-width:1.25}
+.extraTarget{stroke:var(--win);stroke-width:1;stroke-dasharray:3 3}
+.other{opacity:.45}
+.leader{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:1 3}
+.outcome{--outcome:var(--muted)}
+.outcome[data-sign="up"]{--outcome:var(--win)}
+.outcome[data-sign="down"]{--outcome:var(--loss)}
+.closeStick{stroke:var(--outcome);stroke-width:1.25;stroke-dasharray:2 2}
+.closePoint{fill:var(--outcome);stroke:var(--background);stroke-width:1.5}
+.closeRing{fill:none;stroke:var(--outcome);stroke-width:1.25;animation:appear .22s ease-out}
+.map .closeShare{fill:var(--outcome)}
+.closeLabels{height:var(--close-labels-height)}
+.closeLabels ul{max-height:100%;overflow:auto;list-style:none;padding:0 0 0 4px;margin:0;font:11px/1.35rem var(--font-geist-mono),monospace;color:var(--muted)}
+.closeLabels li::before{content:"";display:inline-block;width:5px;height:5px;margin:0 7px 2px 0;border-radius:50%;background:var(--outcome)}
+.texts>.record:not([data-current]){display:none}
 .modeButton{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--foreground);cursor:pointer}.modeButton[aria-pressed="true"]{border-color:var(--foreground)}
 .listBar{display:flex;justify-content:flex-end;margin-bottom:8px}
 .list{margin-top:8px}
 .cta{display:inline-flex;align-items:center;gap:12px;margin:14px 0 0;padding:8px 0;border-bottom:1px solid var(--line);color:var(--foreground);font-size:14px;text-decoration:none}
 .cta:hover{border-color:var(--foreground)}
-@media (max-width:1023px){.replay{width:100%;margin-left:0}.stageRow{grid-template-columns:minmax(0,1fr);gap:20px}.shot{width:100%}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:0 24px}.side .texts{grid-column:1/-1}}
+@media (max-width:1023px){.replay{width:100%;margin-left:0}.stageRow{grid-template-columns:minmax(0,1fr);gap:20px}.shot{width:100%}.side,.swipe{grid-column:auto;grid-row:auto}}
 /* Phone: three fixed lines, short date, so the row height never changes. */
 @media (max-width:640px){.side{display:block}.nav{gap:6px}.nav p{height:48px;min-height:0;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:0;font-size:11px;line-height:16px}.nav p>*{white-space:nowrap}.longDate{display:none}.shortDate{display:inline}}
-@media (prefers-reduced-motion:reduce){.shot img{animation:none}}
+@media (prefers-reduced-motion:reduce){.shot img,.closeRing{animation:none}}
 @media print{.replay,.listBar{display:none}.list{display:block!important}}

@@ -270,7 +270,9 @@ try {
   await gate.query('rollback');
   gate.release();
  }
- const [parallelSaved]=await Promise.all([saving,clearing]);
+ const [parallelSaved,clearedCount]=await Promise.all([saving,clearing]);
+ // U3: the count reported to the owner is what was actually skipped: the parallel save and the instrument chosen meanwhile are not.
+ assert.equal(clearedCount,2);
  assert.equal((await notionItemResult(parallel.id)).id,parallelSaved.idea.id);
  assert.equal((await notionItemResult(legacy.id)).id,null);
  assert.deepEqual(await applyNotionDraft(legacy,{action:'skip',instrumentId:legacy.instrument},[]),{skipped:true});

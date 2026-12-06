@@ -23,21 +23,50 @@ export function timeMachineSteps(idea: Idea): MachineStep[] {
 }
 
 // Prices for the trade map, each tagged with the step at which it was recorded.
-export type MapEntry = {n: number; step: number; price: number; stop: number; targets: number[];
-  stops: {step: number; value: number}[]; closes: {step: number; price: number; percent: number; resultR: number | null}[]};
+export type MapEntry = {n: number; step: number; price: number; stop: number; targets: number[]; firstTargets: number[];
+  stops: {step: number; value: number}[]; targetMoves: {step: number; values: number[]}[]; closes: {step: number; price: number; percent: number; reason: 'manual' | 'target' | 'stop-loss'; resultR: number | null}[]};
 export function tradeMap(idea: Idea, steps: MachineStep[]): MapEntry[] {
   const at = (id: string) => steps.findIndex(s => s.id === id);
   return idea.entries.map((e, i) => {
     const own = idea.followUps.filter(f => f.entryId === e.id);
-    return {n: i + 1, step: at(e.id), price: e.price, stop: e.initialStop, targets: e.initialTargets,
+    return {n: i + 1, step: at(e.id), price: e.price, stop: e.initialStop, targets: e.initialTargets, firstTargets: e.initialTargets,
       stops: own.flatMap(f => f.change.kind === 'stop' ? [{step: at(f.id), value: f.change.value}] : []),
-      closes: own.flatMap(f => f.change.kind === 'close' ? [{step: at(f.id), price: f.change.price, percent: f.change.percent, resultR: typeof f.change.resultPct === 'number' ? f.change.resultPct : null}] : [])};
+      targetMoves: own.flatMap(f => f.change.kind === 'targets' ? [{step: at(f.id), values: f.change.values}] : []),
+      closes: own.flatMap(f => f.change.kind === 'close' ? [{step: at(f.id), price: f.change.price, percent: f.change.percent, reason: f.change.reason, resultR: typeof f.change.resultPct === 'number' ? f.change.resultPct : null}] : [])};
   });
 }
 
 // Levels known at step i only; the map scale is fitted to these, so it never hints at later prices.
 export function knownMap(entries: MapEntry[], i: number): MapEntry[] {
-  return entries.filter(e => e.step <= i).map(e => ({...e, stops: e.stops.filter(s => s.step <= i), closes: e.closes.filter(c => c.step <= i)}));
+  return entries.filter(e => e.step <= i).map(e => {
+    const targetMoves = e.targetMoves.filter(t => t.step <= i);
+    return {...e, targets: targetMoves.at(-1)?.values ?? e.firstTargets, targetMoves,
+      stops: e.stops.filter(s => s.step <= i), closes: e.closes.filter(c => c.step <= i)};
+  });
+}
+
+// Where a (known) entry stands: share still open, current levels, which side of the entry the stop is on, and how it ended.
+export type MapOutcome = 'open' | 'partial' | 'target' | 'stopped' | 'breakeven' | 'closed';
+export function mapStatus(e: MapEntry, direction: Idea['direction']) {
+  const remaining = Math.max(0, 100 - e.closes.reduce((a, c) => a + c.percent, 0));
+  const stop = e.stops.at(-1)?.value ?? e.stop, targets = e.targetMoves.at(-1)?.values ?? e.firstTargets;
+  const near = (a: number, b: number) => Math.abs(a - b) <= Math.abs(e.price - e.stop) * 1e-6;
+  // -1: stop still risks money, 0: at breakeven, 1: locks in profit.
+  const guard = near(stop, e.price) ? 0 : Math.sign((direction === 'LONG' ? 1 : -1) * (stop - e.price)) as -1 | 1;
+  const last = e.closes.at(-1);
+  const outcome: MapOutcome = remaining > 0 ? (e.closes.length ? 'partial' : 'open')
+    : last!.reason === 'target' ? 'target' : last!.reason === 'manual' ? 'closed' : near(last!.price, e.price) ? 'breakeven' : 'stopped';
+  return {remaining, stop, targets, guard, outcome};
+}
+
+// Linear time within the plotted span. The frame stays still while the plot grows over the first week.
+export function tradeMapTime(steps: MachineStep[], entries: MapEntry[], i: number) {
+  const first = Math.min(...entries.map(e => e.step));
+  const last = steps[i].open.length ? i : Math.max(...entries.flatMap(e => [e.step, ...e.closes.map(c => c.step)]));
+  const from = Date.parse(steps[first].at);
+  const elapsed = Math.max(0, Date.parse(steps[last].at) - from);
+  const width = Math.min(1, .32 + .68 * elapsed / (7 * 864e5));
+  return {first, last, width, at: (step: number) => elapsed ? (Date.parse(steps[step].at) - from) / elapsed : 0};
 }
 
 // The idea as it stood at step i: later entries, updates, observation changes and review are removed.
