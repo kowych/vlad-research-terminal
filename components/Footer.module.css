@@ -1,1 +1,39 @@
-.footer{border-top:1px solid var(--line);color:color-mix(in srgb,var(--foreground) 72%,var(--background))}.inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;max-width:1280px;margin:auto;padding:32px;font-family:var(--font-geist-mono);font-size:12px;line-height:1.7}.brand{letter-spacing:.14em;color:var(--foreground)}.description{max-width:360px;margin-top:12px}.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 40px}.links a{display:flex;align-items:center;min-height:44px}.links a:hover{text-decoration:underline;text-underline-offset:4px}.links a:focus-visible{outline:2px solid var(--foreground);outline-offset:4px}@media(max-width:700px){.inner{grid-template-columns:1fr;padding:24px;gap:24px}.links{gap:4px 24px}}
+/* Footer on the site's own background; the engraving is one ink: blue in light, the gold accent in dark. */
+.footer{--paper:var(--background);--ink:#1E3A8A;--text:var(--muted);--head:var(--foreground);position:relative;overflow:clip;background:var(--paper);color:var(--text);border-top:1px solid var(--line)}
+:global(html:not([data-theme="light"])) .footer{--ink:var(--accent)}
+.inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:48px;max-width:1280px;margin:auto;padding:72px 32px 0}
+.brand{font:600 13px/1 var(--font-geist-mono),monospace;letter-spacing:.16em;color:var(--head)}
+.description{max-width:380px;margin-top:18px;font-size:15px;line-height:1.6}
+.columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.columns h2{margin:0 0 14px;font:500 11px/1 var(--font-geist-mono),monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--head)}
+.columns a{display:flex;align-items:center;min-height:40px;font-size:15px;color:var(--text);transition:color var(--dur-base,.2s) var(--ease-out,ease)}
+.columns a:hover{color:var(--ink)}
+.columns a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* The engraving. Height is reserved before it draws, so nothing shifts. */
+.art{position:relative;z-index:1;aspect-ratio:8/3;max-height:640px;width:100%;margin-top:clamp(8px,2vw,32px);color:var(--ink)}
+.art svg{display:block;width:100%;height:100%}
+.art path,.art circle{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.specks{stroke-width:1.3;opacity:.35}
+.art .starts,.art .node{fill:currentColor;stroke:none}
+.crosses{stroke-width:.9}
+.merge{stroke-width:2.6}
+.ring{stroke-width:1}
+.axis{stroke-width:1.6}.major{stroke-width:1.1}.minor{stroke-width:.7}
+.art .review{fill:var(--paper);stroke-width:1.4}
+.art text{fill:currentColor;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle;font-family:var(--font-geist-mono),monospace;letter-spacing:.24em}
+.source{font-size:12px;opacity:.75}
+.key{font-size:14px}
+
+@media (max-width:1023px){.key{font-size:18px}.source{font-size:15px}}
+@media (max-width:760px){
+ .inner{grid-template-columns:1fr;gap:36px;padding:48px 24px 0}
+ .columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+ /* Phones keep the confluence, decision and review in frame instead of shrinking the whole width. */
+ .art{aspect-ratio:auto;height:300px;margin-top:8px;overflow:clip}
+ .art svg{position:absolute;bottom:0;left:calc(50% - 545px);width:800px;height:300px}
+ .art path[stroke-width]{stroke-width:1px}/* thin lines would vanish at half scale */
+ .source{display:none}
+ .key{font-size:22px}
+ .decision{transform:translateY(76px)}/* under the node, clear of REVIEWED */
+}
