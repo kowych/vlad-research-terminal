@@ -90,8 +90,8 @@ test('U5 old 16/17 and new 20/21 runs show their own totals with the saved time,
  assert(notice(acknowledged).message.includes('5 Dec, 17:30 Warsaw · 20 of 21'));
  assert.equal(notice(args(run({accepted:20,total:21}),{ru:true})).message,'Сохранённый AI · 5 дек., 17:30 Warsaw · 20 из 21.');
 });
-test('U6 About names only the saved market context as AI input; author notes stay in the journal (EN and RU)',async()=>{
- const about=await source('app/about/page.tsx');assert(!about.includes('my notes'));
- const en='AI builds scenarios from saved market context. I record my own reasoning and trade updates in Journal.';
- assert(about.includes(en));const ru=translate(en,'ru');assert.notEqual(ru,en);assert(ru.includes('по сохранённому рыночному контексту'));assert(ru.includes('Собственные мысли и сопровождение сделок я сохраняю в Journal'));assert(!ru.includes('моим заметкам'));
+test('U6 About keeps author notes and AI inputs out of the page copy; the role line is translated (EN and RU)',async()=>{
+ const about=await source('app/about/page.tsx');assert(!about.includes('my notes'));assert(!about.includes('simple rules'));
+ const en='I designed Research end to end: workflow, market rules and data checks. I review data sources and AI results, and direct the AI coding assistants that build and test it.';
+ assert(about.includes(en));const ru=translate(en,'ru');assert.notEqual(ru,en);assert(ru.includes('AI-ассистентам'));assert(!ru.includes('моим заметкам'));
 });
