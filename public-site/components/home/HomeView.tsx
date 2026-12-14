@@ -2,8 +2,6 @@ import type {ReactNode} from 'react';
 import Link from 'next/link';
 import I18nText from '@/components/I18nText';
 import {SnapshotNotice} from '../Notices';
-import RecentIdeas from '../RecentIdeas';
-import {recentIdeas} from '@/lib/public-site/recent-ideas';
 import type {PublicSnapshot} from '@/lib/public-site/snapshot';
 import styles from './landing.module.css';
 
@@ -23,8 +21,6 @@ export function HeroCopy() {
 
 export const PROOFS: [string, string][] = [
   ['21 markets · 9 central banks', 'each value with its source and date'],
-  ['No hindsight', 'each number keeps the moment it appeared'],
-  ['AI vs simple rules', 'AI scenarios are scored against simple trend rules'],
 ];
 
 export function Proofs() {
@@ -33,7 +29,6 @@ export function Proofs() {
 
 export function HomeFooter({data}: {data: PublicSnapshot}) {
   return <>
-    <RecentIdeas ideas={recentIdeas(data)} title="From the trading journal"/>
     <div className={styles.foot}><SnapshotNotice asOf={data.asOf}/><Link href="/sources"><I18nText>Data sources</I18nText></Link></div>
   </>;
 }
