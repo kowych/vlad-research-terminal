@@ -146,7 +146,6 @@ export const russian:Record<string,string>={
  "Portfolio demonstration":"Демонстрация для портфолио",
  "Synthetic examples dated June 2024. Not current market data, actual trades or AI-reviewed recommendations.":"Синтетические примеры за июнь 2024 года. Это не актуальные рыночные данные, не реальные сделки и не рекомендации, проверенные AI.",
  "This portfolio combines published author content, attributed statistics and clearly marked demonstrations.":"В портфолио представлены опубликованные авторские материалы, статистика с указанием источников и явно обозначенные демонстрационные примеры.",
- "Sources and snapshot scope":"Источники и состав снимка",
  "Policy rates · last saved observations":"Ставки центральных банков · последние сохранённые значения",
  "No published indicator for this country in this snapshot.":"В этом снимке нет опубликованных показателей для выбранной страны.",
  "Source: BIS statistics / ECB statistics. Reference dates are shown per series; publication of this snapshot does not refresh the observations.":"Источники: статистика BIS / ECB. Даты наблюдений указаны отдельно; публикация снимка не обновляет исходные данные.",

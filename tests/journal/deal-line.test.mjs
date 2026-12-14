@@ -75,3 +75,13 @@ test('the line always covers the month on screen without gaps', () => {
   assert.deepEqual(withMonth(['2026-10', '2026-11'], '2026-11'), ['2026-10', '2026-11']);
   assert.deepEqual(withMonth([], '2026-12'), ['2026-12']);
 });
+
+test('default line hides finished no-trade observations, restacks the day, keeps the rest', async () => {
+  const {tradeMarks, isWatchedNoTrade} = await load('lib/journal/deal-line.ts');
+  const all = dealMarks(rows), shown = tradeMarks(all);
+  assert.deepEqual(all.filter(isWatchedNoTrade).map(m => m.id), ['no-trade']);
+  assert.deepEqual(shown.map(m => m.id).sort(), ['loss', 'no-r', 'open', 'watching', 'win-oct']);
+  assert.ok(shown.some(m => m.id === 'no-r'), 'a closed trade without R is still a trade');
+  for (const day of new Set(shown.map(m => m.day))) assert.deepEqual(shown.filter(m => m.day === day).map(m => m.stack), shown.filter(m => m.day === day).map((_, i) => i));
+  assert.equal(all.length, rows.length, 'totals keep every idea');
+});

@@ -36,6 +36,13 @@ export function dealMarks(rows: DealRow[]): DealMark[] {
     });
 }
 
+// Default view of the line: hides observations that ended without a trade and restacks the rest per day.
+export const isWatchedNoTrade = (m: Pick<DealMark, 'outcome' | 'entryCount'>) => m.outcome === 'closed' && !m.entryCount;
+export function tradeMarks(marks: DealMark[]): DealMark[] {
+  const perDay = new Map<string, number>();
+  return marks.filter(m => !isWatchedNoTrade(m)).map(m => { const stack = perDay.get(m.day) ?? 0; perDay.set(m.day, stack + 1); return {...m, stack}; });
+}
+
 // Same rule as the month board: closes tied to an active entry, counted once.
 function dealCloses(ideas: Idea[]): {id: string; at: string; resultR: number | null}[] {
   const out: {id: string; at: string; resultR: number | null}[] = [], seen = new Set<string>();

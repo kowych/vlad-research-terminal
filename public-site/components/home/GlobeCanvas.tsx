@@ -9,13 +9,11 @@ const TURN = 120000, SWEEP = 5000, FRAME_MS = 32;
 // Label offsets keep the European cluster readable; [dx, dy], negative dx means right-aligned to the left of the dot.
 const OFFSET: Record<string, [number, number]> = {GB: [-8, -6], EA: [-8, 14], CH: [8, 12], PL: [8, -2], CA: [8, -4], US: [8, 10]};
 
-// Orthographic dots: only the visible hemisphere is drawn; a bank lights up once the date counter passes its last observation.
+// Orthographic dots: only the visible hemisphere is drawn; banks light up as the sweep passes their last observation.
+// The caption always shows asOf (the snapshot date, same as the page footer), never an intermediate sweep date.
 export default function GlobeCanvas({dots, banks, start, asOf}: {dots: number[]; banks: Bank[]; start: number; asOf: number}) {
-  const {locale} = useLanguage(), canvas = useRef<HTMLCanvasElement>(null), label = useRef<HTMLTimeElement>(null);
+  const {locale} = useLanguage(), canvas = useRef<HTMLCanvasElement>(null);
   const format = (t: number) => new Intl.DateTimeFormat(locale === 'ru' ? 'ru-RU' : 'en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Warsaw'}).format(new Date(t));
-  // The loop reads the formatter through a ref, so switching language does not restart the animation.
-  const formatRef = useRef(format);
-  useEffect(() => { formatRef.current = format; });
   useEffect(() => {
     const el = canvas.current!, ctx = el.getContext('2d')!;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.hardwareConcurrency ?? 4) <= 2;
@@ -41,7 +39,6 @@ export default function GlobeCanvas({dots, banks, start, asOf}: {dots: number[];
         ctx.fillStyle = lit ? fg : muted; ctx.beginPath(); ctx.arc(q.x, q.y, lit ? 3.5 : 2, 0, Math.PI * 2); ctx.fill();
         if (lit) { const [dx, dy] = OFFSET[b.code] ?? [8, 4]; ctx.globalAlpha = Math.min(1, q.front * 3); ctx.textAlign = dx < 0 ? 'right' : 'left'; ctx.fillText(`${b.code} ${b.value.toFixed(2)}%`, q.x + dx, q.y + dy); ctx.globalAlpha = 1; }
       }
-      if (label.current) label.current.textContent = formatRef.current(known);
       el.dataset.ready = '';
     };
     // About 30 frames per second is enough for a 2-minute turn and halves the work on slow phones.
@@ -56,7 +53,7 @@ export default function GlobeCanvas({dots, banks, start, asOf}: {dots: number[];
   }, [dots, banks, start, asOf]);
   return <figure className={styles.globe}>
     <figcaption className={styles.globeHead}>
-      <span className={styles.asof}><small>{locale === 'ru' ? 'На дату' : 'As of'}</small><time ref={label} dateTime={new Date(asOf).toISOString()}>{format(asOf)}</time></span>
+      <span className={styles.asof}><small>{locale === 'ru' ? 'Данные на' : 'Data as of'}</small><time dateTime={new Date(asOf).toISOString()}>{format(asOf)}</time></span>
       <span>{locale === 'ru' ? 'Ставки 9 центробанков · BIS / ECB' : 'Policy rates · 9 central banks · BIS / ECB'}</span>
     </figcaption>
     <canvas ref={canvas} className={styles.globeCanvas} aria-hidden="true"/>

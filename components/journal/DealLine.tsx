@@ -1,8 +1,8 @@
 'use client';
-import {useEffect, useRef, type CSSProperties, type KeyboardEvent} from 'react';
+import {useEffect, useRef, useState, type CSSProperties, type KeyboardEvent} from 'react';
 import Link from 'next/link';
 import {percentLabel} from '@/lib/journal/percent';
-import type {DealLineData, DealMark, DealOutcome} from '@/lib/journal/deal-line';
+import {isWatchedNoTrade, tradeMarks, type DealLineData, type DealMark, type DealOutcome} from '@/lib/journal/deal-line';
 import s from './DealLine.module.css';
 
 const OUTCOME: Record<DealOutcome, {en: string; ru: string}> = {
@@ -10,19 +10,22 @@ const OUTCOME: Record<DealOutcome, {en: string; ru: string}> = {
   closed: {en: 'Closed · result unknown', ru: 'Закрыта · результат неизвестен'}, open: {en: 'Open', ru: 'Открыта'}, observing: {en: 'Observing', ru: 'Наблюдение'},
 };
 // A closed idea without entries is an observation that ended, not a trade with a missing result.
-const NO_TRADE = {en: 'Observation finished · no trade', ru: 'Наблюдение завершено · без сделки'};
+const NO_TRADE = {en: 'Watched · no trade', ru: 'Наблюдали · без сделки'};
 const daysIn = (month: string) => new Date(Date.UTC(+month.slice(0, 4), +month.slice(5, 7), 0)).getUTCDate();
 const warsawToday = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'Europe/Warsaw', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
 
 // One shared line for the owner and public journals: marks at the time of writing over the running result curve (% of the account);
 // the selected month drives the board below.
-export default function DealLine({marks, months, month, curve, locale, href, onSelect, labels}: {
+export default function DealLine({marks: allMarks, months, month, curve, locale, href, onSelect, labels}: {
   marks: DealMark[]; months: string[]; month: string; curve: DealLineData['curve']; locale: 'en' | 'ru';
   href: (mark: DealMark) => string; onSelect: (month: string) => void; labels: {instrument: (id: string) => string; month: (m: string) => string};
 }) {
   const ru = locale === 'ru', viewport = useRef<HTMLDivElement>(null), index = months.indexOf(month);
+  // Finished observations without a trade are hidden by default; the month counts and totals still include them.
+  const [showAll, setShowAll] = useState(false), hidden = allMarks.filter(isWatchedNoTrade).length;
+  const marks = showAll ? allMarks : tradeMarks(allMarks);
   const fmt = new Intl.DateTimeFormat(ru ? 'ru-RU' : 'en-GB', {day: 'numeric', month: 'short', timeZone: 'Europe/Warsaw'});
-  const describe = (m: DealMark) => `${labels.instrument(m.instrumentId)} ${m.direction} · ${fmt.format(new Date(m.at))} · ${(m.outcome === 'closed' && !m.entryCount ? NO_TRADE : OUTCOME[m.outcome])[locale]}${m.resultR !== null && m.outcome !== 'open' ? ' ' + percentLabel(m.resultR) : ''}${m.isPublic === false ? (ru ? ' · приватная' : ' · private') : ''}`;
+  const describe = (m: DealMark) => `${labels.instrument(m.instrumentId)} ${m.direction} · ${fmt.format(new Date(m.at))} · ${(isWatchedNoTrade(m) ? NO_TRADE : OUTCOME[m.outcome])[locale]}${m.resultR !== null && m.outcome !== 'open' ? ' ' + percentLabel(m.resultR) : ''}${m.isPublic === false ? (ru ? ' · приватная' : ' · private') : ''}`;
 
   // Keep the selected month in view; reduced motion jumps instead of gliding.
   useEffect(() => {
@@ -69,7 +72,7 @@ export default function DealLine({marks, months, month, curve, locale, href, onS
         {curve.length > 0 && (() => { const x = xOf(curve.at(-1)!.day); return <span className={s.endLabel} data-sign={last > 0 ? 'up' : last < 0 ? 'down' : undefined} data-flip={x > W - 25 || undefined} style={{left: x / W * 100 + '%', top: yOf(last) + '%'}}>{percentLabel(last)}</span>; })()}
       </div>
       {months.map(m => {
-        const days = daysIn(m), inMonth = marks.filter(x => x.month === m);
+        const days = daysIn(m), inMonth = marks.filter(x => x.month === m), monthTotal = allMarks.filter(x => x.month === m).length;
         return <div key={m} data-month={m} className={s.month} data-active={m === month || undefined}>
           <div className={s.plot} style={{height: plotHeight}}>
             {[1, 8, 15, 22, 29].filter(day => day <= days).map(day => <span key={day} className={s.tick} style={{left: (day - 0.5) / days * 100 + '%'}}>{day}</span>)}
@@ -79,10 +82,13 @@ export default function DealLine({marks, months, month, curve, locale, href, onS
               <span className={s.tip} aria-hidden="true">{describe(x)}</span>
             </Link>)}
           </div>
-          <button type="button" className={s.label} onClick={() => select(m)} aria-pressed={m === month}>{labels.month(m)} <span>{inMonth.length}</span></button>
+          <button type="button" className={s.label} onClick={() => select(m)} aria-pressed={m === month}>{labels.month(m)} <span>{monthTotal}</span></button>
         </div>;
       })}
     </div>
+    {hidden > 0 && <button type="button" className={s.showAll} onClick={() => setShowAll(v => !v)} aria-pressed={showAll}>
+      {ru ? 'Показать все идеи' : 'Show all ideas'} <span>{ru ? `+${hidden} без сделки` : `+${hidden} without a trade`}</span>
+    </button>}
     <ol className={s.sr}>{marks.map(x => <li key={x.id}><Link href={href(x)}>{describe(x)}</Link></li>)}</ol>
   </section>;
 }

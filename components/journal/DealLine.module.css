@@ -71,3 +71,7 @@ a.mark:hover .tip,a.mark:focus-visible .tip{opacity:1}
 @media (max-width:700px){.viewport{--mw:85%}.stats{gap:14px}.stats dt{font-size:10px;letter-spacing:.08em}.hero{margin:-16px 0 40px}}
 :global(html[data-theme="light"]) .areaUp{fill:color-mix(in srgb,var(--win) 9%,transparent)}
 :global(html[data-theme="light"]) .areaDown{fill:color-mix(in srgb,var(--loss) 9%,transparent)}
+.showAll{display:inline-flex;gap:8px;align-items:baseline;min-height:44px;margin-top:4px;padding:10px 0;border:0;background:transparent;font-family:inherit;font-size:13px;color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;cursor:pointer}
+.showAll span{font-family:var(--font-geist-mono),monospace;font-size:11px;text-decoration:none}
+.showAll:hover,.showAll[aria-pressed="true"]{color:var(--foreground)}
+.showAll:focus-visible{outline:2px solid var(--foreground);outline-offset:3px}
