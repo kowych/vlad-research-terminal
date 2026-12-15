@@ -1,8 +1,6 @@
 import type {ReactNode} from 'react';
 import Link from 'next/link';
 import I18nText from '@/components/I18nText';
-import {SnapshotNotice} from '../Notices';
-import type {PublicSnapshot} from '@/lib/public-site/snapshot';
 import styles from './landing.module.css';
 
 export const LINKEDIN = 'https://www.linkedin.com/in/uladzislmuklan/';
@@ -19,24 +17,8 @@ export function HeroCopy() {
   </div>;
 }
 
-export const PROOFS: [string, string][] = [
-  ['21 markets · 9 central banks', 'each value with its source and date'],
-];
-
-export function Proofs() {
-  return <ul className={styles.proofs}>{PROOFS.map(([num, cap]) => <li key={num}><strong><I18nText>{num}</I18nText></strong><span><I18nText>{cap}</I18nText></span></li>)}</ul>;
-}
-
-export function HomeFooter({data}: {data: PublicSnapshot}) {
-  return <>
-    <div className={styles.foot}><SnapshotNotice asOf={data.asOf}/><Link href="/sources"><I18nText>Data sources</I18nText></Link></div>
-  </>;
-}
-
-export default function HomeView({data, hero}: {data: PublicSnapshot; hero: ReactNode}) {
+export default function HomeView({hero}: {hero: ReactNode}) {
   return <section className={styles.page}>
     <div className={styles.top}><HeroCopy/>{hero}</div>
-    <Proofs/>
-    <HomeFooter data={data}/>
   </section>;
 }

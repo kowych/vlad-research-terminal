@@ -2,7 +2,8 @@
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Hero: copy left, globe right; a faint dot grid is the only background. */
-.top{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:center}
+/* Columns start together so the globe caption shares the eyebrow's baseline (same font, size and colour). */
+.top{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;align-items:start}
 .top::before{content:'';position:absolute;inset:-56px -32px -32px;z-index:-1;background-image:radial-gradient(color-mix(in srgb,var(--foreground) 22%,transparent) 1px,transparent 1.3px);background-size:22px 22px;mask-image:radial-gradient(ellipse 60% 75% at 72% 50%,#000 0%,transparent 75%)}
 .eyebrow{font-family:var(--font-geist-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .title{margin-top:20px;font-size:clamp(36px,4.4vw,60px);font-weight:400;line-height:1.05;letter-spacing:-.045em;text-wrap:balance}
@@ -14,23 +15,13 @@
 .page a:focus-visible{outline:2px solid var(--foreground);outline-offset:5px}
 
 .globe{margin:0;min-width:0}
-.globeHead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-family:var(--font-geist-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.globeHead>span:last-child{text-align:right}
-.asof{display:inline-flex;flex-direction:column;gap:2px;font-family:var(--font-geist-mono);font-size:12px;letter-spacing:0;text-transform:none;color:var(--foreground);font-variant-numeric:tabular-nums;white-space:nowrap}
-.asof small{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.globeHead{padding-bottom:12px;border-bottom:1px solid var(--line);font-family:var(--font-geist-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.globeHead time{white-space:nowrap;font-variant-numeric:tabular-nums}
 .globeCanvas{display:block;width:100%;max-width:460px;aspect-ratio:1;margin:16px auto 0;opacity:0;transition:opacity .6s ease-out}
 .globeCanvas[data-ready]{opacity:1}
 
-.proofs{list-style:none;margin-top:56px}
-/* One fact: a full-width line, caption beside the figure; wraps under it on narrow screens. */
-.proofs li{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;padding-top:20px;border-top:1px solid var(--line)}
-.proofs strong{font-size:clamp(22px,2.2vw,30px);font-weight:400;letter-spacing:-.03em;line-height:1.2}
-.proofs span{font-size:14px;line-height:1.5;color:var(--soft)}
-.foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:56px}
-.foot :global(.public-meta){color:var(--soft)}
-.foot a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-geist-mono);font-size:11px;text-decoration:underline;text-underline-offset:4px}
 
 @media (prefers-reduced-motion:reduce){.globeCanvas{transition:none}}
 @media (max-width:1000px){.top{grid-template-columns:1fr;gap:40px}.top::before{mask-image:radial-gradient(ellipse 90% 50% at 50% 75%,#000 0%,transparent 75%)}}
 /* .top::before reaches 32px past .top but the gutter here is 20px: clip only what was already off-screen. */
-@media (max-width:700px){.page{padding:40px 20px;overflow-x:clip}.intro{font-size:17px}.primary{width:100%}.proofs{margin-top:48px}.globeHead{font-size:10px}}
+@media (max-width:700px){.page{padding:40px 20px;overflow-x:clip}.intro{font-size:17px}.primary{width:100%}}

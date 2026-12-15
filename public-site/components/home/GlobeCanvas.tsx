@@ -53,8 +53,7 @@ export default function GlobeCanvas({dots, banks, start, asOf}: {dots: number[];
   }, [dots, banks, start, asOf]);
   return <figure className={styles.globe}>
     <figcaption className={styles.globeHead}>
-      <span className={styles.asof}><small>{locale === 'ru' ? 'Данные на' : 'Data as of'}</small><time dateTime={new Date(asOf).toISOString()}>{format(asOf)}</time></span>
-      <span>{locale === 'ru' ? 'Ставки 9 центробанков · BIS / ECB' : 'Policy rates · 9 central banks · BIS / ECB'}</span>
+      {locale === 'ru' ? 'Данные на' : 'Data as of'} <time dateTime={new Date(asOf).toISOString()}>{format(asOf)}</time> · {locale === 'ru' ? 'Ставки 9 центробанков · BIS / ECB' : 'Policy rates · 9 central banks · BIS / ECB'}
     </figcaption>
     <canvas ref={canvas} className={styles.globeCanvas} aria-hidden="true"/>
     <ul className={styles.sr}>{banks.map(b => <li key={b.code}>{b.name}: {b.value.toFixed(2)}% ({b.date})</li>)}</ul>

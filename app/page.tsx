@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 import path from 'node:path';
 import type {PublicSnapshot} from '@/lib/public-site/snapshot';
 import GlobeHero from '@/public-site/components/home/GlobeHero';
-import {HeroCopy, Proofs} from '@/public-site/components/home/HomeView';
+import {HeroCopy} from '@/public-site/components/home/HomeView';
 import styles from '@/public-site/components/home/landing.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -21,6 +21,5 @@ export default async function Home() {
   const data = await lastSnapshot();
   return <section className={styles.page}>
     <div className={styles.top}><HeroCopy/>{data && <GlobeHero data={data}/>}</div>
-    <Proofs/>
   </section>;
 }
