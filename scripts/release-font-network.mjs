@@ -1,0 +1,5 @@
+// Build-only outbound guard: genuine next/font/google resources, no API/provider.
+import http from 'node:http';import https from 'node:https';import {syncBuiltinESMExports} from 'node:module';import {appendFileSync} from 'node:fs';
+if(Object.keys(process.env).some(k=>/^NEXT_FONT_.*MOCK/i.test(k)))throw Error('Production font build refuses test-font hooks');
+function allow(input){const url=input instanceof URL?input:typeof input==='string'?new URL(input):new URL((input.protocol??'https:')+'//'+(input.hostname??input.host)+(input.path??'/'));if(url.protocol!=='https:'||!['fonts.googleapis.com','fonts.gstatic.com'].includes(url.hostname))throw Error('Non-font build transport blocked: '+url.hostname);appendFileSync(process.env.FONT_BUILD_TRACE,JSON.stringify({url:url.href})+'\n');}
+for(const client of [http,https])for(const name of ['request','get']){const original=client[name];client[name]=function(input,...rest){allow(input);return original.call(this,input,...rest);};}syncBuiltinESMExports();globalThis.fetch=async()=>{throw Error('Build fetch blocked; next/font uses reviewed HTTPS resource reader');};
