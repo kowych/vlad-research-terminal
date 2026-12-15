@@ -30,7 +30,7 @@ async function MacroNews(){
 export default function MacroPage() {
   return <section className="page-shell macro-page">
     <PageHeader title="Macro"/>
-    <MacroGlobe/>
+    <MacroSection id="macro-globe" title="MACRO GLOBE" initiallyOpen><MacroGlobe embedded/></MacroSection>
     <MacroSection id="economic-calendar" title="ECONOMIC CALENDAR"><Suspense fallback={<PanelLoading/>}><GlobalMacroCalendar embedded/></Suspense></MacroSection>
     <MacroSection id="currency-rankings" title="CURRENCY RANKINGS"><Suspense fallback={<PanelLoading/>}><MacroRankings/></Suspense></MacroSection>
     <MacroSection id="world-news" title="WORLD NEWS"><Suspense fallback={<PanelLoading/>}><MacroNews/></Suspense></MacroSection>

@@ -3,6 +3,9 @@ import {ASSISTANT_REQUEST_MAX_BYTES,assistantRequestWire} from './assistant-requ
 import {assertDailyWireReferences} from './daily-ai-wire';
 import 'server-only';
 import {randomUUID,createHash} from 'node:crypto';
+import {request as httpRequest} from 'node:http';
+import {request as httpsRequest} from 'node:https';
+import {Readable} from 'node:stream';
 import type {Budget} from './fundamental-ai';
 import {pilotModelPacket,pilotModelTools} from './ai-context-pilot-projection';
 import type {PilotPacket,PilotState,PilotContext} from './ai-context-pilot';
@@ -32,8 +35,40 @@ export function preparePilotBody(state:PilotState,packet:PilotPacket,original:un
  return {body,context};
 }
 export function pilotBody(state:PilotState,packet:PilotPacket,original:unknown,toolResults:unknown[],round:number){return preparePilotBody(state,packet,original,toolResults,round).body;}
-export type PilotAudit={contextId:string;round:number;requestHash:string;bound:number;actual:number|null;model:string|null;responseId:string|null;usage:unknown;status:string;raw:unknown;serviceTier?:string|null;pricing?:unknown;reservation?:unknown;clientRequestId?:string;providerRequestId?:string|null;sendState?:string};
-export async function pilotCall(args:{state:PilotState;packet:PilotPacket;original:unknown;toolResults:unknown[];round:number;key:string;budget:Budget;request?:ReturnType<typeof preparePilotBody>;feature?:string;timeoutMs?:number;transport?:typeof fetch;signal?:AbortSignal;progress?:(event:{contextId:string;clientRequestId:string;stage:string;providerRequestId?:string|null;raw?:unknown})=>Promise<void>;beforeSend:(id:string,body:unknown,context:PilotContext)=>Promise<void>;audit:(a:PilotAudit)=>Promise<void>}){
+type TransportError={name:string;code:string|null;cause:{code:string}|null;elapsedMs:number};
+export type PilotAudit={contextId:string;round:number;requestHash:string;bound:number;actual:number|null;model:string|null;responseId:string|null;usage:unknown;status:string;raw:unknown;serviceTier?:string|null;pricing?:unknown;reservation?:unknown;clientRequestId?:string;providerRequestId?:string|null;sendState?:string;transportError?:TransportError};
+
+// Only the Daily overview opts in. The total AbortSignal covers the connection, headers and body.
+export function dailyHttpRequest(url:string,init:{headers:Record<string,string>;body:string;signal:AbortSignal},timeoutMs:number){
+ const target=new URL(url),request=target.protocol==='http:'?httpRequest:httpsRequest;
+ return new Promise<Pick<Response,'headers'|'status'|'ok'>&{body:ReadableStream<Uint8Array>|null}>((resolve,reject)=>{
+  const req=request(target,{method:'POST',agent:false,signal:init.signal,timeout:timeoutMs,
+   headers:{...init.headers,'content-length':Buffer.byteLength(init.body),'accept-encoding':'identity'},
+  },incoming=>{
+   const status=incoming.statusCode??500,ok=status>=200&&status<300,headers=new Headers();
+   const requestId=incoming.headers['x-request-id'];
+   if(typeof requestId==='string')headers.set('x-request-id',requestId);
+   const body=ok&&status!==204&&status!==205?Readable.toWeb(incoming,{
+    strategy:{highWaterMark:incoming.readableHighWaterMark,size:(chunk:Buffer)=>chunk.byteLength},
+   }) as ReadableStream<Uint8Array>:null;
+   if(!body)incoming.destroy();
+   resolve({headers,status,ok,body});
+  });
+  req.once('error',reject);
+  req.once('timeout',()=>req.destroy(Object.assign(Error('Daily HTTP idle timeout'),{code:'ETIMEDOUT'})));
+  req.end(init.body);
+ });
+}
+
+function safeTransportError(error:unknown,started:number):TransportError{
+ const code=(value:unknown)=>typeof value==='string'&&/^(?:E[A-Z0-9_]{2,48}|(?:UND_ERR|ABORT_ERR|HPE_|CERT|UNABLE_TO|DEPTH_ZERO|SELF_SIGNED)[A-Z0-9_]{0,42})$/.test(value)?value:null;
+ const err=error as {name?:unknown;code?:unknown;cause?:{code?:unknown}}|null;
+ const cause=code(err?.cause?.code),name=err?.name;
+ return {name:typeof name==='string'&&/^(?:Error|TypeError|AbortError|TimeoutError|AggregateError|SystemError)$/.test(name)?name:'Error',
+  code:code(err?.code),cause:cause?{code:cause}:null,elapsedMs:Math.round(performance.now()-started)};
+}
+
+export async function pilotCall(args:{state:PilotState;packet:PilotPacket;original:unknown;toolResults:unknown[];round:number;key:string;budget:Budget;request?:ReturnType<typeof preparePilotBody>;feature?:string;timeoutMs?:number;dailyHttp?:true;transport?:typeof fetch;signal?:AbortSignal;progress?:(event:{contextId:string;clientRequestId:string;stage:string;providerRequestId?:string|null;raw?:unknown})=>Promise<void>;beforeSend:(id:string,body:unknown,context:PilotContext)=>Promise<void>;audit:(a:PilotAudit)=>Promise<void>}){
  const feature=args.feature??'ai-context-pilot-v1';
  const {body,context:preparedContext}=args.request??preparePilotBody(args.state,args.packet,args.original,args.toolResults,args.round),id=randomUUID(),ttl='30m';
  const {serialized,wireBytes,limit}=assistantRequestWire(feature,body),context={...preparedContext,wireBytes,limit};
@@ -51,12 +86,21 @@ export async function pilotCall(args:{state:PilotState;packet:PilotPacket;origin
  let settled=false,sent=false,audited=false;const audit:PilotAudit={contextId:id,round:args.round,requestHash,bound,actual:null,model:null,responseId:null,usage:null,status:'unknown',raw:null,clientRequestId:id,providerRequestId:null,sendState:'not-sent',...(body.model==='gpt-6.1-sol'?{reservation}:{})};
  const progress=async(stage:string,raw?:unknown)=>args.progress?.({contextId:id,clientRequestId:id,stage,providerRequestId:audit.providerRequestId,...(raw===undefined?{}:{raw})});
  try{await progress('prepared');await args.beforeSend(id,body,context);args.signal?.throwIfAborted();await progress('dispatching');sent=true;audit.sendState='possibly-sent';
-  const r=await (args.transport??fetch)('https://api.openai.com/v1/responses',{method:'POST',redirect:'error',headers:{authorization:'Bearer '+args.key,'content-type':'application/json','X-Client-Request-Id':id},body:serialized,signal:AbortSignal.any([AbortSignal.timeout(feature==='daily-ai-v1'?Math.min(args.timeoutMs??90000,600000):90000),...(args.signal?[args.signal]:[])])});
+  const timeoutMs=feature==='daily-ai-v1'?Math.min(args.timeoutMs??90000,600000):90000;
+  const signal=AbortSignal.any([AbortSignal.timeout(timeoutMs),...(args.signal?[args.signal]:[])]);
+  const init={method:'POST',redirect:'error' as const,headers:{authorization:'Bearer '+args.key,'content-type':'application/json','X-Client-Request-Id':id},body:serialized,signal};
+  const url='https://api.openai.com/v1/responses',started=performance.now();
+  const transportFailure=(error:unknown):never=>{
+   if(!args.dailyHttp)throw error;
+   audit.transportError=safeTransportError(error,started);
+   throw Error('fetch failed');
+  };
+  const r=await (args.dailyHttp&&!args.transport?dailyHttpRequest(url,init,timeoutMs):(args.transport??fetch)(url,init)).catch(transportFailure);
   audit.providerRequestId=r.headers.get('x-request-id')?.slice(0,512)??null;audit.sendState='headers-received';await progress('headers-received');
   if(!r.ok)throw Error('provider-http-'+r.status);
   // Response size is bounded independently of the model's requested output.
   const reader=r.body?.getReader();if(!reader)throw Error('provider-empty-response');const chunks:Uint8Array[]=[];let size=0;
-  for(;;){const item=await reader.read();if(item.done)break;size+=item.value.length;if(size>524288){await reader.cancel();throw Error('provider-response-too-large');}chunks.push(item.value);}
+  for(;;){const item=await reader.read().catch(transportFailure);if(item.done)break;size+=item.value.length;if(size>524288){await reader.cancel();throw Error('provider-response-too-large');}chunks.push(item.value);}
   const value=JSON.parse(Buffer.concat(chunks).toString('utf8'));audit.raw=value;audit.model=typeof value.model==='string'?value.model:null;audit.responseId=typeof value.id==='string'?value.id:null;audit.status=typeof value.status==='string'?value.status:'unknown';audit.usage=value.usage??null;audit.sendState='response-received';await progress('response-received',value);
   const u=value.usage;audit.serviceTier=value.service_tier??null;const cost=assistantResponseModel(body.model,value.model)&&(!value.service_tier||value.service_tier==='default')?assistantCost(body.model,u,value.prompt_cache_options?.ttl??ttl):null;audit.pricing=cost;audit.actual=cost?.microusd??null;
   await args.budget.settle(id,bound,audit.actual,{feature,rootId:args.state.rootId,responseId:audit.responseId,model:audit.model,status:audit.status,usage:audit.usage,serviceTier:audit.serviceTier,pricing:audit.pricing});settled=true;

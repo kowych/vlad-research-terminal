@@ -9,7 +9,8 @@ import {JOURNAL_KIND} from '../journal/contracts';
 import {researchPosts,dailyNotes,type ResearchPost,type DailyNote} from '../content';
 import {fingerprint,taskKey,journalTargets,summaryTarget,publicationTarget,requestPrompt,sourceOf,targetOf,legacyTaskKey,sameTarget,schema,validateTranslation,protectLiterals,type Target,type Fields} from './text';
 export const MONTHLY_LIMIT_MICROUSD=1_000_000;
-export const translationConfig={enabled:true,model:'gpt-6-luna',dailyUsd:1,runUsd:1,maxOutputTokens:12000,priceValidUntil:'2026-11-30',inputUsdPerMillion:0.1,outputUsdPerMillion:0.5} as const;
+// Price review is informational; the monthly ledger and reviewed model/rates still guard every call.
+export const translationConfig={enabled:true,model:'gpt-6-luna',dailyUsd:1,runUsd:1,maxOutputTokens:12000,priceReviewedAt:'2026-12-01',priceValidUntil:null,inputUsdPerMillion:0.1,outputUsdPerMillion:0.5} as const;
 type Event={bound:number;charged:number;settled:boolean;metadata:unknown};
 type Ledger={events:Record<string,Event>};
 type Task={target:Target;status:'queued'|'running'|'succeeded'|'failed'|'superseded';startedAt?:string;finishedAt?:string;reason?:string;translated?:Fields};

@@ -681,7 +681,7 @@ export const russian:Record<string,string>={
  'LIVE means an approved source, a suitable reporting cadence and a current reference period. The dashboard exposes every lower-quality fallback instead of presenting it as current data.':'АКТУАЛЬНО означает подходящий источник, периодичность и свежий отчётный период. Данные с ограничениями отмечены отдельно.',
  'Coverage is measured from successful source checks, not from a source list. Discovery is never sufficient evidence for a published claim; it only accelerates the route to corroboration.':'Покрытие определяется успешными проверками. Обнаружение сообщения помогает найти подтверждение, но само по себе не подтверждает утверждение.',
  'Country labels identify places mentioned in reporting, not financial exposure. Grouped reports share a topic, not necessarily one event. No AI briefing has been generated.':'Метки стран показывают упоминания, а не финансовую экспозицию. Сообщения объединены по теме; они могут описывать разные события. ИИ-сводка не создана.',
- 'Macro globe':'Макроглобус','Drag to rotate.':'Перетаскивайте для вращения.',
+ 'Macro globe':'Макроглобус','MACRO GLOBE':'МАКРОГЛОБУС','Drag to rotate.':'Перетаскивайте для вращения.',
  'The interactive globe is unavailable in this browser. Open a country desk below.':'Глобус недоступен в этом браузере. Выберите страну ниже.',
  'Norway':'Норвегия','Sweden':'Швеция','South Korea':'Южная Корея','Oslo':'Осло','Stockholm':'Стокгольм','Seoul':'Сеул',
  'National Bank of Ukraine':'Национальный банк Украины','Bank of Russia':'Банк России',"People's Bank of China":'Народный банк Китая',

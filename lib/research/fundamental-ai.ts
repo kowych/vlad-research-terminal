@@ -1,7 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import {SCENARIO_VERIFIER_OUTPUT_TOKENS} from './daily-scenario-limits';
 export const AI_REQUEST_TIMEOUT_MS=90000;
-export type AIConfig={reasoningEffort?:'none'|'low';enabled:boolean;model:string;dailyUsd:number;runUsd:number;maxOutputTokens:number;priceValidUntil:string;inputUsdPerMillion:number;outputUsdPerMillion:number};
+export type AIConfig={reasoningEffort?:'none'|'low';enabled:boolean;model:string;dailyUsd:number;runUsd:number;maxOutputTokens:number;priceValidUntil:string|null;inputUsdPerMillion:number;outputUsdPerMillion:number};
 export function requestBound(config:AIConfig,body:unknown){
  const bytes=Buffer.byteLength(JSON.stringify(body),'utf8');
  if(bytes>180000)throw Error('AI input exceeds the bounded payload.');
@@ -9,7 +9,7 @@ export function requestBound(config:AIConfig,body:unknown){
  return Math.ceil((bytes+8192)*config.inputUsdPerMillion+config.maxOutputTokens*config.outputUsdPerMillion);
 }
 export function budgetEnabled(config:AIConfig,at=new Date()){
- return config.enabled&&config.dailyUsd>0&&config.runUsd>0&&Number.isFinite(config.dailyUsd)&&Number.isFinite(config.runUsd)&&at.toISOString().slice(0,10)<=config.priceValidUntil;
+ return config.enabled&&config.dailyUsd>0&&config.runUsd>0&&Number.isFinite(config.dailyUsd)&&Number.isFinite(config.runUsd)&&(config.priceValidUntil===null||at.toISOString().slice(0,10)<=config.priceValidUntil);
 }
 export type Budget={invocationId?:(metadata:unknown)=>string|Promise<string>;reserve:(id:string,bound:number,metadata:unknown)=>Promise<void>;settle:(id:string,bound:number,actual:number|null,metadata:unknown)=>Promise<void>};
 export function structuredRequest(config:AIConfig,prompt:string,input:unknown,schema:unknown){return {model:config.model,store:false,background:false,reasoning:{effort:config.reasoningEffort??'none'},max_output_tokens:config.maxOutputTokens,

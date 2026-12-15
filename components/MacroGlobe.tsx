@@ -60,7 +60,7 @@ const coordinates: Record<string, [number, number]> = {
 type GlobePolygon = { id?: string; properties?: { name?: string; iso2?: string } };
 type Theme = "light" | "dark";
 
-export default function MacroGlobe({labelTypeFace}:{labelTypeFace?:object}={}) {
+export default function MacroGlobe({labelTypeFace,embedded=false}:{labelTypeFace?:object;embedded?:boolean}={}) {
  const {t}=useLanguage();
   const router = useRouter();
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
@@ -80,10 +80,14 @@ export default function MacroGlobe({labelTypeFace}:{labelTypeFace?:object}={}) {
   }), []);
   useEffect(() => {
     if (!frameRef.current) return;
-    const observer = new ResizeObserver(([entry]) => setFrameSize({ width: Math.floor(entry.contentRect.width), height: Math.floor(entry.contentRect.height) }));
+    const observer = new ResizeObserver(([entry]) => {
+      const width = Math.floor(entry.contentRect.width), height = Math.floor(entry.contentRect.height);
+      // A closed section can measure zero. Keep the existing canvas and camera until it opens again.
+      if (!embedded || (width > 0 && height > 0)) setFrameSize({ width, height });
+    });
     observer.observe(frameRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [embedded]);
   useEffect(() => {
     const updateTheme = () => setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
     updateTheme();
@@ -112,7 +116,7 @@ export default function MacroGlobe({labelTypeFace}:{labelTypeFace?:object}={}) {
     window.setTimeout(() => globeRef.current?.pointOfView(INITIAL_GLOBE_VIEW, 0), GLOBE_INTRO_DURATION_MS);
   }, []);
   return <section className="macro-globe-section">
-    <div className="macro-globe-intro"><div><h2><I18nText>{"Macro globe"}</I18nText></h2></div><p><I18nText>{"Drag to rotate."}</I18nText></p></div>
+    <div className="macro-globe-intro">{!embedded&&<div><h2><I18nText>{"Macro globe"}</I18nText></h2></div>}<p><I18nText>{"Drag to rotate."}</I18nText></p></div>
     <div className="macro-globe-frame" ref={frameRef}>
       <GlobeBoundary t={t}>{frameSize.width > 0 && <Globe
         ref={globeRef}
