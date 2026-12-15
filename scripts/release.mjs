@@ -141,7 +141,24 @@ async function protectedState(db,tables=TABLES){
  data.inputs=(await db.query("select (select count(*) from market_input_revisions where cache_key<>'public:publication') inputs,(select count(*) from market_interval_bar_revisions) bars")).rows[0];
  return data;
 }
-async function assertQuiet(db,runtime){
+// The app polls Notion every two minutes and keeps that connection for about five seconds: wait it out.
+// Jobs are checked again on every step, so real work still stops the release at once.
+export async function waitQuiet(check,connected,{limit=60000,step=1000,tell=say}={}){
+ const deadline=Date.now()+limit;
+ for(let told=false;;told=true){
+  await check();if(!connected())return;
+  if(Date.now()>=deadline)throw Error(`Приложение держит внешнее HTTPS-соединение дольше ${limit/1000} с. Повторите позже.`);
+  if(!told)tell(`Приложение обменивается данными с внешним сервисом, жду до ${limit/1000} с`);
+  await pause(step);
+ }
+}
+const assertQuiet=(db,runtime)=>waitQuiet(()=>assertNoJobs(db),()=>Boolean(runtime)&&holdsHttps(runtime));
+function holdsHttps(runtime){
+ const pid=listener(runtime);if(!pid)return false;
+ let sockets='';try{sockets=execFileSync('lsof',['-nP','-a','-p',String(pid),'-iTCP','-sTCP:ESTABLISHED','-Fn'],{encoding:'utf8',stdio:['ignore','pipe','ignore']});}catch{}
+ return sockets.split('\n').some(l=>/^n.*->.*:443$/.test(l));
+}
+async function assertNoJobs(db){
  const root=mainCheckout();
  const jobs=(await db.query("select 'daily' kind from fx_tracker_refresh_jobs where status in ('queued','running') union all select 'pair' from daily_pair_research_runs where status='running' union all select 'macro' from macro_refresh_runs where status='started' union all select 'news' from news_refresh_state where status in ('queued','running') union all select 'calendar' from calendar_refresh_state where status in ('queued','running')")).rows;
  assert.equal(jobs.length,0,'Идёт фоновая задача, её нельзя прерывать: '+jobs.map(j=>j.kind).join(', '));
@@ -155,9 +172,6 @@ async function assertQuiet(db,runtime){
   let cwd='';try{cwd=processCwd(line.trim().split(/\s+/)[0]);}catch{continue;}
   assert(!cwd.startsWith(root),'Работает фоновый процесс проекта');
  }
- const pid=runtime&&listener(runtime);if(!pid)return;
- let sockets='';try{sockets=execFileSync('lsof',['-nP','-a','-p',String(pid),'-iTCP','-sTCP:ESTABLISHED','-Fn'],{encoding:'utf8',stdio:['ignore','pipe','ignore']});}catch{}
- assert(!sockets.split('\n').some(l=>/^n.*->.*:443$/.test(l)),'Приложение держит внешнее HTTPS-соединение, подождите');
 }
 
 // ---------- the running application ----------
@@ -203,6 +217,24 @@ async function carryPublicVersion(from,to){
  if(existsSync(from+folder)&&!existsSync(to+folder)){await mkdir(to+'/var/public-site/versions',{recursive:true});execFileSync('cp',['-cR',from+folder,to+folder]);}
  await copyFile(current,to+'/var/public-site/current.json');
 }
+
+// ---------- release folder ----------
+// Until the switch starts, a stopped release is only a leftover copy: the same command may replace it. The log stays.
+const switchStarted=dir=>dir+'/switch-started.json';
+export async function claimReleaseDir(dir,liveRuntime){
+ const runtime=dir+'/runtime',refuse=why=>{throw Error(`${why}, возьмите другое имя: ${dir}`);};
+ if(runtime===liveRuntime)refuse('Из этой папки работает приложение');
+ if(existsSync(dir+'/deployment.json'))refuse('Такой выпуск уже есть');
+ if(existsSync(switchStarted(dir)))refuse('Этот выпуск прервался во время переключения');
+ if(existsSync(runtime)){
+  const delta=await json(dir+'/delta.json').catch(()=>null);if(!delta?.commit)refuse('Папка создана не этой командой');
+  let owner='';try{owner=execFileSync('ps',['-p',String(delta.pid),'-o','args='],{encoding:'utf8',stdio:['ignore','pipe','ignore']});}catch{}
+  if(owner.includes('release.mjs'))refuse('Этот выпуск сейчас готовится');
+  await rm(runtime,{recursive:true});
+ }
+ await mkdir(dir+'/evidence',{recursive:true});
+}
+export async function dropUnswitched(dir){if(!existsSync(switchStarted(dir)))await rm(dir+'/runtime',{recursive:true,force:true});}
 
 // ---------- prepare ----------
 async function build(runtime,trace){
@@ -261,6 +293,7 @@ export async function switchRuntime(db,{dir,from,to,fromBuild,toBuild,expected,r
   const before=await protectedState(db);if(expected)assert.deepEqual(before,expected,'Рабочие данные изменились во время подготовки, повторите выпуск');
   for(const s of signals)process.on(s,ignore);
   await carryPublicVersion(from,to);
+  if(release)await save(switchStarted(dir),{at:new Date().toISOString(),from,to});
   const previousListener=await stop(from);stopped=true;await assertQuiet(db);
   const pid=await launch(to);await assertServed(to,toBuild);await verifyFiles(to,target,'Новый код');
   const pages={};for(const p of ['/','/daily','/journal','/macro','/about'])pages[p]=await status(p,200);
@@ -320,8 +353,7 @@ async function releaseCommand(options){
  const live=await liveRelease();let commit;
  try{commit=git(['rev-parse','--verify',options.commit+'^{commit}']).toString().trim();}catch{throw Error('Нет такого коммита: '+options.commit);}
  const dir=path.join(mainCheckout(),'backups',`${options.name}-${options.dryRun?'dry-run':'release'}-${today()}`),runtime=dir+'/runtime';
- if(existsSync(runtime)||existsSync(dir+'/deployment.json'))throw Error('Такой выпуск уже есть, возьмите другое имя: '+dir);
- await mkdir(dir+'/evidence',{recursive:true});logFile=dir+'/evidence/release.log';
+ await claimReleaseDir(dir,live.runtime);logFile=dir+'/evidence/release.log';note('=== '+new Date().toISOString());
  say(`1/5 Сравнение: live ${live.commit.slice(0,7)} (${live.build}) → ${commit.slice(0,7)}${options.dryRun?' — проверка без изменений':''}`);
  const target=commitTree(commit),plan=planDelta({base:commitTree(live.commit),target,live:await liveTree(live.runtime),take:options.take,merge:(...a)=>mergeIntoLive(live.runtime,...a)}),files=plan.changes.map(c=>c.file);
  list('Дельта',plan.changes.map(c=>({write:'~ ',delete:'- ',merge:'± (live-правка сохранена) '})[c.action]+c.file));
@@ -332,15 +364,12 @@ async function releaseCommand(options){
  const stops=[!files.length&&'Выпускать нечего: дельта пустая.',!ancestor&&'Коммит не продолжает выпущенный: часть работающего кода пропала бы. Для возврата есть --rollback.'].filter(Boolean);
  if(stops.length&&!options.dryRun)throw Error(stops.join(' '));
  for(const s of stops)say('ВНИМАНИЕ, настоящий выпуск остановится: '+s);
- await save(dir+'/delta.json',{baseRuntime:live.runtime,previousBuild:live.build,baseCommit:live.commit,commit,source:git(['log','-1','--format=%h %s',commit]).toString().trim(),files,merged:plan.changes.filter(c=>c.action==='merge').map(c=>c.file),drift:plan.drift,allow:options.allow,take:options.take});
+ await save(dir+'/delta.json',{pid:process.pid,baseRuntime:live.runtime,previousBuild:live.build,baseCommit:live.commit,commit,source:git(['log','-1','--format=%h %s',commit]).toString().trim(),files,merged:plan.changes.filter(c=>c.action==='merge').map(c=>c.file),drift:plan.drift,allow:options.allow,take:options.take});
  const db=await connect();
  try{
-  let ready;
-  try{
-   ready=await prepare(db,options,live,plan,target,dir);
-   if(options.dryRun)await switchRuntime(db,{dir,from:live.runtime,to:runtime,fromBuild:live.build,toBuild:ready.build,release:true,checkOnly:true});
-  }catch(e){await rm(runtime,{recursive:true,force:true});throw e;}
+  const ready=await prepare(db,options,live,plan,target,dir);
   if(options.dryRun){
+   await switchRuntime(db,{dir,from:live.runtime,to:runtime,fromBuild:live.build,toBuild:ready.build,release:true,checkOnly:true});
    await rm(runtime,{recursive:true,force:true});
    assert.deepEqual([listener(live.runtime),await buildId(live.runtime)],[live.pid,live.build],':3000 изменился во время проверки');
    say(`5/5 Готово: ничего не менялось. :${PORT} — build ${live.build}, listener ${live.pid}. Пробная сборка ${ready.build} удалена.`);
@@ -353,7 +382,8 @@ async function releaseCommand(options){
    else{const s=await publicationState(db);say(`Сайт не менялся: rev ${s.publishedRevision}. Опубликовать: ${command('--publish')}`);}
    say('Откат: '+command('--rollback'));
   }
- }finally{await db.end();}
+ }catch(e){await dropUnswitched(dir);throw e;}
+ finally{await db.end();}
 }
 async function rollbackCommand(options){
  const live=await liveRelease(),{baseRuntime:to,previousBuild}=live.delta;if(!options.dryRun)logFile=live.dir+'/evidence/release.log';
